@@ -109,13 +109,14 @@ rồi gọi đúng skill tiếp theo. Không cần thuộc thứ tự 8 bước 
 | Sẵn sàng mở PR | `/pr` |
 | Hết giờ / phiên dài | `/handoff` |
 
-Tự nạp khi chạm file tương ứng: `contract-guard` (`specs/`), `go-conventions`
-(`*.go`), `rust-conventions` (`*.rs`), `test-evidence` (`*_test.go`), `security-guard` (cert/ACL/token/PTY/digest),
+Tự nạp khi chạm file tương ứng: `contract-guard` (`specs/`), `rust-conventions`
+(`*.rs`), `test-evidence` (test Rust), `security-guard` (cert/ACL/token/PTY/digest),
 `feature-spec` (`.steering/plans/`). Rule trong `.claude/rules/` tự nạp theo thư mục.
 
-## Quy ước Go và Rust (chi tiết: skill `go-conventions`, `rust-conventions`)
+## Quy ước Rust — agent và server (ADR-0012, ADR-0021; chi tiết: skill `rust-conventions`)
 
-- `slog` cho mọi log, kèm `deviceId`/`agentId`/`cmdId`/`deploymentId` khi có ngữ cảnh
-- Lỗi wrap `fmt.Errorf("ngữ cảnh: %w", err)` — không nuốt, không log-rồi-return-nil
-- SQL qua sqlc trong `server/queries/*.sql`, không có query string trong `.go`
-- `context.Context` là tham số đầu của mọi hàm chạm network/DB
+- `tracing` cho mọi log, kèm `deviceId`/`agentId`/`cmdId`/`deploymentId` khi có ngữ cảnh
+- Lỗi: `thiserror` trong lib, `anyhow` + `.context("...")` ở binary — không nuốt, không log-rồi-trả-Ok
+- `#![forbid(unsafe_code)]`; clippy cấm `unwrap`/`expect`/`println!` ngoài test
+- SQL nằm trong `server/queries/*.sql`, nạp bằng `include_str!` — không có chuỗi SQL trong `.rs`
+- Kiểu protocol sinh bằng `typify` từ `specs/schemas/` — không viết tay

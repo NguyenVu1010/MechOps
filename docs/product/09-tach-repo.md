@@ -160,7 +160,7 @@ Sau khi tách, mỗi repo đội giữ catalog phần của mình ở `docs/test
 ## 5. ADR sau khi tách
 
 - **19 ADR hiện có nằm nguyên ở repo chính**, không đổi số. Chúng bất biến từ tag `pre-split`.
-- **Mỗi repo đội giữ bản sao chỉ-đọc của ADR liên quan**: ADR toàn hệ (0001, 0002, 0005, 0008, 0010, 0011, 0015, 0016, 0019, 0020) cộng ADR của đội. Agent thêm 0004, 0012, 0013, 0018 (14 bản). Platform thêm 0003, 0006, 0007, 0009, 0014, 0017 (16 bản). Mobile thêm 0007, 0017 (12 bản). Sáu ADR chỉ thuộc web không ra repo public. Robotics-backend giữ bản sao ADR toàn hệ cộng 0003, 0014 (broker) và 0013 (probe) (13 bản). ADR riêng của đội này đánh số `RBE-`.
+- **Mỗi repo đội giữ bản sao chỉ-đọc của ADR liên quan**: ADR toàn hệ (0001, 0002, 0005, 0008, 0010, 0011, 0015, 0016, 0019, 0020) cộng ADR của đội. Agent thêm 0004, 0012, 0013, 0018 (14 bản). Platform thêm 0003, 0006, 0007, 0009, 0014, 0017, 0021 (17 bản). Mobile thêm 0007, 0017 (12 bản). Sáu ADR chỉ thuộc web không ra repo public. Robotics-backend giữ bản sao ADR toàn hệ cộng 0003, 0014 (broker) và 0013 (probe) (13 bản). ADR riêng của đội này đánh số `RBE-`.
 - **ADR mới chạm từ hai repo trở lên** viết ở repo chính, đánh số từ `ADR-0020`.
 - **ADR của riêng một đội** viết ở repo của đội đó, đánh số `WEB-0001`, `ROB-0001`, `MOB-0001`.
 

@@ -8,6 +8,8 @@
 
 Đã hồ sơ hóa 0018 (môi trường mô phỏng ROS 2 trên máy dev: WSL2 + container theo distro + WSLg) — 2026-10-21. File: `sim/ros2/`.
 
+Đã hồ sơ hóa 0021 (server chuyển sang Rust, supersede 0009) — 2026-12-01.
+
 Đã hồ sơ hóa 0019 (tách repo theo đội, repo chính là umbrella ghim submodule theo tag) — 2026-11-08. Cùng ngày, đợt chuẩn hoá một lần sửa trực tiếp 0001, 0002, 0004, 0009, 0010, 0012, 0013, 0015, 0018 để không còn ADR supersede một phần (ADR-0019 mục "Đợt chuẩn hoá"); 0018 nay ghi Jazzy trên 24.04. Kế hoạch tách và bảng xếp chỗ cho mọi ADR: `docs/product/09-tach-repo.md`. Từ sau khi tách, ADR mới chạm từ hai repo trở lên đánh số tiếp ở đây; ADR riêng một đội dùng `WEB-`, `ROB-`, `MOB-` trong repo của đội đó. Danh sách dưới đây đã được xếp sẵn chỗ ở mục 3 của file kế hoạch.
 
 Đã hồ sơ hóa 0020 (hợp đồng giữa robotics-backend, platform và robot: lease qua MQTT, lệnh qua REST, sự kiện qua MQTT, không thêm giao thức) — 2026-11-10. Đóng mục "robotics-backend ra lệnh qua platform hay nối thẳng MQTT". Bản sao ở cả ba repo đội.

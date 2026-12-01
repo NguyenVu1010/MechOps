@@ -1,5 +1,5 @@
 # ADR-0009: Go cho server, không dùng C++
-- Status: accepted
+- Status: superseded by ADR-0021
 - Date: 2026-07-15 (founder chuẩn thuận sau thảo luận Go vs C++ 2026-07-14)
 ## Context
 MechOps là sản phẩm hạ tầng vận hành: telemetry, MQTT, OTA, PTY, quản lý thiết bị. Nó không phải phần mềm điều khiển robot. Server làm CRUD, SSE, điều phối rollout (Fleet Manager), ký cert, ghi TimescaleDB theo batch. Toàn bộ workload là I/O-bound network plumbing, không có vòng lặp real-time nào cần độ trễ micro-giây. Server chạy trên VPS hoặc edge server của vendor, đóng gói bằng Docker Compose.

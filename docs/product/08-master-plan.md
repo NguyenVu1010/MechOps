@@ -24,7 +24,7 @@
 │                                            ├── alert      rule engine + notifier    │
 │                                            ├── audit      phiên terminal, lệnh      │
 │                                            └── relay      terminal WS ⇄ agent (M5)  │
-│                                                 │  sqlc        │ paho MQTT 5        │
+│                                                 │  sqlx        │ paho MQTT 5        │
 │                                                 ▼              ▼                    │
 │  DB  PostgreSQL 16 + TimescaleDB      BRK  EMQX 5 (1 node, mTLS, ACL SQL → DB)      │
 │  REG Docker Registry v2 (image app ROS 2 của vendor)                                │
@@ -54,12 +54,11 @@ Chiều phụ thuộc: SRV → specs/ ← AGT ← PRB.  AGT không biết SRV; P
 | Mã | Module | Ngôn ngữ | Thư mục | Phase | ADR |
 |---|---|---|---|---|---|
 | SPEC | Hợp đồng MQTT + Probe API + REST | AsyncAPI 3, JSON Schema, OpenAPI | `specs/` | 0 | 0001, 0008 |
-| PROTO-GO | Kiểu Go sinh từ schema, topic const | Go | `protocol/` | 0 | 0009 |
 | PROTO-RS | Kiểu Rust sinh từ schema (typify) | Rust | `agent/crates/mechops-protocol` | 0 | 0012 |
 | AGT | mechops-agent | Rust | `agent/` | 0 | 0005, 0012, 0016 |
 | PRB-ROS | ros2-probe | C++ rclcpp | `probe/ros2/` | 0 | 0004, 0013 |
-| SRV | API server + Fleet Manager + CA | Go | `server/` | 0 | 0007, 0009, 0015, 0016 |
-| DB | Schema, migration, retention | SQL (golang-migrate, sqlc) | `server/migrations`, `server/queries` | 0 | 0006 |
+| SRV | API server + Fleet Manager + CA | Rust | `server/` | 0 | 0007, 0015, 0016, 0021 |
+| DB | Schema, migration, retention | SQL (`sqlx::migrate!`, file `.sql`) | `server/migrations`, `server/queries` | 0 | 0006 |
 | BRK | Cấu hình EMQX: mTLS, ACL SQL | HOCON + SQL | `deploy/emqx/` | 0 | 0003, 0014 |
 | REG | Docker Registry v2 | cấu hình | `deploy/` | 0 | 0015 |
 | DSH | Dashboard | Next.js + TS | `dashboard/` | 0 | 0007, 0017 |
