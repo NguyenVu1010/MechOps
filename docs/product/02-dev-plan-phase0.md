@@ -8,6 +8,8 @@
 ## 1. Stack — quyết định cụ thể từng lớp
 
 ### 1.1 Backend — Go 1.22+
+> **Cập nhật 2026-12-01:** server viết bằng **Rust** (ADR-0021, supersede ADR-0009). Bảng dưới giữ để truy vết; bộ crate thay thế nằm trong ADR-0021.
+
 | Hạng mục | Chọn | Lý do / Thay thế đã loại |
 |---|---|---|
 | HTTP router | `chi` | Nhẹ, stdlib-style, không magic. Loại Gin (nhiều magic), Echo (tương đương nhưng chi gần stdlib hơn) |

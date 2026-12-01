@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 70 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 71 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-01T00:00:00Z` | ADR | [ADR-0021: Rust cho server, thay Go](../docs/adr/0021-rust-cho-server.md) · accepted |
 | `2026-11-10T14:27:33Z` | risky | đóng [S0025](entries/2026-11-10T142655Z-S0025-risky-gh-pr-merge-7---squash---delete-branchfals.md) **kept** → none |
 | `2026-11-10T14:26:55Z` | risky | mở [S0025](entries/2026-11-10T142655Z-S0025-risky-gh-pr-merge-7---squash---delete-branchfals.md) — gh pr merge 7 --squash --delete-branch=false 2>&1 | tail -1; gh pr vie |
 | `2026-11-10T00:00:00Z` | ADR | [ADR-0020: Hợp đồng giữa robotics-backend, platform và robot: lease qua MQTT, lệnh qua REST, không thêm giao thức](../docs/adr/0020-hop-dong-robotics-backend.md) · accepted |
@@ -73,5 +74,5 @@
 | `2026-07-15T00:00:00Z` | ADR | [ADR-0006: PostgreSQL 16 + TimescaleDB, một database duy nhất](../docs/adr/0006-timescaledb-over-influx.md) · accepted |
 | `2026-07-15T00:00:00Z` | ADR | [ADR-0007: Dashboard realtime qua SSE từ API server, không MQTT-over-WebSocket](../docs/adr/0007-sse-not-mqtt-websocket.md) · accepted |
 | `2026-07-15T00:00:00Z` | ADR | [ADR-0008: `{tenant}` nằm trong topic từ ngày đầu, Phase 0 luôn là `default`](../docs/adr/0008-tenant-in-topic-from-day-one.md) · accepted |
-| `2026-07-15T00:00:00Z` | ADR | [ADR-0009: Go cho server, không dùng C++](../docs/adr/0009-go-cho-server.md) · accepted |
+| `2026-07-15T00:00:00Z` | ADR | [ADR-0009: Go cho server, không dùng C++](../docs/adr/0009-go-cho-server.md) · superseded |
 | `2026-07-09T00:00:00Z` | ADR | [ADR-0001: MQTT làm transport, không tự xây trên TCP](../docs/adr/0001-mqtt-over-custom-tcp.md) · accepted |
