@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 26 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 18 · wrong 2
+> 1 plan · 27 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 19 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-03 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; grep -o 2026-12-03T1 |
 | [S0027](entries/2026-12-02T162200Z-S0027-risky-docker-compose--f-docker-composedevyml---p.md) | 2026-12-02 | risky | kept | infra | — | PRV-01 | docker compose -f docker-compose.dev.yml --profile it rm -sfv postgres |
 | [S0026](entries/2026-12-01T144542Z-S0026-risky-git-checkout--q-docstest-statusjson-docste.md) | 2026-12-01 | risky | kept | infra | — | none | git checkout -q docs/test-status.json docs/test-status.md 2>/dev/null; |
 | [S0025](entries/2026-11-10T142655Z-S0025-risky-gh-pr-merge-7---squash---delete-branchfals.md) | 2026-11-10 | risky | kept | infra | — | none | gh pr merge 7 --squash --delete-branch=false 2>&1 | tail -1; gh pr vie |
