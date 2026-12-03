@@ -19,7 +19,7 @@ STATUS_JSON = os.path.join(ROOT, "docs", "test-status.json")
 STATUS_MD = os.path.join(ROOT, "docs", "test-status.md")
 EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "ci")
 
-ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
+ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
 
 # Catalog: ID -> (tier, mô tả ngắn). Đồng bộ với docs/05-test-catalog.md.
 CATALOG = {
@@ -39,6 +39,8 @@ CATALOG = {
   "PRB-01": ("U", "apiVersion sai → từ chối sạch"), "PRB-02": ("I", "AMR profile lên dashboard"),
   "PRB-03": ("I", "Probe chết → degraded, agent sống"), "PRB-04": ("I", "Probe restart không nhân đôi"),
   "PRB-05": ("I", "2 probe Mode B hợp nhất inventory"), "PRB-06": ("H", "Kill node ROS thật → alarm ≤10s"),
+  "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
+  "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
@@ -64,7 +66,7 @@ CATALOG = {
 # ("## A. Provisioning & danh tính (M1)"). trace.py kiểm map này KHỚP tiêu đề đó —
 # nếu ai đó dời một nhóm sang milestone khác mà quên chỗ này, CI báo lỗi.
 MILESTONE = {
-    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "OTA": "M3",
+    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "DSH": "M2", "OTA": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -91,7 +93,7 @@ def open_milestone(tests):
 
 
 GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Telemetry/offline", "TEL"),
-          ("D · Probe API", "PRB"), ("E · OTA ⭐", "OTA"), ("F · Alert", "ALT"),
+          ("D · Probe API", "PRB"), ("J · Dashboard", "DSH"), ("E · OTA ⭐", "OTA"), ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]
 

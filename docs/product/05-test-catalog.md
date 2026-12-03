@@ -50,6 +50,14 @@
 | PRB-05 | I | 2 probe đồng thời trên 1 agent (giả lập Mode B) | Inventory hợp nhất đúng N device; data không lẫn deviceId |
 | PRB-06 | H | Node ROS 2 chết trên robot thật (kill nav2) | Event `ROS_NODE_DOWN` ≤ 10s, alarm hiện trên dashboard |
 
+## J. Dashboard & người dùng (M2) — *thêm 2026-12-04: master plan M2 mục DSH chưa có ID*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| DSH-01 | I | Đăng nhập và phân quyền admin/viewer | Sai mật khẩu → 401, cùng một thông báo dù user có tồn tại hay không; không có phiên hoặc phiên hết hạn → 401; viewer gọi API ghi (tạo enroll token) → 403; admin → thành công |
+| DSH-02 | I | Trạng thái device realtime qua SSE | Agent online rồi offline → client SSE nhận `device.status` tương ứng ≤ 15s; client của tenant khác không nhận sự kiện nào |
+| DSH-03 | I | Telemetry theo khoảng thời gian cho biểu đồ | Trả điểm tăng dần theo `ts`, chỉ trong `[from, to)`; device của tenant khác → 404, không lộ là có tồn tại |
+
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |

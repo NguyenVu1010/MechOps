@@ -137,14 +137,14 @@ Không giữ bằng `filter-repo`, vì repo chính giữ bản gốc: `docs/prod
 
 Agent `spec-guardian` và `test-auditor` có ở cả ba repo đội.
 
-## 4. Chia 49 test ID
+## 4. Chia 52 test ID
 
 Luật: một ID thuộc về repo nơi bài test của nó chạy được mà không cần repo khác (ADR-0019).
 
 | Repo | ID | Số |
 |---|---|---|
 | agent | PRB-01..06 · TEL-01, TEL-02, TEL-05, TEL-06, TEL-07 · ACL-04 · OTA-01..08, OTA-10..12 | 23 |
-| platform | ACL-01..03 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 | 13 |
+| platform | ACL-01..03 · DSH-01..03 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 | 16 |
 | E2E (repo chính) | PRV-01..05 · TEL-03, TEL-04 · TRM-01, TRM-03, TRM-04 · LOD-01..03 | 13 |
 
 Ghi chú về cách chia:
@@ -160,7 +160,7 @@ Sau khi tách, mỗi repo đội giữ catalog phần của mình ở `docs/test
 ## 5. ADR sau khi tách
 
 - **19 ADR hiện có nằm nguyên ở repo chính**, không đổi số. Chúng bất biến từ tag `pre-split`.
-- **Mỗi repo đội giữ bản sao chỉ-đọc của ADR liên quan**: ADR toàn hệ (0001, 0002, 0005, 0008, 0010, 0011, 0015, 0016, 0019, 0020) cộng ADR của đội. Agent thêm 0004, 0012, 0013, 0018 (14 bản). Platform thêm 0003, 0006, 0007, 0009, 0014, 0017, 0021 (17 bản). Mobile thêm 0007, 0017 (12 bản). Sáu ADR chỉ thuộc web không ra repo public. Robotics-backend giữ bản sao ADR toàn hệ cộng 0003, 0014 (broker) và 0013 (probe) (13 bản). ADR riêng của đội này đánh số `RBE-`.
+- **Mỗi repo đội giữ bản sao chỉ-đọc của ADR liên quan**: ADR toàn hệ (0001, 0002, 0005, 0008, 0010, 0011, 0015, 0016, 0019, 0020) cộng ADR của đội. Agent thêm 0004, 0012, 0013, 0018, 0021 (15 bản). Platform thêm 0003, 0006, 0007, 0009, 0014, 0017, 0021 (17 bản). Mobile thêm 0007, 0017 (12 bản). Sáu ADR chỉ thuộc web không ra repo public. Robotics-backend giữ bản sao ADR toàn hệ cộng 0003, 0014 (broker) và 0013 (probe) (13 bản). ADR riêng của đội này đánh số `RBE-`.
 - **ADR mới chạm từ hai repo trở lên** viết ở repo chính, đánh số từ `ADR-0020`.
 - **ADR của riêng một đội** viết ở repo của đội đó, đánh số `WEB-0001`, `ROB-0001`, `MOB-0001`.
 
@@ -275,7 +275,7 @@ git ls-remote --tags origin pre-split   # có
 **Nghiệm thu:**
 - Test của chính `tools/` xanh.
 - Hai bản chạy thử xanh `verify` và `trace`.
-- `./mo status --all` trên một umbrella chạy thử gom đủ 49 ID, mỗi ID đúng một repo.
+- `./mo status --all` trên một umbrella chạy thử gom đủ 52 ID, mỗi ID đúng một repo.
 - Một PR thử sửa nội dung một ADR cũ bị `trace` chặn.
 
 **Quay lui:** nếu T3 quá 5 ngày mà chưa xong, dừng tách. Giữ monorepo, chia quyền bằng CODEOWNERS (phương án 1 của ADR-0019), và viết ADR mới ghi lý do. Không âm thầm bỏ dở.
@@ -382,7 +382,7 @@ git ls-remote --tags origin pre-split   # có
 **Nghiệm thu:**
 ```bash
 git clone --recurse-submodules git@github.com:<org>/mechops.git /tmp/check && cd /tmp/check
-./mo status --all     # test-status gom đủ 49 ID, mỗi ID đúng repo
+./mo status --all     # test-status gom đủ 52 ID, mỗi ID đúng repo
 ./mo trace            # xanh, có kiểm qua submodule
 ```
 - `e2e/` rỗng chạy xanh trên CI.
