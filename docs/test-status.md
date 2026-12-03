@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-03T19:42:07Z · commit `9c38762` · **0/52 ✅** (0%)
+> Cập nhật: 2026-12-03T20:16:53Z · commit `8c2d363` · **0/53 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -47,13 +47,14 @@
 | ⬜ | PRB-05 | [I] | 2 probe Mode B hợp nhất inventory | — | — |
 | ⬜ | PRB-06 | [H] | Kill node ROS thật → alarm ≤10s | — | — |
 
-## J · Dashboard · M2 — 0/3 `░░░`
+## J · Dashboard · M2 — 0/4 `░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
 | ⬜ | DSH-01 | [I] | Đăng nhập + RBAC admin/viewer | — | — |
 | ⬜ | DSH-02 | [I] | Trạng thái realtime qua SSE | — | — |
 | ⬜ | DSH-03 | [I] | Telemetry theo khoảng cho biểu đồ | — | — |
+| ⬜ | DSH-04 | [I] | Dashboard cùng origin, cookie + SSE proxy | — | — |
 
 ## E · OTA ⭐ · M3 — 0/12 `░░░░░░░░░░░░`
 

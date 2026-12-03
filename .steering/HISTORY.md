@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 77 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 79 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-03T20:14:38Z` | risky | đóng [S0029](entries/2026-12-03T201428Z-S0029-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-03T20:14:28Z` | risky | mở [S0029](entries/2026-12-03T201428Z-S0029-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; grep -n analyze mo |
 | `2026-12-03T19:52:14Z` | risky | đóng [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-03T19:51:59Z` | risky | mở [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; grep -o 2026-12-03T1 |
 | `2026-12-02T16:23:35Z` | risky | đóng [S0027](entries/2026-12-02T162200Z-S0027-risky-docker-compose--f-docker-composedevyml---p.md) **kept** → PRV-01 |

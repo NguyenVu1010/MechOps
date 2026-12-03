@@ -57,6 +57,7 @@
 | DSH-01 | I | Đăng nhập và phân quyền admin/viewer | Sai mật khẩu → 401, cùng một thông báo dù user có tồn tại hay không; không có phiên hoặc phiên hết hạn → 401; viewer gọi API ghi (tạo enroll token) → 403; admin → thành công |
 | DSH-02 | I | Trạng thái device realtime qua SSE | Agent online rồi offline → client SSE nhận `device.status` tương ứng ≤ 15s; client của tenant khác không nhận sự kiện nào |
 | DSH-03 | I | Telemetry theo khoảng thời gian cho biểu đồ | Trả điểm tăng dần theo `ts`, chỉ trong `[from, to)`; device của tenant khác → 404, không lộ là có tồn tại |
+| DSH-04 | I | Dashboard cùng origin: đăng nhập → danh sách device realtime | `next start` + server thật: đăng nhập đặt cookie `httpOnly`, token không tới JS phía trình duyệt; `/api/*` proxy gắn Bearer; SSE qua proxy nhận `device.status`; đăng xuất xoá cookie |
 
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
