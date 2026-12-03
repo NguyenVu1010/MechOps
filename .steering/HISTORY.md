@@ -1,10 +1,16 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 71 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 77 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-03T19:52:14Z` | risky | đóng [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-03T19:51:59Z` | risky | mở [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; grep -o 2026-12-03T1 |
+| `2026-12-02T16:23:35Z` | risky | đóng [S0027](entries/2026-12-02T162200Z-S0027-risky-docker-compose--f-docker-composedevyml---p.md) **kept** → PRV-01 |
+| `2026-12-02T16:22:00Z` | risky | mở [S0027](entries/2026-12-02T162200Z-S0027-risky-docker-compose--f-docker-composedevyml---p.md) — docker compose -f docker-compose.dev.yml --profile it rm -sfv postgres |
+| `2026-12-01T14:51:16Z` | risky | đóng [S0026](entries/2026-12-01T144542Z-S0026-risky-git-checkout--q-docstest-statusjson-docste.md) **kept** → none |
+| `2026-12-01T14:45:42Z` | risky | mở [S0026](entries/2026-12-01T144542Z-S0026-risky-git-checkout--q-docstest-statusjson-docste.md) — git checkout -q docs/test-status.json docs/test-status.md 2>/dev/null; |
 | `2026-12-01T00:00:00Z` | ADR | [ADR-0021: Rust cho server, thay Go](../docs/adr/0021-rust-cho-server.md) · accepted |
 | `2026-11-10T14:27:33Z` | risky | đóng [S0025](entries/2026-11-10T142655Z-S0025-risky-gh-pr-merge-7---squash---delete-branchfals.md) **kept** → none |
 | `2026-11-10T14:26:55Z` | risky | mở [S0025](entries/2026-11-10T142655Z-S0025-risky-gh-pr-merge-7---squash---delete-branchfals.md) — gh pr merge 7 --squash --delete-branch=false 2>&1 | tail -1; gh pr vie |

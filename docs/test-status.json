@@ -1,6 +1,6 @@
 {
-  "updated": "2026-08-25T19:36:19Z",
-  "commit": "86aafdb",
+  "updated": "2026-12-03T19:42:07Z",
+  "commit": "9c38762",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -438,6 +438,33 @@
       "status": "pending",
       "tier": "H",
       "desc": "30 ngày fleet thật, 0 brick",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "DSH-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đăng nhập + RBAC admin/viewer",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "DSH-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Trạng thái realtime qua SSE",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "DSH-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Telemetry theo khoảng cho biểu đồ",
       "lastRun": null,
       "commit": null,
       "evidence": null,

@@ -19,7 +19,7 @@ STATUS_JSON = os.path.join(ROOT, "docs", "test-status.json")
 STATUS_MD = os.path.join(ROOT, "docs", "test-status.md")
 EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "ci")
 
-ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
+ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
 
 # Catalog: ID -> (tier, mô tả ngắn). Đồng bộ với docs/05-test-catalog.md.
 CATALOG = {
@@ -39,6 +39,8 @@ CATALOG = {
   "PRB-01": ("U", "apiVersion sai → từ chối sạch"), "PRB-02": ("I", "AMR profile lên dashboard"),
   "PRB-03": ("I", "Probe chết → degraded, agent sống"), "PRB-04": ("I", "Probe restart không nhân đôi"),
   "PRB-05": ("I", "2 probe Mode B hợp nhất inventory"), "PRB-06": ("H", "Kill node ROS thật → alarm ≤10s"),
+  "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
+  "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
@@ -64,7 +66,7 @@ CATALOG = {
 # ("## A. Provisioning & danh tính (M1)"). trace.py kiểm map này KHỚP tiêu đề đó —
 # nếu ai đó dời một nhóm sang milestone khác mà quên chỗ này, CI báo lỗi.
 MILESTONE = {
-    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "OTA": "M3",
+    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "DSH": "M2", "OTA": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -91,7 +93,7 @@ def open_milestone(tests):
 
 
 GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Telemetry/offline", "TEL"),
-          ("D · Probe API", "PRB"), ("E · OTA ⭐", "OTA"), ("F · Alert", "ALT"),
+          ("D · Probe API", "PRB"), ("J · Dashboard", "DSH"), ("E · OTA ⭐", "OTA"), ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]
 
@@ -110,15 +112,32 @@ def git_commit():
 def load():
     if os.path.exists(STATUS_JSON):
         with open(STATUS_JSON) as f:
-            return json.load(f)
-    return {"updated": None, "commit": None,
-            "tests": {tid: {"status": "pending", "tier": tier, "desc": desc,
-                             "lastRun": None, "commit": None, "evidence": None, "runs": 0}
-                      for tid, (tier, desc) in CATALOG.items()}}
+            state = json.load(f)
+    else:
+        state = {"updated": None, "commit": None, "tests": {}}
+    fill_catalog(state)
+    return state
+
+
+def fill_catalog(state):
+    """ID có trong CATALOG mà .json chưa có (catalog vừa thêm nhóm) -> pending.
+
+    Catalog chỉ phình ra (quy tắc #3), nên .json cũ luôn có thể thiếu ID mới. Trả về
+    danh sách ID vừa thêm để main() ghi lại .json một lần.
+    """
+    added = []
+    for tid, (tier, desc) in CATALOG.items():
+        if tid not in state["tests"]:
+            state["tests"][tid] = {"status": "pending", "tier": tier, "desc": desc,
+                                   "lastRun": None, "commit": None, "evidence": None, "runs": 0}
+            added.append(tid)
+    state["_added"] = added
+    return added
 
 
 def save(state):
     os.makedirs(os.path.dirname(STATUS_JSON), exist_ok=True)
+    state.pop("_added", None)
     state["updated"], state["commit"] = now(), git_commit()
     with open(STATUS_JSON, "w") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
@@ -254,7 +273,8 @@ def main():
     # theo phản xạ và lịch sử git đầy commit "cập nhật tracker" không mang nội dung.
     # Hệ quả có chủ đích: `updated` nghĩa là "lần cuối tracker ĐỔI", không phải "lần
     # cuối chạy test". Không script nào đọc trường đó, chỉ người đọc.
-    if changed or not os.path.exists(STATUS_JSON):
+    # Catalog vừa thêm ID: ghi .json một lần để .md (CI so bằng --render) có đủ ID.
+    if changed or state.get("_added") or not os.path.exists(STATUS_JSON):
         save(state)
     elif a.render:
         # `--render` = vẽ lại .md TỪ .json, không đụng .json. Bước "Tracker không bị
