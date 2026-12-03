@@ -112,15 +112,32 @@ def git_commit():
 def load():
     if os.path.exists(STATUS_JSON):
         with open(STATUS_JSON) as f:
-            return json.load(f)
-    return {"updated": None, "commit": None,
-            "tests": {tid: {"status": "pending", "tier": tier, "desc": desc,
-                             "lastRun": None, "commit": None, "evidence": None, "runs": 0}
-                      for tid, (tier, desc) in CATALOG.items()}}
+            state = json.load(f)
+    else:
+        state = {"updated": None, "commit": None, "tests": {}}
+    fill_catalog(state)
+    return state
+
+
+def fill_catalog(state):
+    """ID có trong CATALOG mà .json chưa có (catalog vừa thêm nhóm) -> pending.
+
+    Catalog chỉ phình ra (quy tắc #3), nên .json cũ luôn có thể thiếu ID mới. Trả về
+    danh sách ID vừa thêm để main() ghi lại .json một lần.
+    """
+    added = []
+    for tid, (tier, desc) in CATALOG.items():
+        if tid not in state["tests"]:
+            state["tests"][tid] = {"status": "pending", "tier": tier, "desc": desc,
+                                   "lastRun": None, "commit": None, "evidence": None, "runs": 0}
+            added.append(tid)
+    state["_added"] = added
+    return added
 
 
 def save(state):
     os.makedirs(os.path.dirname(STATUS_JSON), exist_ok=True)
+    state.pop("_added", None)
     state["updated"], state["commit"] = now(), git_commit()
     with open(STATUS_JSON, "w") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
@@ -256,7 +273,8 @@ def main():
     # theo phản xạ và lịch sử git đầy commit "cập nhật tracker" không mang nội dung.
     # Hệ quả có chủ đích: `updated` nghĩa là "lần cuối tracker ĐỔI", không phải "lần
     # cuối chạy test". Không script nào đọc trường đó, chỉ người đọc.
-    if changed or not os.path.exists(STATUS_JSON):
+    # Catalog vừa thêm ID: ghi .json một lần để .md (CI so bằng --render) có đủ ID.
+    if changed or state.get("_added") or not os.path.exists(STATUS_JSON):
         save(state)
     elif a.render:
         # `--render` = vẽ lại .md TỪ .json, không đụng .json. Bước "Tracker không bị
