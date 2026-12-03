@@ -211,7 +211,7 @@ online/offline realtime. TEL-02, TEL-05, TEL-06 thuộc nhóm M1–M2, cho phép
 |---|---|---|---|
 | 1 | AGT.probe_hub | Unix socket, hello/helloAck, ping/pong, inventory hợp nhất | PRB-01 [U], PRB-03, PRB-04, PRB-05 [I] (probe giả lập) |
 | 2 | PRB-ROS | rclcpp: node list, topic hz, battery, pose; event ROS_NODE_DOWN; image matrix humble/jazzy × amd64/arm64 | PRB-02 [I] (sim ROS 2 trong CI), PRB-06 [H] |
-| 3 | DSH | device detail, ECharts telemetry, profile AMR (battery, pose), RBAC admin/viewer | DSH-01, DSH-02, DSH-03 [I] |
+| 3 | DSH | device detail, ECharts telemetry, profile AMR (battery, pose), RBAC admin/viewer | DSH-01..04 [I] |
 | 4 | AGT + SIM | chạy 24h, clock skew, buffer 24h | TEL-02, TEL-05, TEL-06 [I] |
 
 **Nghiệm thu M2:** toàn bộ PRB [I] và DSH [I] xanh, PRB-06 [H] biên bản, TEL nhóm C đủ 7/7 · DoD:

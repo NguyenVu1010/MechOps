@@ -40,7 +40,7 @@ CATALOG = {
   "PRB-03": ("I", "Probe chết → degraded, agent sống"), "PRB-04": ("I", "Probe restart không nhân đôi"),
   "PRB-05": ("I", "2 probe Mode B hợp nhất inventory"), "PRB-06": ("H", "Kill node ROS thật → alarm ≤10s"),
   "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
-  "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"),
+  "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"), "DSH-04": ("I", "Dashboard cùng origin, cookie + SSE proxy"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
