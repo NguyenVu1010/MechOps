@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 28 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 20 · wrong 2
+> 1 plan · 29 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 21 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-03 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; gh pr merge 7 --squas |
 | [S0029](entries/2026-12-03T201428Z-S0029-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-03 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; grep -n analyze mo |
 | [S0028](entries/2026-12-03T195159Z-S0028-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-03 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; grep -o 2026-12-03T1 |
 | [S0027](entries/2026-12-02T162200Z-S0027-risky-docker-compose--f-docker-composedevyml---p.md) | 2026-12-02 | risky | kept | infra | — | PRV-01 | docker compose -f docker-compose.dev.yml --profile it rm -sfv postgres |

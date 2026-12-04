@@ -1,0 +1,381 @@
+<title>Tiến độ MechOps</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: báo cáo một cột — tổng quan trước (con số, milestone), chi tiết sau (ma trận 53 ID,
+   việc đã giao, quyết định, rủi ro). Palette và font kế thừa master-plan.html / dev-flow.html. */
+:root{
+  --paper:#ECEFF1; --surface:#FBFCFC; --sunk:#E2E7EA;
+  --ink:#161C22; --ink-2:#465059; --ink-3:#6D7982;
+  --rule:#C8D2D8; --rule-soft:#DCE3E7;
+  --gate:#A33320; --gate-bg:#F6E7E3;
+  --warn:#9A6B0C; --warn-bg:#F6EEDC;
+  --human:#3B4B8A; --human-bg:#E6E9F4;
+  --steel:#2F6580; --steel-bg:#E1ECF1;
+  --ok:#2E7D4F; --ok-bg:#E2F1E7;
+  --shadow:0 1px 0 rgba(22,28,34,.04), 0 8px 24px -18px rgba(22,28,34,.5);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11161A; --surface:#171E23; --sunk:#1D262C;
+    --ink:#DFE6EA; --ink-2:#A3B0B9; --ink-3:#7C8A93;
+    --rule:#2C383F; --rule-soft:#232D33;
+    --gate:#E5806B; --gate-bg:#2E1B17;
+    --warn:#DCA645; --warn-bg:#2B2213;
+    --human:#93A0DC; --human-bg:#1B1F32;
+    --steel:#77A9C4; --steel-bg:#152630;
+    --ok:#6CC592; --ok-bg:#15291D;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 28px -20px rgba(0,0,0,.9);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11161A; --surface:#171E23; --sunk:#1D262C;
+  --ink:#DFE6EA; --ink-2:#A3B0B9; --ink-3:#7C8A93;
+  --rule:#2C383F; --rule-soft:#232D33;
+  --gate:#E5806B; --gate-bg:#2E1B17;
+  --warn:#DCA645; --warn-bg:#2B2213;
+  --human:#93A0DC; --human-bg:#1B1F32;
+  --steel:#77A9C4; --steel-bg:#152630;
+  --ok:#6CC592; --ok-bg:#15291D;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 28px -20px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--sans);letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.1}
+h2{font-size:22px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+h2 .k{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+h3{font-size:16px;font-weight:600}
+p{margin:0;max-width:68ch}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+.lede{color:var(--ink-2);font-size:18px}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 18px}
+header{display:grid;gap:14px}
+section{display:grid;gap:18px}
+.panel{background:var(--surface);border:1px solid var(--rule-soft);border-radius:10px;box-shadow:var(--shadow);padding:22px}
+
+/* Tổng quan */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.big{display:flex;align-items:baseline;gap:10px;font-family:var(--sans)}
+.big b{font-size:64px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.big span{font-size:22px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .u{background:var(--steel)} .bar .ii{background:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tier{border:1px solid var(--rule-soft);border-radius:8px;padding:12px;display:grid;gap:4px}
+.tier .lab{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.tier .v{font-family:var(--sans);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.tier .s{font-size:13px;color:var(--ink-2);font-family:var(--sans)}
+.facts{display:grid;gap:10px;font-size:16px}
+.facts li{padding-left:4px}
+.facts ul{margin:0;padding-left:20px;display:grid;gap:8px}
+
+/* Milestone */
+.ms{display:grid;gap:10px}
+.msrow{display:grid;grid-template-columns:86px minmax(0,1fr) 64px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule-soft)}
+.msrow:first-child{border-top:0}
+.msid{font-family:var(--mono);font-weight:700;font-size:15px}
+.msname{font-family:var(--sans);font-size:14.5px;font-weight:600}
+.msrest{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.msn{font-family:var(--mono);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.mbar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-top:6px}
+.mbar i{display:block;height:100%;background:var(--ok)}
+@media (max-width:560px){.msrow{grid-template-columns:62px minmax(0,1fr) 48px;gap:10px}}
+
+.pill{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);background:var(--surface);white-space:nowrap}
+.pill.h{border-color:var(--human);color:var(--human);background:var(--human-bg)}
+.pill.i{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.pill.done{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+
+/* Ma trận ID */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font-family:var(--sans);font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+.groups{display:grid;gap:14px}
+.grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:700px){.grp{grid-template-columns:1fr;gap:6px}}
+.gname{font-family:var(--sans);font-size:14px;font-weight:600;padding-top:6px}
+.gname small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-3)}
+.ids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.id{border:1px solid var(--rule-soft);border-left:4px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--surface);display:grid;gap:2px;min-width:0}
+.id.pass{border-left-color:var(--ok)}
+.id.hw{border-left-color:var(--human)}
+.id .top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:12.5px}
+.id .top b{font-weight:700}
+.id .st{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.id.pass .st{color:var(--ok)}
+.id.hw .st{color:var(--human)}
+.id .d{font-family:var(--sans);font-size:13.5px;line-height:1.35;color:var(--ink)}
+.id .r{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+
+/* Bảng */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{font-size:12px;font-family:var(--mono);font-weight:500;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+td code{white-space:nowrap}
+
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.repo{display:grid;gap:10px;align-content:start}
+.repo .tag{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.repo ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15.5px}
+.repo .prs{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);display:grid;gap:3px}
+
+.risks{display:grid;gap:10px}
+.risk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--rule-soft)}
+.risk .sev{font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.risk.hi .sev{color:var(--gate)} .risk.md .sev{color:var(--warn)} .risk.lo .sev{color:var(--ink-3)}
+@media (max-width:560px){.risk{grid-template-columns:1fr;gap:4px}}
+.risk b{font-family:var(--sans);font-weight:600}
+.risk p{font-size:15px;color:var(--ink-2)}
+
+ol.next{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16px}
+ol.next li::marker{font-family:var(--mono);color:var(--steel)}
+.who{font-family:var(--mono);font-size:12px;color:var(--human);background:var(--human-bg);padding:1px 7px;border-radius:999px;margin-left:6px}
+footer{font-family:var(--mono);font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule);padding-top:16px;display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.bar i,.mbar i{transition:width .6s ease}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Phase 0 · báo cáo tiến độ</div>
+  <h1>Tiến độ MechOps — 04/12/2026</h1>
+  <p class="lede">Toàn bộ test ID máy chạy được của M1 đã xanh. M2 còn một việc phần mềm (PRB-02) và các biên bản phần cứng. Mọi con số dưới đây lấy từ tracker do CI ghi, không có ô nào tick tay.</p>
+  <div class="meta">
+    <span>mechops-agent · develop <code>488ddce</code></span>
+    <span>mechops-platform · PR #9 <code>495114f</code></span>
+    <span>catalog · 53 ID (05-test-catalog.md)</span>
+  </div>
+</header>
+
+<section>
+  <div class="hero">
+    <div class="panel" style="display:grid;gap:14px">
+      <div class="eyebrow">Tổng</div>
+      <div class="big"><b id="n-pass">23</b><span>/ <span id="n-all">53</span> test ID xanh · <span id="n-pct">43%</span></span></div>
+      <div class="bar" id="bar-all" aria-label="Tỉ lệ test ID xanh"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--steel)"></i>[U] unit/hợp đồng</span>
+        <span><i class="sw" style="background:var(--ok)"></i>[I] tích hợp, hạ tầng thật</span>
+        <span><i class="sw" style="background:var(--sunk);border:1px solid var(--rule)"></i>chưa xanh</span>
+      </div>
+      <div class="tiers" id="tiers"></div>
+    </div>
+    <div class="panel facts">
+      <div class="eyebrow">Điểm chính</div>
+      <ul>
+        <li><b>M1 + nhóm C: 14/14 ID máy chạy được đã xanh.</b> Còn PRV-05, TEL-07 — biên bản phần cứng.</li>
+        <li><b>Server đã sang Rust</b> (ADR-0021); gate rút lui 8 tuần của ADR-0012 đã qua.</li>
+        <li><b>Chạy được đầu-cuối:</b> agent thật enroll → online → rút mạng → offline; dashboard thấy realtime.</li>
+        <li><b>Vendor cài một lệnh:</b> <code>install.sh</code> dựng Caddy HTTPS, EMQX mTLS, TimescaleDB; chạy lại không mất dữ liệu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Theo milestone <span class="k">master plan 08</span></h2>
+  <div class="panel ms" id="ms"></div>
+</section>
+
+<section>
+  <h2>53 test ID <span class="k">catalog 05</span></h2>
+  <div class="filters" role="group" aria-label="Lọc test ID">
+    <button type="button" id="f-all" data-f="all" aria-pressed="true">Tất cả</button>
+    <button type="button" id="f-pass" data-f="pass" aria-pressed="false">Đã xanh</button>
+    <button type="button" id="f-todo" data-f="todo" aria-pressed="false">Chưa xanh</button>
+    <button type="button" id="f-hw" data-f="hw" aria-pressed="false">Phần cứng [H]</button>
+  </div>
+  <div class="groups" id="groups"></div>
+</section>
+
+<section>
+  <h2>Đã giao theo repo</h2>
+  <div class="repos">
+    <div class="panel repo">
+      <h3>mechops-agent</h3>
+      <div class="tag">public · tag v0.1.0, spec-v0.3.0 · 11 ID xanh</div>
+      <ul>
+        <li>Workspace Rust; hợp đồng MQTT v0.1 (5 message) và Probe API v1, kiểu sinh bằng typify.</li>
+        <li>Enroll/renew, mTLS + LWT; outbox SQLite chỉ xoá khi PUBACK, replay theo seq, downsample 24h.</li>
+        <li>Đo lệch giờ SNTP (cảnh báo và hết cảnh báo); probe hub Unix socket, degraded khi probe chết.</li>
+      </ul>
+      <div class="prs"><span>#2 workspace Rust · #3 hợp đồng v0.1</span><span>#4 enroll/run · #5 offline · #7 probe hub</span></div>
+    </div>
+    <div class="panel repo">
+      <h3>mechops-platform</h3>
+      <div class="tag">server Rust + dashboard Next.js + deploy · 14 ID xanh</div>
+      <ul>
+        <li>CA của instance (khoá mã hoá), enroll/renew, ACL EMQX theo Postgres, ingest vào TimescaleDB.</li>
+        <li>Đăng nhập argon2 + JWT, RBAC admin/viewer, SSE qua Postgres NOTIFY, API telemetry.</li>
+        <li>Dashboard: danh sách realtime, biểu đồ ECharts, tạo enroll token. Deploy: Caddy, <code>install.sh</code>.</li>
+      </ul>
+      <div class="prs"><span>#3 danh tính · #4 trạng thái · #5 sửa ACL</span><span>#7 API dashboard · #8 UI · #9 deploy (chờ CI)</span></div>
+    </div>
+    <div class="panel repo">
+      <h3>MechOps · mobile · robotics-backend</h3>
+      <div class="tag">repo chính + hai repo chưa có tính năng</div>
+      <ul>
+        <li>ADR-0021 (server Rust). Catalog thêm nhóm J · DSH (DSH-01..04).</li>
+        <li><code>track.py</code> tự thêm ID mới của catalog vào tracker (sửa ở cả 5 repo).</li>
+        <li>Mobile, robotics-backend: chỉ đồng bộ catalog và công cụ.</li>
+      </ul>
+      <div class="prs"><span>MechOps #9 #10 #11 · mobile #2 #3 · rbe #1 #2</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Quyết định trong đợt</h2>
+  <div class="panel tbl">
+    <table>
+      <thead><tr><th>Quyết định</th><th>Ở đâu</th><th>Ai quyết</th></tr></thead>
+      <tbody>
+        <tr><td>Server viết bằng Rust, bỏ Go</td><td><code>ADR-0021</code></td><td>founder</td></tr>
+        <tr><td>Caddy kết thúc TLS trước dashboard</td><td><code>WEB-0002</code></td><td>founder</td></tr>
+        <tr><td>Listener HTTPS mTLS tuỳ chọn, khoá CA mã hoá PKCS#8</td><td><code>WEB-0001</code></td><td>agent, theo uỷ quyền</td></tr>
+        <tr><td>SNTP tự viết để đo lệch giờ</td><td><code>ROB-0002</code></td><td>agent, theo uỷ quyền</td></tr>
+        <tr><td>Sự kiện realtime đi qua Postgres NOTIFY/LISTEN</td><td><code>platform S0002</code></td><td>agent, theo uỷ quyền</td></tr>
+        <tr><td>Next 16 + ECharts 6 vì lỗ hổng trong bản cũ</td><td><code>platform S0003</code></td><td>agent, theo uỷ quyền</td></tr>
+        <tr><td>Cấp ACL device mặc định ngay lúc enroll (smoke test tìm ra lỗi)</td><td><code>platform #5</code></td><td>agent, theo uỷ quyền</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Rủi ro và việc mở</h2>
+  <div class="risks">
+    <div class="risk hi"><div class="sev">Chặn nghiệm thu</div><div><b>9 test [H] chưa chạy</b><p>PRV-05, TEL-07 chặn nghiệm thu M1; PRB-06 chặn M2. Cần Jetson + Pi thật và <code>./mo hw-test</code>.</p></div></div>
+    <div class="risk md"><div class="sev">Việc lớn</div><div><b>PRB-02 cần ros2-probe C++ và ROS 2 trong CI</b><p>rclcpp (ADR-0013), sim theo ADR-0018. Là phần còn lại duy nhất của M2 mà máy chạy được.</p></div></div>
+    <div class="risk md"><div class="sev">Số liệu</div><div><b>Repo chính chưa gom tracker</b><p><code>./mo status --all</code> chưa làm, nên master-plan.html và PROGRESS.md ở repo chính vẫn 0/53. Submodule còn ghim v0.0.2.</p></div></div>
+    <div class="risk lo"><div class="sev">CI</div><div><b>Workflow PR từng kẹt hơn 26 giờ</b><p>GitHub không chạy <code>pull_request</code> khi PR conflict với commit nightly; cách xử lý: merge develop vào nhánh.</p></div></div>
+    <div class="risk lo"><div class="sev">Deploy</div><div><b>Giới hạn đã ghi</b><p>Chưa hỗ trợ IPv6; Node tải về chưa kiểm SHASUMS; đổi SAN hay mật khẩu Postgres sau khi cài không qua <code>.env</code>.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Việc tiếp theo <span class="k">theo thứ tự</span></h2>
+  <div class="panel">
+    <ol class="next">
+      <li>Merge platform PR #9; gắn tag <code>mechops-platform v0.2.0</code>, <code>mechops-agent v0.1.1</code>; nâng submodule repo chính qua PR.</li>
+      <li><code>./mo status --all</code> ở repo chính: gom tracker của repo đội theo tag ghim.</li>
+      <li>PRB-02: ros2-probe C++ và sim ROS 2 trong CI.</li>
+      <li>Biên bản PRV-05, TEL-07, PRB-06 trên phần cứng <span class="who">founder</span></li>
+      <li>Mở M3 — OTA, 12 ID, trọng tâm Phase 0.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <span>Nguồn: docs/test-status.json của mechops-agent và mechops-platform · catalog docs/product/05-test-catalog.md · master plan 08.</span>
+  <span>Bản markdown: docs/product/10-bao-cao-tien-do.md</span>
+</footer>
+</div>
+
+<script>
+// Trạng thái 53 ID, gom từ test-status.json của hai repo đội ngày 2026-12-04.
+// [id, tầng, milestone, xanh?, repo]
+const IDS = [
+["PRV-01","I","M1",1,"platform","Enroll token hợp lệ"],["PRV-02","I","M1",1,"platform","Token đã dùng/hết hạn"],["PRV-03","I","M1",1,"platform","Cert tự gia hạn <30 ngày"],["PRV-04","I","M1",1,"agent","Cert hết hạn hoàn toàn"],["PRV-05","H","M1",0,"","Enroll Jetson+Pi <5 phút"],
+["ACL-01","I","M1",1,"platform","Agent A publish topic B → từ chối"],["ACL-02","I","M1",1,"platform","Subscribe wildcard bị giới hạn"],["ACL-03","I","M1",1,"platform","Không cert → chặn tầng TLS"],["ACL-04","I","M1",1,"agent","Payload >64KB bị từ chối"],
+["TEL-01","U","M1–M2",1,"agent, platform","Test vectors validate đúng"],["TEL-02","I","M1–M2",1,"agent","24h không leak, seq liền"],["TEL-03","I","M1–M2",1,"platform","LWT khi rút mạng"],["TEL-04","I","M1–M2",1,"agent, platform","Replay đúng seq/ts sau reconnect"],["TEL-05","I","M1–M2",1,"agent","Buffer 24h+ downsample"],["TEL-06","I","M1–M2",1,"agent","Clock skew >30s có event"],["TEL-07","H","M1–M2",0,"","Field lạ không gây lỗi"],
+["PRB-01","U","M2",1,"agent","apiVersion sai → từ chối sạch"],["PRB-02","I","M2",0,"","AMR profile lên dashboard"],["PRB-03","I","M2",1,"agent","Probe chết → degraded, agent sống"],["PRB-04","I","M2",1,"agent","Probe restart không nhân đôi"],["PRB-05","I","M2",1,"agent","2 probe Mode B hợp nhất inventory"],["PRB-06","H","M2",0,"","Kill node ROS thật → alarm ≤10s"],
+["DSH-01","I","M2",1,"platform","Đăng nhập + RBAC admin/viewer"],["DSH-02","I","M2",1,"platform","Trạng thái realtime qua SSE"],["DSH-03","I","M2",1,"platform","Telemetry theo khoảng cho biểu đồ"],["DSH-04","I","M2",1,"platform","Dashboard cùng origin, cookie + SSE proxy"],
+["OTA-01","I","M3",0,"","Deploy pass toàn state machine"],["OTA-02","I","M3",0,"","Health fail → tự rollback"],["OTA-03","I","M3",0,"","Crash-loop → tự rollback"],["OTA-04","H","M3",0,"","Rút điện giữa DOWNLOADING"],["OTA-05","H","M3",0,"","Rút điện giữa SWITCHING"],["OTA-06","I","M3",0,"","Rút mạng giữa download"],["OTA-07","I","M3",0,"","Digest sai → không start"],["OTA-08","I","M3",0,"","Lệnh quá hạn → rejected"],["OTA-09","I","M3",0,"","Staged rollout dừng khi wave fail"],["OTA-10","I","M3",0,"","Deploy chồng → từ chối"],["OTA-11","H","M3",0,"","Disk đầy → fail sạch"],["OTA-12","H","M3",0,"","Ma trận Jetson+Pi đủ OTA-01→05"],
+["ALT-01","I","M4",0,"","Offline → notify ≤60s"],["ALT-02","I","M4",0,"","Raised/cleared không spam"],["ALT-03","I","M4",0,"","50 robot offline → gộp tin"],["ALT-04","I","M4",0,"","Webhook chết → retry giới hạn"],
+["TRM-01","I","M4–M5",0,"","PTY + audit log đầy đủ"],["TRM-02","I","M4–M5",0,"","Viewer bị chặn terminal"],["TRM-03","I","M4–M5",0,"","Rớt mạng → phiên đóng sạch"],["TRM-04","I","M4–M5",0,"","Log tail tự tắt theo TTL"],
+["WLB-01","I","M5",0,"","Theming không cần rebuild"],["INS-01","H","M5",0,"","Người ngoài cài <30 phút"],["INS-02","I","M5",1,"platform (PR #9)","install.sh idempotent"],["INS-03","I","M5",0,"","Backup/restore Postgres"],
+["LOD-01","I","M6",0,"","50 agent 72h không mất QoS1"],["LOD-02","I","M6",0,"","Bão reconnect có backpressure"],["LOD-03","H","M6",0,"","30 ngày fleet thật, 0 brick"]
+].map(([id,tier,ms,pass,repo,desc])=>({id,tier,ms,pass:!!pass,repo,desc}));
+
+const GROUPS = [
+  ["A · Provisioning","PRV"],["B · ACL cách ly","ACL"],["C · Telemetry/offline","TEL"],["D · Probe API","PRB"],
+  ["J · Dashboard","DSH"],["E · OTA ⭐","OTA"],["F · Alert","ALT"],["G · Terminal/log","TRM"],
+  ["H · White-label/Installer","WLB INS"],["I · Tải & bền bỉ","LOD"]
+];
+const MS = [
+  ["M1","Agent v0 + provisioning"],["M1–M2","Telemetry, offline (nhóm C)"],["M2","Probe ROS 2 + dashboard v0"],
+  ["M3","OTA v1 ⭐"],["M4","Alert & notification"],["M4–M5","Terminal & log"],["M5","White-label & installer"],["M6","Hardening"]
+];
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+
+// Tổng + tầng
+const pass = IDS.filter(t => t.pass);
+$("#n-pass").textContent = pass.length;
+$("#n-all").textContent = IDS.length;
+$("#n-pct").textContent = pct(pass.length, IDS.length) + "%";
+const bar = $("#bar-all");
+for (const [tier, cls] of [["U","u"],["I","ii"]]) {
+  const i = el("i", cls); i.style.width = (100 * pass.filter(t => t.tier === tier).length / IDS.length) + "%"; bar.append(i);
+}
+const TIER = {U:"Unit / hợp đồng", I:"Tích hợp, hạ tầng thật", H:"Phần cứng, người ký"};
+for (const t of ["U","I","H"]) {
+  const all = IDS.filter(x => x.tier === t), ok = all.filter(x => x.pass).length;
+  const d = el("div","tier");
+  d.append(el("div","lab","[" + t + "]"), el("div","v", ok + "/" + all.length), el("div","s", TIER[t]));
+  $("#tiers").append(d);
+}
+
+// Milestone
+for (const [m, name] of MS) {
+  const all = IDS.filter(x => x.ms === m), ok = all.filter(x => x.pass).length;
+  const row = el("div","msrow");
+  row.append(el("div","msid", m));
+  const mid = el("div"); mid.append(el("div","msname", name));
+  const b = el("div","mbar"); const i = el("i"); i.style.width = pct(ok, all.length) + "%"; b.append(i); mid.append(b);
+  const rest = all.filter(x => !x.pass);
+  const chips = el("div","msrest");
+  if (rest.length === 0) chips.append(el("span","pill done","xong"));
+  else if (ok === 0) chips.append(el("span","pill","chưa bắt đầu"));
+  else for (const r of rest) chips.append(el("span","pill " + (r.tier === "H" ? "h" : "i"), r.id + " [" + r.tier + "]"));
+  mid.append(chips);
+  row.append(mid, el("div","msn", ok + "/" + all.length));
+  $("#ms").append(row);
+}
+
+// Ma trận
+let filter = "all";
+function renderGroups() {
+  const root = $("#groups"); root.replaceChildren();
+  for (const [name, prefixes] of GROUPS) {
+    const pre = prefixes.split(" ");
+    const all = IDS.filter(x => pre.includes(x.id.split("-")[0]));
+    const shown = all.filter(x => filter === "all" || (filter === "pass" && x.pass) || (filter === "todo" && !x.pass) || (filter === "hw" && x.tier === "H"));
+    if (!shown.length) continue;
+    const g = el("div","grp");
+    const gn = el("div","gname", name); gn.append(el("small", null, all.filter(x => x.pass).length + "/" + all.length + " · " + all[0].ms));
+    const ids = el("div","ids");
+    for (const t of shown) {
+      const c = el("div","id" + (t.pass ? " pass" : t.tier === "H" ? " hw" : ""));
+      const top = el("div","top"); top.append(el("b", null, t.id), el("span","st", t.pass ? "✓ xanh" : t.tier === "H" ? "[H] cần người" : "[" + t.tier + "] chưa"));
+      c.append(top, el("div","d", t.desc));
+      if (t.repo) c.append(el("div","r", t.repo));
+      ids.append(c);
+    }
+    g.append(gn, ids); root.append(g);
+  }
+}
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderGroups();
+}));
+renderGroups();
+</script>
