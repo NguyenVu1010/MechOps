@@ -218,6 +218,11 @@ online/offline realtime. TEL-02, TEL-05, TEL-06 thuộc nhóm M1–M2, cho phép
 robot ROS 2 (sim hoặc thật) hiện node status + battery trên dashboard · bắt đầu tiếp
 cận design partner (có demo).
 
+### M2b — Quản lý robot + twin hình ảnh 3D (~4 tuần, thêm 2026-12-05)
+
+ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và test ID dự kiến
+(RBT, MAP, CFG, PKG, TSK): `11-chuc-nang-platform.md`. CFG và PKG đi cùng M3.
+
 ### M3 — OTA v1 ⭐ (10 tuần, trọng tâm Phase 0)
 
 | Thứ tự | Module | Việc | Test ID |
@@ -320,7 +325,7 @@ Probe API v1.
 ## 6. Phase 4 — AI Platform (gate: Phase 3 ≥ 1 năm)
 
 Thứ tự theo độ khó: anomaly thống kê → predictive maintenance (cần nhãn từ ALM) →
-fleet optimization → inspection → digital twin chỉ khi có khách tài trợ. Bán insight,
+fleet optimization → inspection → digital twin **mức mô phỏng** chỉ khi có khách tài trợ (twin hình ảnh 3D đã vào Phase 0 — ADR-0022). Bán insight,
 không bán model. Mọi module ở đây là service tách riêng đọc từ DATA, không đụng agent.
 
 ---

@@ -14,6 +14,8 @@
 
 Đã hồ sơ hóa 0020 (hợp đồng giữa robotics-backend, platform và robot: lease qua MQTT, lệnh qua REST, sự kiện qua MQTT, không thêm giao thức) — 2026-11-10. Đóng mục "robotics-backend ra lệnh qua platform hay nối thẳng MQTT". Bản sao ở cả ba repo đội.
 
+Đã hồ sơ hóa 0022 (twin hình ảnh 3D trong Phase 0: three.js + urdf-loader) và 0023 (cài gói qua hệ thống ngoài bằng webhook ký HMAC) — 2026-12-05. Định nghĩa chức năng đi kèm: `docs/product/11-chuc-nang-platform.md`.
+
 Chờ viết khi build:
 - **Remote terminal: PTY qua WebSocket mTLS hay qua WireGuard** — spec v2 mục 5 và
   dev-plan mục 1.6 đang mâu thuẫn. Viết trước M5, kèm quyết định WireGuard có còn
