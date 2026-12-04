@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 81 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 83 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-05T00:00:00Z` | ADR | [ADR-0022: Twin hình ảnh 3D ngay trong Phase 0 — three.js + urdf-loader trong dashboard](../docs/adr/0022-twin-hinh-anh-3d-trong-phase-0.md) · accepted |
+| `2026-12-05T00:00:00Z` | ADR | [ADR-0023: Cài gói cho robot qua hệ thống ngoài — platform điều phối, provider thực thi](../docs/adr/0023-trien-khai-goi-qua-he-thong-ngoai.md) · accepted |
 | `2026-12-03T20:35:39Z` | risky | đóng [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-03T20:35:19Z` | risky | mở [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; gh pr merge 7 --squas |
 | `2026-12-03T20:14:38Z` | risky | đóng [S0029](entries/2026-12-03T201428Z-S0029-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
