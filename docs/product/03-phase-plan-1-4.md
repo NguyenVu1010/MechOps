@@ -49,7 +49,7 @@ Envelope schema Phase 0 cần map sạch sang `state` message của VDA 5050 —
 
 ### 1.4 Fleet Dashboard (ưu tiên #4)
 
-- Map view 2D (canvas/deck.gl — **chưa cần ThreeJS**): vị trí realtime nhiều robot trên bản đồ nhà máy (ảnh floorplan + occupancy grid từ ROS)
+- *(ADR-0022, 2026-12-05: bản đồ 3D + model robot đã kéo lên Phase 0 — mục này còn lại phần mission history/health score.)* Map view 2D (canvas/deck.gl — **chưa cần ThreeJS**): vị trí realtime nhiều robot trên bản đồ nhà máy (ảnh floorplan + occupancy grid từ ROS)
 - Mission history + timeline per robot · Health score tổng hợp (uptime, lỗi, pin chai)
 - Foxglove tích hợp cho debug sâu (link-out từ device detail, không nhúng lại)
 - Bag recorder: trigger ghi rosbag từ xa, upload về server — cầu nối sang Phase 3
