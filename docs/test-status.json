@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T20:16:53Z",
-  "commit": "8c2d363",
+  "updated": "2026-12-05T05:30:38Z",
+  "commit": "f49806e",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -474,6 +474,159 @@
       "status": "pending",
       "tier": "I",
       "desc": "Dashboard cùng origin, cookie + SSE proxy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "RBT-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Enroll token gắn nhóm/model mặc định",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "RBT-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Sửa robot + RBAC + audit",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "RBT-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gỡ robot → thu hồi cert",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "RBT-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bỏ qua device của gateway",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tải bản đồ ROS pgm+yaml",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Pose realtime qua SSE theo tenant",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tải model URDF zip an toàn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Sai frame → không vẽ, cảnh báo",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-05": {
+      "status": "pending",
+      "tier": "H",
+      "desc": "200 robot 3D ≥30 fps",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CFG-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Desired → reported cùng version",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CFG-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Offline chỉ nhận bản mới nhất",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CFG-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Sai schema → 400, không publish",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CFG-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Áp lỗi → hiện lệch + lỗi",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PKG-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Webhook provider ký HMAC",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PKG-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Provider timeout → wave dừng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PKG-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Secret provider không lộ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PKG-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chặn URL provider nội bộ",
       "lastRun": null,
       "commit": null,
       "evidence": null,

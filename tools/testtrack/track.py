@@ -19,7 +19,7 @@ STATUS_JSON = os.path.join(ROOT, "docs", "test-status.json")
 STATUS_MD = os.path.join(ROOT, "docs", "test-status.md")
 EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "ci")
 
-ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
+ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|RBT|MAP|CFG|PKG|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
 
 # Catalog: ID -> (tier, mô tả ngắn). Đồng bộ với docs/05-test-catalog.md.
 CATALOG = {
@@ -41,6 +41,11 @@ CATALOG = {
   "PRB-05": ("I", "2 probe Mode B hợp nhất inventory"), "PRB-06": ("H", "Kill node ROS thật → alarm ≤10s"),
   "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
   "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"), "DSH-04": ("I", "Dashboard cùng origin, cookie + SSE proxy"),
+  "RBT-01": ("I", "Enroll token gắn nhóm/model mặc định"), "RBT-02": ("I", "Sửa robot + RBAC + audit"),
+  "RBT-03": ("I", "Gỡ robot → thu hồi cert"), "RBT-04": ("I", "Bỏ qua device của gateway"),
+  "MAP-01": ("I", "Tải bản đồ ROS pgm+yaml"), "MAP-02": ("I", "Pose realtime qua SSE theo tenant"),
+  "MAP-03": ("I", "Tải model URDF zip an toàn"), "MAP-04": ("I", "Sai frame → không vẽ, cảnh báo"),
+  "MAP-05": ("H", "200 robot 3D ≥30 fps"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
@@ -48,6 +53,10 @@ CATALOG = {
   "OTA-07": ("I", "Digest sai → không start"), "OTA-08": ("I", "Lệnh quá hạn → rejected"),
   "OTA-09": ("I", "Staged rollout dừng khi wave fail"), "OTA-10": ("I", "Deploy chồng → từ chối"),
   "OTA-11": ("H", "Disk đầy → fail sạch"), "OTA-12": ("H", "Ma trận Jetson+Pi đủ OTA-01→05"),
+  "CFG-01": ("I", "Desired → reported cùng version"), "CFG-02": ("I", "Offline chỉ nhận bản mới nhất"),
+  "CFG-03": ("I", "Sai schema → 400, không publish"), "CFG-04": ("I", "Áp lỗi → hiện lệch + lỗi"),
+  "PKG-01": ("I", "Webhook provider ký HMAC"), "PKG-02": ("I", "Provider timeout → wave dừng"),
+  "PKG-03": ("I", "Secret provider không lộ"), "PKG-04": ("I", "Chặn URL provider nội bộ"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -66,7 +75,8 @@ CATALOG = {
 # ("## A. Provisioning & danh tính (M1)"). trace.py kiểm map này KHỚP tiêu đề đó —
 # nếu ai đó dời một nhóm sang milestone khác mà quên chỗ này, CI báo lỗi.
 MILESTONE = {
-    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "DSH": "M2", "OTA": "M3",
+    "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "DSH": "M2", "RBT": "M2", "MAP": "M2", "OTA": "M3",
+    "CFG": "M3", "PKG": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -93,7 +103,9 @@ def open_milestone(tests):
 
 
 GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Telemetry/offline", "TEL"),
-          ("D · Probe API", "PRB"), ("J · Dashboard", "DSH"), ("E · OTA ⭐", "OTA"), ("F · Alert", "ALT"),
+          ("D · Probe API", "PRB"), ("J · Dashboard", "DSH"),
+          ("K · Quản lý robot", "RBT"), ("L · Bản đồ 3D", "MAP"), ("E · OTA ⭐", "OTA"),
+          ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]
 

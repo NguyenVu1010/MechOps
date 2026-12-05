@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-03T20:16:53Z · commit `8c2d363` · **0/53 ✅** (0%)
+> Cập nhật: 2026-12-05T05:30:38Z · commit `f49806e` · **0/70 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -56,6 +56,25 @@
 | ⬜ | DSH-03 | [I] | Telemetry theo khoảng cho biểu đồ | — | — |
 | ⬜ | DSH-04 | [I] | Dashboard cùng origin, cookie + SSE proxy | — | — |
 
+## K · Quản lý robot · M2 — 0/4 `░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | RBT-01 | [I] | Enroll token gắn nhóm/model mặc định | — | — |
+| ⬜ | RBT-02 | [I] | Sửa robot + RBAC + audit | — | — |
+| ⬜ | RBT-03 | [I] | Gỡ robot → thu hồi cert | — | — |
+| ⬜ | RBT-04 | [I] | Bỏ qua device của gateway | — | — |
+
+## L · Bản đồ 3D · M2 — 0/5 `░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | MAP-01 | [I] | Tải bản đồ ROS pgm+yaml | — | — |
+| ⬜ | MAP-02 | [I] | Pose realtime qua SSE theo tenant | — | — |
+| ⬜ | MAP-03 | [I] | Tải model URDF zip an toàn | — | — |
+| ⬜ | MAP-04 | [I] | Sai frame → không vẽ, cảnh báo | — | — |
+| ⬜ | MAP-05 | [H] | 200 robot 3D ≥30 fps | — | — |
+
 ## E · OTA ⭐ · M3 — 0/12 `░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
@@ -72,6 +91,24 @@
 | ⬜ | OTA-10 | [I] | Deploy chồng → từ chối | — | — |
 | ⬜ | OTA-11 | [H] | Disk đầy → fail sạch | — | — |
 | ⬜ | OTA-12 | [H] | Ma trận Jetson+Pi đủ OTA-01→05 | — | — |
+
+## M · Cấu hình robot · M3 — 0/4 `░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | CFG-01 | [I] | Desired → reported cùng version | — | — |
+| ⬜ | CFG-02 | [I] | Offline chỉ nhận bản mới nhất | — | — |
+| ⬜ | CFG-03 | [I] | Sai schema → 400, không publish | — | — |
+| ⬜ | CFG-04 | [I] | Áp lỗi → hiện lệch + lỗi | — | — |
+
+## N · Cài gói ngoài · M3 — 0/4 `░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | PKG-01 | [I] | Webhook provider ký HMAC | — | — |
+| ⬜ | PKG-02 | [I] | Provider timeout → wave dừng | — | — |
+| ⬜ | PKG-03 | [I] | Secret provider không lộ | — | — |
+| ⬜ | PKG-04 | [I] | Chặn URL provider nội bộ | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
