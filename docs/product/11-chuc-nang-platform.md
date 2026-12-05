@@ -175,7 +175,10 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 - Adapter riêng cho từng sản phẩm bên thứ ba (Mender/AWX API) — chỉ webhook chung + tài liệu mẫu.
 - Robotics-backend nói chuyện với người dùng.
 
-## 6. Test ID dự kiến (chưa vào catalog)
+## 6. Test ID
+
+> 2026-12-05: RBT, MAP, CFG, PKG **đã vào catalog** (nhóm K–N, 70 ID). TSK-01 hoãn: thêm cùng
+> nhóm kịch bản ADR-0020 khi robotics-backend có `coord-v0.1.0`.
 
 | ID | Tầng | Định nghĩa "xong" |
 |---|---|---|
@@ -198,7 +201,7 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 | PKG-04 | [I] | URL provider trỏ loopback/link-local/mạng compose → 400 |
 | TSK-01 | [I] E2E | Robotics-backend chưa khai năng lực → menu Task ẩn; khai rồi → form dựng từ task-types, tạo task chạy hết vòng đời (ADR-0020 kịch bản 7) |
 
-Catalog tăng từ 53 lên 71 ID. Khi thêm: cập nhật `track.py` và `commit_msg.py` ở cả 5 repo (như
+Catalog từ 53 lên 70 ID (TSK-01 chưa thêm). Khi thêm: cập nhật `track.py` và `commit_msg.py` ở cả 5 repo (như
 lần thêm nhóm DSH), `08-master-plan.md`, `09-tach-repo.md`.
 
 ## 7. Thứ tự làm và ảnh hưởng milestone

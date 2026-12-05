@@ -62,7 +62,6 @@ token), deploy compose + Caddy + `install.sh` idempotent.
 0. **P0 — phát hành:** tag `v0.2.0` và `api-v0.3.0` (mã OpenAPI đã ở 0.3.0) để mobile và
    repo chính ghim được.
 1. **M2b — quản lý robot + 3D** (`11-chuc-nang-platform.md` mục 3.2–3.3, ADR-0022):
-   - thêm nhóm RBT-01..04, MAP-01..05 vào catalog **ở repo chính trước** (mục 5 bên dưới);
    - plan `m2b-quan-ly-robot`: sửa/xoá robot, nhóm, model robot (upload zip URDF), thu hồi cert;
    - plan `m2b-ban-do-3d`: upload bản đồ ROS, volume `assets`, SSE `pose`, trang 3D với
      `three` + `@react-three/fiber` + `urdf-loader` (ghim phiên bản, `npm audit` sạch).
@@ -99,8 +98,8 @@ Chưa có việc tính năng (spec v2: mobile ngoài scope Phase 0). `MOB-0001` 
 
 ## 6. Repo chính (MechOps)
 
-1. Thêm 18 test ID dự kiến (`11-chuc-nang-platform.md` mục 6) vào `05-test-catalog.md`, đồng bộ
-   `track.py` + `commit_msg.py` sang cả 5 repo (làm như nhóm DSH, PR #10 repo chính).
+1. ~~Thêm test ID vào catalog~~ — xong 2026-12-05 (RBT, MAP, CFG, PKG; 70 ID). TSK chờ
+   `coord-v0.1.0`.
 2. `./mo status --all`: gom `test-status.json` của các repo đội theo tag ghim.
 3. Nâng submodule lên tag mới qua PR, chỉ merge khi E2E xanh.
 

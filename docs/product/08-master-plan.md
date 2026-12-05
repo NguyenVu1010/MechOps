@@ -223,6 +223,13 @@ cận design partner (có demo).
 ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và test ID dự kiến
 (RBT, MAP, CFG, PKG, TSK): `11-chuc-nang-platform.md`. CFG và PKG đi cùng M3.
 
+| Thứ tự | Module | Việc | Test ID |
+|---|---|---|---|
+| 1 | SRV + DSH | sửa/xoá robot, nhóm, model robot, thu hồi cert | RBT-01..04 [I] |
+| 2 | SRV + DSH | bản đồ ROS, volume `assets`, SSE `pose`, trang 3D (three.js + urdf-loader) | MAP-01..04 [I], MAP-05 [H] |
+
+**Nghiệm thu M2b:** RBT, MAP [I] xanh, MAP-05 [H] biên bản. M3 thêm CFG-01..04, PKG-01..04 [I].
+
 ### M3 — OTA v1 ⭐ (10 tuần, trọng tâm Phase 0)
 
 | Thứ tự | Module | Việc | Test ID |

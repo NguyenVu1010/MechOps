@@ -59,6 +59,25 @@
 | DSH-03 | I | Telemetry theo khoảng thời gian cho biểu đồ | Trả điểm tăng dần theo `ts`, chỉ trong `[from, to)`; device của tenant khác → 404, không lộ là có tồn tại |
 | DSH-04 | I | Dashboard cùng origin: đăng nhập → danh sách device realtime | `next start` + server thật: đăng nhập đặt cookie `httpOnly`, token không tới JS phía trình duyệt; `/api/*` proxy gắn Bearer; SSE qua proxy nhận `device.status`; đăng xuất xoá cookie |
 
+## K. Quản lý robot (M2) — *thêm 2026-12-05: M2b, `11-chuc-nang-platform.md` mục 3.3*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| RBT-01 | I | Robot enroll bằng token có nhóm và model mặc định | Mỗi device trong `inventory` tự hiện trong danh sách, gắn đúng nhóm/model của token, không cần bước duyệt |
+| RBT-02 | I | Sửa thông tin robot | Admin sửa tên/nhóm/model → lưu và ghi audit; viewer → 403; đổi `deviceId` → 400 |
+| RBT-03 | I | Gỡ robot có agent chỉ một device | Cert agent bị thu hồi: kết nối MQTT và renew đều bị từ chối; lịch sử telemetry còn nguyên |
+| RBT-04 | I | Bỏ qua một device của gateway nhiều device | `inventory` sau đó không làm device đó hiện lại, dữ liệu của nó bị bỏ; các device khác của agent vẫn chạy |
+
+## L. Bản đồ & twin hình ảnh 3D (M2) — *thêm 2026-12-05: M2b, ADR-0022*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| MAP-01 | I | Tải bản đồ ROS (pgm/png + `map.yaml`) | Sai định dạng hoặc thiếu `resolution`/`origin` → 400; hợp lệ → quy đổi ô ↔ mét đúng theo `origin` và `resolution` |
+| MAP-02 | I | Pose từ telemetry tới dashboard | Telemetry có `amr.pose` → sự kiện SSE `pose` tới client đúng tenant ≤ 3s; client tenant khác không nhận |
+| MAP-03 | I | Tải model robot (zip URDF + mesh) | Zip slip, đuôi ngoài danh sách cho phép, quá 50 MB, `package://` trỏ ra ngoài zip → 400; zip hợp lệ → mesh phục vụ cùng origin, có kiểm tenant |
+| MAP-04 | I | Pose khác frame của bản đồ | Dashboard không vẽ robot đó và hiện cảnh báo sai frame |
+| MAP-05 | H | Hiệu năng bản đồ 3D | 200 robot trên bản đồ 4000×4000 ô ≥ 30 fps trên laptop đồ hoạ tích hợp |
+
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
@@ -75,6 +94,24 @@
 | OTA-10 | I | Gửi deploy mới khi deploy cũ đang chạy | Từ chối có lý do (một deployment tại một thời điểm) — không race |
 | OTA-11 | H | Disk gần đầy (< dung lượng image mới) | Fail sạch ở DOWNLOADING với lỗi rõ ràng, không làm hỏng app đang chạy |
 | OTA-12 | H | Toàn bộ OTA-01→05 trên cả Jetson **và** Pi | Ma trận bắt buộc trước mỗi release agent |
+
+## M. Cấu hình robot (M3) — *thêm 2026-12-05: twin trạng thái, `11-chuc-nang-platform.md` mục 3.4*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| CFG-01 | I | Đặt cấu hình desired hợp lệ | Agent nhận bản retained, báo `config/reported` cùng `version` → dashboard hiện "đã áp" |
+| CFG-02 | I | Robot offline lúc đặt hai bản liên tiếp | Online lại chỉ nhận bản mới nhất, không nhận bản cũ |
+| CFG-03 | I | Desired sai schema của model robot | 400, không publish gì lên broker |
+| CFG-04 | I | Agent báo áp cấu hình lỗi | Desired giữ nguyên; dashboard hiện lệch kèm lỗi |
+
+## N. Cài gói qua hệ thống ngoài (M3) — *thêm 2026-12-05: ADR-0023*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| PKG-01 | I | Deployment qua provider webhook | Job gửi đi có chữ ký HMAC đúng; callback sai chữ ký hoặc timestamp lệch > 5 phút → 401 + audit, trạng thái không đổi |
+| PKG-02 | I | Provider không trả kết quả trước timeout | Robot `failed: timeout`, wave dừng như khi robot fail |
+| PKG-03 | I | Secret của provider | Không xuất hiện trong response API, log hay audit |
+| PKG-04 | I | URL provider trỏ vào mạng nội bộ | loopback, link-local, mạng compose của instance → 400 |
 
 ## F. Alert & notification (M4)
 
