@@ -43,6 +43,7 @@ CATALOG = {
   "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"), "DSH-04": ("I", "Dashboard cùng origin, cookie + SSE proxy"),
   "RBT-01": ("I", "Enroll token gắn nhóm/model mặc định"), "RBT-02": ("I", "Sửa robot + RBAC + audit"),
   "RBT-03": ("I", "Gỡ robot → thu hồi cert"), "RBT-04": ("I", "Bỏ qua device của gateway"),
+  "RBT-05": ("I", "Gỡ đồng thời → agent vẫn bị thu hồi"),
   "MAP-01": ("I", "Tải bản đồ ROS pgm+yaml"), "MAP-02": ("I", "Pose realtime qua SSE theo tenant"),
   "MAP-03": ("I", "Tải model URDF zip an toàn"), "MAP-04": ("I", "Sai frame → không vẽ, cảnh báo"),
   "MAP-05": ("H", "200 robot 3D ≥30 fps"),

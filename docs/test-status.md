@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-05T05:30:38Z · commit `f49806e` · **0/70 ✅** (0%)
+> Cập nhật: 2026-12-05T06:15:47Z · commit `651d54c` · **0/71 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -56,7 +56,7 @@
 | ⬜ | DSH-03 | [I] | Telemetry theo khoảng cho biểu đồ | — | — |
 | ⬜ | DSH-04 | [I] | Dashboard cùng origin, cookie + SSE proxy | — | — |
 
-## K · Quản lý robot · M2 — 0/4 `░░░░`
+## K · Quản lý robot · M2 — 0/5 `░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -64,6 +64,7 @@
 | ⬜ | RBT-02 | [I] | Sửa robot + RBAC + audit | — | — |
 | ⬜ | RBT-03 | [I] | Gỡ robot → thu hồi cert | — | — |
 | ⬜ | RBT-04 | [I] | Bỏ qua device của gateway | — | — |
+| ⬜ | RBT-05 | [I] | Gỡ đồng thời → agent vẫn bị thu hồi | — | — |
 
 ## L · Bản đồ 3D · M2 — 0/5 `░░░░░`
 

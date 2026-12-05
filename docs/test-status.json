@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T05:30:38Z",
-  "commit": "f49806e",
+  "updated": "2026-12-05T06:15:47Z",
+  "commit": "651d54c",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -627,6 +627,15 @@
       "status": "pending",
       "tier": "I",
       "desc": "Chặn URL provider nội bộ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "RBT-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gỡ đồng thời → agent vẫn bị thu hồi",
       "lastRun": null,
       "commit": null,
       "evidence": null,
