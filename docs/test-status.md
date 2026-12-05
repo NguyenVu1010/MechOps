@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-05T06:15:47Z · commit `651d54c` · **0/71 ✅** (0%)
+> Cập nhật: 2026-12-05T10:06:32Z · commit `dcb1edb` · **0/77 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -110,6 +110,17 @@
 | ⬜ | PKG-02 | [I] | Provider timeout → wave dừng | — | — |
 | ⬜ | PKG-03 | [I] | Secret provider không lộ | — | — |
 | ⬜ | PKG-04 | [I] | Chặn URL provider nội bộ | — | — |
+
+## O · Điều phối (agent) · M3 — 0/6 `░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | CRD-01 | [I] | Lease hết hạn → hold, không cần mạng | — | — |
+| ⬜ | CRD-02 | [I] | Epoch cũ bị từ chối, bền qua restart | — | — |
+| ⬜ | CRD-03 | [I] | Lease trùng id/seq cũ xử lý một lần | — | — |
+| ⬜ | CRD-04 | [I] | Không năng lực coord/probe chết → từ chối | — | — |
+| ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
+| ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
