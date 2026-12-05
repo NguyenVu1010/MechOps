@@ -609,7 +609,9 @@ def check_deleted_plans():
     mở rồi xoá trong cùng một phiên chưa commit thì git không có gì để so — đúng ca
     của S0007. Không công cụ nào bịt được ca đó ngoài việc commit sớm.
     """
-    r = subprocess.run(["git", "log", "--all", "--diff-filter=A", "--name-only",
+    # Chỉ lịch sử của HEAD, KHÔNG `--all`: plan mới trên một nhánh feature chưa merge
+    # không được làm nhánh khác (develop, PR khác) đỏ oan vì "plan biến mất".
+    r = subprocess.run(["git", "log", "HEAD", "--diff-filter=A", "--name-only",
                         "--format=", "--", ".steering/plans"],
                        capture_output=True, text=True, cwd=ROOT)
     if r.returncode != 0:
