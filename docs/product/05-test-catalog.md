@@ -114,6 +114,17 @@
 | PKG-03 | I | Secret của provider | Không xuất hiện trong response API, log hay audit |
 | PKG-04 | I | URL provider trỏ vào mạng nội bộ | loopback, link-local, mạng compose của instance → 400 |
 
+## O. Điều phối — phía agent (M3) — *thêm 2026-12-05: kênh C của ADR-0020, lease + `epoch`*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| CRD-01 | I | Lease hết hạn mà không được gia hạn | Agent gửi `hold` cho probe trong ≤ `ttlMs` + 100 ms kể cả khi mất kết nối broker; event `coord.lease_expired` |
+| CRD-02 | I | Lease mang `epoch` thấp hơn epoch agent đã thấy, kể cả sau khi agent khởi động lại | `coord/ack` `rejected: stale_epoch`, không chuyển cho probe; lease của epoch cao hơn thay lease của epoch cũ |
+| CRD-03 | I | Tin lease trùng `id` (QoS 1 giao lại) hoặc `seq` cũ hơn trong cùng epoch | Tin trùng xử lý đúng một lần; `seq` cũ → `rejected: stale_seq`, không chuyển cho probe |
+| CRD-04 | I | Lease cho device không khai năng lực `coord` hoặc probe của nó đang chết | `rejected: not_capable` / `probe_down`; inventory khai `capabilities` đúng theo `hello` của probe |
+| CRD-05 | I | Robot đang có lease thì rớt mạng rồi có mạng lại | Lease hết hạn → `hold`; có mạng lại robot không tự chạy tiếp, chỉ lease mới mới cho đi |
+| CRD-06 | I | Probe báo tiến độ điều phối | Agent phát `devices/{id}/coord/progress` QoS 0, `seq` tăng dần; tiến độ cho device không thuộc probe bị bỏ |
+
 ## F. Alert & notification (M4)
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |

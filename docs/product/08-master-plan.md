@@ -243,6 +243,7 @@ ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và 
 | 6 | REG + DEP | registry trong compose, docs push image cho vendor | — |
 | 7 | Release | goreleaser-tương-đương cho Rust (cargo-dist hoặc script), cosign ký binary + image | — |
 | 8 | [H] | disk gần đầy; toàn ma trận Jetson + Pi | OTA-11, OTA-12 [H] |
+| 9 | AGT.coord | kênh C của ADR-0020: spec `coord/` (lease, ack, progress), watchdog lease, `epoch` bền, năng lực `coord` trong inventory — làm trước để robotics-backend có định dạng (thêm 2026-12-05) | CRD-01..06 [I] |
 
 **Nghiệm thu M3:** OTA-01..10 [I] xanh · OTA-04, 05, 11, 12 [H] biên bản trên **cả**
 Jetson và Pi · DoD: demo deploy version lỗi → robot tự về version cũ không can thiệp ·

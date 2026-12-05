@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T06:15:47Z",
-  "commit": "651d54c",
+  "updated": "2026-12-05T10:06:32Z",
+  "commit": "dcb1edb",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -636,6 +636,60 @@
       "status": "pending",
       "tier": "I",
       "desc": "Gỡ đồng thời → agent vẫn bị thu hồi",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Lease hết hạn → hold, không cần mạng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Epoch cũ bị từ chối, bền qua restart",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Lease trùng id/seq cũ xử lý một lần",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Không năng lực coord/probe chết → từ chối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Có mạng lại không tự chạy tiếp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CRD-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tiến độ coord từ probe lên MQTT",
       "lastRun": null,
       "commit": null,
       "evidence": null,
