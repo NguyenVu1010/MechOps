@@ -137,14 +137,14 @@ Không giữ bằng `filter-repo`, vì repo chính giữ bản gốc: `docs/prod
 
 Agent `spec-guardian` và `test-auditor` có ở cả ba repo đội.
 
-## 4. Chia 70 test ID
+## 4. Chia 71 test ID
 
 Luật: một ID thuộc về repo nơi bài test của nó chạy được mà không cần repo khác (ADR-0019).
 
 | Repo | ID | Số |
 |---|---|---|
 | agent | PRB-01..06 · TEL-01, TEL-02, TEL-05, TEL-06, TEL-07 · ACL-04 · OTA-01..08, OTA-10..12 | 23 |
-| platform | ACL-01..03 · DSH-01..04 · RBT-01..04 · MAP-01..05 · CFG-01..04 · PKG-01..04 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 | 34 |
+| platform | ACL-01..03 · DSH-01..04 · RBT-01..05 · MAP-01..05 · CFG-01..04 · PKG-01..04 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 | 35 |
 | E2E (repo chính) | PRV-01..05 · TEL-03, TEL-04 · TRM-01, TRM-03, TRM-04 · LOD-01..03 | 13 |
 
 Ghi chú về cách chia:
@@ -275,7 +275,7 @@ git ls-remote --tags origin pre-split   # có
 **Nghiệm thu:**
 - Test của chính `tools/` xanh.
 - Hai bản chạy thử xanh `verify` và `trace`.
-- `./mo status --all` trên một umbrella chạy thử gom đủ 70 ID, mỗi ID đúng một repo.
+- `./mo status --all` trên một umbrella chạy thử gom đủ 71 ID, mỗi ID đúng một repo.
 - Một PR thử sửa nội dung một ADR cũ bị `trace` chặn.
 
 **Quay lui:** nếu T3 quá 5 ngày mà chưa xong, dừng tách. Giữ monorepo, chia quyền bằng CODEOWNERS (phương án 1 của ADR-0019), và viết ADR mới ghi lý do. Không âm thầm bỏ dở.
@@ -382,7 +382,7 @@ git ls-remote --tags origin pre-split   # có
 **Nghiệm thu:**
 ```bash
 git clone --recurse-submodules git@github.com:<org>/mechops.git /tmp/check && cd /tmp/check
-./mo status --all     # test-status gom đủ 70 ID, mỗi ID đúng repo
+./mo status --all     # test-status gom đủ 71 ID, mỗi ID đúng repo
 ./mo trace            # xanh, có kiểm qua submodule
 ```
 - `e2e/` rỗng chạy xanh trên CI.

@@ -1,10 +1,16 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 83 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 89 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-05T06:13:40Z` | risky | đóng [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-05T06:13:38Z` | risky | đóng [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-05T06:13:35Z` | risky | đóng [S0031](entries/2026-12-05T060709Z-S0031-risky-cd-cusersnguyenvdworkspacewt-nightly-git-m.md) **kept** → none |
+| `2026-12-05T06:13:23Z` | risky | mở [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; rm -rf docs/evidence/ |
+| `2026-12-05T06:13:07Z` | risky | mở [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; source /tmp/dxp.sh; d |
+| `2026-12-05T06:07:09Z` | risky | mở [S0031](entries/2026-12-05T060709Z-S0031-risky-cd-cusersnguyenvdworkspacewt-nightly-git-m.md) — cd /c/Users/NguyenVD/workspace/wt-nightly; git merge --abort; cd ../me |
 | `2026-12-05T00:00:00Z` | ADR | [ADR-0022: Twin hình ảnh 3D ngay trong Phase 0 — three.js + urdf-loader trong dashboard](../docs/adr/0022-twin-hinh-anh-3d-trong-phase-0.md) · accepted |
 | `2026-12-05T00:00:00Z` | ADR | [ADR-0023: Cài gói cho robot qua hệ thống ngoài — platform điều phối, provider thực thi](../docs/adr/0023-trien-khai-goi-qua-he-thong-ngoai.md) · accepted |
 | `2026-12-03T20:35:39Z` | risky | đóng [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |

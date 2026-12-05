@@ -186,6 +186,7 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 | RBT-02 | [I] | Admin sửa tên/nhóm/model → lưu + audit; viewer sửa → 403; sửa `deviceId` → 400 |
 | RBT-03 | [I] | Gỡ robot (agent một device) → cert bị thu hồi: kết nối MQTT và renew đều bị từ chối; lịch sử còn |
 | RBT-04 | [I] | Bỏ qua một device của gateway → `inventory` sau đó không làm nó hiện lại; device khác vẫn chạy |
+| RBT-05 | [I] | Gỡ đồng thời hai device cuối của một agent → agent vẫn bị thu hồi (thêm 2026-12-05 từ audit) |
 | MAP-01 | [I] | Tải bản đồ ROS (pgm/png + yaml): sai định dạng/thiếu `resolution` → 400; đúng → toạ độ ô ↔ mét đúng theo `origin` |
 | MAP-02 | [I] | Telemetry có pose → sự kiện SSE `pose` tới đúng tenant ≤ 3 s; tenant khác không nhận |
 | MAP-03 | [I] | Tải model robot zip: zip slip, đuôi ngoài danh sách, quá 50 MB, `package://` ra ngoài zip → 400; zip hợp lệ → mesh phục vụ cùng origin |
@@ -209,7 +210,7 @@ lần thêm nhóm DSH), `08-master-plan.md`, `09-tach-repo.md`.
 | Đợt | Nội dung | ID | Ghi chú |
 |---|---|---|---|
 | M2 (đang mở) | xong PRB-02, DSH | — | như cũ |
-| **M2b — Quản lý robot + 3D** (mới, ~4 tuần) | RBT, model robot, bản đồ, 3D, SSE `pose` | RBT-01..04, MAP-01..05 | ADR-0022; chen trước M3 |
+| **M2b — Quản lý robot + 3D** (mới, ~4 tuần) | RBT, model robot, bản đồ, 3D, SSE `pose` | RBT-01..05, MAP-01..05 | ADR-0022; chen trước M3 |
 | M3 — OTA v1 (+2 tuần) | OTA builtin như cũ; thêm cấu hình robot và provider ngoài | OTA-xx, CFG-01..04, PKG-01..04 | CFG cần spec minor từ đội agent |
 | Khi `coord-v0.1.0` có tag | Task qua Coord API, lớp traffic trên 3D | TSK-01 + kịch bản ADR-0020 | phụ thuộc đội robotics-backend |
 

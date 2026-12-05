@@ -67,6 +67,7 @@
 | RBT-02 | I | Sửa thông tin robot | Admin sửa tên/nhóm/model → lưu và ghi audit; viewer → 403; đổi `deviceId` → 400 |
 | RBT-03 | I | Gỡ robot có agent chỉ một device | Cert agent bị thu hồi: kết nối MQTT và renew đều bị từ chối; lịch sử telemetry còn nguyên |
 | RBT-04 | I | Bỏ qua một device của gateway nhiều device | `inventory` sau đó không làm device đó hiện lại, dữ liệu của nó bị bỏ; các device khác của agent vẫn chạy |
+| RBT-05 | I | Gỡ đồng thời hai device cuối của một agent | Mọi thứ tự xen kẽ: agent luôn bị thu hồi (renew 403, broker ban), không bao giờ còn agent sống mà không còn device nào |
 
 ## L. Bản đồ & twin hình ảnh 3D (M2) — *thêm 2026-12-05: M2b, ADR-0022*
 

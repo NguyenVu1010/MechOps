@@ -225,7 +225,7 @@ ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và 
 
 | Thứ tự | Module | Việc | Test ID |
 |---|---|---|---|
-| 1 | SRV + DSH | sửa/xoá robot, nhóm, model robot, thu hồi cert | RBT-01..04 [I] |
+| 1 | SRV + DSH | sửa/xoá robot, nhóm, model robot, thu hồi cert | RBT-01..05 [I] |
 | 2 | SRV + DSH | bản đồ ROS, volume `assets`, SSE `pose`, trang 3D (three.js + urdf-loader) | MAP-01..04 [I], MAP-05 [H] |
 
 **Nghiệm thu M2b:** RBT, MAP [I] xanh, MAP-05 [H] biên bản. M3 thêm CFG-01..04, PKG-01..04 [I].
