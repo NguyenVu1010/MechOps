@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 32 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 24 · wrong 2
+> 1 plan · 33 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 25 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) | 2026-12-05 | risky | kept | infra | — | none | source /tmp/dxa.sh; dxa 'rm -rf /tmp/mut && mkdir /tmp/mut && cp -r /w |
 | [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-05 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; rm -rf docs/evidence/ |
 | [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-05 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; source /tmp/dxp.sh; d |
 | [S0031](entries/2026-12-05T060709Z-S0031-risky-cd-cusersnguyenvdworkspacewt-nightly-git-m.md) | 2026-12-05 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/wt-nightly; git merge --abort; cd ../me |

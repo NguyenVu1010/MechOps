@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 89 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 91 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-05T10:37:12Z` | risky | đóng [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) **kept** → none |
+| `2026-12-05T10:31:03Z` | risky | mở [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) — source /tmp/dxa.sh; dxa 'rm -rf /tmp/mut && mkdir /tmp/mut && cp -r /w |
 | `2026-12-05T06:13:40Z` | risky | đóng [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-05T06:13:38Z` | risky | đóng [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-05T06:13:35Z` | risky | đóng [S0031](entries/2026-12-05T060709Z-S0031-risky-cd-cusersnguyenvdworkspacewt-nightly-git-m.md) **kept** → none |
