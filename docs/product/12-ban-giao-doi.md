@@ -4,6 +4,24 @@
 > `10-bao-cao-tien-do.md` (đã làm gì), `08-master-plan.md` (milestone). Mọi lệnh qua `./mo`.
 > Không ai cần hỏi lại các quyết định đã có ADR — đọc ADR.
 
+## Cập nhật 2026-12-05 (chiều) — đổi thứ tự: agent và định dạng coord trước
+
+Founder chốt: **dev agent trước, hình thành định dạng service cho robotics-backend; platform
+dừng để đội web review** (M2b quản lý robot đã merge develop, nightly xanh 19 ID).
+
+- **Kênh C (agent ↔ robotics-backend)** — plan `m3-coord-lease` ở `mechops-agent`, ID CRD-01..06
+  (nhóm O, 77 ID): schema `coord-lease`/`coord-ack`/`coord-progress`, `probe-lease`/
+  `probe-coord-progress`, `capabilities` trong inventory, watchdog lease + `epoch` bền ở
+  agent. Spec 0.4.0 — **`spec-v0.4.0` giờ là coord**; cấu hình robot (CFG) lùi sang
+  `spec-v0.5.0`. Luật: `mechops-agent/docs/protocol-notes.md` mục 10.
+- **Kênh A + B (bản nháp `coord-v0.1.0`)** — PR ở `mechops-robotics-backend`: `api/coord.yaml`,
+  `api/events.yaml`, `api/schemas/`, `api/testvectors/`, kiểm trong `./mo verify`. **Chờ đội web
+  duyệt**; năm điểm cần quyết ở `api/README.md` (đáng chú ý: camelCase `createdAt` thay
+  `created_at` của ADR-0020). Tag do người gắn.
+- **Đội web khi review platform** cần thêm: ACL broker cho client `coord`, và
+  `services/platform/events/device` (device gỡ/agent thu hồi) — đề xuất trong
+  `mechops-robotics-backend/api/README.md`.
+
 ## 0. Bắt đầu trong 15 phút
 
 ```
@@ -43,11 +61,12 @@ downsample 24h, đo lệch giờ, probe hub Unix socket. 11/23 ID của agent xa
 2. **M3 OTA** — OTA-01..08, OTA-10..12: state machine `Persisted<_>`, SQLite trước hành động,
    pull theo digest (constitution #3). Master plan mục M3.
 3. **Spec minor cho cấu hình robot** — channel `devices/{deviceId}/config` (retained) và
-   `config/reported`, schema + test vector, tag `spec-v0.4.0`. Quyết câu hỏi Q2 của
+   `config/reported`, schema + test vector, tag `spec-v0.5.0` (0.4.0 đã dùng cho coord). Quyết câu hỏi Q2 của
    `11-chuc-nang-platform.md` (áp cấu hình vào file mount hay ROS param qua probe). Plan mới,
    khai `contract:`.
-4. Kênh `coord/` (ADR-0020 kênh C) và watchdog lease + `epoch` — **chỉ bắt đầu khi
-   robotics-backend đã có bản nháp `api/`**.
+4. ~~Kênh `coord/` (ADR-0020 kênh C) và watchdog lease + `epoch`~~ — làm trước, 2026-12-05
+   (plan `m3-coord-lease`, CRD-01..06). Còn lại phía probe: `ros2-probe` thực thi
+   `lease`/`hold` và ba luật tự dừng (`specs/probe-api.md`), cùng PRB-02.
 
 **Cần người (founder):** biên bản [H] PRV-05, TEL-07, PRB-06 trên Jetson + Pi.
 
@@ -66,7 +85,7 @@ token), deploy compose + Caddy + `install.sh` idempotent.
    - plan `m2b-ban-do-3d`: upload bản đồ ROS, volume `assets`, SSE `pose`, trang 3D với
      `three` + `@react-three/fiber` + `urdf-loader` (ghim phiên bản, `npm audit` sạch).
 2. **M3 phía server:** OTA-09 (wave), deployment UI; cấu hình robot CFG-01..04 (sau khi agent
-   tag `spec-v0.4.0`); provider ngoài PKG-01..04 + `api/provider.yaml` (ADR-0023).
+   tag `spec-v0.5.0`); provider ngoài PKG-01..04 + `api/provider.yaml` (ADR-0023).
 3. M4–M5 như master plan: ALT, TRM-02, WLB-01, INS-01, INS-03.
 
 **Luật an ninh khi viết endpoint mới:** mỗi endpoint trả lời được ba câu — ai được gọi, đầu vào
