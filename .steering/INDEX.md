@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 35 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 27 · wrong 2
+> 1 plan · 39 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 31 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,10 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | kept | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
+| [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | reverted | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
+| [S0038](entries/2026-12-07T203626Z-S0038-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) | 2026-12-07 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && git worktre |
+| [S0037](entries/2026-12-07T203222Z-S0037-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) | 2026-12-07 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && rm -rf .car |
 | [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) | 2026-12-07 | risky | kept | infra | — | none | ls docs/evidence/ci/2026-12-07T192547Z-5bed42a/ && rm -rf docs/evidenc |
 | [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) | 2026-12-05 | risky | kept | infra | — | none | source /tmp/dxa.sh; dxa cargo test -p mechops-agent --test crd_coord |
 | [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) | 2026-12-05 | risky | kept | infra | — | none | source /tmp/dxa.sh; dxa 'rm -rf /tmp/mut && mkdir /tmp/mut && cp -r /w |

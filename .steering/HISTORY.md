@@ -1,11 +1,19 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 96 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 104 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
 | `2026-12-08T00:00:00Z` | ADR | [ADR-0024: Robotics-backend lấy danh sách robot từ platform: ảnh trạng thái qua REST, sự kiện device qua kênh B](../docs/adr/0024-robotics-backend-nghe-su-kien-device-cua-platform.md) · accepted |
+| `2026-12-07T20:44:34Z` | risky | đóng [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) **kept** → none |
+| `2026-12-07T20:44:29Z` | risky | đóng [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) **reverted** → none |
+| `2026-12-07T20:43:59Z` | risky | mở [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) — W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
+| `2026-12-07T20:43:28Z` | risky | mở [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) — W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
+| `2026-12-07T20:37:04Z` | risky | đóng [S0038](entries/2026-12-07T203626Z-S0038-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) **kept** → none |
+| `2026-12-07T20:37:01Z` | risky | đóng [S0037](entries/2026-12-07T203222Z-S0037-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) **kept** → none |
+| `2026-12-07T20:36:26Z` | risky | mở [S0038](entries/2026-12-07T203626Z-S0038-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) — cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && git worktre |
+| `2026-12-07T20:32:22Z` | risky | mở [S0037](entries/2026-12-07T203222Z-S0037-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) — cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && rm -rf .car |
 | `2026-12-07T19:27:12Z` | risky | đóng [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) **kept** → none |
 | `2026-12-07T19:27:01Z` | risky | mở [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) — ls docs/evidence/ci/2026-12-07T192547Z-5bed42a/ && rm -rf docs/evidenc |
 | `2026-12-05T10:53:32Z` | risky | đóng [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) **kept** → none |
