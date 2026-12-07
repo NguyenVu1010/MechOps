@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T10:06:32Z",
-  "commit": "dcb1edb",
+  "updated": "2026-12-07T19:37:48Z",
+  "commit": "739a1bb",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -690,6 +690,402 @@
       "status": "pending",
       "tier": "I",
       "desc": "Tiến độ coord từ probe lên MQTT",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SVC-01": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Test vector api/ qua kiểu typify",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SVC-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thiếu cert/sai CN → từ chối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SVC-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "status retained online + LWT offline",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SVC-04": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "ttl ngoài 500–5000 → không khởi động",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LDR-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hai instance → một chỉ huy, epoch +1",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LDR-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Mất PG → ngừng lease ≤ ttl/2",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LDR-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Instance dự phòng không phát lease",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EVB-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "seq liên tục qua đổi chỉ huy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EVB-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Broker mất 10 s → phát lại đúng thứ tự",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EVB-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Snapshot trả seq watermark khớp outbox",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Idempotency-Key trùng → kết quả cũ/409",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thiếu Idempotency-Key/If-Match → 428",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Cancel version cũ/task xong → 412/409",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-04": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Chuyển trạng thái task sai bị từ chối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "params sai schema → 400 chỉ rõ field",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TAK-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thêm task-type chỉ bằng cấu hình",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CMP-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bản đồ trùng nội dung → cùng digest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CMP-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tải theo uri khớp sha256",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CMP-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Version mới có sự kiện, bản cũ không đổi",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "FLT-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Không coord → vật cản, không lease",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "FLT-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Device gỡ/thu hồi → nhả lease, giữ đoạn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TRF-01": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Cùng đoạn đồng thời → một được cấp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TRF-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Ngã tư 100 ms + tin trùng → một grant",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TRF-03": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Robot unreachable vẫn chặn đoạn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Grant: expiry, không retained, epoch/seq/id",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gia hạn trước ttl/2",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Ack rejected → không gửi lại mù quáng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Mất progress → unreachable, ngừng gia hạn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Có mạng lại → chỉ grant mới",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Task mới → robot rảnh gần nhất",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Không robot rảnh → task pending",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Robot được giao rớt mạng → failed/giao lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PLN-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gia hạn không phát sự kiện plan",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRF-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "200 robot × 10 Hz p99 < 200 ms",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Backend chết → robot dừng ≤ ttl",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hai instance → chỉ theo epoch cao nhất",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Ngã tư: đúng một robot được cấp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Rớt mạng 30 s → dừng, không tự chạy lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hủy lúc đang giao → cancelled",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Agent N-1 bị coi là vật cản",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thêm loại task, không commit platform",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Platform restart → bắt hụt seq, tải lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-09": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "E-stop ≤ 1 s không qua backend",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "COE-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tải 200 robot × 10 Hz p99 < 200 ms",
       "lastRun": null,
       "commit": null,
       "evidence": null,

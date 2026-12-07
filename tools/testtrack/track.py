@@ -19,7 +19,7 @@ STATUS_JSON = os.path.join(ROOT, "docs", "test-status.json")
 STATUS_MD = os.path.join(ROOT, "docs", "test-status.md")
 EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "ci")
 
-ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|RBT|MAP|CFG|PKG|CRD|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
+ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|RBT|MAP|CFG|PKG|CRD|SVC|LDR|EVB|TAK|CMP|FLT|TRF|LSE|ALC|PLN|PRF|COE|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
 
 # Catalog: ID -> (tier, mô tả ngắn). Đồng bộ với docs/05-test-catalog.md.
 CATALOG = {
@@ -62,6 +62,33 @@ CATALOG = {
   "CFG-03": ("I", "Sai schema → 400, không publish"), "CFG-04": ("I", "Áp lỗi → hiện lệch + lỗi"),
   "PKG-01": ("I", "Webhook provider ký HMAC"), "PKG-02": ("I", "Provider timeout → wave dừng"),
   "PKG-03": ("I", "Secret provider không lộ"), "PKG-04": ("I", "Chặn URL provider nội bộ"),
+  # P. Điều phối — robotics-backend (ADR-0020, ADR-0024, RBE-0001)
+  "SVC-01": ("U", "Test vector api/ qua kiểu typify"), "SVC-02": ("I", "Thiếu cert/sai CN → từ chối"),
+  "SVC-03": ("I", "status retained online + LWT offline"), "SVC-04": ("U", "ttl ngoài 500–5000 → không khởi động"),
+  "LDR-01": ("I", "Hai instance → một chỉ huy, epoch +1"), "LDR-02": ("I", "Mất PG → ngừng lease ≤ ttl/2"),
+  "LDR-03": ("I", "Instance dự phòng không phát lease"),
+  "EVB-01": ("I", "seq liên tục qua đổi chỉ huy"), "EVB-02": ("I", "Broker mất 10 s → phát lại đúng thứ tự"),
+  "EVB-03": ("I", "Snapshot trả seq watermark khớp outbox"),
+  "TAK-01": ("I", "Idempotency-Key trùng → kết quả cũ/409"), "TAK-02": ("I", "Thiếu Idempotency-Key/If-Match → 428"),
+  "TAK-03": ("I", "Cancel version cũ/task xong → 412/409"), "TAK-04": ("U", "Chuyển trạng thái task sai bị từ chối"),
+  "TAK-05": ("I", "params sai schema → 400 chỉ rõ field"), "TAK-06": ("I", "Thêm task-type chỉ bằng cấu hình"),
+  "CMP-01": ("I", "Bản đồ trùng nội dung → cùng digest"), "CMP-02": ("I", "Tải theo uri khớp sha256"),
+  "CMP-03": ("I", "Version mới có sự kiện, bản cũ không đổi"),
+  "FLT-01": ("I", "Không coord → vật cản, không lease"), "FLT-02": ("I", "Device gỡ/thu hồi → nhả lease, giữ đoạn"),
+  "TRF-01": ("U", "Cùng đoạn đồng thời → một được cấp"), "TRF-02": ("I", "Ngã tư 100 ms + tin trùng → một grant"),
+  "TRF-03": ("U", "Robot unreachable vẫn chặn đoạn"),
+  "LSE-01": ("I", "Grant: expiry, không retained, epoch/seq/id"), "LSE-02": ("I", "Gia hạn trước ttl/2"),
+  "LSE-03": ("I", "Ack rejected → không gửi lại mù quáng"), "LSE-04": ("I", "Mất progress → unreachable, ngừng gia hạn"),
+  "LSE-05": ("I", "Có mạng lại → chỉ grant mới"),
+  "ALC-01": ("I", "Task mới → robot rảnh gần nhất"), "ALC-02": ("I", "Không robot rảnh → task pending"),
+  "ALC-03": ("I", "Robot được giao rớt mạng → failed/giao lại"),
+  "PLN-01": ("I", "Gia hạn không phát sự kiện plan"), "PRF-01": ("I", "200 robot × 10 Hz p99 < 200 ms"),
+  # Q. Điều phối E2E (ADR-0020, 10 kịch bản)
+  "COE-01": ("I", "Backend chết → robot dừng ≤ ttl"), "COE-02": ("I", "Hai instance → chỉ theo epoch cao nhất"),
+  "COE-03": ("I", "Ngã tư: đúng một robot được cấp"), "COE-04": ("I", "Rớt mạng 30 s → dừng, không tự chạy lại"),
+  "COE-05": ("I", "Hủy lúc đang giao → cancelled"), "COE-06": ("I", "Agent N-1 bị coi là vật cản"),
+  "COE-07": ("I", "Thêm loại task, không commit platform"), "COE-08": ("I", "Platform restart → bắt hụt seq, tải lại"),
+  "COE-09": ("I", "E-stop ≤ 1 s không qua backend"), "COE-10": ("I", "Tải 200 robot × 10 Hz p99 < 200 ms"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -82,6 +109,11 @@ CATALOG = {
 MILESTONE = {
     "PRV": "M1", "ACL": "M1", "TEL": "M1–M2", "PRB": "M2", "DSH": "M2", "RBT": "M2", "MAP": "M2", "OTA": "M3",
     "CFG": "M3", "PKG": "M3", "CRD": "M3",
+    # P: SVC..CMP thuộc M2b, FLT..PRF thuộc M3 (catalog ghi ở tiêu đề nhóm); một nhóm chỉ
+    # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
+    "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
+    "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
+    "COE": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -111,6 +143,8 @@ GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Tel
           ("D · Probe API", "PRB"), ("J · Dashboard", "DSH"),
           ("K · Quản lý robot", "RBT"), ("L · Bản đồ 3D", "MAP"), ("E · OTA ⭐", "OTA"),
           ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("O · Điều phối (agent)", "CRD"),
+          ("P · Điều phối (robotics-backend)", ("SVC", "LDR", "EVB", "TAK", "CMP", "FLT", "TRF", "LSE", "ALC", "PLN", "PRF")),
+          ("Q · Điều phối E2E", "COE"),
           ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]

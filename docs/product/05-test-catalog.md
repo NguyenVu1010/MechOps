@@ -125,6 +125,60 @@
 | CRD-05 | I | Robot đang có lease thì rớt mạng rồi có mạng lại | Lease hết hạn → `hold`; có mạng lại robot không tự chạy tiếp, chỉ lease mới mới cho đi |
 | CRD-06 | I | Probe báo tiến độ điều phối | Agent phát `devices/{id}/coord/progress` QoS 0, `seq` tăng dần; tiến độ cho device không thuộc probe bị bỏ |
 
+## P. Điều phối — phía robotics-backend (M2–M3) — *thêm 2026-12-08: ADR-0020, ADR-0024, RBE-0001; SVC, LDR, EVB, TAK, CMP thuộc M2b; FLT, TRF, LSE, ALC, PLN, PRF thuộc M3*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| SVC-01 | U | Mọi `api/testvectors` qua kiểu typify | valid parse được, invalid bị từ chối |
+| SVC-02 | I | Client không cert hoặc CN khác `mechops-server` | Bắt tay TLS bị từ chối hoặc 403, có log |
+| SVC-03 | I | Instance lên rồi bị kill -9 | `status` retained `online` kèm epoch, sau đó LWT `offline` |
+| SVC-04 | U | Cấu hình ttl ngoài 500–5000 | Không khởi động, lỗi rõ |
+| LDR-01 | I | Hai instance cùng khởi động | Đúng một bên giữ lock, epoch tăng đúng 1 |
+| LDR-02 | I | Cắt kết nối PG của bên chỉ huy | Ngừng phát lease trong ≤ ttl/2; bên kia lên với epoch+1 |
+| LDR-03 | I | Instance dự phòng | Không publish gì trên `devices/+/coord/lease` |
+| EVB-01 | I | 1000 thay đổi qua hai lần đổi chỉ huy | `seq` liên tục, không trùng, không hụt |
+| EVB-02 | I | Broker mất 10 s | Outbox phát lại đúng thứ tự |
+| EVB-03 | I | Snapshot `tasks`/`plan` | Trả `seq` watermark khớp outbox |
+| TAK-01 | I | POST trùng `Idempotency-Key` cùng body / khác body | Trả lại kết quả cũ / 409 |
+| TAK-02 | I | Thiếu `Idempotency-Key` hoặc `If-Match` | 428 |
+| TAK-03 | I | Cancel với version cũ / task đã kết thúc | 412 / 409 |
+| TAK-04 | U | Chuyển trạng thái sai | Bị từ chối; chỉ pending→assigned→running→done/failed/cancelled |
+| TAK-05 | I | `params` sai schema của task-type | 400 chỉ rõ đường dẫn field sai |
+| TAK-06 | I | Thêm task-type chỉ bằng cấu hình | Có trong `GET task-types`, task mới ghi `schemaVersion` |
+| CMP-01 | I | Nạp bản đồ trùng nội dung | Cùng digest, không tạo version mới |
+| CMP-02 | I | Tải theo `uri` | sha256 tải về khớp `digest` |
+| CMP-03 | I | Phát hành version mới | Sự kiện map; version cũ vẫn tải được, không đổi |
+| FLT-01 | I | Robot không có `coord` | `obstacle`, không có tin nào tới `coord/lease` của nó |
+| FLT-02 | I | Device bị gỡ hoặc thu hồi | Nhả lease, đoạn của nó giữ như vật cản |
+| TRF-01 | U | Hai yêu cầu cùng đoạn đồng thời | Đúng một được cấp |
+| TRF-02 | I | Hai robot xin cùng ngã tư cách 100 ms, kèm tin trùng | Đúng một grant |
+| TRF-03 | U | Robot `unreachable` | Đoạn của nó vẫn bị chặn, robot khác đi vòng |
+| LSE-01 | I | Grant | Message Expiry = `ceil(ttl/1000)`, không retained, đủ `epoch`/`seq`/`id` |
+| LSE-02 | I | Robot đang đi | Gia hạn trước khi trôi qua ttl/2 |
+| LSE-03 | I | Ack `rejected` từng lý do | Không gửi lại mù quáng, cập nhật sổ robot |
+| LSE-04 | I | Mất progress quá ngưỡng | `unreachable`, ngừng gia hạn, phát sự kiện plan |
+| LSE-05 | I | Robot có mạng lại | Không cấp lại lease cũ; chỉ grant mới sau khi tính lại |
+| ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
+| ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
+| ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
+| PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
+| PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
+
+## Q. Điều phối E2E (M3) — *thêm 2026-12-08: 10 kịch bản kiểm chứng của ADR-0020 trên `mechops-agent/sim`, E2E ở repo chính; số ID trùng số kịch bản. **COE-01, 02, 04, 09 phải xanh trên sim trước khi chạy điều phối trên robot thật***
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| COE-01 | I | E2E (KB 1, **bắt buộc trước robot thật**): robotics-backend chết giữa ca | Mọi robot dừng trong ≤ ttl, không robot nào ra khỏi đoạn đã cấp |
+| COE-02 | I | E2E (KB 2, **bắt buộc trước robot thật**): hai instance cùng ra lệnh | Agent chỉ theo epoch cao nhất; không đoạn nào bị hai robot giữ |
+| COE-03 | I | E2E (KB 3): hai robot xin cùng ngã tư trong 100 ms | Đúng một robot được cấp ngã tư |
+| COE-04 | I | E2E (KB 4, **bắt buộc trước robot thật**): robot rớt mạng 30 s | Robot rớt mạng tự dừng; robot khác tính lại; có mạng lại không tự chạy |
+| COE-05 | I | E2E (KB 5): hủy task đúng lúc đang giao | Task kết thúc `cancelled`, robot không nhận việc |
+| COE-06 | I | E2E (KB 6): agent N và N-1 chạy chung | Agent N-1 bị coi là vật cản |
+| COE-07 | I | E2E (KB 7): thêm loại task mới | Thêm loại task: form hiện, chạy hết vòng đời, không commit ở platform (thay TSK-01) |
+| COE-08 | I | E2E (KB 8): platform khởi động lại khi đang có 200 sự kiện | Platform phát hiện hụt `seq`, tải lại ảnh; dashboard khớp |
+| COE-09 | I | E2E (KB 9, **bắt buộc trước robot thật**): e-stop khi robotics-backend treo nhưng vẫn giữ kết nối | E-stop dừng robot ≤ 1 s mà không qua robotics-backend |
+| COE-10 | I | E2E (KB 10): tải 200 robot × 10 Hz | p99 < 200 ms với 200 robot × 10 Hz |
+
 ## F. Alert & notification (M4)
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
