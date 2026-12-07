@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 33 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 25 · wrong 2
+> 1 plan · 35 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 27 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,8 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) | 2026-12-07 | risky | kept | infra | — | none | ls docs/evidence/ci/2026-12-07T192547Z-5bed42a/ && rm -rf docs/evidenc |
+| [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) | 2026-12-05 | risky | kept | infra | — | none | source /tmp/dxa.sh; dxa cargo test -p mechops-agent --test crd_coord |
 | [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) | 2026-12-05 | risky | kept | infra | — | none | source /tmp/dxa.sh; dxa 'rm -rf /tmp/mut && mkdir /tmp/mut && cp -r /w |
 | [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-05 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; rm -rf docs/evidence/ |
 | [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-05 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; source /tmp/dxp.sh; d |

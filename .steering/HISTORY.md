@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 91 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 95 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-07T19:27:12Z` | risky | đóng [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) **kept** → none |
+| `2026-12-07T19:27:01Z` | risky | mở [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) — ls docs/evidence/ci/2026-12-07T192547Z-5bed42a/ && rm -rf docs/evidenc |
+| `2026-12-05T10:53:32Z` | risky | đóng [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) **kept** → none |
+| `2026-12-05T10:39:36Z` | risky | mở [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) — source /tmp/dxa.sh; dxa cargo test -p mechops-agent --test crd_coord |
 | `2026-12-05T10:37:12Z` | risky | đóng [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) **kept** → none |
 | `2026-12-05T10:31:03Z` | risky | mở [S0034](entries/2026-12-05T103103Z-S0034-risky-source-tmpdxash-dxa-rm--rf-tmpmut-mkdir-tm.md) — source /tmp/dxa.sh; dxa 'rm -rf /tmp/mut && mkdir /tmp/mut && cp -r /w |
 | `2026-12-05T06:13:40Z` | risky | đóng [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
