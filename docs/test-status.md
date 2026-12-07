@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-05T10:06:32Z · commit `dcb1edb` · **0/77 ✅** (0%)
+> Cập nhật: 2026-12-07T19:37:48Z · commit `739a1bb` · **0/121 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -121,6 +121,60 @@
 | ⬜ | CRD-04 | [I] | Không năng lực coord/probe chết → từ chối | — | — |
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
+
+## P · Điều phối (robotics-backend) · M2–M3 — 0/34 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | SVC-01 | [U] | Test vector api/ qua kiểu typify | — | — |
+| ⬜ | SVC-02 | [I] | Thiếu cert/sai CN → từ chối | — | — |
+| ⬜ | SVC-03 | [I] | status retained online + LWT offline | — | — |
+| ⬜ | SVC-04 | [U] | ttl ngoài 500–5000 → không khởi động | — | — |
+| ⬜ | LDR-01 | [I] | Hai instance → một chỉ huy, epoch +1 | — | — |
+| ⬜ | LDR-02 | [I] | Mất PG → ngừng lease ≤ ttl/2 | — | — |
+| ⬜ | LDR-03 | [I] | Instance dự phòng không phát lease | — | — |
+| ⬜ | EVB-01 | [I] | seq liên tục qua đổi chỉ huy | — | — |
+| ⬜ | EVB-02 | [I] | Broker mất 10 s → phát lại đúng thứ tự | — | — |
+| ⬜ | EVB-03 | [I] | Snapshot trả seq watermark khớp outbox | — | — |
+| ⬜ | TAK-01 | [I] | Idempotency-Key trùng → kết quả cũ/409 | — | — |
+| ⬜ | TAK-02 | [I] | Thiếu Idempotency-Key/If-Match → 428 | — | — |
+| ⬜ | TAK-03 | [I] | Cancel version cũ/task xong → 412/409 | — | — |
+| ⬜ | TAK-04 | [U] | Chuyển trạng thái task sai bị từ chối | — | — |
+| ⬜ | TAK-05 | [I] | params sai schema → 400 chỉ rõ field | — | — |
+| ⬜ | TAK-06 | [I] | Thêm task-type chỉ bằng cấu hình | — | — |
+| ⬜ | CMP-01 | [I] | Bản đồ trùng nội dung → cùng digest | — | — |
+| ⬜ | CMP-02 | [I] | Tải theo uri khớp sha256 | — | — |
+| ⬜ | CMP-03 | [I] | Version mới có sự kiện, bản cũ không đổi | — | — |
+| ⬜ | FLT-01 | [I] | Không coord → vật cản, không lease | — | — |
+| ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
+| ⬜ | TRF-01 | [U] | Cùng đoạn đồng thời → một được cấp | — | — |
+| ⬜ | TRF-02 | [I] | Ngã tư 100 ms + tin trùng → một grant | — | — |
+| ⬜ | TRF-03 | [U] | Robot unreachable vẫn chặn đoạn | — | — |
+| ⬜ | LSE-01 | [I] | Grant: expiry, không retained, epoch/seq/id | — | — |
+| ⬜ | LSE-02 | [I] | Gia hạn trước ttl/2 | — | — |
+| ⬜ | LSE-03 | [I] | Ack rejected → không gửi lại mù quáng | — | — |
+| ⬜ | LSE-04 | [I] | Mất progress → unreachable, ngừng gia hạn | — | — |
+| ⬜ | LSE-05 | [I] | Có mạng lại → chỉ grant mới | — | — |
+| ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
+| ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
+| ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
+| ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
+| ⬜ | PRF-01 | [I] | 200 robot × 10 Hz p99 < 200 ms | — | — |
+
+## Q · Điều phối E2E · M3 — 0/10 `░░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | COE-01 | [I] | Backend chết → robot dừng ≤ ttl | — | — |
+| ⬜ | COE-02 | [I] | Hai instance → chỉ theo epoch cao nhất | — | — |
+| ⬜ | COE-03 | [I] | Ngã tư: đúng một robot được cấp | — | — |
+| ⬜ | COE-04 | [I] | Rớt mạng 30 s → dừng, không tự chạy lại | — | — |
+| ⬜ | COE-05 | [I] | Hủy lúc đang giao → cancelled | — | — |
+| ⬜ | COE-06 | [I] | Agent N-1 bị coi là vật cản | — | — |
+| ⬜ | COE-07 | [I] | Thêm loại task, không commit platform | — | — |
+| ⬜ | COE-08 | [I] | Platform restart → bắt hụt seq, tải lại | — | — |
+| ⬜ | COE-09 | [I] | E-stop ≤ 1 s không qua backend | — | — |
+| ⬜ | COE-10 | [I] | Tải 200 robot × 10 Hz p99 < 200 ms | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 

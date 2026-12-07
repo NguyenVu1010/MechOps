@@ -179,6 +179,9 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 
 > 2026-12-05: RBT, MAP, CFG, PKG **đã vào catalog** (nhóm K–N, 70 ID). TSK-01 hoãn: thêm cùng
 > nhóm kịch bản ADR-0020 khi robotics-backend có `coord-v0.1.0`.
+>
+> 2026-12-08: TSK-01 **không thêm**. Kịch bản của nó là kịch bản 7 của ADR-0020, đã vào catalog
+> là **COE-07** (nhóm Q · Điều phối E2E, 121 ID).
 
 | ID | Tầng | Định nghĩa "xong" |
 |---|---|---|
@@ -200,10 +203,11 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 | PKG-02 | [I] | Provider không trả kết quả trước timeout → robot `failed: timeout`, wave dừng |
 | PKG-03 | [I] | Secret provider không xuất hiện trong response API, log, hay audit |
 | PKG-04 | [I] | URL provider trỏ loopback/link-local/mạng compose → 400 |
-| TSK-01 | [I] E2E | Robotics-backend chưa khai năng lực → menu Task ẩn; khai rồi → form dựng từ task-types, tạo task chạy hết vòng đời (ADR-0020 kịch bản 7) |
+| COE-07 (thay TSK-01) | [I] E2E | Robotics-backend chưa khai năng lực → menu Task ẩn; khai rồi → form dựng từ task-types, tạo task chạy hết vòng đời, không commit ở platform (ADR-0020 kịch bản 7; ở catalog nhóm Q) |
 
 Catalog từ 53 lên 70 ID (TSK-01 chưa thêm). Khi thêm: cập nhật `track.py` và `commit_msg.py` ở cả 5 repo (như
-lần thêm nhóm DSH), `08-master-plan.md`, `09-tach-repo.md`.
+lần thêm nhóm DSH), `08-master-plan.md`, `09-tach-repo.md`. 2026-12-08: TSK-01 không thêm; COE-07 thay nó
+(nhóm P, Q đưa catalog lên 121 ID).
 
 ## 7. Thứ tự làm và ảnh hưởng milestone
 
@@ -212,7 +216,7 @@ lần thêm nhóm DSH), `08-master-plan.md`, `09-tach-repo.md`.
 | M2 (đang mở) | xong PRB-02, DSH | — | như cũ |
 | **M2b — Quản lý robot + 3D** (mới, ~4 tuần) | RBT, model robot, bản đồ, 3D, SSE `pose` | RBT-01..05, MAP-01..05 | ADR-0022; chen trước M3 |
 | M3 — OTA v1 (+2 tuần) | OTA builtin như cũ; thêm cấu hình robot và provider ngoài | OTA-xx, CFG-01..04, PKG-01..04 | CFG cần spec minor từ đội agent |
-| Khi `coord-v0.1.0` có tag | Task qua Coord API, lớp traffic trên 3D | TSK-01 + kịch bản ADR-0020 | phụ thuộc đội robotics-backend |
+| Khi `coord-v0.1.0` có tag | Task qua Coord API, lớp traffic trên 3D | COE-01..10 (COE-07 thay TSK-01) | phụ thuộc đội robotics-backend |
 
 Phase 0 dài thêm ước **6 tuần** so với master plan (4 tuần M2b + 2 tuần trong M3).
 

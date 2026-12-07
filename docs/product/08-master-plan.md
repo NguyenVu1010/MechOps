@@ -227,6 +227,7 @@ ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và 
 |---|---|---|---|
 | 1 | SRV + DSH | sửa/xoá robot, nhóm, model robot, thu hồi cert | RBT-01..05 [I] |
 | 2 | SRV + DSH | bản đồ ROS, volume `assets`, SSE `pose`, trang 3D (three.js + urdf-loader) | MAP-01..04 [I], MAP-05 [H] |
+| 3 | RBE | robotics-backend nền (RBE-0001): service mTLS + `status`/LWT, chỉ huy + `epoch` bền, outbox sự kiện, Coord API task, bản đồ theo digest — plan 0–5 của `lo-trinh-tinh-nang.md` ở repo robotics-backend; cổng: `coord-v0.1.0` được đội web duyệt (thêm 2026-12-08) | SVC-01, SVC-04 [U], SVC-02, SVC-03 [I], LDR-01..03 [I], EVB-01..03 [I], TAK-04 [U], TAK-01..03, TAK-05, TAK-06 [I], CMP-01..03 [I] |
 
 **Nghiệm thu M2b:** RBT, MAP [I] xanh, MAP-05 [H] biên bản. M3 thêm CFG-01..04, PKG-01..04 [I].
 
@@ -244,6 +245,8 @@ ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và 
 | 7 | Release | goreleaser-tương-đương cho Rust (cargo-dist hoặc script), cosign ký binary + image | — |
 | 8 | [H] | disk gần đầy; toàn ma trận Jetson + Pi | OTA-11, OTA-12 [H] |
 | 9 | AGT.coord | kênh C của ADR-0020: spec `coord/` (lease, ack, progress), watchdog lease, `epoch` bền, năng lực `coord` trong inventory — làm trước để robotics-backend có định dạng (thêm 2026-12-05) | CRD-01..06 [I] |
+| 10 | RBE | sổ robot (ADR-0024), đồ thị đoạn + đặt chỗ, lease (grant/gia hạn/thu hồi), phân công + plan, tải 200 robot × 10 Hz — plan 6–10 của `lo-trinh-tinh-nang.md`; LSE cần tag `spec-v0.4.0` của agent (thêm 2026-12-08) | FLT-01..02 [I], TRF-01, TRF-03 [U], TRF-02 [I], LSE-01..05 [I], ALC-01..03 [I], PLN-01 [I], PRF-01 [I] |
+| 11 | E2E | 10 kịch bản ADR-0020 trên `mechops-agent/sim` (repo chính, plan `m3-e2e-dieu-phoi`); **COE-01, 02, 04, 09 xanh trên sim trước khi chạy điều phối trên robot thật**; COE-10 quyết định MQTT còn đủ dùng; COE-07 thay TSK-01 (thêm 2026-12-08) | COE-01..10 [I] |
 
 **Nghiệm thu M3:** OTA-01..10 [I] xanh · OTA-04, 05, 11, 12 [H] biên bản trên **cả**
 Jetson và Pi · DoD: demo deploy version lỗi → robot tự về version cũ không can thiệp ·
