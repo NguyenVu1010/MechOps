@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 95 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 96 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-08T00:00:00Z` | ADR | [ADR-0024: Robotics-backend lấy danh sách robot từ platform: ảnh trạng thái qua REST, sự kiện device qua kênh B](../docs/adr/0024-robotics-backend-nghe-su-kien-device-cua-platform.md) · accepted |
 | `2026-12-07T19:27:12Z` | risky | đóng [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) **kept** → none |
 | `2026-12-07T19:27:01Z` | risky | mở [S0036](entries/2026-12-07T192701Z-S0036-risky-ls-docsevidenceci2026-12-07t192547z-5bed42.md) — ls docs/evidence/ci/2026-12-07T192547Z-5bed42a/ && rm -rf docs/evidenc |
 | `2026-12-05T10:53:32Z` | risky | đóng [S0035](entries/2026-12-05T103936Z-S0035-risky-source-tmpdxash-dxa-cargo-test--p-mechops.md) **kept** → none |
