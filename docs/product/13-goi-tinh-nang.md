@@ -105,7 +105,10 @@ nguyên đặt chỗ.
 - Thanh toán trực tuyến: Phase 0–1 bán qua hợp đồng, MechOps phát file license.
 - DRM chống vá bỏ license (ADR-0026: license là hợp đồng, không phải DRM).
 
-## 7. Test ID đề xuất (chưa vào catalog)
+## 7. Test ID
+
+> 2026-12-09: APP-01..08 **đã vào catalog** (nhóm R), thêm APP-09, APP-10 cho phía agent. LIC chưa
+> vào catalog: thêm khi plan license (M5) bắt đầu.
 
 Thêm vào `05-test-catalog.md` + `track.py` + `commit_msg.py` ở cả 5 repo khi plan đầu tiên dùng tới.
 
