@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 39 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 31 · wrong 2
+> 1 plan · 40 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 32 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0041](entries/2026-12-07T204958Z-S0041-risky-git-status---short-mkdir--p-tmpapicopy-git.md) | 2026-12-07 | risky | kept | infra | — | none | git status --short; mkdir -p /tmp/apicopy && git archive contract/coor |
 | [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | kept | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | reverted | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0038](entries/2026-12-07T203626Z-S0038-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) | 2026-12-07 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && git worktre |
