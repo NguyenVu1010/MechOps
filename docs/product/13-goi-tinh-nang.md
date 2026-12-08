@@ -143,6 +143,6 @@ và white-label).
 | # | Câu hỏi | Ai quyết | Đề xuất |
 |---|---|---|---|
 | G1 | Danh sách gói mặc định và gói thêm ở mục 2 | founder | **Đã chốt 2026-12-08:** như bảng |
-| G2 | Giá theo robot của gói thêm, chiết khấu theo số robot | founder | Còn mở — chốt trước khi phát hành gói trả phí đầu tiên (M5) |
+| G2 | Giá theo robot của gói thêm, chiết khấu theo số robot | founder | **Đã chốt 2026-12-08:** cấu hình trong Hub; mặc định ở `14-mechops-hub.md` mục 4b |
 | G3 | Đưa M3b vào master plan, dời các mốc sau | founder | **Đã chốt 2026-12-08:** như mục 8, đã vào `08-master-plan.md` |
 | G4 | Robot Humble có được dùng thử gói không | founder | **Đã chốt 2026-12-08:** có, kèm cảnh báo "hỗ trợ cố gắng" |

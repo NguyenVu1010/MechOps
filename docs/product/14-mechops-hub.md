@@ -61,6 +61,25 @@ Hub
    lần mỗi bản cài; gia hạn thử một lần, có lý do.
 6. Nhắc `sales` trước 30 ngày khi license của khách sắp hết.
 
+## 4b. Giá
+
+Giá **cấu hình trong Hub** (founder 2026-12-08), mỗi gói một mức giá theo robot/tháng, tính theo
+năm; Hub ghi giá vào license lúc cấp. Đổi giá chỉ áp cho license cấp sau đó. Giá mặc định khi tạo
+gói (đề xuất theo mặt bằng `01-spec-v2.md` mục 2: thị trường $50–500/robot/tháng, đối thủ nội địa
+$30–50 trọn gói):
+
+| Nhóm | Gói | Giá mặc định (USD/robot/tháng) |
+|---|---|---|
+| Tiện ích | `docking`, `patrol`, `follow-me`, `markers`, `remote-video` | 5 |
+| Đội và tích hợp | `charge-scheduler`, `zones`, `doors-elevators`, `wms-connector`, `opcua` | 10 |
+| Nâng cao | `slam-3d`, `map-merge`, `vision-detect`, `shelf-inventory`, `vda5050` | 20 |
+
+- Gói `fleet` tính theo số robot trong đội mà gói phục vụ.
+- Chiết khấu mặc định: 10–49 robot −10 %, từ 50 robot −20 %. Cấu hình được theo khách.
+- Tiền tệ hiển thị USD hoặc VND (tỉ giá đặt trong Hub).
+- Dùng thử: 30 ngày, 3 robot (ADR-0026), cấu hình được theo gói.
+- Gói mặc định luôn miễn phí.
+
 ## 5. Phân quyền
 
 | Thao tác | owner | release | sales | support |
