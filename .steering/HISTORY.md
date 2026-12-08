@@ -1,11 +1,15 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 104 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 108 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
 | `2026-12-08T00:00:00Z` | ADR | [ADR-0024: Robotics-backend lấy danh sách robot từ platform: ảnh trạng thái qua REST, sự kiện device qua kênh B](../docs/adr/0024-robotics-backend-nghe-su-kien-device-cua-platform.md) · accepted |
+| `2026-12-08T00:00:00Z` | ADR | [ADR-0025: Gói tính năng và Kho gói — gói `fleet` chạy dưới agent trên máy edge](../docs/adr/0025-goi-tinh-nang-va-kho-goi.md) · accepted |
+| `2026-12-08T00:00:00Z` | ADR | [ADR-0026: License gói tính năng — file ký số kiểm offline, dùng thử, ân hạn an toàn](../docs/adr/0026-license-goi-ky-so-offline.md) · accepted |
+| `2026-12-07T20:50:12Z` | risky | đóng [S0041](entries/2026-12-07T204958Z-S0041-risky-git-status---short-mkdir--p-tmpapicopy-git.md) **kept** → none |
+| `2026-12-07T20:49:58Z` | risky | mở [S0041](entries/2026-12-07T204958Z-S0041-risky-git-status---short-mkdir--p-tmpapicopy-git.md) — git status --short; mkdir -p /tmp/apicopy && git archive contract/coor |
 | `2026-12-07T20:44:34Z` | risky | đóng [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) **kept** → none |
 | `2026-12-07T20:44:29Z` | risky | đóng [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) **reverted** → none |
 | `2026-12-07T20:43:59Z` | risky | mở [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) — W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
