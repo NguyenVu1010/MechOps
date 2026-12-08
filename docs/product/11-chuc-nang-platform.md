@@ -142,6 +142,9 @@ Xoá cần gõ lại tên robot để xác nhận; vào audit.
 
 ### 3.6 Cài gói (ADR-0015 + ADR-0023)
 
+> 2026-12-08: gói tính năng và Kho gói (bật tính năng như SLAM, license theo robot) định nghĩa ở
+> `13-goi-tinh-nang.md` (ADR-0025, ADR-0026). Deployment ở mục này là cơ chế cài bên dưới.
+
 - **Deployment** = gói + nhóm/robot đích + wave + provider.
   - `builtin`: image Docker theo digest, agent tự rollback (M3, OTA-01..12).
   - provider ngoài: platform gửi job ký HMAC từng robot theo wave, nhận callback tiến độ, timeout

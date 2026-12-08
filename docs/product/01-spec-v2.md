@@ -37,7 +37,7 @@ Mặt bằng giá thị trường: $50–500/robot/tháng tùy tính năng.
 ### 2.3 Thị trường VN
 - Hệ sinh thái robotics VN ~$420–480M (2024), dự kiến ~$700–750M (2030).
 - Động lực: China+1, FDI (Samsung, Foxconn, Intel), chính sách hỗ trợ automation/AI.
-- Rào cản: SME hạn chế ngân sách, ROI chậm → **không bán SaaS per-robot cho SME giai đoạn đầu**.
+- Rào cản: SME hạn chế ngân sách, ROI chậm → **không bán SaaS per-robot cho SME giai đoạn đầu**. (2026-12-08: license năm theo bản cài vẫn là chính; gói tính năng thêm tính theo robot là phần cộng thêm, không phải SaaS — ADR-0026, `13-goi-tinh-nang.md`.)
 - Nhà máy FDI Hàn/Nhật ngại đưa data ra cloud → **on-premise/edge là lợi thế cấu trúc**.
 
 ---
