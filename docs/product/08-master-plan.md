@@ -252,6 +252,21 @@ ADR-0022 (3D), ADR-0023 (cài gói qua hệ thống ngoài). Định nghĩa và 
 Jetson và Pi · DoD: demo deploy version lỗi → robot tự về version cũ không can thiệp ·
 design partner ký (North Star tháng 4 của spec v2, tính lại theo lịch thật).
 
+### M3b — Gói tính năng (~6 tuần, thêm 2026-12-08)
+
+ADR-0025 (gói tính năng, gói `fleet` dưới agent trên máy edge). Định nghĩa và test ID đề xuất
+(APP): `13-goi-tinh-nang.md`. Chỉ gói **mặc định**; gói trả phí và license ở M5.
+
+| Thứ tự | Module | Việc | Test ID |
+|---|---|---|---|
+| 1 | AGT.ota (`specs/`) | manifest OTA mang tài nguyên, thiết bị, mạng, nhiều container một gói; `kind: edge` trong `inventory` (chỉ thêm, đội web duyệt) | APP-xx (đề xuất) |
+| 2 | AGT + RBE | agent trên máy edge; robotics-backend đóng thành gói `fleet` mặc định | APP-06 (đề xuất) |
+| 3 | SRV + DSH | Kho gói, manifest gói đã ký, bật/tắt/cấu hình, chế độ Lập bản đồ ↔ Vận hành, xung đột topic | APP-01..05, APP-07 (đề xuất) |
+| 4 | Gói mặc định | `ros-bridge` (Zenoh), `slam-2d` nối `map import`, `localization`, `navigation`, `event-recorder`, `diagnostics` (ROS Jazzy) | APP-08 (đề xuất) |
+
+**Nghiệm thu M3b:** bật `slam-2d` trên sim từ dashboard → bản đồ vào robotics-backend và 3D twin;
+đổi chế độ sang vận hành, gói lỗi tự rollback.
+
 ### M4 — Alert + remote log (5 tuần)
 
 | Module | Việc | Test ID |
@@ -273,6 +288,9 @@ giải mâu thuẫn spec v2 và dev-plan.
 | AGT.pty + SRV.relay + SRV.audit + DSH (xterm.js) | phiên terminal, audit đầy đủ, role admin, đóng sạch 30s | TRM-01, TRM-02, TRM-03 [I] |
 | DSH + SRV.api | theme logo/màu qua cấu hình instance, CSS variables | WLB-01 [I] |
 | DEP | `install.sh` idempotent, backup/restore, docs cài < 30 phút | INS-02, INS-03 [I], INS-01 [H] |
+| SRV + DSH | license gói ký Ed25519 kiểm offline, dùng thử, ân hạn an toàn (ADR-0026, thêm 2026-12-08) | LIC-01..05 (đề xuất) |
+| HUB (repo mới `mechops-hub`, đội web) | registry gói, phát hành `beta`/`stable`, khách hàng, license, dùng thử, đồng bộ online/offline (ADR-0027, `14-mechops-hub.md`, thêm 2026-12-08) | HUB-01..10 (đề xuất) |
+| Gói trả phí đầu tiên | `docking`, `map-merge` — chỉ sau khi Hub cấp được license | — |
 
 **Nghiệm thu M5:** TRM-01..03, WLB-01, INS-02, INS-03 xanh · INS-01 [H] do người ngoài
 team thực hiện có biên bản · DoD: cài instance mới < 30 phút theo docs.
@@ -289,7 +307,7 @@ team thực hiện có biên bản · DoD: cài instance mới < 30 phút theo d
 evidence · design partner production ≥ 3 tháng · OTA 0 sự cố brick · ≥ 1 vendor trả phí
 hoặc 2 vendor pipeline nghiêm túc. Chưa đạt → ở lại hardening.
 
-**Tổng thời lượng Phase 0 theo lịch này:** khoảng 46 tuần kể từ 2026-10-20, với
+**Tổng thời lượng Phase 0 theo lịch này:** khoảng 46 tuần (cộng ~6 tuần M3b và ~4 tuần license/Hub ở M5 từ 2026-12-08) kể từ 2026-10-20, với
 ~15–20 giờ/tuần cả team. Lịch cũ (26 tuần) viết cho team chưa đi học.
 
 ---
