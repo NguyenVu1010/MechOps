@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-07T19:37:48Z · commit `739a1bb` · **0/121 ✅** (0%)
+> Cập nhật: 2026-12-08T17:09:26Z · commit `52d5ab6` · **0/131 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 

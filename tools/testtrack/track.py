@@ -89,6 +89,12 @@ CATALOG = {
   "COE-05": ("I", "Hủy lúc đang giao → cancelled"), "COE-06": ("I", "Agent N-1 bị coi là vật cản"),
   "COE-07": ("I", "Thêm loại task, không commit platform"), "COE-08": ("I", "Platform restart → bắt hụt seq, tải lại"),
   "COE-09": ("I", "E-stop ≤ 1 s không qua backend"), "COE-10": ("I", "Tải 200 robot × 10 Hz p99 < 200 ms"),
+  # R. Gói tính năng (ADR-0025)
+  "APP-01": ("I", "Manifest gói sai → không vào Kho"), "APP-02": ("I", "Robot thiếu requires bị loại khỏi đích"),
+  "APP-03": ("I", "Xung đột topic → không cho bật"), "APP-04": ("I", "Đổi chế độ, gói lỗi → rollback"),
+  "APP-05": ("I", "Robot giữ task → chặn đổi chế độ"), "APP-06": ("I", "Gói fleet trên edge: cert + ACL riêng"),
+  "APP-07": ("I", "Gỡ gói đang được cần → chặn"), "APP-08": ("I", "slam-2d → bản đồ vào backend + 3D"),
+  "APP-09": ("I", "Gói nhiều container, giới hạn tài nguyên, rollback cả gói"), "APP-10": ("I", "inventory kind edge, chạy gói không cần probe"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -113,7 +119,7 @@ MILESTONE = {
     # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
     "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
     "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
-    "COE": "M3",
+    "COE": "M3", "APP": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 

@@ -179,6 +179,21 @@
 | COE-09 | I | E2E (KB 9, **bắt buộc trước robot thật**): e-stop khi robotics-backend treo nhưng vẫn giữ kết nối | E-stop dừng robot ≤ 1 s mà không qua robotics-backend |
 | COE-10 | I | E2E (KB 10): tải 200 robot × 10 Hz | p99 < 200 ms với 200 robot × 10 Hz |
 
+## R. Gói tính năng (M3) — *thêm 2026-12-09: M3b, ADR-0025, `13-goi-tinh-nang.md`; APP-01..03, 05, 07 ở platform, APP-04, 06, 08 E2E, APP-09, 10 ở agent*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| APP-01 | I | Manifest gói sai schema, image không theo digest, thiếu chữ ký hay kết quả kiểm giấy phép | Gói không vào Kho, lý do rõ |
+| APP-02 | I | Bật gói cho nhóm có robot thiếu `requires` | Robot đó bị loại khỏi đích kèm lý do; robot khác vẫn triển khai |
+| APP-03 | I | Hai gói cùng ghi một topic trên cùng robot, ngoài nhóm chế độ | Không cho bật, chỉ rõ topic và gói |
+| APP-04 | I | E2E: đổi chế độ mapping → navigation trên sim, gói mới không khoẻ trong N giây | Rollback về chế độ cũ, gói cũ chạy lại |
+| APP-05 | I | Đổi chế độ khi robot đang giữ task | Bị chặn, không deployment nào được tạo |
+| APP-06 | I | E2E: gói `fleet` cài lên máy edge qua OTA builtin | Thành phần chạy với cert CN `pkg-<id>`, chỉ publish được `services/<id>/#` |
+| APP-07 | I | Gỡ gói đang được gói khác `requires` | Bị chặn, chỉ rõ gói phụ thuộc |
+| APP-08 | I | E2E: bật `slam-2d` trên sim, lập bản đồ | Bản đồ vào robotics-backend (`map.published`) và hiện trên 3D twin |
+| APP-09 | I | Manifest OTA một gói nhiều container, có giới hạn CPU/RAM, thiết bị, mạng | Agent tạo đúng các container với đúng giới hạn; một container không khoẻ → cả gói rollback |
+| APP-10 | I | Agent chạy ở chế độ máy edge | `inventory` khai `kind: edge`; agent không cần probe vẫn nhận và chạy gói |
+
 ## F. Alert & notification (M4)
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
