@@ -114,6 +114,6 @@ cần license).
 
 | # | Câu hỏi | Ai quyết | Đề xuất |
 |---|---|---|---|
-| H1 | KMS nào (cloud KMS, YubiHSM, máy ký offline) | founder | Máy ký offline + YubiHSM khi có tiền; trước đó cloud KMS |
-| H2 | Hub đặt ở cloud nào, vùng nào | founder | Gần khách (Singapore/Việt Nam) |
-| H3 | Ai làm Hub: đội web hay người riêng | founder | Đội web, sau M3b |
+| H1 | KMS nào (cloud KMS, YubiHSM, máy ký offline) | founder | **Đã chốt 2026-12-08:** cloud KMS trước; máy ký offline + YubiHSM khi có tiền |
+| H2 | Hub đặt ở cloud nào, vùng nào | founder | **Đã chốt 2026-12-08:** gần khách (Singapore/Việt Nam) |
+| H3 | Ai làm Hub: đội web hay người riêng | founder | **Đã chốt 2026-12-08:** đội web, sau M3b (M5) |
