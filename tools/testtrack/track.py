@@ -58,6 +58,9 @@ CATALOG = {
   "OTA-07": ("I", "Digest sai → không start"), "OTA-08": ("I", "Lệnh quá hạn → rejected"),
   "OTA-09": ("I", "Staged rollout dừng khi wave fail"), "OTA-10": ("I", "Deploy chồng → từ chối"),
   "OTA-11": ("H", "Disk đầy → fail sạch"), "OTA-12": ("H", "Ma trận Jetson+Pi đủ OTA-01→05"),
+  "OTA-13": ("I", "Thiếu/sai chữ ký cosign → không start"), "OTA-14": ("I", "kill -9 giữa các pha → bản cũ chạy"),
+  "OTA-15": ("I", "Docker daemon chết giữa health → rollback khi lên"), "OTA-16": ("I", "Đĩa đầy giả lập → fail sạch"),
+  "OTA-17": ("I", "Rollback thủ công một lệnh"),
   "CFG-01": ("I", "Desired → reported cùng version"), "CFG-02": ("I", "Offline chỉ nhận bản mới nhất"),
   "CFG-03": ("I", "Sai schema → 400, không publish"), "CFG-04": ("I", "Áp lỗi → hiện lệch + lỗi"),
   "PKG-01": ("I", "Webhook provider ký HMAC"), "PKG-02": ("I", "Provider timeout → wave dừng"),
@@ -95,6 +98,7 @@ CATALOG = {
   "APP-05": ("I", "Robot giữ task → chặn đổi chế độ"), "APP-06": ("I", "Gói fleet trên edge: cert + ACL riêng"),
   "APP-07": ("I", "Gỡ gói đang được cần → chặn"), "APP-08": ("I", "slam-2d → bản đồ vào backend + 3D"),
   "APP-09": ("I", "Gói nhiều container, giới hạn tài nguyên, rollback cả gói"), "APP-10": ("I", "inventory kind edge, chạy gói không cần probe"),
+  "APP-11": ("I", "replaces: gói mới lỗi → gói cũ chạy lại"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),

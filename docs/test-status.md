@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-08T17:09:26Z · commit `52d5ab6` · **0/131 ✅** (0%)
+> Cập nhật: 2026-12-08T17:54:45Z · commit `ed2eb9e` · **0/137 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -76,7 +76,7 @@
 | ⬜ | MAP-04 | [I] | Sai frame → không vẽ, cảnh báo | — | — |
 | ⬜ | MAP-05 | [H] | 200 robot 3D ≥30 fps | — | — |
 
-## E · OTA ⭐ · M3 — 0/12 `░░░░░░░░░░░░`
+## E · OTA ⭐ · M3 — 0/17 `░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -92,6 +92,11 @@
 | ⬜ | OTA-10 | [I] | Deploy chồng → từ chối | — | — |
 | ⬜ | OTA-11 | [H] | Disk đầy → fail sạch | — | — |
 | ⬜ | OTA-12 | [H] | Ma trận Jetson+Pi đủ OTA-01→05 | — | — |
+| ⬜ | OTA-13 | [I] | Thiếu/sai chữ ký cosign → không start | — | — |
+| ⬜ | OTA-14 | [I] | kill -9 giữa các pha → bản cũ chạy | — | — |
+| ⬜ | OTA-15 | [I] | Docker daemon chết giữa health → rollback khi lên | — | — |
+| ⬜ | OTA-16 | [I] | Đĩa đầy giả lập → fail sạch | — | — |
+| ⬜ | OTA-17 | [I] | Rollback thủ công một lệnh | — | — |
 
 ## M · Cấu hình robot · M3 — 0/4 `░░░░`
 
