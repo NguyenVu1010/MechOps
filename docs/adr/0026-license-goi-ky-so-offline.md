@@ -70,3 +70,8 @@ Thêm vào danh sách ADR-0021, chỉ platform: `ed25519-dalek` (feature mặc �
 − Khoá bí mật ký license là tài sản quan trọng nhất của mảng này; lộ là phải xoay khoá và phát lại
   bản build. Quy trình giữ khoá ghi ở công cụ cấp license.
 − `01-spec-v2.md` phải sửa câu "không bán per-robot" thành license năm + gói thêm theo robot.
+
+## Bổ sung 2026-12-08 (ADR-0027)
+
+"Công cụ cấp license nội bộ" là **MechOps Hub**. Khoá license tách khỏi khoá phát hành gói, nằm
+trong KMS hoặc máy ký riêng. License trả phí có hạn 1 năm để thu hồi có hiệu lực khi đồng bộ.

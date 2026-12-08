@@ -95,3 +95,8 @@ Một **gói** là một đơn vị người dùng bật/tắt được, mô t�
 − Máy edge là một máy cần agent, cert, theo dõi: khách on-prem có thêm một thứ để cài (bản cài mặc
   định đặt agent edge ngay trên máy platform).
 − Robot Humble chỉ được hỗ trợ "cố gắng".
+
+## Bổ sung 2026-12-08 (ADR-0027)
+
+Manifest gói và danh mục do **MechOps Hub** ký bằng khoá phát hành; platform kiểm chữ ký trước khi
+hiện hay cài gói. "Registry của MechOps" ở trên là registry của Hub.
