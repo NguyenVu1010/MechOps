@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08T17:09:26Z",
-  "commit": "52d5ab6",
+  "updated": "2026-12-08T17:54:45Z",
+  "commit": "ed2eb9e",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1176,6 +1176,60 @@
       "status": "pending",
       "tier": "I",
       "desc": "inventory kind edge, chạy gói không cần probe",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thiếu/sai chữ ký cosign → không start",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-14": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "kill -9 giữa các pha → bản cũ chạy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-15": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Docker daemon chết giữa health → rollback khi lên",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-16": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đĩa đầy giả lập → fail sạch",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-17": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Rollback thủ công một lệnh",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-11": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "replaces: gói mới lỗi → gói cũ chạy lại",
       "lastRun": null,
       "commit": null,
       "evidence": null,

@@ -95,6 +95,11 @@
 | OTA-10 | I | Gửi deploy mới khi deploy cũ đang chạy | Từ chối có lý do (một deployment tại một thời điểm) — không race |
 | OTA-11 | H | Disk gần đầy (< dung lượng image mới) | Fail sạch ở DOWNLOADING với lỗi rõ ràng, không làm hỏng app đang chạy |
 | OTA-12 | H | Toàn bộ OTA-01→05 trên cả Jetson **và** Pi | Ma trận bắt buộc trước mỗi release agent |
+| OTA-13 | I | Image thiếu chữ ký cosign hoặc ký bằng khoá lạ (thêm 2026-12-09, ROB-0003) | VERIFYING fail `signature_invalid`, không start container, bản cũ vẫn chạy |
+| OTA-14 | I | `kill -9` agent giữa DOWNLOADING, SWITCHING, HEALTH_CHECK (tiền trạm CI cho OTA-04/05) | Khởi động lại trên cùng `ota.db` → bản cũ chạy, không container mồ côi |
+| OTA-15 | I | Docker daemon dừng giữa HEALTH_CHECK | ROLLING_BACK chờ, `rollback_failed` trong `ota/state`; daemon lên → ROLLED_BACK |
+| OTA-16 | I | Đĩa đầy giả lập (tiền trạm CI cho OTA-11) | `disk_full`, bản cũ chạy, `ota.db` không hỏng |
+| OTA-17 | I | `ota.rollback` thủ công trong `keepPreviousHours` | Về bản trước bằng một lệnh, image cũ không phải tải lại |
 
 ## M. Cấu hình robot (M3) — *thêm 2026-12-05: twin trạng thái, `11-chuc-nang-platform.md` mục 3.4*
 
@@ -179,7 +184,7 @@
 | COE-09 | I | E2E (KB 9, **bắt buộc trước robot thật**): e-stop khi robotics-backend treo nhưng vẫn giữ kết nối | E-stop dừng robot ≤ 1 s mà không qua robotics-backend |
 | COE-10 | I | E2E (KB 10): tải 200 robot × 10 Hz | p99 < 200 ms với 200 robot × 10 Hz |
 
-## R. Gói tính năng (M3) — *thêm 2026-12-09: M3b, ADR-0025, `13-goi-tinh-nang.md`; APP-01..03, 05, 07 ở platform, APP-04, 06, 08 E2E, APP-09, 10 ở agent*
+## R. Gói tính năng (M3) — *thêm 2026-12-09: M3b, ADR-0025, `13-goi-tinh-nang.md`; APP-01..03, 05, 07 ở platform, APP-04, 06, 08 E2E, APP-09..11 ở agent*
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
 |---|---|---|---|
@@ -193,6 +198,7 @@
 | APP-08 | I | E2E: bật `slam-2d` trên sim, lập bản đồ | Bản đồ vào robotics-backend (`map.published`) và hiện trên 3D twin |
 | APP-09 | I | Manifest OTA một gói nhiều container, có giới hạn CPU/RAM, thiết bị, mạng | Agent tạo đúng các container với đúng giới hạn; một container không khoẻ → cả gói rollback |
 | APP-10 | I | Agent chạy ở chế độ máy edge | `inventory` khai `kind: edge`; agent không cần probe vẫn nhận và chạy gói |
+| APP-11 | I | Deployment có `replaces` (đổi chế độ) ở agent, gói mới không khoẻ | Gói cũ chạy lại; nửa phía agent của APP-04 |
 
 ## F. Alert & notification (M4)
 
