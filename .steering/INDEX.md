@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 40 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 32 · wrong 2
+> 1 plan · 43 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 35 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,9 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0044](entries/2026-12-09T120323Z-S0044-risky-rm--rf-docsevidenceci2026-12-09t115935z-15.md) | 2026-12-09 | risky | kept | infra | — | none | rm -rf docs/evidence/ci/2026-12-09T115935Z-151d366 docs/evidence/ci/20 |
+| [S0043](entries/2026-12-09T034416Z-S0043-risky-wagent-steer-try-git-worktree-add--q---det.md) | 2026-12-09 | risky | kept | infra | — | none | W=../agent-steer-try && git worktree add -q --detach  HEAD && cp too |
+| [S0042](entries/2026-12-08T191025Z-S0042-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) | 2026-12-08 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && export PATH |
 | [S0041](entries/2026-12-07T204958Z-S0041-risky-git-status---short-mkdir--p-tmpapicopy-git.md) | 2026-12-07 | risky | kept | infra | — | none | git status --short; mkdir -p /tmp/apicopy && git archive contract/coor |
 | [S0040](entries/2026-12-07T204359Z-S0040-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | kept | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0039](entries/2026-12-07T204328Z-S0039-risky-wcusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-07 | risky | reverted | infra | — | none | W=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
