@@ -145,6 +145,60 @@ td .src{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3
 .note b{color:var(--ink)}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
 footer p+p{margin-top:6px}
+/* Bản đồ module (mục 03) */
+.modmap{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin:6px 0 12px}
+.repo-card{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.repo-card .rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--sans);border-bottom:1px solid var(--rule-soft);padding-bottom:6px;margin-bottom:8px}
+.repo-card .rh b{font-size:14.5px;color:var(--ink)} .repo-card .rh span{font-size:11.5px;color:var(--ink-3)}
+.mgroup{margin:6px 0 8px} .mgroup .gh{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.mchip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 8px;margin:0 5px 5px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mchip .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.mchip.done .dot{background:var(--ok)} .mchip.now .dot{background:var(--rust)} .mchip.next .dot{background:var(--steel)} .mchip.later .dot{background:var(--rule)}
+.mchip.next,.mchip.later{border-style:dashed;color:var(--ink-2)}
+.mchip:hover,.mchip.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.mdetail{border:1px solid var(--rule);border-left:4px solid var(--rust);background:var(--surface);border-radius:10px;padding:12px 16px;margin-bottom:8px;position:sticky;bottom:8px;z-index:2;box-shadow:var(--shadow)}
+.mdetail .mh{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-family:var(--sans)} .mdetail .mh b{font-size:15px}
+.mdetail .mh code{font-size:11.5px;color:var(--ink-3)} .mdetail p{margin:6px 0;font-size:14px;color:var(--ink-2)}
+.mdetail dl{display:grid;grid-template-columns:90px 1fr;gap:3px 10px;margin:4px 0 8px;font-size:13px} .mdetail dt{font-family:var(--sans);font-weight:700;color:var(--ink-3);font-size:12px} .mdetail dd{margin:0;color:var(--ink)}
+.mhint{color:var(--ink-3);font-size:13px;margin:0}
+.fls,.fmods{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-family:var(--sans);font-size:12px}
+.fls .lbl,.fmods .lbl{font-weight:700;color:var(--ink-3);margin-right:4px}
+.fls .fl{font-family:var(--sans);font-size:12px;border:1px solid var(--ts);color:var(--ts);background:var(--ts-bg);border-radius:99px;padding:2px 9px;cursor:pointer}
+.fmods{margin:2px 0 8px} .mtag{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);border-radius:5px;padding:1px 6px;background:var(--paper)}
+.mtag.next,.mtag.later{border-style:dashed;color:var(--ink-3)} .mtag.now{border-color:var(--rust);color:var(--rust)}
+.flow.flash{box-shadow:0 0 0 3px var(--rust)}
+/* Sơ đồ tuần tự + vòng đời (mục 04, 05) */
+.sub-h{margin:26px 0 10px}
+.seq-legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);margin:4px 0 14px}
+.seq-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.seq-legend button{margin-left:auto;font-family:var(--sans);font-size:12px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+.flow{border:1px solid var(--rule);background:var(--surface);border-radius:10px;margin-bottom:10px;box-shadow:var(--shadow)}
+.flow>summary{cursor:pointer;list-style:none;padding:11px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.flow>summary::-webkit-details-marker{display:none}
+.flow>summary::before{content:'▸';color:var(--ink-3);font-size:12px;transition:transform .15s}
+.flow[open]>summary::before{transform:rotate(90deg)}
+.flow .fname{font-family:var(--sans);font-weight:600;font-size:15px}
+.flow .fids{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.flow .fwhen{margin-left:auto}
+.flow .fbody{padding:0 16px 14px}
+.flow .fnote{font-size:14px;color:var(--ink-2);max-width:90ch;margin-bottom:8px}
+.flow .fnote b{color:var(--ink)}
+.seq-scroll{overflow-x:auto;border:1px solid var(--rule-soft);border-radius:8px;background:var(--paper)}
+.seq-scroll svg{display:block}
+.seq-scroll text{font-family:var(--mono)}
+.life{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-bottom:6px}
+.life .stage{flex:1 1 150px;min-width:150px;border:1px solid var(--rule);background:var(--surface);padding:10px 12px;position:relative;font-size:13px;color:var(--ink-2)}
+.life .stage+.stage{border-left:0}
+.life .stage:first-child{border-radius:10px 0 0 10px}
+.life .stage:last-child{border-radius:0 10px 10px 0}
+.life .stage b{display:block;font-family:var(--sans);font-size:13.5px;color:var(--ink)}
+.life .stage .t{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:99px;background:var(--steel-bg);color:var(--steel)}
+.life .stage.agent .t{background:var(--rust-bg);color:var(--rust)}
+.life .stage.later{border-style:dashed;background:transparent}
+.life .stage.later .t{background:var(--sunk);color:var(--ink-3)}
+.life-table td{font-size:13px}
+.cadence-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:8px 0}
+.cadence-wrap text{font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -325,8 +379,79 @@ footer p+p{margin-top:6px}
 <tr><td><b>Terminal</b></td><td>WebSocket mTLS từ agent ra <code>relay</code><span class="src">MP §0.3 · BACKLOG</span></td><td>hai chiều</td><td>audit log; <span class="st open">WS hay WireGuard chưa chốt</span></td></tr>
 </tbody></table></div>
 
+<!-- ============ 3. BẢN ĐỒ MODULE CODE ============ -->
+<h2><span class="no">03</span>Bản đồ module code</h2>
+<p class="sec-lede">Mỗi ô là một module có thật trong repo (file, crate, thư mục) hoặc một module đã lên kế hoạch. Bấm vào ô để xem nó nhận gì, phát gì, giữ dữ liệu gì, test nào canh, nằm trong những luồng nào ở mục 04. Ai chỉ làm một module thì bắt đầu từ ô của mình và đi theo các luồng ra ngoài.</p>
+<div class="seq-legend">
+  <span><span class="st done">có code</span> đã có trên develop</span>
+  <span><span class="st now">đang làm</span> nhánh tính năng, chưa merge</span>
+  <span><span class="st next">kế hoạch</span> có trong plan / master plan, chưa có code</span>
+  <span><span class="st later">khung</span> repo hoặc thư mục rỗng</span>
+</div>
+<div class="modmap" id="modmap"></div>
+<div class="mdetail" id="mdetail"><p class="mhint">Chọn một module ở trên.</p></div>
+
+<h3 class="sub-h">Đọc trang này theo vai</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Bạn làm</th><th>Module của bạn</th><th>Luồng phải hiểu (mục 04)</th><th>Hợp đồng bạn không được tự đổi</th></tr></thead>
+<tbody>
+<tr><td><b>Agent (Rust trên robot)</b></td><td><code>agent/src/*</code>, <code>ota/*</code>, <code>protocol/</code></td><td>01–07 · 08 phía robot · 11–12</td><td><code>specs/</code> (bạn giữ, nhưng chỉ thêm, không đổi nghĩa) · Probe API</td></tr>
+<tr><td><b>Probe ROS 2</b></td><td><code>probe/ros2</code></td><td>03 · 05 · 08 (lease → hold) · 09</td><td>Probe API trong <code>specs/</code>: probe không biết MQTT</td></tr>
+<tr><td><b>Server</b></td><td><code>server/src/*</code>, <code>queries/</code>, <code>migrations/</code></td><td>01–07 phía server · 13–16</td><td><code>specs/</code> (đọc bản ghim) · <code>api/openapi.yaml</code> · <code>coord.yaml</code></td></tr>
+<tr><td><b>Dashboard</b></td><td><code>dashboard/app/*</code></td><td>01 (token) · 03 (SSE) · 07 · 08 · 13</td><td><code>api/openapi.yaml</code>; không gọi MQTT</td></tr>
+<tr><td><b>Deploy / broker</b></td><td><code>deploy/*</code>, EMQX ACL</td><td>01 (ACL) · 05 (LWT) · 03 (64 KB)</td><td>ACL theo CN; broker không ra Internet</td></tr>
+<tr><td><b>Robotics-backend</b></td><td><code>crates/rbe-*</code>, <code>api/</code></td><td>08 · 09 (không qua bạn) · 16</td><td><code>coord.yaml</code>, <code>events.yaml</code> (bạn giữ) · nhánh <code>coord/</code> của <code>specs/</code></td></tr>
+<tr><td><b>Mobile</b></td><td>chưa có</td><td>03 (SSE) · 13</td><td><code>api/openapi.yaml</code> bản ghim; không nối MQTT</td></tr>
+</tbody></table></div>
+
+<!-- ============ 3. LUỒNG NHỎ NHẤT ============ -->
+<h2><span class="no">04</span>Luồng nhỏ nhất, từng bước</h2>
+<p class="sec-lede">Mỗi sơ đồ là một luồng đầu-cuối nhỏ nhất còn chạy được. Đọc từ trên xuống; mũi tên ghi việc làm và kênh. Vòng tròn trên một trục là việc nội bộ của thành phần đó; ô <b>ghi đĩa</b> là chỗ dữ liệu phải bền <i>trước</i> bước kế tiếp. Dòng gạch ngang là nhánh lỗi.</p>
+<div class="seq-legend">
+  <span><i style="background:var(--ts)"></i>MQTT</span>
+  <span><i style="background:var(--steel)"></i>HTTPS / REST / SSE</span>
+  <span><i style="background:var(--warn)"></i>Probe API (Unix socket)</span>
+  <span><i style="background:var(--human)"></i>Hub · license · webhook</span>
+  <span><i style="background:var(--ok)"></i>ghi đĩa (SQLite / Postgres)</span>
+  <span><i style="background:var(--ink-3)"></i>việc nội bộ</span>
+  <button type="button" id="seq-toggle">Mở tất cả</button>
+</div>
+<div id="flows"></div>
+
+<!-- ============ 4. VÒNG ĐỜI DỮ LIỆU ============ -->
+<h2><span class="no">05</span>Vòng đời và chu kỳ dữ liệu</h2>
+<p class="sec-lede">Mỗi loại dữ liệu: sinh ra ở đâu, nhịp bao lâu một lần, đi kênh nào, nằm chờ ở đâu khi mất mạng, lưu ở đâu và khi nào bị xoá. Ô <span class="st open">chưa chốt</span> là chỗ tài liệu chưa có con số.</p>
+
+<h3 class="sub-h">Telemetry, từ mẫu 2 giây tới kho dữ liệu năm</h3>
+<div class="life" id="life-tel"></div>
+
+<h3 class="sub-h">Bảng vòng đời</h3>
+<div class="table-wrap"><table class="life-table">
+<thead><tr><th>Dữ liệu</th><th>Sinh ra · nhịp</th><th>Kênh</th><th>Khi mất mạng (agent)</th><th>Lưu ở server</th><th>Hết hạn · xoá</th></tr></thead>
+<tbody>
+<tr><td><b>Telemetry</b><span class="src">protocol-notes §3.1, §6 · ADR-0006</span></td><td>probe <code>data</code> + <code>sysinfo</code> gộp thành envelope mỗi <b>2 s</b> (cấu hình được); <code>seq</code> đơn điệu, bền</td><td>MQTT QoS 0, không retained, ≤ 64 KB</td><td>downsample <b>1 mẫu / 30 s</b>, giữ <b>24 h</b>; đĩa gần đầy thì bỏ mẫu cũ nhất trước</td><td>ingest batch <b>1 s</b> → hypertable <code>telemetry</code>; SSE <code>telemetry:{id}</code></td><td>thô <b>7 ngày</b> (nén); tổng hợp 1 phút <b>90 ngày</b>; Phase 3: Parquet trên MinIO theo năm</td></tr>
+<tr><td><b>State thiết bị</b><span class="src">§3.2</span></td><td>khi đổi (pin, pose, node, alarm đang bật)</td><td>MQTT QoS 1, <b>retained</b></td><td>đệm <b>tất cả</b>, replay theo <code>seq</code>, giữ <code>ts</code> gốc</td><td>upsert <code>device_state</code>; broker giữ bản retained cuối</td><td>chỉ bản mới nhất; lịch sử nằm ở events</td></tr>
+<tr><td><b>Events</b><span class="src">§3.3</span></td><td>khi xảy ra (<code>ROS_NODE_DOWN</code> ≤ 10 s, mission, <code>agent.clock_skew</code>...)</td><td>MQTT QoS 1</td><td>đệm <b>tất cả</b>, không bao giờ bỏ để lấy chỗ</td><td>bảng <code>events</code>; nguồn cho alert</td><td><span class="st open">chưa chốt</span></td></tr>
+<tr><td><b>Status agent</b><span class="src">§3.4</span></td><td>lúc connect; LWT do broker phát khi rớt</td><td>MQTT, retained + LWT</td><td>— (offline chính là trạng thái)</td><td><code>agents.online</code>; mọi device trong inventory → offline</td><td>bản retained bị ghi đè lần kế</td></tr>
+<tr><td><b>Inventory</b><span class="src">§3.5</span></td><td>khi probe <code>hello</code>/rời; hợp nhất mọi probe; có <code>kind</code></td><td>MQTT, retained</td><td>bản mới nhất</td><td>danh sách device của agent; ACL theo nó</td><td>ghi đè</td></tr>
+<tr><td><b>Lệnh <code>cmd</code></b><span class="src">§4 · OTA-08/10</span></td><td>server gửi; <code>expiresAt</code> bắt buộc với lệnh có tác dụng phụ</td><td>MQTT QoS 1</td><td>broker giữ phiên; tới trễ quá <code>expiresAt</code> (giờ đã hiệu chỉnh SNTP) → <code>rejected</code> <code>expired</code></td><td><code>deployments</code>, <code>deployment_targets</code>, <code>waves</code></td><td>agent nhớ <b>1000</b> <code>cmdId</code> gần nhất trong <code>ota.db</code> để trả lại kết quả</td></tr>
+<tr><td><b><code>cmd/res</code></b></td><td>accepted / rejected ngay; done / failed khi xong</td><td>MQTT QoS 1</td><td>outbox loại Event, bền, không mất</td><td>cập nhật deployment / wave</td><td>theo deployment</td></tr>
+<tr><td><b><code>ota/state</code></b><span class="src">§5.3</span></td><td>mỗi lần chuyển trạng thái + tiến độ tải tối đa <b>1 tin / 2 s</b>; <code>seq</code> bền trong <code>ota.db</code></td><td>MQTT QoS 1, <b>retained</b></td><td>outbox loại State: chỉ bản mới nhất mỗi topic</td><td><code>ota_state</code>; fleet dùng để quyết wave</td><td>bản retained ghi đè; <code>progressPct</code> chỉ nằm RAM</td></tr>
+<tr><td><b><code>ota.db</code></b><span class="src">plan m3-ota-v1 §2</span></td><td>~10 lần ghi mỗi deployment, <b>trước</b> mỗi hành động</td><td>cục bộ, WAL + <code>synchronous=FULL</code></td><td>chính nó là nguồn khôi phục khi khởi động</td><td>—</td><td>image / container cũ xoá sau <code>keepPreviousHours</code> (0–720 h); giá trị <code>env</code> không bao giờ ghi</td></tr>
+<tr><td><b>Lease điều phối</b><span class="src">§10 · ADR-0020</span></td><td><code>ttlMs</code> 500–5000 (thường 2 s), gia hạn trước nửa hạn; <code>epoch</code> + <code>seq</code></td><td>MQTT QoS 1, Message Expiry, không retained</td><td>hết hạn → <code>hold</code> ≤ ttl + 100 ms; ack/progress <b>bỏ</b>, không đệm; event <code>coord.lease_expired</code> thì đệm</td><td>robotics-backend: Postgres, advisory lock</td><td><code>epoch</code>/<code>seq</code> cao nhất bền trong <code>coord.db</code></td></tr>
+<tr><td><b>Remote log</b><span class="src">MP §1 · TRM-04</span></td><td>chỉ khi có phiên <code>logs.start</code></td><td>MQTT QoS 0 <code>logs/{stream}</code></td><td>không đệm</td><td>SSE tới dashboard</td><td>phiên tự tắt sau <b>15 phút</b>; lưu lâu: <span class="st open">chưa chốt</span></td></tr>
+<tr><td><b>Terminal</b><span class="src">MP §0.3</span></td><td>phiên admin</td><td>WebSocket mTLS qua <code>relay</code></td><td>rớt <b>30 s</b> → giết PTY</td><td><code>audit_log</code> append-only, cả input lẫn output</td><td>không xoá (append-only); ghi audit lỗi thì không mở phiên</td></tr>
+<tr><td><b>Danh tính</b><span class="src">ADR-0016 · WEB-0001</span></td><td>enroll một lần; renew khi cert còn &lt; 30 ngày</td><td>HTTPS 8443</td><td>renew lỗi: thử lại có backoff tới hạn; hết hạn: hướng dẫn, không crash-loop</td><td><code>enroll_tokens</code> (hash), <code>agents</code>; khoá CA mã hoá</td><td>token <b>24 h</b>, dùng 1 lần; cert <b>90 ngày</b>; root CA <b>10 năm</b>; gỡ agent = từ chối renew + kết nối</td></tr>
+<tr><td><b>Alarm / thông báo</b><span class="src">MP §1 · ALT-01..04</span></td><td>rule trên state, events, online</td><td>email / Telegram / Zalo</td><td>—</td><td><code>alarms</code>, <code>notifications</code></td><td>gộp theo cửa sổ <b>60 s</b>, cooldown, webhook lỗi thử lại 3 lần</td></tr>
+<tr><td><b>License gói</b><span class="src">ADR-0026</span></td><td>Hub cấp; đồng bộ khi online hoặc file khi offline</td><td>HTTPS / file ký Ed25519</td><td>agent không biết license</td><td>instance kiểm offline</td><td>dùng thử <b>30 ngày</b>, ≤ 3 robot; hết hạn ân hạn <b>14 ngày</b>, rồi chỉ dừng gói trên robot đang đứng yên</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-h">Nhịp của hệ thống, trên một trục thời gian</h3>
+<p class="sec-lede">Trục logarit. Chấm trên là nhịp lặp lại; chấm dưới là hạn giữ hoặc hết hạn.</p>
+<div class="cadence-wrap"><div id="cadence"></div></div>
+
 <!-- ============ 3. OTA ============ -->
-<h2><span class="no">03</span>OTA: quyết định rollback nằm ở agent</h2>
+<h2><span class="no">06</span>OTA: quyết định rollback nằm ở agent</h2>
 <p class="sec-lede">Robot có thể mất mạng đúng lúc cập nhật hỏng, nên agent tự rollback, không chờ server (ADR-0005). OTA app-level tự xây, không wrap Mender/hawkBit/balena (ADR-0015). Đang làm ở M3, plan <code>m3-ota-v1</code>, hợp đồng <code>specs/</code> 0.5.0.</p>
 <div class="side two-even">
   <div class="card">
@@ -355,7 +480,7 @@ footer p+p{margin-top:6px}
 </div>
 
 <!-- ============ 4. GÓI & LICENSE ============ -->
-<h2><span class="no">04</span>Gói tính năng: từ Hub tới robot</h2>
+<h2><span class="no">07</span>Gói tính năng: từ Hub tới robot</h2>
 <p class="sec-lede">Kho gói có ở M3b (gói mặc định, miễn phí); license, Hub và gói trả phí đầu tiên ở M5.</p>
 <div class="steps">
   <div class="step"><b>Đăng và duyệt</b>CI của gói đẩy bản build lên Hub. Hub kiểm manifest, giấy phép mã nguồn, lỗ hổng, chạy thử trên sim. Người có vai trò <code>release</code> duyệt; Hub ký rồi đưa vào <code>beta</code>, sau đó <code>stable</code>.<span class="src">14 §3</span></div>
@@ -367,7 +492,7 @@ footer p+p{margin-top:6px}
 </div>
 
 <!-- ============ 5. LỘ TRÌNH ============ -->
-<h2><span class="no">05</span>Kiến trúc lớn dần theo mốc</h2>
+<h2><span class="no">08</span>Kiến trúc lớn dần theo mốc</h2>
 <p class="sec-lede">Phase 0 (M0'–M6) là sản phẩm single-tenant bán cho vendor. Mỗi phase sau có gate riêng; chưa có tài liệu nào gọi một phase là “cuối cùng”, Phase 4 là mốc xa nhất đã viết.</p>
 <div class="road">
   <div class="ms"><span class="id">M0'</span><span class="what"><b>Nền:</b> hợp đồng <code>specs/</code>, toolchain Rust trong Docker, compose EMQX + Postgres/Timescale.</span><span class="st done">xong</span></div>
@@ -386,7 +511,7 @@ footer p+p{margin-top:6px}
 </div>
 
 <!-- ============ 6. CHƯA CHỐT ============ -->
-<h2><span class="no">06</span>Chưa chốt và chỗ tài liệu còn lệch</h2>
+<h2><span class="no">09</span>Chưa chốt và chỗ tài liệu còn lệch</h2>
 <div class="side two-even">
   <div class="card">
     <h3>ADR còn treo</h3>
@@ -416,7 +541,7 @@ footer p+p{margin-top:6px}
 <div class="note"><b>Hợp đồng OTA 0.5.0</b> (gói nhiều container, <code>ota/state</code>, chữ ký) hiện nằm trên nhánh <code>feat/m3-ota-v1</code> của agent, chưa vào develop; trang này vẽ theo bản đó vì là trạng thái đích của M3.</div>
 
 <!-- ============ 7. REPO ============ -->
-<h2><span class="no">07</span>Ai sở hữu gì</h2>
+<h2><span class="no">10</span>Ai sở hữu gì</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Repo</th><th>Đội</th><th>Giữ</th><th>Hợp đồng phát ra</th></tr></thead>
 <tbody>
@@ -434,5 +559,403 @@ footer p+p{margin-top:6px}
 </footer>
 
 </div>
+<script>
+/* Dữ liệu luồng: mỗi bước [từ, tới, nhãn, loại]. Loại: m=MQTT, h=HTTPS/REST/SSE, p=Probe API,
+   u=Hub/license/webhook, d=ghi đĩa (từ = tới), l=việc nội bộ (từ = tới). ['--', 'nhãn'] = nhánh lỗi. */
+const LANE = {
+  USR:['Người dùng','dashboard / vendor'], DSH:['Dashboard','Next.js'], SRV:['Server','api·ca·fleet·relay'],
+  ING:['Ingest','server'], PG:['Postgres','+ Timescale'], BRK:['EMQX','broker'],
+  AGT:['Agent','robot / edge'], ADB:['SQLite agent','buffer·ota·coord'], PRB:['Probe','ros2-probe'],
+  REG:['Registry','image + .sig'], DCK:['Docker','trên robot'], RB:['Robotics-backend','điều phối'],
+  HUB:['MechOps Hub','phía MechOps'], EXT:['Provider ngoài','webhook'], NTF:['Kênh báo','email·Telegram·Zalo']
+};
+const FLOWS = [
+ {name:'Enroll và kết nối lần đầu', ids:'PRV-01..02 · ACL-01', when:'M1',
+  note:'Token chỉ dùng một lần, hết hạn sau 24 h, server chỉ giữ hash. Kiểm token, tạo agent và đánh dấu token nằm trong <b>một transaction</b>, nên hai máy dùng cùng token cùng lúc thì chỉ một máy được.',
+  lanes:['USR','DSH','SRV','PG','AGT','BRK'], steps:[
+  ['USR','DSH','tạo enroll token','h'],['DSH','SRV','POST token (admin, JWT)','h'],['SRV','PG','lưu hash token, TTL 24 h','d'],
+  ['SRV','DSH','token (hiện một lần)','h'],['USR','AGT','mechops-agent enroll --server --token','l'],
+  ['AGT','AGT','sinh khoá + CSR; khoá quyền 0600','l'],['AGT','SRV','POST /v1/enroll {token, CSR}','h'],
+  ['SRV','PG','tx: kiểm hash/TTL/chưa dùng → agentId → đánh dấu token','d'],
+  ['SRV','AGT','cert CN=agentId 90 ngày + CA chain + cấu hình MQTT','h'],['AGT','AGT','lưu /var/lib/mechops/identity','d'],
+  ['AGT','BRK','CONNECT mTLS + đăng ký LWT offline','m'],['BRK','PG','ACL SQL: CN → topic của agent','h'],
+  ['AGT','BRK','agents/{id}/status online (retained)','m'],['BRK','SRV','shared subscription → ingest','m'],['SRV','DSH','SSE: agent online','h'],
+  ['--','token sai / hết hạn / đã dùng'],['SRV','AGT','4xx, lý do rõ; agent thoát, không thử lại','h']]},
+ {name:'Gia hạn cert', ids:'PRV-03..04', when:'M1',
+  note:'Agent tự gia hạn khi cert còn dưới 30 ngày, bằng chính cert hiện tại (mTLS). Gỡ agent trên dashboard là thu hồi: server từ chối renew, EMQX từ chối kết nối.',
+  lanes:['AGT','ADB','SRV','PG','BRK'], steps:[
+  ['AGT','AGT','cert còn < 30 ngày (đồng hồ đã hiệu chỉnh)','l'],['AGT','SRV','POST /v1/agents/me/renew (mTLS, CSR mới)','h'],
+  ['SRV','PG','agent còn hiệu lực? ghi cert mới','d'],['SRV','AGT','cert 90 ngày mới','h'],['AGT','ADB','thay cert nguyên tử (ghi rồi đổi tên)','d'],
+  ['AGT','BRK','kết nối lại bằng cert mới','m'],
+  ['--','renew lỗi / server không tới'],['AGT','AGT','thử lại có backoff tới hạn cert; event cert.expiring','l'],
+  ['--','cert đã hết hạn'],['AGT','AGT','log hướng dẫn enroll lại, không crash-loop','l']]},
+ {name:'Telemetry: từ ROS tới biểu đồ', ids:'TEL-01..02 · PRB-01 · DSH-03', when:'M1–M2',
+  note:'Probe không biết MQTT tồn tại. Agent gộp dữ liệu probe với số đo hệ thống thành một envelope. Mất một mẫu QoS 0 không sao: mẫu sau thay thế.',
+  lanes:['PRB','AGT','BRK','ING','PG','DSH'], steps:[
+  ['PRB','AGT','data NDJSON mỗi 2 s (pin, pose, ROS graph)','p'],['AGT','AGT','gộp sysinfo → envelope v/ts/seq/metrics/profiles','l'],
+  ['AGT','AGT','từ chối nếu > 64 KB','l'],['AGT','BRK','devices/{id}/telemetry QoS 0','m'],['BRK','ING','shared subscription','m'],
+  ['ING','PG','batch insert mỗi 1 s → hypertable telemetry','d'],['ING','DSH','SSE telemetry:{deviceId}','h'],['DSH','DSH','vẽ ECharts','l'],
+  ['--','state đổi (pin thấp, node chết)'],['AGT','BRK','devices/{id}/state QoS 1 retained','m'],['ING','PG','upsert device_state','d'],
+  ['--','payload lệch schema'],['ING','ING','bỏ + đếm metric, không chết','l']]},
+ {name:'Mất mạng, đệm và phát lại', ids:'TEL-04..05', when:'M1',
+  note:'Events và state đệm <b>toàn bộ</b>; telemetry chỉ giữ 1 mẫu / 30 s trong 24 h. Phát lại đúng topic, giữ <code>ts</code> gốc, có giới hạn tốc độ để không ngập băng thông.',
+  lanes:['AGT','ADB','BRK','ING','PG'], steps:[
+  ['AGT','AGT','mất kết nối broker','l'],['AGT','ADB','buffer.db: events + state tất cả; telemetry 1/30 s, ≤ 24 h','d'],
+  ['AGT','ADB','đĩa gần đầy: bỏ telemetry cũ nhất, không bỏ events','d'],['AGT','BRK','kết nối lại (backoff)','m'],
+  ['ADB','AGT','đọc theo seq','l'],['AGT','BRK','phát lại đúng topic, ts gốc, ≤ 50 gói/s','m'],['BRK','ING','dữ liệu muộn','m'],
+  ['ING','PG','ghi theo ts gốc, không theo lúc nhận','d'],['BRK','AGT','PUBACK','m'],['AGT','ADB','xoá gói đã xác nhận','d']]},
+ {name:'Online / offline và probe chết', ids:'ACL-02 · PRB-04', when:'M1–M2',
+  note:'Server không hỏi agent còn sống không: broker tự phát LWT. Probe là tiến trình riêng; agent ping 10 s, ba lần không pong thì báo thiết bị của probe đó là degraded.',
+  lanes:['PRB','AGT','BRK','ING','DSH'], steps:[
+  ['AGT','BRK','CONNECT kèm LWT {status: offline}','m'],['AGT','PRB','ping mỗi 10 s','p'],['PRB','AGT','pong','p'],
+  ['--','robot mất mạng'],['BRK','BRK','hết keepalive','l'],['BRK','ING','LWT agents/{id}/status offline','m'],
+  ['ING','ING','agent + mọi device trong inventory → offline','l'],['ING','DSH','SSE: offline','h'],
+  ['--','probe treo'],['AGT','PRB','3 ping không pong','p'],['AGT','BRK','state degraded + event','m']]},
+ {name:'Một lệnh bất kỳ (cmd)', ids:'OTA-08 · OTA-10', when:'M3',
+  note:'Mọi lệnh có <code>cmdId</code>. Lệnh có tác dụng phụ bắt buộc có <code>expiresAt</code>, so với giờ đã hiệu chỉnh SNTP. Giao lại (QoS 1) thì trả nguyên kết quả cũ, không chạy lần hai.',
+  lanes:['SRV','BRK','AGT','ADB'], steps:[
+  ['SRV','BRK','agents/{id}/cmd QoS 1 {cmdId, action, expiresAt}','m'],['BRK','AGT','giao (có thể lặp lại)','m'],
+  ['AGT','ADB','cmd_seen có cmdId?','d'],['--','đã thấy'],['AGT','BRK','cmd/res cũ, nguyên văn','m'],
+  ['--','lần đầu'],['AGT','AGT','schema · expiresAt · action biết không','l'],['AGT','BRK','cmd/res accepted | rejected {code}','m'],
+  ['BRK','SRV','cập nhật trạng thái lệnh','m'],['AGT','BRK','cmd/res done | failed khi xong (outbox, không mất)','m']]},
+ {name:'OTA: deploy một gói, thành công hoặc tự rollback', ids:'OTA-01..07, 13..17 · APP-09', when:'M3 (đang làm)',
+  note:'Agent quyết rollback, không chờ server: robot có thể mất mạng đúng lúc cập nhật hỏng. Mỗi trạng thái ghi <code>ota.db</code> trước hành động. Server chỉ quyết wave.',
+  lanes:['DSH','SRV','BRK','AGT','ADB','REG','DCK'], steps:[
+  ['DSH','SRV','deployment: manifest + nhóm + wave','h'],['SRV','BRK','ota.deploy (wave 1, expiresAt)','m'],['BRK','AGT','cmd','m'],
+  ['AGT','ADB','tx: deployment DOWNLOADING + cmd_seen','d'],['AGT','BRK','cmd/res accepted · ota/state DOWNLOADING','m'],
+  ['AGT','REG','pull image@digest theo kiến trúc máy','h'],['AGT','ADB','VERIFYING','d'],
+  ['AGT','DCK','RepoDigests + kiến trúc; cosign theo khoá, offline','l'],['AGT','ADB','SWITCHING + container cũ','d'],
+  ['AGT','DCK','dừng cũ (giữ lại) · tạo mới','l'],['AGT','ADB','id container mới','d'],['AGT','DCK','start mới','l'],
+  ['AGT','ADB','HEALTH_CHECK','d'],['AGT','DCK','http / exec / ros-topic, successStreak, stableSec','l'],
+  ['AGT','ADB','SUCCESS + installed + cleanup (một tx)','d'],['AGT','DCK','restart unless-stopped','l'],
+  ['AGT','BRK','ota/state SUCCESS (retained) · cmd/res done','m'],['BRK','SRV','cả wave SUCCESS → wave 2','m'],
+  ['--','không khoẻ / crash-loop (một container là cả gói)'],['AGT','ADB','ROLLING_BACK','d'],['AGT','DCK','xoá mới · start lại cũ','l'],
+  ['AGT','ADB','ROLLED_BACK','d'],['AGT','BRK','ota/state ROLLED_BACK · cmd/res failed {code}','m'],['BRK','SRV','dừng các wave sau','m'],
+  ['--','lỗi trước SWITCHING (pull, digest, chữ ký, đĩa)'],['AGT','ADB','FAILED; bản cũ chưa từng dừng','d']]},
+ {name:'Giao task cho robot qua điều phối', ids:'CRD-01..06 · COE-01..10', when:'M3',
+  note:'Robot tự lái (Nav2); robotics-backend chỉ cấp quyền đi từng đoạn bằng lease 2 s. Hết hạn mà không gia hạn thì agent tự dừng robot, không phụ thuộc mạng.',
+  lanes:['DSH','SRV','RB','BRK','AGT','ADB','PRB'], steps:[
+  ['DSH','SRV','tạo task','h'],['SRV','RB','A · POST /tasks (Idempotency-Key, mTLS)','h'],['RB','RB','phân công robot, lập đoạn đường','l'],
+  ['RB','BRK','C · devices/{id}/coord/lease {epoch, seq, ttlMs, segments}','m'],['BRK','AGT','lease (Message Expiry = ttl)','m'],
+  ['AGT','ADB','coord.db: epoch + seq, trước khi chuyển','d'],['AGT','PRB','lease, ttl còn lại','p'],['AGT','RB','ack QoS 1','m'],
+  ['PRB','AGT','coordProgress','p'],['AGT','RB','progress QoS 0 (không đệm)','m'],['RB','BRK','gia hạn trước nửa hạn','m'],
+  ['RB','SRV','B · services/coord/events (seq)','m'],['SRV','DSH','SSE: tiến độ task','h'],
+  ['--','mất mạng / robotics-backend chết'],['AGT','PRB','hold ≤ ttl + 100 ms, event coord.lease_expired','p'],
+  ['--','epoch cũ / seq cũ / tin retained'],['AGT','RB','ack stale_epoch | stale_seq | invalid','m']]},
+ {name:'Dừng khẩn', ids:'ADR-0020 luật 6', when:'M3',
+  note:'Đi thẳng platform → agent, <b>không</b> qua robotics-backend, để một service điều phối hỏng không chặn được lệnh dừng. Không phải E-stop an toàn: E-stop phần cứng vẫn là của robot.',
+  lanes:['DSH','SRV','BRK','AGT','PRB'], steps:[
+  ['DSH','SRV','dừng robot (REST)','h'],['SRV','BRK','cmd dừng, expiresAt ngắn','m'],['BRK','AGT','cmd','m'],['AGT','PRB','cmd dừng','p'],
+  ['PRB','AGT','cmdRes','p'],['AGT','BRK','cmd/res done','m']]},
+ {name:'Twin cấu hình: desired / reported', ids:'CFG-01', when:'M3',
+  note:'Admin đặt <b>desired</b>; agent áp và báo <b>reported</b> cùng <code>version</code>; dashboard hiện phần lệch. Kênh này còn chưa vào <code>asyncapi.yaml</code>.',
+  lanes:['DSH','SRV','BRK','AGT','PRB'], steps:[
+  ['DSH','SRV','đặt desired {version, ...}','h'],['SRV','BRK','devices/{id}/config (retained)','m'],['BRK','AGT','config','m'],
+  ['AGT','PRB','áp cấu hình','p'],['AGT','BRK','config/reported {version, ...}','m'],['BRK','SRV','so desired / reported','m'],['SRV','DSH','đã áp | lệch','h']]},
+ {name:'Remote log', ids:'TRM-04', when:'M4',
+  note:'Log chỉ chảy khi có người xem; quên tắt thì phiên tự tắt sau 15 phút.',
+  lanes:['DSH','SRV','BRK','AGT','PRB'], steps:[
+  ['DSH','SRV','mở log','h'],['SRV','BRK','cmd logs.start','m'],['BRK','AGT','cmd','m'],['PRB','AGT','logChunk (hoặc journald)','p'],
+  ['AGT','BRK','devices/{id}/logs/{stream} QoS 0','m'],['BRK','SRV','log','m'],['SRV','DSH','SSE','h'],['AGT','AGT','15 phút không gia hạn → tự tắt','l']]},
+ {name:'Remote terminal', ids:'TRM-01..03', when:'M5',
+  note:'Agent mở kết nối <b>ra</b> relay, không mở cổng vào trên robot. Mọi byte vào/ra được ghi audit; không ghi được audit thì không mở phiên. Kênh WS hay WireGuard: <span class="st open">chưa chốt</span>.',
+  lanes:['DSH','SRV','PG','BRK','AGT'], steps:[
+  ['DSH','SRV','mở phiên (admin)','h'],['SRV','PG','audit: mở phiên','d'],['SRV','BRK','cmd terminal.open','m'],['BRK','AGT','cmd','m'],
+  ['AGT','AGT','mở PTY','l'],['AGT','SRV','WebSocket mTLS ra relay','h'],['DSH','SRV','byte bàn phím','h'],['SRV','AGT','byte','h'],
+  ['SRV','PG','audit_log: input + output','d'],['--','một đầu rớt 30 s'],['AGT','AGT','giết PTY, không để mồ côi','l']]},
+ {name:'Cảnh báo', ids:'ALT-01..04', when:'M4',
+  note:'Một bão 50 robot rớt cùng lúc gửi một thông báo gộp, không phải 50.',
+  lanes:['ING','PG','SRV','NTF','DSH'], steps:[
+  ['ING','SRV','state / events / online','l'],['SRV','SRV','rule; gộp cửa sổ 60 s; cooldown','l'],['SRV','PG','alarms raised','d'],
+  ['SRV','NTF','thông báo','u'],['SRV','DSH','SSE alarm','h'],['--','webhook lỗi'],['SRV','NTF','thử lại 3 lần, hiện lỗi, không chặn alert khác','u']]},
+ {name:'Gói tính năng: phát hành, cấp phép, bật', ids:'APP-01..11 · ADR-0025..0027', when:'M3b · M5',
+  note:'Agent không biết license: cưỡng chế ở platform. Thành phần <code>robot</code> tới agent trên robot, thành phần <code>fleet</code> tới agent <code>kind: edge</code>.',
+  lanes:['HUB','SRV','DSH','AGT','REG'], steps:[
+  ['HUB','HUB','CI đẩy bản build → kiểm → duyệt → ký → beta → stable','l'],['HUB','SRV','danh mục + manifest ký (online) hoặc gói dữ liệu ký','u'],
+  ['HUB','SRV','license Ed25519 {instanceId, packageId, maxRobots, hạn}','u'],['SRV','SRV','kiểm chữ ký offline','l'],
+  ['DSH','SRV','bật gói cho nhóm robot','h'],['SRV','SRV','đủ maxRobots và còn hạn? không → 402/409','l'],
+  ['SRV','AGT','ota.deploy theo wave (như luồng OTA)','m'],['AGT','REG','pull image gói theo digest','h'],
+  ['SRV','HUB','đồng bộ: số robot, phiên bản (không gửi dữ liệu robot)','u']]},
+ {name:'Cài qua hệ thống ngoài (provider)', ids:'ADR-0023', when:'M3',
+  note:'Khi khách đã có hệ thống triển khai riêng. Provider không có rollback hay digest của MechOps; mặc định vẫn là OTA <code>builtin</code>.',
+  lanes:['DSH','SRV','EXT'], steps:[
+  ['DSH','SRV','deployment, provider = ngoài','h'],['SRV','EXT','webhook job, ký HMAC + X-MechOps-Timestamp','u'],
+  ['EXT','SRV','POST /v1/provider-jobs/{id}/events','u'],['SRV','SRV','lệch giờ > 5 phút hoặc sai chữ ký → từ chối','l'],['SRV','DSH','trạng thái job','h']]},
+ {name:'Robotics-backend biết danh sách robot', ids:'ADR-0024', when:'M2b–M3',
+  note:'Ảnh trạng thái qua REST lúc khởi động, rồi sự kiện thay đổi qua MQTT có <code>seq</code>; hụt <code>seq</code> thì lấy lại ảnh.',
+  lanes:['RB','SRV','BRK'], steps:[
+  ['RB','SRV','GET ảnh danh sách device (mTLS)','h'],['SRV','BRK','B · services/platform/events/device (seq)','m'],['BRK','RB','sự kiện (chỉ đọc nhánh này)','m'],
+  ['--','hụt seq'],['RB','SRV','lấy lại ảnh','h']]}
+];
+
+const KIND = {m:'--ts', h:'--steel', p:'--warn', u:'--human', d:'--ok', l:'--ink-3'};
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; return e; }
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function halo(t, bg){ t.setAttribute('paint-order','stroke'); t.setAttribute('stroke',bg); t.setAttribute('stroke-width',4); t.setAttribute('stroke-linejoin','round'); return t; }
+
+function drawSeq(f){
+  const W=152, top=46, rowH=27, sepH=26, pad=22;
+  const x = id => pad + f.lanes.indexOf(id)*W + W/2;
+  let h = top + 8;
+  f.steps.forEach(s => { h += s[0]==='--' ? sepH : rowH; });
+  h += 12;
+  const width = pad*2 + f.lanes.length*W + 120;
+  const svg = el('svg',{width, height:h, viewBox:`0 0 ${width} ${h}`, role:'img', 'aria-label':f.name});
+  const defs = el('defs',{});
+  for(const k in KIND){
+    const m = el('marker',{id:'a-'+k+'-'+f.idx, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:7, markerHeight:7, orient:'auto-start-reverse'});
+    m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z', fill:css(KIND[k])}));
+    defs.appendChild(m);
+  }
+  svg.appendChild(defs);
+  const ink=css('--ink'), ink3=css('--ink-3'), rule=css('--rule'), surf=css('--surface'), paper=css('--paper'), warn=css('--warn');
+  f.lanes.forEach(id => {
+    const cx=x(id);
+    svg.appendChild(el('line',{x1:cx,y1:top-6,x2:cx,y2:h-6,stroke:rule,'stroke-dasharray':'3 4'}));
+    svg.appendChild(el('rect',{x:cx-W/2+8,y:6,width:W-16,height:32,rx:6,fill:surf,stroke:rule}));
+    svg.appendChild(el('text',{x:cx,y:20,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:ink},LANE[id][0]));
+    svg.appendChild(el('text',{x:cx,y:32,'text-anchor':'middle','font-size':9.5,fill:ink3},LANE[id][1]));
+  });
+  let y = top + 8, n = 0;
+  f.steps.forEach(s => {
+    if(s[0]==='--'){
+      y += sepH;
+      svg.appendChild(el('line',{x1:pad,y1:y-13,x2:width-pad,y2:y-13,stroke:warn,'stroke-dasharray':'6 4','stroke-width':1}));
+      svg.appendChild(halo(el('text',{x:pad+4,y:y-17,'font-size':10.5,fill:warn,'font-weight':700},'nếu '+s[1]), paper));
+      return;
+    }
+    y += rowH; n += 1;
+    const [a,b,label,k] = s, col = css(KIND[k]), ya = y-9;
+    if(a===b){
+      const cx = x(a);
+      if(k==='d') svg.appendChild(el('rect',{x:cx-6,y:ya-6,width:12,height:12,rx:2,fill:col}));
+      else svg.appendChild(el('circle',{cx,cy:ya,r:4.5,fill:paper,stroke:col,'stroke-width':2}));
+      svg.appendChild(halo(el('text',{x:cx+11,y:ya+4,'font-size':11,fill:k==='d'?col:ink,'font-weight':k==='d'?600:400},label), paper));
+    } else {
+      const x1=x(a), x2=x(b), dir = x2>x1 ? 1 : -1;
+      svg.appendChild(el('line',{x1:x1+dir*3,y1:ya,x2:x2-dir*3,y2:ya,stroke:col,'stroke-width':1.8,'marker-end':`url(#a-${k}-${f.idx})`}));
+      svg.appendChild(halo(el('text',{x:(x1+x2)/2,y:ya-5,'font-size':11,fill:ink,'text-anchor':'middle'},label), paper));
+    }
+    svg.appendChild(el('text',{'font-size':9.5,fill:ink3,x:4,y:ya+3},String(n)));
+  });
+  return svg;
+}
+
+function renderFlows(){
+  const box = document.getElementById('flows'); box.textContent='';
+  FLOWS.forEach((f,i) => {
+    f.idx=i;
+    const d = document.createElement('details'); d.className='flow'; if(i<2) d.open=true;
+    const sm = document.createElement('summary');
+    sm.innerHTML = `<span class="fname">${String(i+1).padStart(2,'0')} · ${f.name}</span><span class="fids">${f.ids}</span><span class="fwhen st ${/đang/.test(f.when)?'now':'next'}">${f.when}</span>`;
+    const body = document.createElement('div'); body.className='fbody';
+    body.innerHTML = `<p class="fnote">${f.note}</p>`;
+    const sc = document.createElement('div'); sc.className='seq-scroll';
+    const draw = () => { sc.textContent=''; sc.appendChild(drawSeq(f)); };
+    d.addEventListener('toggle', () => { if(d.open) draw(); });
+    if(d.open) draw();
+    body.appendChild(sc); d.appendChild(sm); d.appendChild(body); box.appendChild(d);
+  });
+}
+
+/* Vòng đời telemetry */
+const LIFE = [
+  ['agent','Sinh ra','probe data + sysinfo, envelope có seq','2 s'],
+  ['agent','Mất mạng: đệm','buffer.db, 1 mẫu / 30 s; đĩa gần đầy bỏ cũ nhất','≤ 24 h'],
+  ['srv','Ingest','shared subscription, batch insert, ghi theo ts gốc','batch 1 s'],
+  ['srv','Thô (nén)','hypertable telemetry, SSE cho dashboard','7 ngày'],
+  ['srv','Tổng hợp 1 phút','continuous aggregate, biểu đồ 7 ngày / tuỳ chọn','90 ngày'],
+  ['later','Kho năm (Phase 3)','Parquet trên MinIO, replay, dataset','theo năm']
+];
+function renderLife(){
+  const b=document.getElementById('life-tel'); b.textContent='';
+  LIFE.forEach(([c,t,d,tt]) => { const s=document.createElement('div'); s.className='stage '+c; s.innerHTML=`<b>${t}</b>${d}<br><span class="t">${tt}</span>`; b.appendChild(s); });
+}
+
+/* Nhịp trên trục logarit (giây). r = nhịp lặp lại, k = hạn giữ / hết hạn */
+const CAD = [
+  [1,'ingest batch','r'],[2,'telemetry · lease · tiến độ OTA','r'],[10,'ping probe','r'],[30,'đệm telemetry 1 mẫu','r'],
+  [60,'cửa sổ gộp alert','r'],[5184000,'renew cert (còn 30 ngày)','r'],
+  [30,'rớt terminal → giết PTY','k'],[300,'lệch giờ tối đa webhook','k'],[900,'phiên log tự tắt','k'],
+  [86400,'enroll token · đệm offline','k'],[604800,'telemetry thô','k'],[1209600,'ân hạn license','k'],[2592000,'dùng thử · keepPreviousHours tối đa','k'],
+  [7776000,'cert · tổng hợp 1 phút','k'],[31536000,'kho Parquet (Phase 3)','k'],[315360000,'root CA','k']
+];
+function renderCadence(){
+  const box=document.getElementById('cadence'); box.textContent='';
+  const W=1140, H=270, l=30, r=40, axY=128, min=Math.log10(0.5), max=Math.log10(4e8);
+  const X = s => l + (Math.log10(s)-min)/(max-min)*(W-l-r);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Nhịp hệ thống'});
+  const ink=css('--ink'), ink3=css('--ink-3'), rule=css('--rule'), bg=css('--surface');
+  svg.appendChild(el('line',{x1:l,y1:axY,x2:W-r,y2:axY,stroke:rule,'stroke-width':2}));
+  [[1,'1 s'],[60,'1 phút'],[3600,'1 giờ'],[86400,'1 ngày'],[604800,'1 tuần'],[2592000,'30 ngày'],[31536000,'1 năm'],[315360000,'10 năm']].forEach(([s,t]) => {
+    svg.appendChild(el('line',{x1:X(s),y1:axY-5,x2:X(s),y2:axY+5,stroke:ink3}));
+    svg.appendChild(el('text',{x:X(s),y:axY+18,'font-size':10,'text-anchor':'middle',fill:ink3},t));
+  });
+  const used={r:[-1e9,-1e9,-1e9,-1e9],k:[-1e9,-1e9,-1e9,-1e9]};
+  CAD.slice().sort((a,b)=>a[0]-b[0]).forEach(([s,t,k]) => {
+    const up = k==='r', x=X(s), u=used[k];
+    let lv=0; while(lv<3 && u[lv] > x-4) lv++;
+    u[lv] = x + t.length*6.2 + 8;
+    const y = up ? axY-24-lv*22 : axY+40+lv*22;
+    const col = up ? css('--steel') : css('--rust');
+    svg.appendChild(el('line',{x1:x,y1:axY,x2:x,y2:up?y+3:y-11,stroke:col,'stroke-width':1,'stroke-dasharray':'2 2'}));
+    svg.appendChild(el('circle',{cx:x,cy:axY,r:4,fill:col}));
+    svg.appendChild(halo(el('text',{x:x+3,y:y,'font-size':10.5,fill:ink},t), bg));
+  });
+  svg.appendChild(el('text',{x:l,y:16,'font-size':10.5,fill:css('--steel'),'font-weight':700},'● nhịp lặp lại'));
+  svg.appendChild(el('text',{x:l,y:H-8,'font-size':10.5,fill:css('--rust'),'font-weight':700},'● hạn giữ / hết hạn'));
+  box.appendChild(svg);
+}
+
+function renderAll(){ renderFlows(); renderLife(); renderCadence(); if(typeof tagFlows==='function') tagFlows(); }
+renderAll();
+document.getElementById('seq-toggle').addEventListener('click', e => {
+  const all=[...document.querySelectorAll('details.flow')], open=all.some(d=>!d.open);
+  all.forEach(d => { d.open = open; });
+  e.target.textContent = open ? 'Thu gọn tất cả' : 'Mở tất cả';
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+</script>
+
+<script>
+/* Bản đồ module. Trường: p = đường dẫn, s = trạng thái (done|now|next|later), r = trách nhiệm,
+   i = nhận, o = phát, h = giữ, t = test, f = số luồng ở mục 04. */
+const REPOS = [
+ {id:'agent', name:'mechops-agent', team:'robotics · public', groups:[
+  ['Khởi động & danh tính',[
+   {p:'agent/src/main.rs', n:'main', s:'done', r:'CLI <code>enroll</code> | <code>run</code>; <code>forbid(unsafe_code)</code>; tracing JSON.', i:'tham số dòng lệnh', o:'gọi identity hoặc run', h:'—', t:'—', f:[1]},
+   {p:'agent/src/identity.rs', n:'identity', s:'done', r:'Sinh khoá tại máy (không rời thiết bị), CSR, enroll, renew khi cert còn &lt; 30 ngày.', i:'token, cert hiện tại', o:'POST /v1/enroll, /v1/agents/me/renew', h:'/var/lib/mechops/identity (0600)', t:'PRV-01..04', f:[1,2]},
+   {p:'agent/src/run.rs', n:'run', s:'done', r:'Vòng chính: kiểm cert → gia hạn → MQTT (status, inventory, telemetry); dựng các task tokio.', i:'cấu hình, identity', o:'spawn probe_hub, pipeline, ota, coord', h:'—', t:'PRV-04', f:[1,2,5]},
+   {p:'agent/src/clock.rs', n:'clock', s:'done', r:'Đo lệch giờ bằng SNTP; chỉ đo và báo, không chỉnh giờ hệ thống.', i:'máy chủ NTP', o:'độ lệch cho kiểm <code>expiresAt</code>', h:'—', t:'TEL-06', f:[6]}]],
+  ['Đường dữ liệu',[
+   {p:'agent/src/telemetry.rs', n:'telemetry', s:'done', r:'Số đo hệ thống + dữ liệu probe → envelope <code>v/ts/seq/metrics/profiles</code>.', i:'sysinfo, probe_hub', o:'devices/{id}/telemetry', h:'—', t:'TEL-01..02', f:[3]},
+   {p:'agent/src/transport.rs', n:'transport · Gate', s:'done', r:'Kênh publish duy nhất; mọi gói qua Gate kiểm kích thước (≤ 64 KB) và topic.', i:'pipeline', o:'MQTT (rumqttc) tới EMQX', h:'—', t:'ACL-04', f:[3,4,6]},
+   {p:'agent/src/pipeline.rs', n:'pipeline', s:'done', r:'Online thì gửi, offline thì vào outbox, có mạng lại thì replay đúng thứ tự, ≤ 50 gói/s.', i:'telemetry, state, events, cmd/res', o:'transport', h:'—', t:'TEL-04..05', f:[3,4]},
+   {p:'agent/src/buffer.rs', n:'buffer', s:'done', r:'Outbox SQLite: ghi trước, publish sau, xoá khi có PUBACK; telemetry hạ mẫu 1/30 s.', i:'pipeline', o:'pipeline (replay)', h:'buffer.db', t:'TEL-04..05', f:[4]},
+   {p:'agent/src/probe_hub.rs', n:'probe_hub', s:'done', r:'Unix socket NDJSON cho probe: hello, data, event, ping 10 s, cmd.', i:'probe (socket)', o:'telemetry, state degraded, cmd tới probe', h:'—', t:'PRB-01..04', f:[3,5,8,9,10,11]}]],
+  ['Lệnh & OTA',[
+   {p:'agent/src/cmd.rs', n:'cmd', s:'now', r:'Đọc lệnh trên <code>agents/{id}/cmd</code>; kiểm schema, <code>expiresAt</code>, action; dựng <code>cmd/res</code>.', i:'agents/{id}/cmd', o:'ota runner, cmd/res', h:'—', t:'OTA-08', f:[6,7,9]},
+   {p:'agent/src/ota/machine.rs', n:'ota::machine', s:'done', r:'Máy trạng thái OTA thuần, không IO; <code>match</code> không có nhánh <code>_</code>.', i:'sự kiện', o:'trạng thái kế tiếp', h:'—', t:'OTA-01..05', f:[7]},
+   {p:'agent/src/ota/store.rs', n:'ota::store', s:'done', r:'Ghi trạng thái trước hành động, trả <code>Persisted</code>; <code>cmd_seen</code>, <code>state_seq</code>.', i:'runner', o:'Persisted&lt;State&gt;', h:'ota.db (WAL, FULL)', t:'OTA-04 · OTA-08', f:[6,7]},
+   {p:'agent/src/ota/runner.rs', n:'ota::runner', s:'now', r:'Task tokio riêng: nhận deploy, giao đúng một job docker mỗi trạng thái, phát ota/state.', i:'cmd (OtaIn)', o:'cmd/res, ota/state (OtaOut)', h:'qua store', t:'OTA-07 · OTA-08', f:[6,7]},
+   {p:'agent/src/ota/docker.rs', n:'ota::docker', s:'now', r:'Bọc bollard: pull theo digest, kiểm RepoDigests + kiến trúc; lỗi công khai là chữ cố định.', i:'Persisted (DOWNLOADING / VERIFYING)', o:'Docker Engine, registry', h:'—', t:'OTA-06..07', f:[7,14]},
+   {p:'agent/src/ota/ (cosign, switch, health)', n:'ota: chữ ký · switch · health', s:'next', r:'Kiểm cosign offline, đổi container giữ bản cũ, health http/exec/ros-topic, rollback.', i:'Persisted', o:'Docker', h:'ota.db', t:'OTA-01..03, 09..17', f:[7]},
+   {p:'agent/src/pty.rs · logs.rs', n:'pty · logs', s:'next', r:'Terminal ra relay qua WS mTLS; log theo yêu cầu, tự tắt sau 15 phút.', i:'cmd terminal.open / logs.start', o:'relay, devices/{id}/logs/{stream}', h:'—', t:'TRM-01..04', f:[11,12]}]],
+  ['Điều phối (kênh C)',[
+   {p:'agent/src/coord.rs', n:'coord', s:'done', r:'Nhận lease, kiểm epoch/seq/retained, ghi trước khi chuyển; hết hạn thì giữ robot ≤ ttl + 100 ms.', i:'devices/{id}/coord/lease', o:'ack, progress, lease tới probe', h:'coord.db', t:'CRD-01..06', f:[8]}]],
+  ['Hợp đồng & công cụ',[
+   {p:'specs/ (asyncapi + schemas)', n:'specs', s:'done', r:'Hợp đồng MQTT + Probe API; chỉ thêm, không đổi nghĩa.', i:'—', o:'bản ghim ở platform, robotics-backend', h:'—', t:'TEL-01 (vector)', f:[1,3,6,7,8]},
+   {p:'protocol/src/lib.rs', n:'protocol', s:'done', r:'Kiểu sinh bằng typify từ specs/schemas; không viết tay.', i:'specs/schemas', o:'kiểu Rust cho agent', h:'—', t:'TEL-01', f:[3]},
+   {p:'protocol/src/topic.rs', n:'protocol::topic', s:'done', r:'Nơi duy nhất dựng chuỗi topic phía agent.', i:'—', o:'topic', h:'—', t:'TEL-01', f:[3,6,8]},
+   {p:'probe/ros2', n:'probe ROS 2', s:'later', r:'Đọc ROS graph, pin, pose; giữ robot khi lease hết hạn. Làm ở M2.', i:'ROS 2 topic', o:'Probe API', h:'—', t:'PRB-*', f:[3,5,8,9]},
+   {p:'sim/ros2', n:'sim', s:'done', r:'Robot giả lập ROS 2 (compose, GPU tuỳ chọn) cho test và demo.', i:'—', o:'ROS 2 topic', h:'—', t:'—', f:[3]},
+   {p:'tools/ota-it', n:'ota-it', s:'now', r:'Seed 8 image (v1, v2, v2-sick, big, arm64…) vào registry test.', i:'—', o:'registry dind', h:'registry-data', t:'OTA-06..07', f:[7]}]]
+ ]},
+ {id:'platform', name:'mechops-platform', team:'web', groups:[
+  ['Server lõi',[
+   {p:'server/src/main.rs · lib.rs', n:'cli · start', s:'done', r:'<code>serve</code>, <code>init-ca</code>, <code>migrate</code>, <code>token</code>, <code>user</code>; dựng API, ingest, LISTEN, reconcile broker.', i:'env', o:'task tokio', h:'—', t:'INS-02', f:[1]},
+   {p:'server/src/api.rs', n:'api', s:'done', r:'REST axum: enroll, renew, login, tokens, stream, agents, devices, groups, robot-models, events, telemetry.', i:'agent HTTPS, proxy dashboard', o:'JSON, SSE; gọi ca, db, broker', h:'—', t:'PRV-01..03 · DSH-01..03 · RBT-01..05', f:[1,2,3,9,10]},
+   {p:'server/src/ca.rs', n:'ca', s:'done', r:'CA của instance: ký cert agent, broker, server, dashboard.', i:'CSR từ api', o:'cert PEM', h:'ca_dir (khoá mã hoá)', t:'PRV-01..03', f:[1,2]},
+   {p:'server/src/tls.rs · auth.rs', n:'tls · auth', s:'done', r:'Listener HTTPS, mTLS → <code>PeerCn</code>; argon2id, JWT, vai admin/viewer.', i:'TCP 8443, login', o:'request kèm CN / vai', h:'—', t:'PRV-03 · DSH-01', f:[1,2]},
+   {p:'server/src/ingest.rs', n:'ingest', s:'done', r:'Nghe status, inventory, state, events, telemetry; ghi DB; inventory sinh ACL.', i:'EMQX (CN mechops-server)', o:'Postgres, pg_notify', h:'agents, devices, mqtt_acl, events, telemetry', t:'TEL-03..04 · RBT-04', f:[1,3,4,5]},
+   {p:'server/src/events.rs', n:'events (SSE hub)', s:'done', r:'LISTEN Postgres, broadcast theo tenant; client tụt hậu nhận <code>resync</code>.', i:'NOTIFY từ ingest', o:'/v1/stream', h:'broadcast trong bộ nhớ', t:'DSH-02 · DSH-04', f:[1,3,5]},
+   {p:'server/src/broker.rs', n:'broker admin', s:'done', r:'Ban + kick agent bị gỡ qua API EMQX; reconcile lúc khởi động.', i:'api (gỡ robot)', o:'EMQX /banned, /clients', h:'—', t:'RBT-03 · RBT-05', f:[2]},
+   {p:'server/src/db.rs · queries/*.sql', n:'db', s:'done', r:'Truy cập Postgres; SQL chỉ nằm trong 39 file .sql.', i:'các module', o:'—', h:'mọi bảng', t:'mọi test it_*', f:[1,3,4]},
+   {p:'server/migrations/0001..0004', n:'schema', s:'done', r:'enroll_tokens, agents, devices, mqtt_acl, events, hypertable telemetry, users, groups, models, audit_log.', i:'sqlx migrate', o:'—', h:'các bảng', t:'—', f:[1,3]},
+   {p:'protocol/ · specs/ (bản ghim)', n:'protocol', s:'done', r:'Topic + kiểu sinh từ bản ghim specs của agent.', i:'specs/', o:'kiểu Rust cho server', h:'—', t:'TEL-01', f:[3]}]],
+  ['Server sắp làm',[
+   {p:'server: fleet', n:'fleet (deploy, wave)', s:'next', r:'Chia deployment thành wave, gửi ota.deploy, dừng wave khi có rollback.', i:'dashboard, ota/state', o:'cmd', h:'deployments, waves', t:'OTA-08..10', f:[7,14]},
+   {p:'server: coord client', n:'coord client', s:'next', r:'Gọi Coord API (kênh A), nghe events (kênh B) lên SSE.', i:'dashboard, services/coord/events', o:'POST /tasks', h:'—', t:'—', f:[8]},
+   {p:'server: alert', n:'alert', s:'next', r:'Rule, gộp cửa sổ 60 s, cooldown, thông báo.', i:'state, events, online', o:'email / Telegram / Zalo, SSE', h:'alert_rules, alarms', t:'ALT-01..04', f:[13]},
+   {p:'server: relay', n:'relay', s:'next', r:'WebSocket terminal giữa dashboard và agent, ghi audit.', i:'agent WS, dashboard', o:'byte hai chiều', h:'audit_log', t:'TRM-01..03', f:[12]},
+   {p:'server: twin · logs', n:'twin · logs', s:'next', r:'desired/reported; mở/tắt log theo phiên.', i:'dashboard, config/reported', o:'devices/{id}/config, cmd', h:'—', t:'CFG-01 · TRM-04', f:[10,11]},
+   {p:'server: license · hub sync · provider', n:'license · hub · provider', s:'next', r:'Kiểm license offline, đồng bộ Hub, webhook provider HMAC.', i:'Hub, provider', o:'402/409, webhook', h:'license, provider_jobs', t:'APP-*', f:[14,15]},
+   {p:'server: platform events', n:'platform events', s:'next', r:'Phát services/platform/events/device có seq; ảnh REST cho robotics-backend.', i:'ingest', o:'MQTT kênh B', h:'seq', t:'—', f:[16]},
+   {p:'DB: retention · aggregate', n:'retention', s:'next', r:'Nén telemetry, continuous aggregate 1 phút, retention 7 / 90 ngày, backup.', i:'—', o:'—', h:'telemetry', t:'INS-03 · LOD-01', f:[3]}]],
+  ['Dashboard',[
+   {p:'dashboard/app/api/auth · api/v1/[...path]', n:'BFF · proxy', s:'done', r:'Đổi JWT lấy cookie httpOnly; chuyển /api/v1/* (cả SSE) sang server.', i:'trình duyệt', o:'server :8443', h:'cookie phiên', t:'DSH-04', f:[1,3]},
+   {p:'dashboard/app/page.tsx', n:'trang fleet', s:'done', r:'Danh sách robot realtime qua EventSource; tạo enroll token.', i:'/api/v1/stream', o:'UI', h:'cache TanStack', t:'DSH-02 · DSH-04', f:[1,5]},
+   {p:'dashboard/app/devices/[id]', n:'chi tiết robot', s:'done', r:'Telemetry ECharts, events, sửa / gỡ robot.', i:'proxy', o:'UI, PATCH/DELETE', h:'—', t:'DSH-03 · RBT-02..03', f:[3]},
+   {p:'dashboard/app/settings', n:'cài đặt', s:'done', r:'CRUD nhóm và model robot.', i:'proxy', o:'UI', h:'—', t:'RBT-01', f:[]},
+   {p:'dashboard: deploy · task · alert · terminal', n:'màn hình sắp làm', s:'next', r:'Deployment theo wave, giao task, alarm, terminal, gói.', i:'proxy, SSE', o:'UI', h:'—', t:'OTA · ALT · TRM · APP', f:[7,8,9,12,13,14]}]],
+  ['Deploy',[
+   {p:'deploy/docker-compose.yml', n:'compose', s:'done', r:'postgres, init, emqx, server, dashboard, caddy trên mạng core / edge.', i:'.env', o:'—', h:'pgdata, ca, emqx-data', t:'—', f:[]},
+   {p:'deploy/emqx', n:'EMQX + ACL SQL', s:'done', r:'Chỉ mTLS; CN làm clientid; gói ≤ 66 KB; deny-by-default; vi phạm thì ngắt.', i:'cert client', o:'cho phép / ngắt', h:'mqtt_acl', t:'ACL-01..03 · TEL-03', f:[1,5]},
+   {p:'deploy/caddy · install.sh', n:'caddy · installer', s:'done', r:'TLS ngoài → dashboard, không đệm SSE; installer chạy lại nhiều lần vẫn ra cùng kết quả.', i:'443', o:'dashboard:3000', h:'.env', t:'INS-02 · DSH-04', f:[]},
+   {p:'deploy: registry', n:'registry', s:'next', r:'Kho image + chữ ký cho OTA của instance.', i:'CI / Hub', o:'pull theo digest', h:'image', t:'OTA-06..07', f:[7,14]}]]
+ ]},
+ {id:'rbe', name:'mechops-robotics-backend', team:'robotics-backend', groups:[
+  ['Hợp đồng',[
+   {p:'api/coord.yaml', n:'Coord API (A)', s:'done', r:'REST: service, task-types, tasks, plan, maps, graph (bản nháp).', i:'platform mTLS', o:'JSON', h:'—', t:'SVC-01', f:[8]},
+   {p:'api/events.yaml', n:'Coord Events (B)', s:'done', r:'services/coord/status (retained, LWT, epoch), events/{task,map,plan}.', i:'—', o:'MQTT QoS 1', h:'seq theo tenant', t:'SVC-03', f:[8]},
+   {p:'crates/rbe-contract', n:'rbe-contract', s:'now', r:'Kiểu sinh bằng typify từ api/schemas; test vector.', i:'api/schemas', o:'kiểu Rust', h:'—', t:'SVC-01', f:[8]}]],
+  ['Dịch vụ (kế hoạch)',[
+   {p:'rbe-service', n:'service', s:'next', r:'Binary: axum mTLS, /healthz, migrate.', i:'—', o:'—', h:'—', t:'SVC-02 · SVC-04', f:[8]},
+   {p:'rbe-leader', n:'leader', s:'next', r:'Advisory lock; epoch tăng và bền.', i:'—', o:'epoch', h:'epoch', t:'LDR-01..03', f:[8]},
+   {p:'rbe-tasks · rbe-alloc', n:'tasks · alloc', s:'next', r:'Máy trạng thái task, Idempotency-Key, If-Match; phân công theo khoảng cách.', i:'Coord API', o:'lease', h:'tasks', t:'TAK-01..06 · ALC-01..03', f:[8]},
+   {p:'rbe-traffic · rbe-maps', n:'traffic · maps', s:'next', r:'Đồ thị đoạn đường, bảng đặt chỗ; bản đồ theo digest.', i:'—', o:'segments', h:'reservations, maps', t:'TRF-01..03 · CMP-*', f:[8]},
+   {p:'rbe-lease', n:'lease', s:'next', r:'Cấp, gia hạn (nửa ttl), trả lease qua kênh C.', i:'tasks', o:'devices/{id}/coord/lease', h:'—', t:'LSE-01..05', f:[8]},
+   {p:'rbe-fleet · rbe-events', n:'fleet · events', s:'next', r:'Sổ robot có năng lực coord (ảnh + sự kiện); outbox có seq.', i:'services/platform/events', o:'services/coord/events', h:'outbox', t:'FLT-01..02 · EVB-01..03', f:[8,16]}]]
+ ]},
+ {id:'mobile', name:'mechops-mobile', team:'mobile', groups:[
+  ['App',[
+   {p:'(toàn repo)', n:'app mobile', s:'later', r:'Client REST của platform, không nối MQTT. Chưa chọn stack (MOB-0001 nháp).', i:'api/openapi.yaml (bản ghim)', o:'—', h:'—', t:'—', f:[3,13]}]]
+ ]},
+ {id:'hub', name:'MechOps Hub', team:'phía MechOps', groups:[
+  ['Phát hành & license',[
+   {p:'(chưa có repo)', n:'Hub', s:'next', r:'Kho gói, quy trình phát hành, ký manifest, cấp license Ed25519, bảng giá.', i:'CI gói', o:'danh mục, license', h:'gói, license, instance', t:'APP-*', f:[14]}]]
+ ]}
+];
+const STLBL = {done:'có code', now:'đang làm', next:'kế hoạch', later:'khung'};
+const FLOWNAME = i => (typeof FLOWS!=='undefined' && FLOWS[i-1]) ? FLOWS[i-1].name : 'luồng '+i;
+
+function renderMods(){
+  const box=document.getElementById('modmap'); box.textContent='';
+  REPOS.forEach(rp => {
+    const c=document.createElement('div'); c.className='repo-card';
+    const n = rp.groups.reduce((a,g)=>a+g[1].length,0);
+    c.innerHTML=`<div class="rh"><b>${rp.name}</b><span>${rp.team} · ${n} module</span></div>`;
+    rp.groups.forEach(([g,mods]) => {
+      const gd=document.createElement('div'); gd.className='mgroup'; gd.innerHTML=`<div class="gh">${g}</div>`;
+      mods.forEach(m => {
+        const b=document.createElement('button'); b.type='button'; b.className='mchip '+m.s;
+        b.innerHTML=`<span class="dot"></span>${m.n}`; b.title=m.p;
+        b.addEventListener('click',()=>showMod(rp,m,b));
+        gd.appendChild(b);
+      });
+      c.appendChild(gd);
+    });
+    box.appendChild(c);
+  });
+}
+function showMod(rp,m,btn){
+  document.querySelectorAll('.mchip.sel').forEach(x=>x.classList.remove('sel')); btn.classList.add('sel');
+  const d=document.getElementById('mdetail');
+  const fl = m.f.length ? m.f.map(i=>`<button type="button" class="fl" data-f="${i}">${String(i).padStart(2,'0')} · ${FLOWNAME(i)}</button>`).join('') : '<span class="mhint">chưa gắn luồng nào ở mục 04</span>';
+  d.innerHTML=`<div class="mh"><b>${m.n}</b><code>${rp.name} / ${m.p}</code><span class="st ${m.s}">${STLBL[m.s]}</span></div>
+  <p>${m.r}</p>
+  <dl><dt>Nhận</dt><dd>${m.i}</dd><dt>Phát</dt><dd>${m.o}</dd><dt>Giữ</dt><dd>${m.h}</dd><dt>Test canh</dt><dd>${m.t}</dd></dl>
+  <div class="fls"><span class="lbl">Nằm trong luồng</span>${fl}</div>`;
+  d.querySelectorAll('.fl').forEach(b=>b.addEventListener('click',()=>{
+    const det=document.querySelectorAll('details.flow')[+b.dataset.f-1]; if(!det) return;
+    det.open=true; det.scrollIntoView({behavior:'smooth',block:'start'});
+    det.classList.add('flash'); setTimeout(()=>det.classList.remove('flash'),1600);
+  }));
+}
+/* Ở mỗi luồng: liệt kê module tham gia, để người đọc luồng biết code nằm đâu. */
+function tagFlows(){
+  document.querySelectorAll('details.flow').forEach((det,ix) => {
+    const body=det.querySelector('.fbody'); if(!body || body.querySelector('.fmods')) return;
+    const list=[];
+    REPOS.forEach(rp=>rp.groups.forEach(([,ms])=>ms.forEach(m=>{ if(m.f.includes(ix+1)) list.push(`<span class="mtag ${m.s}" title="${rp.name} / ${m.p}">${m.n}</span>`); })));
+    if(!list.length) return;
+    const p=document.createElement('div'); p.className='fmods'; p.innerHTML='<span class="lbl">Module tham gia</span>'+list.join('');
+    body.insertBefore(p, body.querySelector('.seq-scroll'));
+  });
+}
+renderMods(); tagFlows();
+</script>
+
 </body>
 </html>
