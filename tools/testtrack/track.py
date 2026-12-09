@@ -19,7 +19,6 @@ STATUS_JSON = os.path.join(ROOT, "docs", "test-status.json")
 STATUS_MD = os.path.join(ROOT, "docs", "test-status.md")
 EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "ci")
 
-ID_RE = re.compile(r"(PRV|ACL|TEL|PRB|DSH|RBT|MAP|CFG|PKG|CRD|SVC|LDR|EVB|TAK|CMP|FLT|TRF|LSE|ALC|PLN|PRF|COE|OTA|ALT|TRM|WLB|INS|LOD)-?(\d{2})(?!\d)")
 
 # Catalog: ID -> (tier, mô tả ngắn). Đồng bộ với docs/05-test-catalog.md.
 CATALOG = {
@@ -112,6 +111,11 @@ CATALOG = {
   "LOD-01": ("I", "50 agent 72h không mất QoS1"), "LOD-02": ("I", "Bão reconnect có backpressure"),
   "LOD-03": ("H", "30 ngày fleet thật, 0 brick"),
 }
+
+# Tiền tố ID lấy từ CATALOG — không gõ tay danh sách thứ hai: gõ tay từng làm test APP xanh
+# mà tracker không thấy, vì nhóm APP vào catalog nhưng quên vào regex.
+_PREFIXES = sorted({tid.split("-", 1)[0] for tid in CATALOG})
+ID_RE = re.compile(rf"({'|'.join(_PREFIXES)})-?(\d{{2}})(?!\d)")
 
 # Milestone của từng nhóm ID. Nguồn: tiêu đề nhóm trong docs/product/05-test-catalog.md
 # ("## A. Provisioning & danh tính (M1)"). trace.py kiểm map này KHỚP tiêu đề đó —

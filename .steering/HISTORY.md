@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 120 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 122 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-09T15:30:44Z` | risky | đóng [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) **kept** → none |
+| `2026-12-09T15:30:37Z` | risky | mở [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) — sed -i 's/cargo test --workspace --locked --features integration 2>&1/ |
 | `2026-12-09T14:37:16Z` | risky | đóng [S0046](entries/2026-12-09T143652Z-S0046-risky-git-fetch--q-origin-git-switch--q-chorefre.md) **kept** → none |
 | `2026-12-09T14:36:52Z` | risky | mở [S0046](entries/2026-12-09T143652Z-S0046-risky-git-fetch--q-origin-git-switch--q-chorefre.md) — git fetch -q origin && git switch -q chore/freeze-m3-coord-lease && gi |
 | `2026-12-09T12:54:59Z` | risky | đóng [S0045](entries/2026-12-09T125240Z-S0045-risky-cd-cusersnguyenvdworkspace-test--e-mechops.md) **kept** → none |
