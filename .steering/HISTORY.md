@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 116 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 118 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-09T12:54:59Z` | risky | đóng [S0045](entries/2026-12-09T125240Z-S0045-risky-cd-cusersnguyenvdworkspace-test--e-mechops.md) **kept** → none |
+| `2026-12-09T12:52:40Z` | risky | mở [S0045](entries/2026-12-09T125240Z-S0045-risky-cd-cusersnguyenvdworkspace-test--e-mechops.md) — cd /c/Users/NguyenVD/workspace && test ! -e mechops-packages && mkdir |
 | `2026-12-09T12:05:42Z` | risky | đóng [S0044](entries/2026-12-09T120323Z-S0044-risky-rm--rf-docsevidenceci2026-12-09t115935z-15.md) **kept** → none |
 | `2026-12-09T12:03:23Z` | risky | mở [S0044](entries/2026-12-09T120323Z-S0044-risky-rm--rf-docsevidenceci2026-12-09t115935z-15.md) — rm -rf docs/evidence/ci/2026-12-09T115935Z-151d366 docs/evidence/ci/20 |
 | `2026-12-09T03:44:26Z` | risky | đóng [S0043](entries/2026-12-09T034416Z-S0043-risky-wagent-steer-try-git-worktree-add--q---det.md) **kept** → none |
