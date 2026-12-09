@@ -3,190 +3,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MechOps — Kiến trúc Phase 0</title>
+<title>MechOps — Kiến trúc tới sản phẩm cuối cùng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
+/* Palette kế thừa master-plan.html và dev-flow.html để bộ tài liệu html/ là một bộ. */
+:root{
+  --paper:#ECEFF1; --surface:#FBFCFC; --sunk:#E2E7EA;
+  --ink:#161C22; --ink-2:#465059; --ink-3:#6D7982;
+  --rule:#C8D2D8; --rule-soft:#DCE3E7;
+  --gate:#A33320; --gate-bg:#F6E7E3;
+  --warn:#9A6B0C; --warn-bg:#F6EEDC;
+  --human:#3B4B8A; --human-bg:#E6E9F4;
+  --steel:#2F6580; --steel-bg:#E1ECF1;
+  --ok:#2E7D4F; --ok-bg:#E2F1E7;
+  --rust:#B5531F; --rust-bg:#F7E7DC;
+  --ts:#2F6FA3; --ts-bg:#E1EBF5;
+  --shadow:0 1px 0 rgba(22,28,34,.04), 0 8px 24px -18px rgba(22,28,34,.5);
+  --maxw:1180px;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:Archivo,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --bg:#0d1220; --panel:#151c2e; --panel2:#1a2338; --line:#2a3550;
-    --text:#e8edf7; --muted:#8b97b0; --dim:#5c6883;
-    --mqtt:#5ca8ff; --ota:#ffb454; --open:#4ade80; --ros:#c084fc;
-    --mono:ui-monospace,'SF Mono','Cascadia Code','JetBrains Mono',Consolas,monospace;
+    --paper:#11161A; --surface:#171E23; --sunk:#1D262C;
+    --ink:#DFE6EA; --ink-2:#A3B0B9; --ink-3:#7C8A93;
+    --rule:#2C383F; --rule-soft:#232D33;
+    --gate:#E5806B; --gate-bg:#2E1B17;
+    --warn:#DCA645; --warn-bg:#2B2213;
+    --human:#93A0DC; --human-bg:#1B1F32;
+    --steel:#77A9C4; --steel-bg:#152630;
+    --ok:#6CC592; --ok-bg:#15291D;
+    --rust:#E0895A; --rust-bg:#2E1F15;
+    --ts:#7FB2E0; --ts-bg:#152231;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 28px -20px rgba(0,0,0,.9);
+    color-scheme:dark;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:var(--mono);padding:28px 16px 48px;line-height:1.45}
-  .wrap{max-width:980px;margin:0 auto}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding:36px 18px 64px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+a{color:var(--steel)}
+code,.mono{font-family:var(--mono);font-size:.86em}
 
-  header{margin-bottom:26px}
-  .eyebrow{color:var(--dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-  h1{font-size:clamp(20px,3.4vw,28px);font-weight:600;margin-top:6px}
-  h1 .accent{color:var(--mqtt)}
-  .sub{color:var(--muted);font-size:13px;margin-top:6px;max-width:640px}
+header{margin-bottom:30px}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h1{font-family:var(--sans);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:8px 0 12px}
+.lede{max-width:72ch;color:var(--ink-2)}
+h2{font-family:var(--sans);font-weight:700;font-size:22px;margin:52px 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--ink-3);font-weight:500}
+.sec-lede{color:var(--ink-2);max-width:78ch;margin-bottom:18px}
+h3{font-family:var(--sans);font-size:15px;font-weight:600;margin:0 0 8px}
 
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 24px;font-size:11px;color:var(--muted)}
-  .legend span{display:flex;align-items:center;gap:6px}
-  .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+/* Chú giải trạng thái */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.02em;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.st.done{background:var(--ok-bg);color:var(--ok)}
+.st.now{background:var(--rust-bg);color:var(--rust)}
+.st.next{background:var(--steel-bg);color:var(--steel)}
+.st.later{background:var(--sunk);color:var(--ink-3)}
+.st.open{background:var(--warn-bg);color:var(--warn)}
 
-  .layer{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;margin:0 0 0}
-  .layer-tag{position:absolute;top:-9px;left:14px;background:var(--bg);padding:0 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* Sơ đồ tầng */
+.zone{position:relative;border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:22px 16px 16px;box-shadow:var(--shadow)}
+.zone>.tag{position:absolute;top:-11px;left:16px;background:var(--paper);padding:0 8px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.zone>.owner{position:absolute;top:-11px;right:16px;background:var(--paper);padding:0 8px;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.zone.open-src{border:1.5px dashed var(--ok)}
+.zone.open-src>.tag{color:var(--ok)}
+.zone.mechops{border-color:var(--human)}
+.zone.mechops>.tag{color:var(--human)}
+.grid{display:grid;gap:10px}
+.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.c3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.c4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.box{background:var(--sunk);border:1px solid var(--rule-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.box b{font-family:var(--sans);font-size:14px;font-weight:600;display:block}
+.box .stack{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);display:block;margin-top:2px}
+.box p{font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.box .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.box .src{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.box.future{border-style:dashed;background:transparent}
+.box.undecided{border-style:dashed;border-color:var(--warn)}
+.side{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){.side.two{grid-template-columns:2fr 1fr}.side.two-even{grid-template-columns:1fr 1fr}}
 
-  .boxes{display:grid;gap:10px}
-  .g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.link{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;padding:12px 0;font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.link .arrow{color:var(--ink-3);font-size:16px;line-height:1}
+.link .pill{border:1px solid var(--rule);background:var(--surface);border-radius:6px;padding:3px 10px}
+.link .pill.mqtt{border-color:var(--ts);color:var(--ts)}
+.link .pill.http{border-color:var(--steel);color:var(--steel)}
+.link .pill.ota{border-color:var(--rust);color:var(--rust)}
+.link .pill.lic{border-color:var(--human);color:var(--human)}
 
-  .box{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-  .box b{display:block;font-size:12.5px;font-weight:600}
-  .box small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-  .box.hl-ota{border-color:color-mix(in srgb,var(--ota) 45%,var(--line))}
-  .box.hl-mqtt{border-color:color-mix(in srgb,var(--mqtt) 45%,var(--line))}
-  .badge{display:inline-block;font-size:9.5px;padding:1px 6px;border-radius:99px;margin-top:6px;letter-spacing:.05em}
-  .badge.ota{background:rgba(255,180,84,.12);color:var(--ota)}
-  .badge.mqtt{background:rgba(92,168,255,.12);color:var(--mqtt)}
-  .badge.ros{background:rgba(192,132,252,.12);color:var(--ros)}
-  .badge.open{background:rgba(74,222,128,.12);color:var(--open)}
+.robot-row{display:grid;gap:14px;grid-template-columns:1fr;margin-top:12px}
+@media (min-width:900px){.robot-row{grid-template-columns:1.25fr 1fr 1fr}}
+.sub-zone{border:1px solid var(--rule);border-radius:10px;padding:12px;background:var(--surface)}
+.sub-zone h3 small{font-weight:500;color:var(--ink-3);font-family:var(--mono);font-size:11px;margin-left:6px}
+.stacked{display:grid;gap:8px}
+.socket{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:center;padding:2px 0}
 
-  /* connectors between layers */
-  .conn{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0;color:var(--muted);font-size:11px}
-  .pipe{position:relative;width:2px;height:34px;background:var(--line);overflow:hidden;border-radius:2px}
-  .pipe::after{content:'';position:absolute;left:-1px;width:4px;height:7px;border-radius:2px;background:var(--flow,#5ca8ff);animation:flow 1.6s linear infinite}
-  .pipe.up::after{animation-direction:reverse}
-  @keyframes flow{from{top:-8px}to{top:100%}}
-  @media (prefers-reduced-motion:reduce){.pipe::after{animation:none;top:40%}}
-  .conn .lbl{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px}
-  .lbl.mqtt{color:var(--mqtt);border-color:color-mix(in srgb,var(--mqtt) 40%,var(--line))}
-  .lbl.ota{color:var(--ota);border-color:color-mix(in srgb,var(--ota) 40%,var(--line))}
+/* Bảng */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule-soft)}
+th{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td .src{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:2px}
 
-  /* open-source zone — signature element */
-  .open-zone{border:1.5px dashed color-mix(in srgb,var(--open) 55%,transparent);border-radius:12px;padding:18px 14px 14px;position:relative;margin-top:44px}
-  .open-zone>.zone-tag{position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--open)}
-  .closed-note{position:absolute;top:-10px;right:14px;background:var(--bg);padding:0 8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* OTA */
+.fsm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;margin:6px 0 4px}
+.fsm .s{border:1px solid var(--rule);background:var(--surface);border-radius:6px;padding:4px 9px}
+.fsm .s.good{border-color:var(--ok);color:var(--ok)}
+.fsm .s.bad{border-color:var(--gate);color:var(--gate)}
+.fsm .s.rb{border-color:var(--warn);color:var(--warn)}
+.fsm .a{color:var(--ink-3)}
+.card{border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.card ul{list-style:none;margin-top:4px}
+.card li{padding:4px 0 4px 16px;position:relative;font-size:14.5px;color:var(--ink-2)}
+.card li::before{content:'';position:absolute;left:2px;top:13px;width:6px;height:6px;border-radius:2px;background:var(--rust)}
+.card li b{color:var(--ink);font-weight:600}
+.card .src{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
 
-  .modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px}
-  .mode{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px}
-  .mode h3{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px}
-  .mode h3 b{color:var(--text)}
-  .agent{border:1px solid color-mix(in srgb,var(--open) 40%,var(--line));background:var(--panel2);border-radius:8px;padding:10px 12px}
-  .agent b{font-size:12.5px}
-  .agent ul{list-style:none;margin-top:6px;font-size:11px;color:var(--muted)}
-  .agent li{padding:1.5px 0}
-  .agent li::before{content:'·';color:var(--open);margin-right:6px}
+/* Luồng gói */
+.steps{counter-reset:s;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.step{counter-increment:s;border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:12px 14px 12px 46px;position:relative;font-size:14px;color:var(--ink-2)}
+.step::before{content:counter(s);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--human-bg);color:var(--human);font-family:var(--sans);font-weight:700;font-size:13px;display:grid;place-items:center}
+.step b{display:block;color:var(--ink);font-family:var(--sans);font-size:14px;margin-bottom:2px}
+.step .src{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:4px}
 
-  .probe-link{display:flex;align-items:center;gap:8px;margin:8px 0 8px 10px;color:var(--dim);font-size:10.5px}
-  .probe-link .vline{width:2px;height:18px;background:var(--line)}
+/* Lộ trình */
+.road{display:grid;gap:8px}
+.ms{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:baseline;border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:10px 14px}
+.ms .id{font-family:var(--mono);font-weight:700;font-size:14px}
+.ms .what{font-size:14.5px;color:var(--ink-2)}
+.ms .what b{color:var(--ink);font-weight:600}
+.ms.cur{border-color:var(--rust);box-shadow:inset 3px 0 0 var(--rust)}
+.ms.phase{background:transparent;border-style:dashed}
+@media (max-width:640px){.ms{grid-template-columns:1fr}}
 
-  .probes{display:grid;gap:8px}
-  .probe{border:1px solid color-mix(in srgb,var(--ros) 35%,var(--line));background:var(--panel2);border-radius:8px;padding:8px 12px;font-size:11.5px}
-  .probe small{color:var(--muted);display:block;font-size:10.5px;margin-top:2px}
-  .probe.future{border-style:dashed;opacity:.65}
-
-  .devices{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-  .dev{font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
-
-  .ota-note{margin-top:26px;border-left:3px solid var(--ota);background:var(--panel);border-radius:0 8px 8px 0;padding:12px 14px;font-size:12px;color:var(--muted)}
-  .ota-note b{color:var(--ota)}
-  .ota-note .flow-steps{margin-top:6px;color:var(--text);font-size:11.5px}
-  .ota-note .flow-steps span{color:var(--dim)}
-
-  footer{margin-top:22px;color:var(--dim);font-size:10.5px}
+.note{margin-top:14px;border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:0 8px 8px 0;padding:10px 14px;font-size:14px;color:var(--ink-2)}
+.note b{color:var(--ink)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
+footer p+p{margin-top:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Spec v2.0 · Phase 0</div>
-  <h1>Kiến trúc hệ thống <span class="accent">single-tenant</span></h1>
-  <p class="sub">Một instance mỗi vendor. Agent tách khỏi ROS 2 qua Probe API — cùng một binary chạy hai chế độ: trên robot hoặc trên gateway.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-09 · đang ở M3 (OTA v1)</div>
+  <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
+  <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
+  Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
+  và license do <b>MechOps Hub</b> quản lý. Trang này vẽ toàn bộ thành phần đã chốt bằng ADR, kèm mốc xuất hiện của từng thành phần.</p>
   <div class="legend">
-    <span><i class="dot" style="background:var(--mqtt)"></i>MQTT / telemetry</span>
-    <span><i class="dot" style="background:var(--ota)"></i>OTA</span>
-    <span><i class="dot" style="background:var(--ros)"></i>Probe / adapter</span>
-    <span><i class="dot" style="background:var(--open)"></i>Open source (Apache 2.0)</span>
+    <span><span class="st done">đã có</span> chạy trên develop</span>
+    <span><span class="st now">đang làm</span> milestone đang mở</span>
+    <span><span class="st next">đã chốt</span> có ADR/plan, làm ở M3b–M6</span>
+    <span><span class="st later">phase sau</span> Phase 1–4, có gate</span>
+    <span><span class="st open">chưa chốt</span> còn ADR treo</span>
   </div>
 </header>
 
-<!-- DASHBOARD -->
-<section class="layer">
-  <span class="layer-tag">Người vận hành</span>
-  <div class="boxes g5">
-    <div class="box"><b>Dashboard</b><small>Next.js · TypeScript · Tailwind · ECharts · xterm.js</small></div>
-    <div class="box"><b>Realtime qua SSE</b><small>Broker không bao giờ expose ra Internet</small></div>
-    <div class="box"><b>White-label</b><small>Logo + màu per-instance (CSS variables)</small></div>
+<!-- ============ 1. SƠ ĐỒ TẦNG ============ -->
+<h2><span class="no">01</span>Sơ đồ tầng</h2>
+<p class="sec-lede">Đọc từ trên xuống: phía MechOps → instance vendor → robot. Hai bên instance là người dùng và robotics-backend. Mũi tên ghi giao thức và chiều; chi tiết ở mục 02.</p>
+
+<section class="zone mechops">
+  <span class="tag">Phía MechOps · private</span><span class="owner">mechops-hub · đội web</span>
+  <div class="grid c3">
+    <div class="box"><b>MechOps Hub</b><span class="stack">Rust · axum · Postgres · cloud SG/VN</span>
+      <p>Registry gói, kênh <code>beta</code>/<code>stable</code>, khách hàng, cấp license, dùng thử, bảng giá.</p>
+      <div class="meta"><span class="st next">M5</span><span class="src">ADR-0027 · 14-mechops-hub</span></div></div>
+    <div class="box"><b>Khoá phát hành và khoá license</b><span class="stack">Ed25519 · Cloud KMS → YubiHSM</span>
+      <p>Ký manifest và danh mục gói; ký file license kiểm offline.</p>
+      <div class="meta"><span class="st next">M5</span><span class="src">ADR-0026 · ADR-0027</span></div></div>
+    <div class="box"><b>Registry gói addon</b><span class="stack">OCI · token tải theo license</span>
+      <p>Image gói trả phí; gói <code>default</code> đi kèm bản cài.</p>
+      <div class="meta"><span class="st next">M5</span><span class="src">ADR-0025 · ADR-0026</span></div></div>
   </div>
 </section>
 
-<div class="conn"><div class="pipe up" style="--flow:#8b97b0"></div><span class="lbl">HTTPS · REST + SSE</span></div>
+<div class="link"><span class="arrow">↓↑</span><span class="pill lic">HTTPS api/hub.yaml · hoặc gói dữ liệu ký offline</span><span class="pill lic">license JSON ký Ed25519</span><span class="pill ota">pull image gói</span></div>
 
-<!-- SERVER INSTANCE -->
-<section class="layer">
-  <span class="layer-tag">Vendor instance · Docker Compose · closed source</span>
-  <div class="boxes g5">
-    <div class="box"><b>API Server + Fleet Manager</b><small>Go · chi · pgx/sqlc</small></div>
-    <div class="box hl-mqtt"><b>EMQX</b><small>ACL per-device qua PostgreSQL · MQTT 5</small><span class="badge mqtt">mTLS</span></div>
-    <div class="box"><b>PostgreSQL 16</b><small>+ TimescaleDB — relational lẫn time-series</small></div>
-    <div class="box hl-ota"><b>Docker Registry v2</b><small>Kho image OTA của vendor</small><span class="badge ota">OTA</span></div>
-    <div class="box"><b>WireGuard hub</b><small>Kênh dự phòng kỹ thuật viên</small></div>
+<div class="side two">
+  <section class="zone">
+    <span class="tag">Instance vendor · Docker Compose · closed source</span><span class="owner">mechops-platform · đội web</span>
+    <div class="grid c3">
+      <div class="box"><b>Caddy</b><span class="stack">2.8 · ACME hoặc cert CA instance</span>
+        <p>Kết thúc TLS dashboard cổng 443. Cổng agent 8443 và MQTT 8883 không qua Caddy.</p>
+        <div class="meta"><span class="st next">M2/M5</span><span class="src">WEB-0002</span></div></div>
+      <div class="box"><b>Server</b><span class="stack">Rust · tokio · axum · sqlx · rumqttc v5</span>
+        <p>Module <code>api</code> · <code>ingest</code> · <code>fleet</code> (OTA, wave) · <code>alert</code> · <code>audit</code> · <code>relay</code>. SQL nằm trong <code>queries/*.sql</code>.</p>
+        <div class="meta"><span class="st now">M0'–M6</span><span class="src">ADR-0021 (thay 0009 Go)</span></div></div>
+      <div class="box"><b>CA / PKI</b><span class="stack">rcgen · root 10 năm · khoá PKCS#8 mã hoá</span>
+        <p>Enroll token một lần, cert agent 90 ngày, renew khi còn dưới 30 ngày.</p>
+        <div class="meta"><span class="st now">M1</span><span class="src">ADR-0016 · WEB-0001</span></div></div>
+      <div class="box"><b>EMQX</b><span class="stack">5.8 · một node · MQTT 5</span>
+        <p>mTLS, ACL SQL tra Postgres. Không bao giờ mở ra Internet cho trình duyệt.</p>
+        <div class="meta"><span class="st done">M0'</span><span class="src">ADR-0003 · ADR-0014</span></div></div>
+      <div class="box"><b>PostgreSQL 16 + TimescaleDB</b><span class="stack">một database</span>
+        <p>Quan hệ và telemetry: thô giữ 7 ngày, tổng hợp 1 phút giữ 90 ngày.</p>
+        <div class="meta"><span class="st done">M0'</span><span class="src">ADR-0006</span></div></div>
+      <div class="box"><b>Registry v2</b><span class="stack">image theo digest + chữ ký cosign</span>
+        <p>Kho image app/gói của vendor, dùng được offline.</p>
+        <div class="meta"><span class="st now">M3</span><span class="src">ADR-0015 · ROB-0003</span></div></div>
+      <div class="box"><b>Kho gói + kiểm license</b><span class="stack">trong server · ed25519-dalek</span>
+        <p>Danh mục gói đã ký, bật/tắt gói, chặn deployment vượt <code>maxRobots</code> (402/409).</p>
+        <div class="meta"><span class="st next">M3b · M5</span><span class="src">ADR-0025 · ADR-0026</span></div></div>
+      <div class="box"><b>Provider ngoài</b><span class="stack">webhook HMAC · api/provider.yaml</span>
+        <p>Cài gói qua hệ thống của khách; mặc định vẫn là OTA <code>builtin</code>.</p>
+        <div class="meta"><span class="st now">M3</span><span class="src">ADR-0023</span></div></div>
+      <div class="box undecided"><b>Kênh terminal</b><span class="stack">WS mTLS relay · hay WireGuard?</span>
+        <p>Thiết kế hiện là agent mở WebSocket mTLS ra <code>relay</code>, có audit. ADR phải chốt trước M5.</p>
+        <div class="meta"><span class="st open">chưa chốt</span><span class="src">ADR BACKLOG</span></div></div>
+    </div>
+  </section>
+
+  <div class="stacked">
+    <section class="zone">
+      <span class="tag">Người dùng</span>
+      <div class="stacked">
+        <div class="box"><b>Dashboard</b><span class="stack">Next.js · TS · Tailwind · shadcn/ui · ECharts</span>
+          <p>REST + SSE, JWT, RBAC admin/viewer. Twin 3D bằng three.js + urdf-loader. White-label theo instance.</p>
+          <div class="meta"><span class="st now">M1–M2b</span><span class="src">ADR-0017 · ADR-0022 · ADR-0007</span></div></div>
+        <div class="box undecided"><b>Mobile</b><span class="stack">stack chưa chốt</span>
+          <p>Client của cùng API với dashboard.</p>
+          <div class="meta"><span class="st open">MOB-0001 draft</span><span class="src">ADR-0019</span></div></div>
+      </div>
+    </section>
+    <div class="link"><span class="pill http">HTTPS · REST + SSE</span></div>
+    <section class="zone">
+      <span class="tag">Robotics-backend</span><span class="owner">mechops-robotics-backend</span>
+      <div class="stacked">
+        <div class="box"><b>Điều phối</b><span class="stack">Rust · một tiến trình · Postgres</span>
+          <p>Traffic theo đoạn đường (lease), phân công task, bản đồ và đồ thị đường.</p>
+          <div class="meta"><span class="st now">M2b · M3</span><span class="src">ADR-0020 · RBE-0001</span></div></div>
+      </div>
+    </section>
+    <div class="link"><span class="pill http">A · Coord API REST (platform → RB)</span><span class="pill mqtt">B · services/*/events</span></div>
   </div>
-</section>
-
-<div class="conn">
-  <div class="pipe up" style="--flow:var(--mqtt)"></div>
-  <span class="lbl mqtt">MQTT · mTLS · device cert</span>
-  <div class="pipe" style="--flow:var(--ota)"></div>
-  <span class="lbl ota">OTA pull</span>
 </div>
 
-<!-- OPEN SOURCE ZONE -->
-<section class="open-zone">
-  <span class="zone-tag">Open source · Apache 2.0</span>
-  <span class="closed-note">Agent + Protocol spec + Probe API</span>
+<div class="link">
+  <span class="arrow">↓↑</span>
+  <span class="pill mqtt">MQTT 5 · mTLS · cert 90 ngày · 8883</span>
+  <span class="pill http">HTTPS enroll / renew · 8443</span>
+  <span class="pill ota">pull image theo digest</span>
+  <span class="pill mqtt">C · lease coord (RB ↔ agent)</span>
+</div>
 
-  <div class="modes">
-    <!-- MODE A -->
-    <div class="mode">
-      <h3><b>Mode A</b> — agent chạy trên robot</h3>
-      <div class="agent">
-        <b>mechops-agent</b> <span class="badge open">Go · single binary</span>
-        <ul>
-          <li>Telemetry hệ thống (gopsutil) · LWT online/offline</li>
-          <li>OTA executor — swap container, health check, <b>auto-rollback cục bộ</b></li>
-          <li>PTY server (remote terminal, audit log)</li>
-          <li>Buffer offline vào SQLite, replay khi có mạng</li>
-        </ul>
+<section class="zone open-src">
+  <span class="tag">Open source · Apache 2.0</span><span class="owner">mechops-agent (public) · đội robotics · giữ specs/</span>
+  <div class="robot-row">
+    <div class="sub-zone">
+      <h3>Robot <small>Mode A · agent trên robot</small></h3>
+      <div class="stacked">
+        <div class="box"><b>mechops-agent</b><span class="stack">Rust · binary tĩnh musl · systemd</span>
+          <p>Danh tính + renew cert · telemetry (<code>sysinfo</code>) · buffer offline SQLite · probe hub · lệnh <code>cmd</code> ·
+            <b>OTA tự rollback</b> · lease <code>coord</code> · log · PTY.</p>
+          <div class="meta"><span class="st now">M1 → M5</span><span class="src">ADR-0012 · ADR-0005 · ROB-0001..0003</span></div></div>
+        <div class="socket">↕ Probe API · Unix socket NDJSON · /run/mechops/agent.sock</div>
+        <div class="box"><b>ros2-probe</b><span class="stack">C++17 rclcpp · humble/jazzy × amd64/arm64</span>
+          <p>ROS graph, pin, pose, node chết. Chạy trong container ROS của robot.</p>
+          <div class="meta"><span class="st next">M2</span><span class="src">ADR-0013 · ADR-0004</span></div></div>
+        <div class="box"><b>Gói tính năng (container)</b><span class="stack">ROS Jazzy · 1–16 container/gói</span>
+          <p>Mặc định: <code>ros-bridge</code> (Zenoh), <code>slam-2d</code>, <code>localization</code>, <code>navigation</code>,
+            <code>event-recorder</code>, <code>diagnostics</code>. Thêm 15 gói trả phí.</p>
+          <div class="meta"><span class="st next">M3b · M5</span><span class="src">13-goi-tinh-nang · ADR-0025</span></div></div>
       </div>
-      <div class="probe-link"><div class="vline"></div>Probe API · Unix socket · contract versioned</div>
-      <div class="probes">
-        <div class="probe">ros2-probe <span class="badge ros">rclpy</span><small>node/topic status · AMR profile: battery, pose, mission</small></div>
-      </div>
-      <div class="devices"><span class="dev">AMR ROS 2</span><span class="dev">Jetson</span><span class="dev">Raspberry Pi</span><span class="dev">Industrial PC</span></div>
     </div>
-
-    <!-- MODE B -->
-    <div class="mode">
-      <h3><b>Mode B</b> — agent chạy trên gateway (1 agent ⇢ N thiết bị)</h3>
-      <div class="agent">
-        <b>mechops-agent</b> <span class="badge open">cùng binary</span>
-        <ul>
-          <li>Đại diện nhiều thiết bị không cài được agent</li>
-          <li>Data model: 1 agent quản lý N deviceId</li>
-        </ul>
+    <div class="sub-zone">
+      <h3>Máy edge <small>agent kind: edge</small></h3>
+      <div class="stacked">
+        <div class="box"><b>mechops-agent</b><span class="stack">cùng binary · <code>--kind edge</code></span>
+          <p>Không cần probe. Mặc định chính là máy chạy platform.</p>
+          <div class="meta"><span class="st now">M3 (APP-10)</span><span class="src">ADR-0025</span></div></div>
+        <div class="box"><b>Thành phần <code>fleet</code> của gói</b><span class="stack">cert CN <code>pkg-&lt;id&gt;</code></span>
+          <p>Gói fleet mặc định do robotics-backend làm, cài qua OTA builtin như mọi gói.</p>
+          <div class="meta"><span class="st next">M3b</span><span class="src">ADR-0025 · 13 §2</span></div></div>
       </div>
-      <div class="probe-link"><div class="vline"></div>Probe API · nhiều probe song song</div>
-      <div class="probes">
-        <div class="probe future">modbus-probe<small>PLC · AGV chạy Modbus/CAN — Phase 1+</small></div>
-        <div class="probe future">rest-probe<small>Robot hãng đóng kín có REST/SDK riêng — Phase 1+</small></div>
-        <div class="probe future">firmware OTA<small>artifactType: firmware-binary — ESP32/STM32</small></div>
+    </div>
+    <div class="sub-zone">
+      <h3>Gateway <small>Mode B · 1 agent ⇢ N device</small></h3>
+      <div class="stacked">
+        <div class="box"><b>mechops-agent</b><span class="stack">cùng binary · inventory nhiều device</span>
+          <p>Đại diện thiết bị không cài được agent.</p>
+          <div class="meta"><span class="st done">giao thức có từ M1</span><span class="src">protocol-notes §1</span></div></div>
+        <div class="box future"><b>vda5050-probe</b><p>AMR hãng khác qua VDA 5050.</p>
+          <div class="meta"><span class="st later">Phase 1</span><span class="src">03 · MP §3</span></div></div>
+        <div class="box future"><b>OPC-UA / Modbus probe</b><p>PLC, AGV công nghiệp.</p>
+          <div class="meta"><span class="st later">Phase 2</span><span class="src">03 · MP §4</span></div></div>
+        <div class="box future"><b>Firmware OTA</b><p><code>artifactType: firmware-binary</code> cho ESP32/STM32.</p>
+          <div class="meta"><span class="st later">Phase 2</span><span class="src">ADR-0015 · 03</span></div></div>
       </div>
-      <div class="devices"><span class="dev">PLC</span><span class="dev">AGV Modbus</span><span class="dev">AMR hãng khác</span><span class="dev">ESP32 / STM32</span></div>
     </div>
   </div>
 </section>
 
-<!-- OTA FLOW -->
-<div class="ota-note">
-  <b>OTA flow — sản phẩm chủ lực Phase 0.</b> Quyết định rollback nằm ở agent, không ở server — vì robot có thể mất mạng đúng lúc update fail.
-  <div class="flow-steps">pull image <span>→</span> stop container cũ (giữ nguyên) <span>→</span> start mới <span>→</span> health check <span>→</span> <b style="color:var(--open)">pass:</b> dọn tag cũ sau N giờ · <b style="color:var(--ota)">fail:</b> tự rollback tại chỗ</div>
+<p class="sec-lede" style="margin-top:14px">Mô phỏng và dev: ROS 2 Jazzy native trong WSL Ubuntu 24.04 cùng container theo distro (ADR-0018); mọi toolchain nằm trong Docker, lệnh duy nhất là <code>./mo</code> (ADR-0010).</p>
+
+<!-- ============ 2. KÊNH ============ -->
+<h2><span class="no">02</span>Kênh giao tiếp</h2>
+<p class="sec-lede">Hợp đồng giữa các đội nằm trong file, có tag phiên bản: <code>specs/</code> (MQTT + Probe API, repo agent), <code>api/openapi.yaml</code>, <code>api/coord.yaml</code>, <code>api/provider.yaml</code>, <code>api/hub.yaml</code>. Code lệch hợp đồng là bug của code.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kênh</th><th>Giao thức · topic / endpoint</th><th>Chiều</th><th>Bảo mật</th></tr></thead>
+<tbody>
+<tr><td><b>Agent ↔ broker</b></td><td><code>mechops/v1/{tenant}/agents/{id}/</code> <code>status</code> (retained, LWT) · <code>inventory</code> · <code>cmd</code> · <code>cmd/res</code> · <code>ota/state</code> (retained)<span class="src">protocol-notes §1.1 · asyncapi</span></td><td>hai chiều</td><td>mTLS, CN = agentId; ACL chỉ topic của chính agent và device của nó</td></tr>
+<tr><td><b>Theo device</b></td><td><code>devices/{id}/telemetry</code> QoS 0 mỗi 2 s · <code>state</code> retained · <code>events</code> · <code>logs/{stream}</code> (M4)<span class="src">protocol-notes §1.1</span></td><td>agent → server</td><td>payload tối đa 64 KB; buffer offline, replay có giới hạn tốc độ</td></tr>
+<tr><td><b>Twin cấu hình</b></td><td><code>devices/{id}/config</code> retained · <code>config/reported</code><span class="src">11-chuc-nang-platform §3.4 · chưa vào asyncapi</span></td><td>hai chiều</td><td>ACL theo deviceId</td></tr>
+<tr><td><b>Enroll, renew</b></td><td><code>POST /v1/enroll</code> (token một lần, TTL 24 h) · <code>POST /v1/agents/me/renew</code><span class="src">ADR-0016 · ROB-0001 · specs/agent-http.yaml</span></td><td>agent → server</td><td>HTTPS, <code>--ca-file</code>; renew qua mTLS</td></tr>
+<tr><td><b>Người dùng ↔ server</b></td><td>REST + SSE (<code>telemetry:{id}</code>, <code>pose</code>)<span class="src">ADR-0007 · api/openapi.yaml</span></td><td>hai chiều</td><td>JWT, RBAC; broker không ra Internet</td></tr>
+<tr><td><b>Probe API</b></td><td>Unix socket NDJSON: <code>hello</code>/<code>helloAck</code>, <code>data</code>, <code>event</code>, <code>ping</code> 10 s, <code>cmd</code><span class="src">ADR-0004 · protocol-notes §7</span></td><td>probe ↔ agent</td><td>quyền file, không mở port</td></tr>
+<tr><td><b>A · Coord API</b></td><td>HTTP/JSON <code>coord.yaml</code>: task-types, tasks, <code>If-Match</code>, <code>Idempotency-Key</code><span class="src">ADR-0020</span></td><td>platform → robotics-backend</td><td>mTLS giữa hai service</td></tr>
+<tr><td><b>B · Sự kiện service</b></td><td>MQTT <code>services/{coord|platform}/events/…</code> QoS 1 có <code>seq</code>; danh sách robot = ảnh REST + sự kiện device<span class="src">ADR-0020 · ADR-0024</span></td><td>hai chiều</td><td>robotics-backend chỉ subscribe <code>services/platform/events/#</code></td></tr>
+<tr><td><b>C · Lease</b></td><td><code>devices/{id}/coord/{lease,ack,progress}</code>; lease 2 s, <code>epoch</code> + <code>seq</code>, Message Expiry<span class="src">ADR-0020 · protocol-notes §10</span></td><td>robotics-backend ↔ agent</td><td>ACL <code>devices/+/coord/#</code>; hết hạn thì agent tự giữ robot</td></tr>
+<tr><td><b>Dừng khẩn</b></td><td>dashboard → REST → <code>cmd</code> tới agent<span class="src">ADR-0020 luật 6</span></td><td>xuống</td><td>không qua robotics-backend; không phải E-stop an toàn</td></tr>
+<tr><td><b>Bản đồ</b></td><td>HTTPS tải theo URI kèm digest; MQTT chỉ báo có bản mới<span class="src">ADR-0020</span></td><td>RB → robot, platform</td><td>kiểm digest</td></tr>
+<tr><td><b>Provider ngoài</b></td><td>webhook job + callback <code>/v1/provider-jobs/{id}/events</code><span class="src">ADR-0023 · api/provider.yaml</span></td><td>platform ↔ hệ thống ngoài</td><td>HMAC + <code>X-MechOps-Timestamp</code> lệch ≤ 5 phút; chặn SSRF</td></tr>
+<tr><td><b>Hub ↔ instance</b></td><td>HTTPS <code>api/hub.yaml</code> theo <code>instanceId</code>; offline: gói dữ liệu ký. Chỉ gửi về số robot và phiên bản<span class="src">ADR-0027 · 14 §6</span></td><td>hai chiều</td><td>khoá riêng của bản cài; manifest ký khoá phát hành</td></tr>
+<tr><td><b>Terminal</b></td><td>WebSocket mTLS từ agent ra <code>relay</code><span class="src">MP §0.3 · BACKLOG</span></td><td>hai chiều</td><td>audit log; <span class="st open">WS hay WireGuard chưa chốt</span></td></tr>
+</tbody></table></div>
+
+<!-- ============ 3. OTA ============ -->
+<h2><span class="no">03</span>OTA: quyết định rollback nằm ở agent</h2>
+<p class="sec-lede">Robot có thể mất mạng đúng lúc cập nhật hỏng, nên agent tự rollback, không chờ server (ADR-0005). OTA app-level tự xây, không wrap Mender/hawkBit/balena (ADR-0015). Đang làm ở M3, plan <code>m3-ota-v1</code>, hợp đồng <code>specs/</code> 0.5.0.</p>
+<div class="side two-even">
+  <div class="card">
+    <h3>Máy trạng thái</h3>
+    <div class="fsm"><span class="s">IDLE</span><span class="a">→</span><span class="s">DOWNLOADING</span><span class="a">→</span><span class="s">VERIFYING</span><span class="a">→</span><span class="s">SWITCHING</span><span class="a">→</span><span class="s">HEALTH_CHECK</span><span class="a">→</span><span class="s good">SUCCESS</span></div>
+    <div class="fsm"><span class="a">lỗi trước SWITCHING →</span><span class="s bad">FAILED</span></div>
+    <div class="fsm"><span class="a">không khoẻ / crash-loop →</span><span class="s rb">ROLLING_BACK</span><span class="a">→</span><span class="s rb">ROLLED_BACK</span></div>
+    <ul>
+      <li><b>Ghi trước, làm sau.</b> Mọi chuyển trạng thái ghi <code>ota.db</code> (WAL, <code>synchronous=FULL</code>) trước hành động; kiểu <code>Persisted</code> để compiler canh.</li>
+      <li><b>Khởi động lại giữa chừng.</b> DOWNLOADING/VERIFYING → FAILED <code>interrupted</code>; từ SWITCHING trở đi → rollback; đối chiếu nhãn docker.</li>
+      <li><b>Một deployment một lúc.</b> Lệnh mới khi đang bận → <code>busy</code>; lệnh giao lại → kết quả cũ; <code>expiresAt</code> theo giờ đã hiệu chỉnh SNTP.</li>
+    </ul>
+    <span class="src">ADR-0005 · protocol-notes §5.2 · OTA-01..17</span>
+  </div>
+  <div class="card">
+    <h3>Gói, chữ ký, đường cài</h3>
+    <ul>
+      <li><b>Gói 1–16 container</b> chạy và rollback cùng nhau; digest theo kiến trúc, <code>resources</code>, <code>devices</code>, <code>network</code>, <code>healthCheck</code> http/exec/ros-topic.</li>
+      <li><b>Cosign theo khoá, offline</b> ở VERIFYING (không Rekor/Fulcio); thiếu hay sai → <code>signature_invalid</code>. Thêm tầng ký manifest bằng khoá phát hành của Hub.</li>
+      <li><b>Rollback thủ công</b> <code>ota.rollback</code> trong <code>keepPreviousHours</code>; <code>replaces</code> để đổi chế độ (mapping ↔ navigation).</li>
+      <li><b>Wave do server quyết</b>; agent không biết wave. Provider ngoài thay builtin khi khách cần (ADR-0023).</li>
+      <li><b>OS-level</b> bọc RAUC, delta update để sau.</li>
+    </ul>
+    <span class="src">ROB-0003 · ADR-0015 · ADR-0023 · ADR-0027 · APP-09/11 · OTA-13/17</span>
+  </div>
 </div>
 
-<footer>Phase 0 · Docker Compose single-tenant · Envelope schema phổ quát — pose/battery thuộc AMR profile, node/topic thuộc ROS profile · Multi-tenant, VDA 5050, WebRTC: Phase 1</footer>
+<!-- ============ 4. GÓI & LICENSE ============ -->
+<h2><span class="no">04</span>Gói tính năng: từ Hub tới robot</h2>
+<p class="sec-lede">Kho gói có ở M3b (gói mặc định, miễn phí); license, Hub và gói trả phí đầu tiên ở M5.</p>
+<div class="steps">
+  <div class="step"><b>Đăng và duyệt</b>CI của gói đẩy bản build lên Hub. Hub kiểm manifest, giấy phép mã nguồn, lỗ hổng, chạy thử trên sim. Người có vai trò <code>release</code> duyệt; Hub ký rồi đưa vào <code>beta</code>, sau đó <code>stable</code>.<span class="src">14 §3</span></div>
+  <div class="step"><b>Cấp license</b>Người có vai trò <code>sales</code> cấp file license ký Ed25519 (<code>instanceId</code>, <code>packageId</code>, <code>maxRobots</code>, hạn, <code>trial</code>). Khách online nhận khi đồng bộ, khách offline nhận file.<span class="src">ADR-0026 · 14 §4</span></div>
+  <div class="step"><b>Kho gói trong instance</b>Platform kiểm chữ ký danh mục và manifest. Gói <code>default</code> đi kèm bản cài; gói <code>addon</code> tải từ registry của MechOps bằng token theo license.<span class="src">ADR-0025</span></div>
+  <div class="step"><b>Bật gói</b>Tạo deployment theo wave. Thành phần <code>robot</code> tới agent trên robot, thành phần <code>fleet</code> tới agent <code>kind: edge</code>; cấu hình qua twin cấu hình.<span class="src">13 §3</span></div>
+  <div class="step"><b>Cưỡng chế ở platform</b>Vượt <code>maxRobots</code> hay quá hạn → 402/409. Agent không biết license. Hết hạn có 14 ngày ân hạn, rồi chỉ dừng gói trên robot đang đứng yên. Dùng thử 30 ngày, tối đa 3 robot.<span class="src">ADR-0026</span></div>
+  <div class="step"><b>Giá</b>Đặt trong Hub, mặc định 5 / 10 / 20 USD mỗi robot mỗi tháng.<span class="src">14 §4b</span></div>
+</div>
+
+<!-- ============ 5. LỘ TRÌNH ============ -->
+<h2><span class="no">05</span>Kiến trúc lớn dần theo mốc</h2>
+<p class="sec-lede">Phase 0 (M0'–M6) là sản phẩm single-tenant bán cho vendor. Mỗi phase sau có gate riêng; chưa có tài liệu nào gọi một phase là “cuối cùng”, Phase 4 là mốc xa nhất đã viết.</p>
+<div class="road">
+  <div class="ms"><span class="id">M0'</span><span class="what"><b>Nền:</b> hợp đồng <code>specs/</code>, toolchain Rust trong Docker, compose EMQX + Postgres/Timescale.</span><span class="st done">xong</span></div>
+  <div class="ms"><span class="id">M1</span><span class="what"><b>Agent v0:</b> enroll/mTLS, ACL, telemetry, buffer offline, probe hub, SNTP.</span><span class="st now">đang làm</span></div>
+  <div class="ms"><span class="id">M2</span><span class="what"><b>ros2-probe C++</b> và <b>dashboard v0</b> (REST + SSE).</span><span class="st next">kế</span></div>
+  <div class="ms"><span class="id">M2b</span><span class="what"><b>Quản lý robot, twin 3D</b> (three.js + URDF), nền robotics-backend.</span><span class="st next">kế</span></div>
+  <div class="ms cur"><span class="id">M3 ⭐</span><span class="what"><b>OTA v1</b> (gói nhiều container, cosign, rollback ở agent), twin cấu hình, provider ngoài, kênh C lease, E2E điều phối.</span><span class="st now">đang làm</span></div>
+  <div class="ms"><span class="id">M3b</span><span class="what"><b>Gói tính năng mặc định</b>, Kho gói, máy edge chạy thành phần <code>fleet</code>.</span><span class="st next">đã chốt</span></div>
+  <div class="ms"><span class="id">M4</span><span class="what"><b>Alert</b> và <b>remote log</b> (<code>logs/{stream}</code>).</span><span class="st next">đã chốt</span></div>
+  <div class="ms"><span class="id">M5</span><span class="what"><b>Terminal</b>, white-label, installer, <b>license + MechOps Hub</b>, gói trả phí đầu tiên.</span><span class="st next">đã chốt</span></div>
+  <div class="ms"><span class="id">M6</span><span class="what"><b>Hardening</b> với design partner; gate vào Phase 1.</span><span class="st next">đã chốt</span></div>
+  <div class="ms phase"><span class="id">Phase 1</span><span class="what"><b>SaaS multi-tenant:</b> RLS + ACL theo tenant (topic đã có <code>{tenant}</code> từ ngày đầu, ADR-0008), Keycloak, control plane, vda5050-probe, WebRTC (xem rồi teleop), coturn/MinIO/Redis, k3s chỉ cho SaaS. Thiếu vốn thì rút còn VDA probe + video.</span><span class="st later">gate</span></div>
+  <div class="ms phase"><span class="id">Phase 2</span><span class="what"><b>Công nghiệp:</b> OPC-UA/Modbus probe, alarm center, firmware OTA, IEC 62443.</span><span class="st later">gate</span></div>
+  <div class="ms phase"><span class="id">Phase 3</span><span class="what"><b>Dữ liệu:</b> Parquet trên MinIO, replay, dataset builder.</span><span class="st later">gate</span></div>
+  <div class="ms phase"><span class="id">Phase 4</span><span class="what"><b>AI:</b> phát hiện bất thường, bảo trì dự đoán, twin mô phỏng.</span><span class="st later">gate</span></div>
+</div>
+
+<!-- ============ 6. CHƯA CHỐT ============ -->
+<h2><span class="no">06</span>Chưa chốt và chỗ tài liệu còn lệch</h2>
+<div class="side two-even">
+  <div class="card">
+    <h3>ADR còn treo</h3>
+    <ul>
+      <li><b>Terminal:</b> WebSocket mTLS hay WireGuard — chốt trước M5.</li>
+      <li><b>Broker cho SaaS:</b> EMQX BSL một node chỉ đủ cho kênh vendor (ADR-0014); quyết lại trước Phase 1.</li>
+      <li><b>Phase 1:</b> k3s, WebRTC phía server, Keycloak.</li>
+      <li><b>Mobile:</b> stack (MOB-0001 draft) và milestone.</li>
+      <li><b>Control plane Phase 1 và Hub M5:</b> chưa có tài liệu nào phân vai.</li>
+      <li><b>VDA 5050:</b> vừa là vda5050-probe (Phase 1) vừa là gói addon <code>vda5050</code>.</li>
+      <li>zenoh-probe; gói của bên thứ ba.</li>
+    </ul>
+    <span class="src">docs/adr/BACKLOG.md · 03 · 13 §6</span>
+  </div>
+  <div class="card">
+    <h3>Tài liệu còn ghi theo quyết định cũ</h3>
+    <ul>
+      <li><b>08-master-plan §0.1</b> và tiêu đề “SRV — server (Go)” còn ghi Go; module CP, VID, PRB-* tương lai cũng vậy. Đúng là Rust (ADR-0021).</li>
+      <li><b>ADR-0016</b> còn ghi <code>crypto/x509</code> của Go; server Rust dùng rcgen.</li>
+      <li><b>01-spec-v2 §5</b> còn ghi agent Go; đúng là Rust (ADR-0012).</li>
+      <li><b>03 §1.3</b> ghi WebRTC “Pion cùng ngôn ngữ agent”; agent nay là Rust.</li>
+      <li><b>index.html</b> (toàn cảnh Phase 0) có sơ đồ kiến trúc thu nhỏ theo bản cũ.</li>
+    </ul>
+    <span class="src">Sửa qua PR riêng; ADR đã accepted thì viết ADR mới supersede, không sửa nội dung.</span>
+  </div>
+</div>
+<div class="note"><b>Hợp đồng OTA 0.5.0</b> (gói nhiều container, <code>ota/state</code>, chữ ký) hiện nằm trên nhánh <code>feat/m3-ota-v1</code> của agent, chưa vào develop; trang này vẽ theo bản đó vì là trạng thái đích của M3.</div>
+
+<!-- ============ 7. REPO ============ -->
+<h2><span class="no">07</span>Ai sở hữu gì</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Repo</th><th>Đội</th><th>Giữ</th><th>Hợp đồng phát ra</th></tr></thead>
+<tbody>
+<tr><td><code>MechOps</code> (umbrella)</td><td>founder</td><td>constitution, ADR toàn hệ, spec sản phẩm, catalog test, E2E; ghim bốn repo bằng submodule theo tag</td><td>—</td></tr>
+<tr><td><code>mechops-agent</code> (public)</td><td>robotics</td><td>agent, ros2-probe, sim</td><td><code>specs/</code> (asyncapi + schemas, tag <code>spec-v*</code>), <code>agent-http.yaml</code></td></tr>
+<tr><td><code>mechops-platform</code></td><td>web</td><td>server, dashboard, deploy (compose, Caddy, EMQX)</td><td><code>api/openapi.yaml</code>, <code>provider.yaml</code></td></tr>
+<tr><td><code>mechops-robotics-backend</code></td><td>robotics-backend</td><td>điều phối, gói <code>fleet</code> mặc định</td><td><code>api/coord.yaml</code> (tag <code>coord-v*</code>), <code>events.yaml</code></td></tr>
+<tr><td><code>mechops-mobile</code></td><td>mobile</td><td>app di động</td><td>dùng <code>openapi.yaml</code></td></tr>
+<tr><td><code>mechops-hub</code> (mới, private)</td><td>web</td><td>MechOps Hub</td><td><code>api/hub.yaml</code></td></tr>
+</tbody></table></div>
+
+<footer>
+  <p>Nguồn: <code>docs/adr/</code> 0001–0027, ADR đội ROB-0001..0003, WEB-0001..0002, RBE-0001, MOB-0001; <code>docs/product/</code> 01, 03, 08, 09, 11, 13, 14; <code>protocol-notes.md</code> và <code>asyncapi.yaml</code> của repo agent.</p>
+  <p>Trang này mô tả kiến trúc, không phải trạng thái test: tiến độ thật nằm ở <a href="tien-do.html">tien-do.html</a> và <code>docs/test-status.md</code>. Lộ trình chi tiết: <a href="master-plan.html">master-plan.html</a>.</p>
+</footer>
 
 </div>
 </body>
