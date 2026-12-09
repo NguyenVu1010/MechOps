@@ -1,7 +1,7 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 115 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 116 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
@@ -9,6 +9,7 @@
 | `2026-12-09T12:03:23Z` | risky | mở [S0044](entries/2026-12-09T120323Z-S0044-risky-rm--rf-docsevidenceci2026-12-09t115935z-15.md) — rm -rf docs/evidence/ci/2026-12-09T115935Z-151d366 docs/evidence/ci/20 |
 | `2026-12-09T03:44:26Z` | risky | đóng [S0043](entries/2026-12-09T034416Z-S0043-risky-wagent-steer-try-git-worktree-add--q---det.md) **kept** → none |
 | `2026-12-09T03:44:16Z` | risky | mở [S0043](entries/2026-12-09T034416Z-S0043-risky-wagent-steer-try-git-worktree-add--q---det.md) — W=../agent-steer-try && git worktree add -q --detach  HEAD && cp too |
+| `2026-12-09T00:00:00Z` | ADR | [ADR-0028: Mã nguồn gói tính năng nằm ở repo riêng `mechops-packages`](../docs/adr/0028-ma-nguon-goi-o-repo-mechops-packages.md) · accepted |
 | `2026-12-08T19:10:42Z` | risky | đóng [S0042](entries/2026-12-08T191025Z-S0042-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) **kept** → none |
 | `2026-12-08T19:10:25Z` | risky | mở [S0042](entries/2026-12-08T191025Z-S0042-risky-cd-cusersnguyenvdworkspacemechops-robotics.md) — cd /c/Users/NguyenVD/workspace/mechops-robotics-backend && export PATH |
 | `2026-12-08T00:00:00Z` | ADR | [ADR-0024: Robotics-backend lấy danh sách robot từ platform: ảnh trạng thái qua REST, sự kiện device qua kênh B](../docs/adr/0024-robotics-backend-nghe-su-kien-device-cua-platform.md) · accepted |

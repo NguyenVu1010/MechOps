@@ -33,12 +33,13 @@ workspace/
 ├── mechops-platform/           develop, đội web
 ├── mechops-mobile/             develop, đội mobile
 ├── mechops-robotics-backend/   develop, đội robotics-backend
-└── mechops.code-workspace      VS Code mở cả năm thư mục
+├── mechops-packages/           develop, đội robotics (gói tính năng, ADR-0028)
+└── mechops.code-workspace      VS Code mở cả sáu thư mục
 ```
 
 ```bash
 cd ..
-for r in agent platform mobile robotics-backend; do
+for r in agent platform mobile robotics-backend packages; do
   git clone -b develop git@github.com:NguyenVu1010/mechops-$r.git
   git -C mechops-$r config core.hooksPath .githooks
 done

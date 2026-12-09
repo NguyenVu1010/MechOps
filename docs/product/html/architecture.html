@@ -549,6 +549,7 @@ footer p+p{margin-top:6px}
 <tr><td><code>mechops-agent</code> (public)</td><td>robotics</td><td>agent, ros2-probe, sim</td><td><code>specs/</code> (asyncapi + schemas, tag <code>spec-v*</code>), <code>agent-http.yaml</code></td></tr>
 <tr><td><code>mechops-platform</code></td><td>web</td><td>server, dashboard, deploy (compose, Caddy, EMQX)</td><td><code>api/openapi.yaml</code>, <code>provider.yaml</code></td></tr>
 <tr><td><code>mechops-robotics-backend</code></td><td>robotics-backend</td><td>điều phối, gói <code>fleet</code> mặc định</td><td><code>api/coord.yaml</code> (tag <code>coord-v*</code>), <code>events.yaml</code></td></tr>
+<tr><td><code>mechops-packages</code> (mới, private)</td><td>robotics</td><td>mã nguồn + manifest mọi gói MechOps, kể cả manifest gói <code>robotics-backend</code> (ADR-0028)</td><td>tag <code>&lt;id&gt;-v*</code>; ứng viên đẩy lên Hub</td></tr>
 <tr><td><code>mechops-mobile</code></td><td>mobile</td><td>app di động</td><td>dùng <code>openapi.yaml</code></td></tr>
 <tr><td><code>mechops-hub</code> (mới, private)</td><td>web</td><td>MechOps Hub</td><td><code>api/hub.yaml</code></td></tr>
 </tbody></table></div>
@@ -897,6 +898,19 @@ const REPOS = [
    {p:'rbe-traffic · rbe-maps', n:'traffic · maps', s:'next', r:'Đồ thị đoạn đường, bảng đặt chỗ; bản đồ theo digest.', i:'—', o:'segments', h:'reservations, maps', t:'TRF-01..03 · CMP-*', f:[8]},
    {p:'rbe-lease', n:'lease', s:'next', r:'Cấp, gia hạn (nửa ttl), trả lease qua kênh C.', i:'tasks', o:'devices/{id}/coord/lease', h:'—', t:'LSE-01..05', f:[8]},
    {p:'rbe-fleet · rbe-events', n:'fleet · events', s:'next', r:'Sổ robot có năng lực coord (ảnh + sự kiện); outbox có seq.', i:'services/platform/events', o:'services/coord/events', h:'outbox', t:'FLT-01..02 · EVB-01..03', f:[8,16]}]]
+ ]},
+ {id:'packages', name:'mechops-packages', team:'robotics · private · ADR-0028', groups:[
+  ['Gói mặc định (M3b)',[
+   {p:'packages/robotics-backend', n:'robotics-backend (manifest)', s:'next', r:'Manifest gói <code>fleet</code> đầu tiên, trỏ image do CI robotics-backend build theo digest.', i:'digest image từ repo robotics-backend', o:'ứng viên lên Hub', h:'—', t:'APP-06', f:[14]},
+   {p:'packages/ros-bridge', n:'ros-bridge', s:'next', r:'Cầu ROS robot ↔ edge bằng Zenoh (rmw_zenoh), không để DDS ra mạng nhà máy.', i:'ROS 2 trên robot', o:'ROS 2 trên edge', h:'—', t:'—', f:[14]},
+   {p:'packages/slam-2d', n:'slam-2d', s:'next', r:'SLAM 2D lidar; bản đồ tự vào <code>map import</code> của robotics-backend.', i:'lidar, odom', o:'bản đồ → map import', h:'volume của gói', t:'APP-08', f:[14]},
+   {p:'packages/localization · navigation', n:'localization · navigation', s:'next', r:'Định vị trên bản đồ có sẵn; Nav2 cấu hình sẵn, đi theo lease của robotics-backend.', i:'bản đồ, lease (qua probe)', o:'lệnh vận tốc nội bộ robot', h:'—', t:'APP-*', f:[8,14]},
+   {p:'packages/event-recorder · diagnostics', n:'event-recorder · diagnostics', s:'next', r:'rosbag quanh sự kiện; sức khoẻ pin, động cơ, cảm biến → telemetry.', i:'ROS 2 topic', o:'file bag, telemetry qua probe', h:'volume của gói', t:'—', f:[3,14]}]],
+  ['Gói thêm (M5)',[
+   {p:'packages/docking · map-merge · …', n:'gói thêm', s:'next', r:'Gói trả phí: docking, map-merge (robot quét, edge ghép), slam-3d…; chỉ sau khi Hub cấp được license.', i:'—', o:'—', h:'—', t:'LIC-*', f:[14]}]],
+  ['Chung',[
+   {p:'common/ · pinned/', n:'image nền · bản ghim', s:'next', r:'Image ROS Jazzy + rmw_zenoh dùng chung; bản ghim specs của agent và api của platform.', i:'specs/, api/', o:'—', h:'—', t:'—', f:[]},
+   {p:'.github/workflows', n:'CI theo gói', s:'next', r:'Build đa kiến trúc gói nào đổi, điền digest, kiểm giấy phép, đẩy ứng viên lên Hub; không giữ khoá ký.', i:'tag &lt;id&gt;-vX.Y.Z', o:'Hub', h:'—', t:'—', f:[14]}]]
  ]},
  {id:'mobile', name:'mechops-mobile', team:'mobile', groups:[
   ['App',[

@@ -95,7 +95,8 @@ nguyên đặt chỗ.
 |---|---|---|
 | `mechops-platform` | `api/package-manifest.schema.json`, bảng gói/thành phần/cài đặt/license, endpoint Kho gói, kiểm license (ADR-0026) | hợp đồng mới, tag `api-v` |
 | `mechops-agent` | `specs/`: `kind: edge` trong `inventory`; schema manifest OTA mang giới hạn tài nguyên, thiết bị, mạng, nhiều container | chỉ thêm (minor), đội web duyệt |
-| `mechops-robotics-backend` | Đóng gói thành gói `fleet`; đọc năng lực `provides` của gói khác | không đổi `api/` lúc đầu |
+| `mechops-robotics-backend` | CI build image gói `fleet`; đọc năng lực `provides` của gói khác | không đổi `api/` lúc đầu |
+| `mechops-packages` (ADR-0028) | Mã nguồn và manifest mọi gói MechOps (kể cả manifest của `robotics-backend`), tag `<id>-vX.Y.Z`, CI đẩy ứng viên lên Hub | repo riêng tư, đội robotics |
 | `mechops-hub` (ADR-0027) | Cấp license, registry gói, phát hành, kiểm giấy phép mã nguồn — quản trị phía MechOps: `14-mechops-hub.md` | repo riêng tư |
 
 ## 6. Ngoài phạm vi (có chủ đích)
