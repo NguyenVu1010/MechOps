@@ -260,9 +260,9 @@ ADR-0025 (gói tính năng, gói `fleet` dưới agent trên máy edge). Định
 | Thứ tự | Module | Việc | Test ID |
 |---|---|---|---|
 | 1 | AGT.ota (`specs/`) | manifest OTA mang tài nguyên, thiết bị, mạng, nhiều container một gói; `kind: edge` trong `inventory` (chỉ thêm, đội web duyệt) | APP-xx (đề xuất) |
-| 2 | AGT + RBE | agent trên máy edge; robotics-backend đóng thành gói `fleet` mặc định | APP-06 (đề xuất) |
+| 2 | AGT + RBE + PKS | agent trên máy edge; robotics-backend đóng thành gói `fleet` mặc định, manifest ở `mechops-packages` (ADR-0028) | APP-06 (đề xuất) |
 | 3 | SRV + DSH | Kho gói, manifest gói đã ký, bật/tắt/cấu hình, chế độ Lập bản đồ ↔ Vận hành, xung đột topic | APP-01..05, APP-07 (đề xuất) |
-| 4 | Gói mặc định | `ros-bridge` (Zenoh), `slam-2d` nối `map import`, `localization`, `navigation`, `event-recorder`, `diagnostics` (ROS Jazzy) | APP-08 (đề xuất) |
+| 4 | Gói mặc định (repo `mechops-packages`, đội robotics, ADR-0028) | `ros-bridge` (Zenoh), `slam-2d` nối `map import`, `localization`, `navigation`, `event-recorder`, `diagnostics` (ROS Jazzy) | APP-08 (đề xuất) |
 
 **Nghiệm thu M3b:** bật `slam-2d` trên sim từ dashboard → bản đồ vào robotics-backend và 3D twin;
 đổi chế độ sang vận hành, gói lỗi tự rollback.
