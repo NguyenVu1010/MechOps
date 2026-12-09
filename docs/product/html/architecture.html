@@ -205,7 +205,8 @@ footer p+p{margin-top:6px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-09 · đang ở M3 (OTA v1)</div>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-09 (chiều) · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> OTA T8–T10 xong — blob hỏng → <code>digest_mismatch</code>; agent tự kiểm chữ ký cosign (<b>ROB-0005</b> thay phần chọn crate <code>sigstore</code> của ROB-0003); <code>unsigned_not_allowed</code>, <code>error.container</code>. Repo <code>mechops-packages</code> đã tạo (ADR-0028). Kế tiếp: T11 (thử lại, timeout tải) → T12–T13 (switch, health → SUCCESS).</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -261,7 +262,7 @@ footer p+p{margin-top:6px}
         <div class="meta"><span class="st done">M0'</span><span class="src">ADR-0006</span></div></div>
       <div class="box"><b>Registry v2</b><span class="stack">image theo digest + chữ ký cosign</span>
         <p>Kho image app/gói của vendor, dùng được offline.</p>
-        <div class="meta"><span class="st now">M3</span><span class="src">ADR-0015 · ROB-0003</span></div></div>
+        <div class="meta"><span class="st now">M3</span><span class="src">ADR-0015 · ROB-0005</span></div></div>
       <div class="box"><b>Kho gói + kiểm license</b><span class="stack">trong server · ed25519-dalek</span>
         <p>Danh mục gói đã ký, bật/tắt gói, chặn deployment vượt <code>maxRobots</code> (402/409).</p>
         <div class="meta"><span class="st next">M3b · M5</span><span class="src">ADR-0025 · ADR-0026</span></div></div>
@@ -470,12 +471,12 @@ footer p+p{margin-top:6px}
     <h3>Gói, chữ ký, đường cài</h3>
     <ul>
       <li><b>Gói 1–16 container</b> chạy và rollback cùng nhau; digest theo kiến trúc, <code>resources</code>, <code>devices</code>, <code>network</code>, <code>healthCheck</code> http/exec/ros-topic.</li>
-      <li><b>Cosign theo khoá, offline</b> ở VERIFYING (không Rekor/Fulcio); thiếu hay sai → <code>signature_invalid</code>. Thêm tầng ký manifest bằng khoá phát hành của Hub.</li>
+      <li><b>Cosign theo khoá, offline</b> ở VERIFYING (không Rekor/Fulcio), agent tự kiểm định dạng cosign v2 theo tag bằng <code>ring</code> (ROB-0005); thiếu hay sai → <code>signature_invalid</code>, không khoá → <code>unsigned_not_allowed</code>. Thêm tầng ký manifest bằng khoá phát hành của Hub.</li>
       <li><b>Rollback thủ công</b> <code>ota.rollback</code> trong <code>keepPreviousHours</code>; <code>replaces</code> để đổi chế độ (mapping ↔ navigation).</li>
       <li><b>Wave do server quyết</b>; agent không biết wave. Provider ngoài thay builtin khi khách cần (ADR-0023).</li>
       <li><b>OS-level</b> bọc RAUC, delta update để sau.</li>
     </ul>
-    <span class="src">ROB-0003 · ADR-0015 · ADR-0023 · ADR-0027 · APP-09/11 · OTA-13/17</span>
+    <span class="src">ROB-0005 · ADR-0015 · ADR-0023 · ADR-0027 · APP-09/11 · OTA-13/17</span>
   </div>
 </div>
 
@@ -839,9 +840,10 @@ const REPOS = [
    {p:'agent/src/cmd.rs', n:'cmd', s:'now', r:'Đọc lệnh trên <code>agents/{id}/cmd</code>; kiểm schema, <code>expiresAt</code>, action; dựng <code>cmd/res</code>.', i:'agents/{id}/cmd', o:'ota runner, cmd/res', h:'—', t:'OTA-08', f:[6,7,9]},
    {p:'agent/src/ota/machine.rs', n:'ota::machine', s:'done', r:'Máy trạng thái OTA thuần, không IO; <code>match</code> không có nhánh <code>_</code>.', i:'sự kiện', o:'trạng thái kế tiếp', h:'—', t:'OTA-01..05', f:[7]},
    {p:'agent/src/ota/store.rs', n:'ota::store', s:'done', r:'Ghi trạng thái trước hành động, trả <code>Persisted</code>; <code>cmd_seen</code>, <code>state_seq</code>.', i:'runner', o:'Persisted&lt;State&gt;', h:'ota.db (WAL, FULL)', t:'OTA-04 · OTA-08', f:[6,7]},
-   {p:'agent/src/ota/runner.rs', n:'ota::runner', s:'now', r:'Task tokio riêng: nhận deploy, giao đúng một job docker mỗi trạng thái, phát ota/state.', i:'cmd (OtaIn)', o:'cmd/res, ota/state (OtaOut)', h:'qua store', t:'OTA-07 · OTA-08', f:[6,7]},
-   {p:'agent/src/ota/docker.rs', n:'ota::docker', s:'now', r:'Bọc bollard: pull theo digest, kiểm RepoDigests + kiến trúc; lỗi công khai là chữ cố định.', i:'Persisted (DOWNLOADING / VERIFYING)', o:'Docker Engine, registry', h:'—', t:'OTA-06..07', f:[7,14]},
-   {p:'agent/src/ota/ (cosign, switch, health)', n:'ota: chữ ký · switch · health', s:'next', r:'Kiểm cosign offline, đổi container giữ bản cũ, health http/exec/ros-topic, rollback.', i:'Persisted', o:'Docker', h:'ota.db', t:'OTA-01..03, 09..17', f:[7]},
+   {p:'agent/src/ota/runner.rs', n:'ota::runner', s:'now', r:'Task tokio riêng: nhận deploy (không khoá cosign → <code>unsigned_not_allowed</code>), giao đúng một job mỗi trạng thái, phát ota/state; lỗi mang <code>error.container</code>.', i:'cmd (OtaIn)', o:'cmd/res, ota/state (OtaOut)', h:'qua store', t:'OTA-07 · OTA-08 · OTA-13', f:[6,7]},
+   {p:'agent/src/ota/docker.rs', n:'ota::docker', s:'now', r:'Bọc bollard: pull theo digest, kiểm RepoDigests + kiến trúc; blob sai nội dung → <code>digest_mismatch</code>; lỗi công khai là chữ cố định.', i:'Persisted (DOWNLOADING / VERIFYING)', o:'Docker Engine, registry', h:'—', t:'OTA-06..07', f:[7,14]},
+   {p:'agent/src/ota/verify.rs', n:'ota::verify', s:'done', r:'Kiểm chữ ký cosign v2 theo tag (ROB-0005): manifest <code>sha256-HEX.sig</code>, payload khớp sha256 và digest, ECDSA P-256 bằng <code>ring</code>; khớp một khoá là đạt; trần kích thước.', i:'image@digest, MECHOPS_COSIGN_PUBKEYS', o:'registry (HTTP client của agent)', h:'—', t:'OTA-13', f:[7]},
+   {p:'agent/src/ota/ (switch, health, retry)', n:'ota: switch · health · thử lại', s:'next', r:'Thử lại có backoff + timeout tải (T11), đổi container giữ bản cũ (T12), health http/exec/ros-topic → SUCCESS (T13), rollback.', i:'Persisted', o:'Docker', h:'ota.db', t:'OTA-01..03, 06, 09..12, 14..17', f:[7]},
    {p:'agent/src/pty.rs · logs.rs', n:'pty · logs', s:'next', r:'Terminal ra relay qua WS mTLS; log theo yêu cầu, tự tắt sau 15 phút.', i:'cmd terminal.open / logs.start', o:'relay, devices/{id}/logs/{stream}', h:'—', t:'TRM-01..04', f:[11,12]}]],
   ['Điều phối (kênh C)',[
    {p:'agent/src/coord.rs', n:'coord', s:'done', r:'Nhận lease, kiểm epoch/seq/retained, ghi trước khi chuyển; hết hạn thì giữ robot ≤ ttl + 100 ms.', i:'devices/{id}/coord/lease', o:'ack, progress, lease tới probe', h:'coord.db', t:'CRD-01..06', f:[8]}]],
@@ -851,7 +853,7 @@ const REPOS = [
    {p:'protocol/src/topic.rs', n:'protocol::topic', s:'done', r:'Nơi duy nhất dựng chuỗi topic phía agent.', i:'—', o:'topic', h:'—', t:'TEL-01', f:[3,6,8]},
    {p:'probe/ros2', n:'probe ROS 2', s:'later', r:'Đọc ROS graph, pin, pose; giữ robot khi lease hết hạn. Làm ở M2.', i:'ROS 2 topic', o:'Probe API', h:'—', t:'PRB-*', f:[3,5,8,9]},
    {p:'sim/ros2', n:'sim', s:'done', r:'Robot giả lập ROS 2 (compose, GPU tuỳ chọn) cho test và demo.', i:'—', o:'ROS 2 topic', h:'—', t:'—', f:[3]},
-   {p:'tools/ota-it', n:'ota-it', s:'now', r:'Seed 8 image (v1, v2, v2-sick, big, arm64…) vào registry test.', i:'—', o:'registry dind', h:'registry-data', t:'OTA-06..07', f:[7]}]]
+   {p:'tools/ota-it', n:'ota-it', s:'now', r:'Seed 13 image test vào registry dind, ký bằng cosign v2.4.3 thật; biến thể hỏng: blob hỏng, không ký, khoá lạ, chữ ký hỏng.', i:'—', o:'registry dind', h:'registry-data, ota-keys', t:'OTA-06..07 · OTA-13', f:[7]}]]
  ]},
  {id:'platform', name:'mechops-platform', team:'web', groups:[
   ['Server lõi',[
