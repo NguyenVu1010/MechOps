@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 126 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 128 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-10T14:10:29Z` | risky | đóng [S0050](entries/2026-12-10T141020Z-S0050-risky-for-d-in-2026-12-10t133554z-c7ab026-2026-1.md) **kept** → none |
+| `2026-12-10T14:10:20Z` | risky | mở [S0050](entries/2026-12-10T141020Z-S0050-risky-for-d-in-2026-12-10t133554z-c7ab026-2026-1.md) — for d in 2026-12-10T133554Z-c7ab026 2026-12-10T133608Z-c7ab026 2026-12 |
 | `2026-12-10T09:31:53Z` | risky | đóng [S0049](entries/2026-12-10T093057Z-S0049-risky-cd-c-usersnguyenvdappdatalocaltempclaudebb.md) **kept** → none |
 | `2026-12-10T09:30:57Z` | risky | mở [S0049](entries/2026-12-10T093057Z-S0049-risky-cd-c-usersnguyenvdappdatalocaltempclaudebb.md) — cd C /Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f69 |
 | `2026-12-10T05:21:00Z` | risky | đóng [S0048](entries/2026-12-10T051937Z-S0048-risky-rm--rf-docsevidenceci2026-12-10t051146z-84.md) **kept** → none |

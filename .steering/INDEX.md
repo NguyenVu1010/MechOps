@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 48 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 40 · wrong 2
+> 1 plan · 49 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 41 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0050](entries/2026-12-10T141020Z-S0050-risky-for-d-in-2026-12-10t133554z-c7ab026-2026-1.md) | 2026-12-10 | risky | kept | infra | — | none | for d in 2026-12-10T133554Z-c7ab026 2026-12-10T133608Z-c7ab026 2026-12 |
 | [S0049](entries/2026-12-10T093057Z-S0049-risky-cd-c-usersnguyenvdappdatalocaltempclaudebb.md) | 2026-12-10 | risky | kept | infra | — | none | cd C /Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f69 |
 | [S0048](entries/2026-12-10T051937Z-S0048-risky-rm--rf-docsevidenceci2026-12-10t051146z-84.md) | 2026-12-10 | risky | kept | infra | — | none | rm -rf docs/evidence/ci/2026-12-10T051146Z-84b06dd; timeout 900 docker |
 | [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) | 2026-12-09 | risky | kept | infra | — | none | sed -i 's/cargo test --workspace --locked --features integration 2>&1/ |
