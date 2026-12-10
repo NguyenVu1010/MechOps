@@ -60,6 +60,8 @@ CATALOG = {
   "OTA-13": ("I", "Thiếu/sai chữ ký cosign → không start"), "OTA-14": ("I", "kill -9 giữa các pha → bản cũ chạy"),
   "OTA-15": ("I", "Docker daemon chết giữa health → rollback khi lên"), "OTA-16": ("I", "Đĩa đầy giả lập → fail sạch"),
   "OTA-17": ("I", "Rollback thủ công một lệnh"),
+  "OTA-18": ("I", "Rollback thủ công sau replaces → gói bị thay chạy lại"),
+  "OTA-19": ("U", "Bản build mặc định không có công tắc hw-fault"),
   "CFG-01": ("I", "Desired → reported cùng version"), "CFG-02": ("I", "Offline chỉ nhận bản mới nhất"),
   "CFG-03": ("I", "Sai schema → 400, không publish"), "CFG-04": ("I", "Áp lỗi → hiện lệch + lỗi"),
   "PKG-01": ("I", "Webhook provider ký HMAC"), "PKG-02": ("I", "Provider timeout → wave dừng"),

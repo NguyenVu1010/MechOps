@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 122 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 124 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-10T05:21:00Z` | risky | đóng [S0048](entries/2026-12-10T051937Z-S0048-risky-rm--rf-docsevidenceci2026-12-10t051146z-84.md) **kept** → none |
+| `2026-12-10T05:19:37Z` | risky | mở [S0048](entries/2026-12-10T051937Z-S0048-risky-rm--rf-docsevidenceci2026-12-10t051146z-84.md) — rm -rf docs/evidence/ci/2026-12-10T051146Z-84b06dd; timeout 900 docker |
 | `2026-12-09T15:30:44Z` | risky | đóng [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) **kept** → none |
 | `2026-12-09T15:30:37Z` | risky | mở [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) — sed -i 's/cargo test --workspace --locked --features integration 2>&1/ |
 | `2026-12-09T14:37:16Z` | risky | đóng [S0046](entries/2026-12-09T143652Z-S0046-risky-git-fetch--q-origin-git-switch--q-chorefre.md) **kept** → none |

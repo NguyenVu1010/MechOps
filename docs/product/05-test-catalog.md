@@ -100,6 +100,8 @@
 | OTA-15 | I | Docker daemon dừng giữa HEALTH_CHECK | ROLLING_BACK chờ, `rollback_failed` trong `ota/state`; daemon lên → ROLLED_BACK |
 | OTA-16 | I | Đĩa đầy giả lập (tiền trạm CI cho OTA-11) | `disk_full`, bản cũ chạy, `ota.db` không hỏng |
 | OTA-17 | I | `ota.rollback` thủ công trong `keepPreviousHours` | Về bản trước bằng một lệnh, image cũ không phải tải lại |
+| OTA-18 | I | `ota.rollback` thủ công sau deploy có `replaces` (thêm 2026-12-10, founder quyết) | Gói bị thay chạy lại đúng container đã giữ và trở lại `installed`; gói hiện tại dừng-giữ (lần cài đầu thì rời `installed`); không lúc nào hai gói cùng chạy |
+| OTA-19 | U | Bản build mặc định không mang công tắc `hw-fault` (thêm 2026-12-10, clarify m3-ota-v1 mục 13) | Feature mặc định không bật `hw-fault`/`integration`; binary mặc định không đọc `MECHOPS_OTA_PAUSE` |
 
 ## M. Cấu hình robot (M3) — *thêm 2026-12-05: twin trạng thái, `11-chuc-nang-platform.md` mục 3.4*
 
