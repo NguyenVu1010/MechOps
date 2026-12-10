@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-08T17:54:45Z · commit `ed2eb9e` · **0/137 ✅** (0%)
+> Cập nhật: 2026-12-10T08:26:52Z · commit `a87380f` · **0/139 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -76,7 +76,7 @@
 | ⬜ | MAP-04 | [I] | Sai frame → không vẽ, cảnh báo | — | — |
 | ⬜ | MAP-05 | [H] | 200 robot 3D ≥30 fps | — | — |
 
-## E · OTA ⭐ · M3 — 0/17 `░░░░░░░░░░░░░░░░░`
+## E · OTA ⭐ · M3 — 0/19 `░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -97,6 +97,8 @@
 | ⬜ | OTA-15 | [I] | Docker daemon chết giữa health → rollback khi lên | — | — |
 | ⬜ | OTA-16 | [I] | Đĩa đầy giả lập → fail sạch | — | — |
 | ⬜ | OTA-17 | [I] | Rollback thủ công một lệnh | — | — |
+| ⬜ | OTA-18 | [I] | Rollback thủ công sau replaces → gói bị thay chạy lại | — | — |
+| ⬜ | OTA-19 | [U] | Bản build mặc định không có công tắc hw-fault | — | — |
 
 ## M · Cấu hình robot · M3 — 0/4 `░░░░`
 

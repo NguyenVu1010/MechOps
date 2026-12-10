@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08T17:54:45Z",
-  "commit": "ed2eb9e",
+  "updated": "2026-12-10T08:26:52Z",
+  "commit": "a87380f",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1230,6 +1230,24 @@
       "status": "pending",
       "tier": "I",
       "desc": "replaces: gói mới lỗi → gói cũ chạy lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-18": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Rollback thủ công sau replaces → gói bị thay chạy lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-19": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bản build mặc định không có công tắc hw-fault",
       "lastRun": null,
       "commit": null,
       "evidence": null,
