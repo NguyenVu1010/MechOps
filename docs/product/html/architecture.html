@@ -205,8 +205,8 @@ footer p+p{margin-top:6px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-09 (chiều) · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> robotics-backend: plan m2b-khung-service (SVC-02, SVC-04 ✅) và m2b-chi-huy-epoch (LDR-01..03 ✅). Binary <code>rbe-service</code>: cấu hình kiểm lúc khởi động, Coord API qua mTLS chỉ nhận CN <code>mechops-server</code>, <code>/healthz</code>, migrate. Nhiều instance chạy song song, đúng một bên chỉ huy nhờ advisory lock trên kết nối Postgres riêng (có keepalive phiên); mỗi lần giành lock thì <code>epoch</code> +1 và bền. Bên chỉ huy mất Postgres thì hạ quyền trong ≤ ttl/2, bên dự phòng lên với epoch mới. Chỉ bên chỉ huy kết nối broker: phát <code>status</code> <code>online(epoch)</code>, LWT <code>offline</code> cũng mang epoch, tự sửa tin retained cũ. Mọi lệnh kênh C đi qua một cổng chặn theo epoch. Tag <code>coord-v0.1.0</code> vẫn chờ người gắn.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-11 · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> robotics-backend: SVC-03 ✅ nên plan m2b-khung-service xong trọn (SVC-02..04) và đã frozen. Bên chỉ huy phát <code>services/coord/status</code> retained <code>online</code> kèm <code>epoch</code>; tiến trình bị <code>kill -9</code> thì broker phát LWT <code>offline</code> cũng mang epoch, nên phần status/LWT của sự kiện kênh B đã xong. Outbox sự kiện có seq (EVB) vẫn chờ. Tag <code>coord-v0.1.0</code> vẫn chờ người gắn.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -895,12 +895,12 @@ const REPOS = [
    {p:'api/events.yaml', n:'Coord Events (B)', s:'done', r:'services/coord/status (retained, LWT, epoch), events/{task,map,plan}.', i:'—', o:'MQTT QoS 1', h:'seq theo tenant', t:'SVC-03', f:[8]},
    {p:'crates/rbe-contract', n:'rbe-contract', s:'now', r:'Kiểu sinh bằng typify từ api/schemas; test vector.', i:'api/schemas', o:'kiểu Rust', h:'—', t:'SVC-01', f:[8]}]],
   ['Dịch vụ (kế hoạch)',[
-   {p:'rbe-service', n:'service', s:'now', r:'Binary: axum mTLS (chỉ CN mechops-server), /healthz, migrate; chỉ chỉ huy kết nối broker, status theo vai trò, cổng phát kênh C chặn theo epoch.', i:'—', o:'—', h:'—', t:'SVC-02 · SVC-04', f:[8]},
+   {p:'rbe-service', n:'service', s:'done', r:'Binary: axum mTLS (chỉ CN mechops-server), /healthz, migrate; chỉ chỉ huy kết nối broker, status retained online(epoch) + LWT offline(epoch), cổng phát kênh C chặn theo epoch.', i:'—', o:'services/coord/status', h:'—', t:'SVC-02 · SVC-03 · SVC-04', f:[8]},
    {p:'rbe-leader', n:'leader', s:'done', r:'Advisory lock trên kết nối riêng (keepalive phiên); epoch +1 bền; ping ttl/6, mất PG thì hạ quyền ≤ ttl/2.', i:'—', o:'epoch', h:'epoch', t:'LDR-01..03', f:[8]},
    {p:'rbe-tasks · rbe-alloc', n:'tasks · alloc', s:'next', r:'Máy trạng thái task, Idempotency-Key, If-Match; phân công theo khoảng cách.', i:'Coord API', o:'lease', h:'tasks', t:'TAK-01..06 · ALC-01..03', f:[8]},
    {p:'rbe-traffic · rbe-maps', n:'traffic · maps', s:'next', r:'Đồ thị đoạn đường, bảng đặt chỗ; bản đồ theo digest.', i:'—', o:'segments', h:'reservations, maps', t:'TRF-01..03 · CMP-*', f:[8]},
    {p:'rbe-lease', n:'lease', s:'next', r:'Cấp, gia hạn (nửa ttl), trả lease qua kênh C.', i:'tasks', o:'devices/{id}/coord/lease', h:'—', t:'LSE-01..05', f:[8]},
-   {p:'rbe-fleet · rbe-events', n:'fleet · events', s:'next', r:'Sổ robot có năng lực coord (ảnh + sự kiện); outbox có seq.', i:'services/platform/events', o:'services/coord/events', h:'outbox', t:'FLT-01..02 · EVB-01..03', f:[8,16]}]]
+   {p:'rbe-fleet · rbe-events', n:'fleet · events', s:'next', r:'Sổ robot có năng lực coord (ảnh + sự kiện); outbox có seq (status/LWT đã xong ở rbe-service).', i:'services/platform/events', o:'services/coord/events', h:'outbox', t:'FLT-01..02 · EVB-01..03', f:[8,16]}]]
  ]},
  {id:'packages', name:'mechops-packages', team:'robotics · private · ADR-0028', groups:[
   ['Gói mặc định (M3b)',[
