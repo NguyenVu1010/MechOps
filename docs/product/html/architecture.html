@@ -206,7 +206,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-09 (chiều) · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> plan m3-ota-quyet-founder (agent): làm theo bốn quyết định của founder ngày 2026-12-10. OTA-18: <code>ota.rollback</code> sau một deploy có <code>replaces</code> chạy lại gói bị thay đúng container cũ và đưa nó về <code>installed</code>; gói hiện tại cài lần đầu thì rời <code>installed</code>; hai gói không bao giờ cùng chạy (rollback lần hai, hay gói bị thay đã dọn, trả <code>no_previous</code>). OTA-19: CI đỏ nếu feature mặc định kéo <code>hw-fault</code> hoặc binary mặc định đọc <code>MECHOPS_OTA_PAUSE</code>. protocol-notes §6 sửa câu chữ: <code>ota/state</code> chỉ giữ bản mới nhất khi offline. OTA-12 tick được bằng bản build tại chỗ; pipeline release phải chạy lại OTA-12 trên artifact trước khi gắn tag.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> plan m2-ban-do-3d (platform, MAP-01..04 ✅): bản đồ ROS (<code>map.yaml</code> theo tập con phẳng + ảnh PGM/PNG) qua <code>/v1/maps*</code>; pose từ telemetry <code>amr.pose</code> thành <code>event: pose</code> trên SSE, lọc theo tenant; gói 3D của model (zip URDF + mesh, crate <code>zip</code> theo WEB-0004) được kiểm zip slip/bomb, URDF đọc theo thẻ XML, chỉ phục vụ file trong danh sách đã kiểm với CSP <code>sandbox</code>; trang <code>/map</code> vẽ robot theo frame, robot khác frame bản đồ thì cảnh báo, không vẽ. <code>api/openapi.yaml</code> lên 0.5.0 (chỉ thêm). Hợp đồng robotics-backend (<code>coord.yaml</code>, <code>events.yaml</code>) đã được đội web duyệt và merge; tag <code>coord-v0.1.0</code> do người gắn.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -280,7 +280,7 @@ footer p+p{margin-top:6px}
       <span class="tag">Người dùng</span>
       <div class="stacked">
         <div class="box"><b>Dashboard</b><span class="stack">Next.js · TS · Tailwind · shadcn/ui · ECharts</span>
-          <p>REST + SSE, JWT, RBAC admin/viewer. Twin 3D bằng three.js + urdf-loader. White-label theo instance.</p>
+          <p>REST + SSE, JWT, RBAC admin/viewer. Twin 3D bằng three.js + urdf-loader: trang <code>/map</code> (bản đồ ROS, pose qua SSE, gói URDF của model). White-label theo instance.</p>
           <div class="meta"><span class="st now">M1–M2b</span><span class="src">ADR-0017 · ADR-0022 · ADR-0007</span></div></div>
         <div class="box undecided"><b>Mobile</b><span class="stack">stack chưa chốt</span>
           <p>Client của cùng API với dashboard.</p>
