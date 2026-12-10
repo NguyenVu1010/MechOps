@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 1 plan · 46 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 38 · wrong 2
+> 1 plan · 47 mục nhật ký · 0 chưa đóng · decision 5 · discovery 1 · risky 39 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -15,6 +15,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0048](entries/2026-12-10T051937Z-S0048-risky-rm--rf-docsevidenceci2026-12-10t051146z-84.md) | 2026-12-10 | risky | kept | infra | — | none | rm -rf docs/evidence/ci/2026-12-10T051146Z-84b06dd; timeout 900 docker |
 | [S0047](entries/2026-12-09T153037Z-S0047-risky-sed--i-scargo-test---workspace---locked.md) | 2026-12-09 | risky | kept | infra | — | none | sed -i 's/cargo test --workspace --locked --features integration 2>&1/ |
 | [S0046](entries/2026-12-09T143652Z-S0046-risky-git-fetch--q-origin-git-switch--q-chorefre.md) | 2026-12-09 | risky | kept | infra | — | none | git fetch -q origin && git switch -q chore/freeze-m3-coord-lease && gi |
 | [S0045](entries/2026-12-09T125240Z-S0045-risky-cd-cusersnguyenvdworkspace-test--e-mechops.md) | 2026-12-09 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace && test ! -e mechops-packages && mkdir |
