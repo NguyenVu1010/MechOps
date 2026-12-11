@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11T19:31:49Z",
-  "commit": "f9ab025",
+  "updated": "2026-12-11T20:19:04Z",
+  "commit": "cb8e92f",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1383,6 +1383,42 @@
       "status": "pending",
       "tier": "I",
       "desc": "Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "FLT-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "File sổ robot hỏng → giữ sổ cũ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "FLT-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Device lạ → bỏ qua",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "TRF-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "requestId quá hạn giữ → dọn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp",
       "lastRun": null,
       "commit": null,
       "evidence": null,

@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T19:31:49Z · commit `f9ab025` · **0/154 ✅** (0%)
+> Cập nhật: 2026-12-11T20:19:04Z · commit `cb8e92f` · **0/158 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/49 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/53 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -160,12 +160,15 @@
 | ⬜ | CMP-06 | [I] | Bản đồ kèm graph.json, tải theo graph.uri | — | — |
 | ⬜ | FLT-01 | [I] | Không coord → vật cản, không lease | — | — |
 | ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
+| ⬜ | FLT-03 | [I] | File sổ robot hỏng → giữ sổ cũ | — | — |
+| ⬜ | FLT-04 | [I] | Device lạ → bỏ qua | — | — |
 | ⬜ | TRF-01 | [U] | Cùng đoạn đồng thời → một được cấp | — | — |
 | ⬜ | TRF-02 | [I] | Ngã tư 100 ms + tin trùng → một grant | — | — |
 | ⬜ | TRF-03 | [U] | Robot unreachable vẫn chặn đoạn | — | — |
 | ⬜ | TRF-04 | [U] | graph.json sai ngữ nghĩa → từ chối, chỉ rõ phần tử | — | — |
 | ⬜ | TRF-05 | [I] | File vật cản tĩnh áp theo digest, hỏng giữ bản cũ | — | — |
 | ⬜ | TRF-06 | [I] | traffic clear gỡ đặt chỗ, chỉ huy đọc lại | — | — |
+| ⬜ | TRF-07 | [I] | requestId quá hạn giữ → dọn | — | — |
 | ⬜ | LSE-01 | [I] | Grant: expiry, không retained, epoch/seq/id | — | — |
 | ⬜ | LSE-02 | [I] | Gia hạn trước ttl/2 | — | — |
 | ⬜ | LSE-03 | [I] | Ack rejected → không gửi lại mù quáng | — | — |
@@ -180,6 +183,7 @@
 | ⬜ | ALC-05 | [I] | Huỷ task đang chạy → release lease | — | — |
 | ⬜ | ALC-06 | [I] | Kill -9 sau assigned → không phân công lần hai | — | — |
 | ⬜ | ALC-07 | [I] | Điểm lạ / không đường → từ chối lúc tạo | — | — |
+| ⬜ | ALC-08 | [I] | Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp | — | — |
 | ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
 | ⬜ | PRF-01 | [I] | 200 robot × 10 Hz p99 < 200 ms | — | — |
 
