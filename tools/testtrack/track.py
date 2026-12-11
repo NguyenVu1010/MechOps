@@ -92,8 +92,12 @@ CATALOG = {
   "LSE-01": ("I", "Grant: expiry, không retained, epoch/seq/id"), "LSE-02": ("I", "Gia hạn trước ttl/2"),
   "LSE-03": ("I", "Ack rejected → không gửi lại mù quáng"), "LSE-04": ("I", "Mất progress → unreachable, ngừng gia hạn"),
   "LSE-05": ("I", "Có mạng lại → chỉ grant mới"),
+  "LSE-06": ("I", "Unreachable gỡ tuyến → plan không giữ lease cũ"),
+  "LSE-07": ("I", "Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay"),
   "ALC-01": ("I", "Task mới → robot rảnh gần nhất"), "ALC-02": ("I", "Không robot rảnh → task pending"),
   "ALC-03": ("I", "Robot được giao rớt mạng → failed/giao lại"),
+  "ALC-04": ("I", "Đi hết tuyến → running → done, nhận task kế"), "ALC-05": ("I", "Huỷ task đang chạy → release lease"),
+  "ALC-06": ("I", "Kill -9 sau assigned → không phân công lần hai"), "ALC-07": ("I", "Điểm lạ / không đường → từ chối lúc tạo"),
   "PLN-01": ("I", "Gia hạn không phát sự kiện plan"), "PRF-01": ("I", "200 robot × 10 Hz p99 < 200 ms"),
   # Q. Điều phối E2E (ADR-0020, 10 kịch bản)
   "COE-01": ("I", "Backend chết → robot dừng ≤ ttl"), "COE-02": ("I", "Hai instance → chỉ theo epoch cao nhất"),
