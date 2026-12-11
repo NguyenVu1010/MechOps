@@ -79,6 +79,8 @@ CATALOG = {
   "TAK-07": ("I", "Tenant lạ/khác → 404 không lộ tồn tại"), "TAK-08": ("I", "Body > 64 KB → 413"),
   "CMP-01": ("I", "Bản đồ trùng nội dung → cùng digest"), "CMP-02": ("I", "Tải theo uri khớp sha256"),
   "CMP-03": ("I", "Version mới có sự kiện, bản cũ không đổi"),
+  "CMP-04": ("I", "Bản đồ tenant khác / không có → cùng 404"),
+  "CMP-05": ("I", "Nạp bản đồ sai → từ chối, không ghi gì"),
   "FLT-01": ("I", "Không coord → vật cản, không lease"), "FLT-02": ("I", "Device gỡ/thu hồi → nhả lease, giữ đoạn"),
   "TRF-01": ("U", "Cùng đoạn đồng thời → một được cấp"), "TRF-02": ("I", "Ngã tư 100 ms + tin trùng → một grant"),
   "TRF-03": ("U", "Robot unreachable vẫn chặn đoạn"),

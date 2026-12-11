@@ -158,6 +158,8 @@
 | CMP-01 | I | Nạp bản đồ trùng nội dung | Cùng digest, không tạo version mới |
 | CMP-02 | I | Tải theo `uri` | sha256 tải về khớp `digest` |
 | CMP-03 | I | Phát hành version mới | Sự kiện map; version cũ vẫn tải được, không đổi |
+| CMP-04 | I | Bản đồ của tenant khác, version không có | Cùng một 404 `not_found`; không khai `maps` → `not_supported`; log không có `uri` |
+| CMP-05 | I | Nạp bản đồ sai | File rỗng, quá cỡ, sai chữ ký, `mapId`/`frame` sai → thoát khác 0, không ghi hàng nào |
 | FLT-01 | I | Robot không có `coord` | `obstacle`, không có tin nào tới `coord/lease` của nó |
 | FLT-02 | I | Device bị gỡ hoặc thu hồi | Nhả lease, đoạn của nó giữ như vật cản |
 | TRF-01 | U | Hai yêu cầu cùng đoạn đồng thời | Đúng một được cấp |

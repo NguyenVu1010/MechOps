@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T05:12:57Z · commit `39421c2` · **0/142 ✅** (0%)
+> Cập nhật: 2026-12-11T06:16:40Z · commit `03c74d6` · **0/144 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/37 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/39 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -155,6 +155,8 @@
 | ⬜ | CMP-01 | [I] | Bản đồ trùng nội dung → cùng digest | — | — |
 | ⬜ | CMP-02 | [I] | Tải theo uri khớp sha256 | — | — |
 | ⬜ | CMP-03 | [I] | Version mới có sự kiện, bản cũ không đổi | — | — |
+| ⬜ | CMP-04 | [I] | Bản đồ tenant khác / không có → cùng 404 | — | — |
+| ⬜ | CMP-05 | [I] | Nạp bản đồ sai → từ chối, không ghi gì | — | — |
 | ⬜ | FLT-01 | [I] | Không coord → vật cản, không lease | — | — |
 | ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
 | ⬜ | TRF-01 | [U] | Cùng đoạn đồng thời → một được cấp | — | — |
