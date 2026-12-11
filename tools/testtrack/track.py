@@ -107,6 +107,11 @@ CATALOG = {
   "APP-07": ("I", "Gỡ gói đang được cần → chặn"), "APP-08": ("I", "slam-2d → bản đồ vào backend + 3D"),
   "APP-09": ("I", "Gói nhiều container, giới hạn tài nguyên, rollback cả gói"), "APP-10": ("I", "inventory kind edge, chạy gói không cần probe"),
   "APP-11": ("I", "replaces: gói mới lỗi → gói cũ chạy lại"),
+  # S. Sự kiện device của platform (ADR-0024, WEB-0005)
+  "PEV-01": ("I", "1000 thay đổi + restart → seq liền"), "PEV-02": ("I", "Broker mất 10s → phát lại đủ, đúng thứ tự"),
+  "PEV-03": ("I", "Ảnh + sự kiện sau watermark = trạng thái thật"), "PEV-04": ("I", "Cert service ngoài quyền → bị ngắt"),
+  "PEV-05": ("I", "Ảnh chỉ của tenant mình; CN lạ/thu hồi → 403"), "PEV-06": ("I", "Hai instance service cùng nhận một dãy seq"),
+  "PEV-07": ("I", "Thu hồi service đang nối → ngắt, renew 403"), "PEV-08": ("I", "Sự kiện >65KB → từ chối, không tốn seq"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -136,7 +141,7 @@ MILESTONE = {
     # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
     "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
     "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
-    "COE": "M3", "APP": "M3",
+    "COE": "M3", "APP": "M3", "PEV": "M2–M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -167,7 +172,7 @@ GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Tel
           ("K · Quản lý robot", "RBT"), ("L · Bản đồ 3D", "MAP"), ("E · OTA ⭐", "OTA"),
           ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("O · Điều phối (agent)", "CRD"),
           ("P · Điều phối (robotics-backend)", ("SVC", "LDR", "EVB", "TAK", "CMP", "FLT", "TRF", "LSE", "ALC", "PLN", "PRF")),
-          ("Q · Điều phối E2E", "COE"),
+          ("Q · Điều phối E2E", "COE"), ("S · Sự kiện device", "PEV"),
           ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]

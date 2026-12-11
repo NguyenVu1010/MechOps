@@ -212,6 +212,19 @@
 | APP-10 | I | Agent chạy ở chế độ máy edge | `inventory` khai `kind: edge`; agent không cần probe vẫn nhận và chạy gói |
 | APP-11 | I | Deployment có `replaces` (đổi chế độ) ở agent, gói mới không khoẻ | Gói cũ chạy lại; nửa phía agent của APP-04 |
 
+## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| PEV-01 | I | 1000 thay đổi thiết bị, server khởi động lại hai lần giữa chừng | `seq` liên tục, không trùng, không hụt |
+| PEV-02 | I | Broker mất 10 s trong lúc có thay đổi | Outbox phát lại đủ và đúng thứ tự |
+| PEV-03 | I | Tải ảnh trạng thái trong lúc đang có thay đổi | Ảnh cộng các sự kiện có `seq` > watermark cho ra đúng trạng thái thật |
+| PEV-04 | I | Cert service thử publish vào `services/platform/#`, subscribe `agents/+/#`, và chạm topic của tenant khác | Cả ba bị từ chối và bị ngắt kết nối |
+| PEV-05 | I | Cert service gọi endpoint ảnh trạng thái | Chỉ thấy thiết bị của tenant ghi trong `services`; CN lạ hoặc đã thu hồi nhận `403` |
+| PEV-06 | I | Hai instance `svc-coord-a` và `svc-coord-b` cùng kết nối | Cả hai giữ được phiên và nhận cùng dãy `seq` |
+| PEV-07 | I | Thu hồi một service đang kết nối | Phiên bị ngắt, kết nối lại bị từ chối, gia hạn cert nhận `403` |
+| PEV-08 | I | Sự kiện lớn hơn 65 KB (ví dụ `capabilities` rất dài) | Bị từ chối lúc ghi, transaction rollback, không tốn `seq`; sự kiện kế tiếp vẫn phát được với `seq` liền kề |
+
 ## F. Alert & notification (M4)
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |

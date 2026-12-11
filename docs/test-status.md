@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T15:28:11Z · commit `49b28c0` · **0/149 ✅** (0%)
+> Cập nhật: 2026-12-11T15:35:50Z · commit `e1a12b7` · **0/157 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -192,6 +192,19 @@
 | ⬜ | COE-08 | [I] | Platform restart → bắt hụt seq, tải lại | — | — |
 | ⬜ | COE-09 | [I] | E-stop ≤ 1 s không qua backend | — | — |
 | ⬜ | COE-10 | [I] | Tải 200 robot × 10 Hz p99 < 200 ms | — | — |
+
+## S · Sự kiện device · M2–M3 — 0/8 `░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | PEV-01 | [I] | 1000 thay đổi + restart → seq liền | — | — |
+| ⬜ | PEV-02 | [I] | Broker mất 10s → phát lại đủ, đúng thứ tự | — | — |
+| ⬜ | PEV-03 | [I] | Ảnh + sự kiện sau watermark = trạng thái thật | — | — |
+| ⬜ | PEV-04 | [I] | Cert service ngoài quyền → bị ngắt | — | — |
+| ⬜ | PEV-05 | [I] | Ảnh chỉ của tenant mình; CN lạ/thu hồi → 403 | — | — |
+| ⬜ | PEV-06 | [I] | Hai instance service cùng nhận một dãy seq | — | — |
+| ⬜ | PEV-07 | [I] | Thu hồi service đang nối → ngắt, renew 403 | — | — |
+| ⬜ | PEV-08 | [I] | Sự kiện >65KB → từ chối, không tốn seq | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
