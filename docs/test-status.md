@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T13:27:17Z · commit `2d4f9e8` · **0/148 ✅** (0%)
+> Cập nhật: 2026-12-11T17:59:38Z · commit `e0853cc` · **0/153 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/43 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/48 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -171,9 +171,14 @@
 | ⬜ | LSE-03 | [I] | Ack rejected → không gửi lại mù quáng | — | — |
 | ⬜ | LSE-04 | [I] | Mất progress → unreachable, ngừng gia hạn | — | — |
 | ⬜ | LSE-05 | [I] | Có mạng lại → chỉ grant mới | — | — |
+| ⬜ | LSE-06 | [I] | Unreachable gỡ tuyến → plan không giữ lease cũ | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
+| ⬜ | ALC-04 | [I] | Đi hết tuyến → running → done, nhận task kế | — | — |
+| ⬜ | ALC-05 | [I] | Huỷ task đang chạy → release lease | — | — |
+| ⬜ | ALC-06 | [I] | Kill -9 sau assigned → không phân công lần hai | — | — |
+| ⬜ | ALC-07 | [I] | Điểm lạ / không đường → từ chối lúc tạo | — | — |
 | ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
 | ⬜ | PRF-01 | [I] | 200 robot × 10 Hz p99 < 200 ms | — | — |
 

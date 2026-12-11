@@ -174,9 +174,14 @@
 | LSE-03 | I | Ack `rejected` từng lý do | Không gửi lại mù quáng, cập nhật sổ robot |
 | LSE-04 | I | Mất progress quá ngưỡng | `unreachable`, ngừng gia hạn, phát sự kiện plan |
 | LSE-05 | I | Robot có mạng lại | Không cấp lại lease cũ; chỉ grant mới sau khi tính lại |
+| LSE-06 | I | Robot của task bị gỡ tuyến khi `unreachable` | `robot_plan` và sự kiện plan không còn `leaseId`/`segments` cũ; đặt chỗ vẫn `blocked` tới khi người gỡ |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
+| ALC-04 | I | Robot đi hết tuyến | `assigned → running` (ack `accepted` đầu tiên mang `taskId`) → `done` (progress `idle` ở đoạn cuối), có `release`, robot nhận task kế |
+| ALC-05 | I | Huỷ task `assigned`/`running` | `release` lease ≤ ttl/2, robot rảnh, không phân công lại task đã huỷ |
+| ALC-06 | I | Kill -9 chỉ huy ngay sau commit `assigned` | Bên mới giao tuyến cho đúng robot đã ghi, không phân công lần hai, không task kẹt `assigned` không có lease |
+| ALC-07 | I | Tạo task có điểm không có trên bản đồ đang điều phối, hoặc không có đường | 400 `invalid_params` chỉ đúng tham số; không tạo task, không sự kiện, không lease |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
 | PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
 
