@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T06:16:40Z · commit `03c74d6` · **0/144 ✅** (0%)
+> Cập nhật: 2026-12-11T13:27:17Z · commit `2d4f9e8` · **0/148 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/39 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/43 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -157,11 +157,15 @@
 | ⬜ | CMP-03 | [I] | Version mới có sự kiện, bản cũ không đổi | — | — |
 | ⬜ | CMP-04 | [I] | Bản đồ tenant khác / không có → cùng 404 | — | — |
 | ⬜ | CMP-05 | [I] | Nạp bản đồ sai → từ chối, không ghi gì | — | — |
+| ⬜ | CMP-06 | [I] | Bản đồ kèm graph.json, tải theo graph.uri | — | — |
 | ⬜ | FLT-01 | [I] | Không coord → vật cản, không lease | — | — |
 | ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
 | ⬜ | TRF-01 | [U] | Cùng đoạn đồng thời → một được cấp | — | — |
 | ⬜ | TRF-02 | [I] | Ngã tư 100 ms + tin trùng → một grant | — | — |
 | ⬜ | TRF-03 | [U] | Robot unreachable vẫn chặn đoạn | — | — |
+| ⬜ | TRF-04 | [U] | graph.json sai ngữ nghĩa → từ chối, chỉ rõ phần tử | — | — |
+| ⬜ | TRF-05 | [I] | File vật cản tĩnh áp theo digest, hỏng giữ bản cũ | — | — |
+| ⬜ | TRF-06 | [I] | traffic clear gỡ đặt chỗ, chỉ huy đọc lại | — | — |
 | ⬜ | LSE-01 | [I] | Grant: expiry, không retained, epoch/seq/id | — | — |
 | ⬜ | LSE-02 | [I] | Gia hạn trước ttl/2 | — | — |
 | ⬜ | LSE-03 | [I] | Ack rejected → không gửi lại mù quáng | — | — |
