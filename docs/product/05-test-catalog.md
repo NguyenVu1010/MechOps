@@ -175,6 +175,7 @@
 | LSE-04 | I | Mất progress quá ngưỡng | `unreachable`, ngừng gia hạn, phát sự kiện plan |
 | LSE-05 | I | Robot có mạng lại | Không cấp lại lease cũ; chỉ grant mới sau khi tính lại |
 | LSE-06 | I | Robot của task bị gỡ tuyến khi `unreachable` | `robot_plan` và sự kiện plan không còn `leaseId`/`segments` cũ; đặt chỗ vẫn `blocked` tới khi người gỡ |
+| LSE-07 | I | Robot `holding` chờ đặt chỗ | Không thử lại ở mỗi progress (≤ 2 lần/s khi không có gì nhả); đoạn chặn vừa nhả → grant ở progress kế (≤ 300 ms) |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |

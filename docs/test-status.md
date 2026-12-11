@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T17:59:38Z · commit `e0853cc` · **0/153 ✅** (0%)
+> Cập nhật: 2026-12-11T19:31:49Z · commit `f9ab025` · **0/154 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/48 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/49 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -172,6 +172,7 @@
 | ⬜ | LSE-04 | [I] | Mất progress → unreachable, ngừng gia hạn | — | — |
 | ⬜ | LSE-05 | [I] | Có mạng lại → chỉ grant mới | — | — |
 | ⬜ | LSE-06 | [I] | Unreachable gỡ tuyến → plan không giữ lease cũ | — | — |
+| ⬜ | LSE-07 | [I] | Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
