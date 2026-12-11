@@ -146,12 +146,15 @@
 | EVB-01 | I | 1000 thay đổi qua hai lần đổi chỉ huy | `seq` liên tục, không trùng, không hụt |
 | EVB-02 | I | Broker mất 10 s | Outbox phát lại đúng thứ tự |
 | EVB-03 | I | Snapshot `tasks`/`plan` | Trả `seq` watermark khớp outbox |
+| EVB-04 | I | Sự kiện lớn hơn giới hạn (65 KB, dưới `max_packet_size` 66KB của EMQX) | `append` từ chối, transaction rollback, không tốn `seq`; tin lớn nhất còn được nhận qua broker |
 | TAK-01 | I | POST trùng `Idempotency-Key` cùng body / khác body | Trả lại kết quả cũ / 409 |
 | TAK-02 | I | Thiếu `Idempotency-Key` hoặc `If-Match` | 428 |
 | TAK-03 | I | Cancel với version cũ / task đã kết thúc | 412 / 409 |
 | TAK-04 | U | Chuyển trạng thái sai | Bị từ chối; chỉ pending→assigned→running→done/failed/cancelled |
 | TAK-05 | I | `params` sai schema của task-type | 400 chỉ rõ đường dẫn field sai |
 | TAK-06 | I | Thêm task-type chỉ bằng cấu hình | Có trong `GET task-types`, task mới ghi `schemaVersion` |
+| TAK-07 | I | Tenant không phục vụ / task của tenant khác | 404 `unknown_tenant`; task tenant khác trả y hệt task không có |
+| TAK-08 | I | Body lớn hơn 64 KB | 413 `too_large`, không tạo task |
 | CMP-01 | I | Nạp bản đồ trùng nội dung | Cùng digest, không tạo version mới |
 | CMP-02 | I | Tải theo `uri` | sha256 tải về khớp `digest` |
 | CMP-03 | I | Phát hành version mới | Sự kiện map; version cũ vẫn tải được, không đổi |
