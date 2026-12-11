@@ -144,7 +144,7 @@ Luật: một ID thuộc về repo nơi bài test của nó chạy được mà 
 | Repo | ID | Số |
 |---|---|---|
 | agent | PRB-01..06 · TEL-01, TEL-02, TEL-05, TEL-06, TEL-07 · ACL-04 · OTA-01..08, OTA-10..17 · CRD-01..06 · APP-09..11 | 37 |
-| platform | ACL-01..03 · DSH-01..04 · RBT-01..05 · MAP-01..05 · CFG-01..04 · PKG-01..04 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 · APP-01..03, APP-05, APP-07 | 40 |
+| platform | ACL-01..03 · DSH-01..04 · RBT-01..05 · MAP-01..05 · CFG-01..04 · PKG-01..04 · OTA-09 · ALT-01..04 · TRM-02 · WLB-01 · INS-01..03 · APP-01..03, APP-05, APP-07 · PRV-06 | 41 |
 | robotics-backend | SVC-01..04 · LDR-01..03 · EVB-01..03 · TAK-01..06 · CMP-01..03 · FLT-01..02 · TRF-01..03 · LSE-01..05 · ALC-01..03 · PLN-01 · PRF-01 | 34 |
 | E2E (repo chính) | PRV-01..05 · TEL-03, TEL-04 · TRM-01, TRM-03, TRM-04 · LOD-01..03 · COE-01..10 · APP-04, APP-06, APP-08 | 26 |
 

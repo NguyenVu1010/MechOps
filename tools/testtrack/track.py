@@ -25,7 +25,7 @@ CATALOG = {
   # A. Provisioning
   "PRV-01": ("I", "Enroll token hợp lệ"), "PRV-02": ("I", "Token đã dùng/hết hạn"),
   "PRV-03": ("I", "Cert tự gia hạn <30 ngày"), "PRV-04": ("I", "Cert hết hạn hoàn toàn"),
-  "PRV-05": ("H", "Enroll Jetson+Pi <5 phút"),
+  "PRV-05": ("H", "Enroll Jetson+Pi <5 phút"), "PRV-06": ("I", "Enroll lại sau hết hạn → lấy lại device"),
   # B. ACL
   "ACL-01": ("I", "Agent A publish topic B → từ chối"), "ACL-02": ("I", "Subscribe wildcard bị giới hạn"),
   "ACL-03": ("I", "Không cert → chặn tầng TLS"), "ACL-04": ("I", "Payload >64KB bị từ chối"),

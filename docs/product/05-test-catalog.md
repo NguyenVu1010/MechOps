@@ -17,6 +17,7 @@
 | PRV-03 | I | Cert còn < 30 ngày | Agent tự gia hạn, không gián đoạn kết nối MQTT |
 | PRV-04 | I | Cert hết hạn hoàn toàn (robot tắt 4 tháng) | Agent báo lỗi rõ, hướng dẫn re-enroll; không crash-loop |
 | PRV-05 | H | Enroll trên Jetson + Pi từ script `curl \| sh` | Cài + enroll xong < 5 phút mỗi máy, theo đúng docs |
+| PRV-06 | I | Agent enroll lại sau khi cert hết hạn, khai lại `deviceId` cũ (thêm 2026-12-10, plan `m1-cert-het-han`; nửa phía platform của PRV-04) | Device về agent mới, giữ tên, nhóm, model và lịch sử; agent cũ bị thu hồi; device của agent còn hạn không đổi chủ |
 
 ## B. ACL & cách ly (M1) — *bộ test bán hàng: vendor sẽ hỏi đúng những câu này*
 

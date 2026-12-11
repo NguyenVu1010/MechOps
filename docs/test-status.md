@@ -1,11 +1,11 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T13:27:17Z · commit `2d4f9e8` · **0/148 ✅** (0%)
+> Cập nhật: 2026-12-11T15:28:11Z · commit `49b28c0` · **0/149 ✅** (0%)
 
-> **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
+> **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
-## A · Provisioning · M1 — 0/5 `░░░░░`
+## A · Provisioning · M1 — 0/6 `░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@
 | ⬜ | PRV-03 | [I] | Cert tự gia hạn <30 ngày | — | — |
 | ⬜ | PRV-04 | [I] | Cert hết hạn hoàn toàn | — | — |
 | ⬜ | PRV-05 | [H] | Enroll Jetson+Pi <5 phút | — | — |
+| ⬜ | PRV-06 | [I] | Enroll lại sau hết hạn → lấy lại device | — | — |
 
 ## B · ACL cách ly · M1 — 0/4 `░░░░`
 
