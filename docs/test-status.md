@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-10T08:26:52Z · commit `a87380f` · **0/139 ✅** (0%)
+> Cập nhật: 2026-12-11T05:12:57Z · commit `39421c2` · **0/142 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -129,7 +129,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/34 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/37 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -143,12 +143,15 @@
 | ⬜ | EVB-01 | [I] | seq liên tục qua đổi chỉ huy | — | — |
 | ⬜ | EVB-02 | [I] | Broker mất 10 s → phát lại đúng thứ tự | — | — |
 | ⬜ | EVB-03 | [I] | Snapshot trả seq watermark khớp outbox | — | — |
+| ⬜ | EVB-04 | [I] | Sự kiện quá cỡ → append từ chối, rollback | — | — |
 | ⬜ | TAK-01 | [I] | Idempotency-Key trùng → kết quả cũ/409 | — | — |
 | ⬜ | TAK-02 | [I] | Thiếu Idempotency-Key/If-Match → 428 | — | — |
 | ⬜ | TAK-03 | [I] | Cancel version cũ/task xong → 412/409 | — | — |
 | ⬜ | TAK-04 | [U] | Chuyển trạng thái task sai bị từ chối | — | — |
 | ⬜ | TAK-05 | [I] | params sai schema → 400 chỉ rõ field | — | — |
 | ⬜ | TAK-06 | [I] | Thêm task-type chỉ bằng cấu hình | — | — |
+| ⬜ | TAK-07 | [I] | Tenant lạ/khác → 404 không lộ tồn tại | — | — |
+| ⬜ | TAK-08 | [I] | Body > 64 KB → 413 | — | — |
 | ⬜ | CMP-01 | [I] | Bản đồ trùng nội dung → cùng digest | — | — |
 | ⬜ | CMP-02 | [I] | Tải theo uri khớp sha256 | — | — |
 | ⬜ | CMP-03 | [I] | Version mới có sự kiện, bản cũ không đổi | — | — |
