@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-11T13:27:17Z",
-  "commit": "2d4f9e8",
+  "updated": "2026-12-11T17:59:38Z",
+  "commit": "e0853cc",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1329,6 +1329,51 @@
       "status": "pending",
       "tier": "I",
       "desc": "traffic clear gỡ đặt chỗ, chỉ huy đọc lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Unreachable gỡ tuyến → plan không giữ lease cũ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đi hết tuyến → running → done, nhận task kế",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Huỷ task đang chạy → release lease",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kill -9 sau assigned → không phân công lần hai",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Điểm lạ / không đường → từ chối lúc tạo",
       "lastRun": null,
       "commit": null,
       "evidence": null,
