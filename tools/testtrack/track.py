@@ -43,6 +43,7 @@ CATALOG = {
   "RBT-01": ("I", "Enroll token gắn nhóm/model mặc định"), "RBT-02": ("I", "Sửa robot + RBAC + audit"),
   "RBT-03": ("I", "Gỡ robot → thu hồi cert"), "RBT-04": ("I", "Bỏ qua device của gateway"),
   "RBT-05": ("I", "Gỡ đồng thời → agent vẫn bị thu hồi"),
+  "RBT-06": ("I", "Robot đã gỡ enroll lại → device hiện lại"),
   # O. Coord (ADR-0020 kênh C)
   "CRD-01": ("I", "Lease hết hạn → hold, không cần mạng"), "CRD-02": ("I", "Epoch cũ bị từ chối, bền qua restart"),
   "CRD-03": ("I", "Lease trùng id/seq cũ xử lý một lần"), "CRD-04": ("I", "Không năng lực coord/probe chết → từ chối"),
@@ -112,6 +113,7 @@ CATALOG = {
   "PEV-03": ("I", "Ảnh + sự kiện sau watermark = trạng thái thật"), "PEV-04": ("I", "Cert service ngoài quyền → bị ngắt"),
   "PEV-05": ("I", "Ảnh chỉ của tenant mình; CN lạ/thu hồi → 403"), "PEV-06": ("I", "Hai instance service cùng nhận một dãy seq"),
   "PEV-07": ("I", "Thu hồi service đang nối → ngắt, renew 403"), "PEV-08": ("I", "Sự kiện >65KB → từ chối, không tốn seq"),
+  "PEV-09": ("I", "capabilities từ inventory → lưu, ảnh, sự kiện khi đổi"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
