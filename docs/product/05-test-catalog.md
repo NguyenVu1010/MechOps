@@ -165,12 +165,15 @@
 | CMP-06 | I | Nạp bản đồ kèm `graph.json` | `map-meta.graph` đúng schema; tải `graph.uri` khớp digest; đồ thị sai → không ghi; không có đồ thị → `/graph` 404 |
 | FLT-01 | I | Robot không có `coord` | `obstacle`, không có tin nào tới `coord/lease` của nó |
 | FLT-02 | I | Device bị gỡ hoặc thu hồi | Nhả lease, đoạn của nó giữ như vật cản |
+| FLT-03 | I | File sổ robot hỏng khi đang chạy | Giữ sổ cũ, log lỗi nêu tên file; robot đang có lease không bị ảnh hưởng |
+| FLT-04 | I | Progress/ack từ device không có trong sổ | Bỏ qua: không lease, không đặt chỗ, không dòng `robot_plan` |
 | TRF-01 | U | Hai yêu cầu cùng đoạn đồng thời | Đúng một được cấp |
 | TRF-02 | I | Hai robot xin cùng ngã tư cách 100 ms, kèm tin trùng | Đúng một grant |
 | TRF-03 | U | Robot `unreachable` | Đoạn của nó vẫn bị chặn, robot khác đi vòng |
 | TRF-04 | U | `graph.json` sai ngữ nghĩa | Id trùng, `from`/`to` không có, zone chưa khai, `lengthM` không dương, `frame` khác → từ chối cả đồ thị, chỉ rõ phần tử |
 | TRF-05 | I | File vật cản tĩnh đổi khi đang chạy | Áp theo digest thành đặt chỗ `blocked`; file hỏng thì giữ bản cũ; hỏng lúc khởi động thì không khởi động |
 | TRF-06 | I | `traffic clear` | Gỡ mọi đặt chỗ của device; chỉ huy đọc lại sổ ở chu kỳ quét kế tiếp |
+| TRF-07 | I | Kết quả theo `requestId` quá hạn giữ | Chỉ huy dọn khỏi `traffic_requests` (và sổ trong RAM) sau hạn giữ (mặc định 10 phút); trong hạn gửi lại vẫn trả kết quả cũ |
 | LSE-01 | I | Grant | Message Expiry = `ceil(ttl/1000)`, không retained, đủ `epoch`/`seq`/`id` |
 | LSE-02 | I | Robot đang đi | Gia hạn trước khi trôi qua ttl/2 |
 | LSE-03 | I | Ack `rejected` từng lý do | Không gửi lại mù quáng, cập nhật sổ robot |
@@ -185,6 +188,7 @@
 | ALC-05 | I | Huỷ task `assigned`/`running` | `release` lease ≤ ttl/2, robot rảnh, không phân công lại task đã huỷ |
 | ALC-06 | I | Kill -9 chỉ huy ngay sau commit `assigned` | Bên mới giao tuyến cho đúng robot đã ghi, không phân công lần hai, không task kẹt `assigned` không có lease |
 | ALC-07 | I | Tạo task có điểm không có trên bản đồ đang điều phối, hoặc không có đường | 400 `invalid_params` chỉ đúng tham số; không tạo task, không sự kiện, không lease |
+| ALC-08 | I | Tạo task khi bản đồ điều phối chưa nạp | Task vẫn tạo (không kiểm điểm); đọc lại bản đồ tối đa một lần mỗi khoảng chờ, log warn không lặp mỗi request; nạp xong thì kiểm điểm |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
 | PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
 
