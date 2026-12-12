@@ -190,6 +190,7 @@
 | ALC-07 | I | Tạo task có điểm không có trên bản đồ đang điều phối, hoặc không có đường | 400 `invalid_params` chỉ đúng tham số; không tạo task, không sự kiện, không lease |
 | ALC-08 | I | Tạo task khi bản đồ điều phối chưa nạp | Task vẫn tạo (không kiểm điểm); đọc lại bản đồ tối đa một lần mỗi khoảng chờ, log warn không lặp mỗi request; nạp xong thì kiểm điểm |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
+| PLN-02 | I | Robot mất liên lạc bị gỡ tuyến, đặt chỗ còn `blocked` | `robot-plan` có `blockedSegments` đúng các đoạn đó; robot báo lại mà chưa ai gỡ → vẫn còn; `traffic clear` → field biến mất, đúng một sự kiện plan |
 | PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
 
 ## Q. Điều phối E2E (M3) — *thêm 2026-12-08: 10 kịch bản kiểm chứng của ADR-0020 trên `mechops-agent/sim`, E2E ở repo chính; số ID trùng số kịch bản. **COE-01, 02, 04, 09 phải xanh trên sim trước khi chạy điều phối trên robot thật***
