@@ -167,6 +167,8 @@
 | FLT-02 | I | Device bị gỡ hoặc thu hồi | Nhả lease, đoạn của nó giữ như vật cản |
 | FLT-03 | I | File sổ robot hỏng khi đang chạy | Giữ sổ cũ, log lỗi nêu tên file; robot đang có lease không bị ảnh hưởng |
 | FLT-04 | I | Progress/ack từ device không có trong sổ | Bỏ qua: không lease, không đặt chỗ, không dòng `robot_plan` |
+| FLT-05 | I | Chỉ huy cũ (epoch cũ) áp sổ robot sau khi mất khoá | Bị chặn (fencing), `fleet_robots` không đổi |
+| FLT-06 | I | File sổ hợp lệ nhưng không có khoá tenant của service | Giữ sổ cũ, log lỗi một lần như FLT-03, không release robot nào; muốn xoá hết phải ghi mảng rỗng |
 | TRF-01 | U | Hai yêu cầu cùng đoạn đồng thời | Đúng một được cấp |
 | TRF-02 | I | Hai robot xin cùng ngã tư cách 100 ms, kèm tin trùng | Đúng một grant |
 | TRF-03 | U | Robot `unreachable` | Đoạn của nó vẫn bị chặn, robot khác đi vòng |
@@ -174,13 +176,16 @@
 | TRF-05 | I | File vật cản tĩnh đổi khi đang chạy | Áp theo digest thành đặt chỗ `blocked`; file hỏng thì giữ bản cũ; hỏng lúc khởi động thì không khởi động |
 | TRF-06 | I | `traffic clear` | Gỡ mọi đặt chỗ của device; chỉ huy đọc lại sổ ở chu kỳ quét kế tiếp |
 | TRF-07 | I | Kết quả theo `requestId` quá hạn giữ | Chỉ huy dọn khỏi `traffic_requests` (và sổ trong RAM) sau hạn giữ (mặc định 10 phút); trong hạn gửi lại vẫn trả kết quả cũ |
+| TRF-08 | I | `traffic clear` với `--tenant`/`--map-id`/`--device` sai pattern | Thoát ≠ 0, thông báo nêu tham số sai, không xoá hàng nào |
 | LSE-01 | I | Grant | Message Expiry = `ceil(ttl/1000)`, không retained, đủ `epoch`/`seq`/`id` |
 | LSE-02 | I | Robot đang đi | Gia hạn trước khi trôi qua ttl/2 |
 | LSE-03 | I | Ack `rejected` từng lý do | Không gửi lại mù quáng, cập nhật sổ robot |
 | LSE-04 | I | Mất progress quá ngưỡng | `unreachable`, ngừng gia hạn, phát sự kiện plan |
 | LSE-05 | I | Robot có mạng lại | Không cấp lại lease cũ; chỉ grant mới sau khi tính lại |
-| LSE-06 | I | Robot của task bị gỡ tuyến khi `unreachable` | `robot_plan` và sự kiện plan không còn `leaseId`/`segments` cũ; đặt chỗ vẫn `blocked` tới khi người gỡ |
+| LSE-06 | I | Robot của task bị gỡ tuyến khi `unreachable` | `robot_plan` và sự kiện plan không còn `leaseId`/`segments` cũ; đặt chỗ vẫn `blocked` tới khi robot báo lại (LSE-08) hoặc người gỡ |
 | LSE-07 | I | Robot `holding` chờ đặt chỗ | Không thử lại ở mỗi progress (≤ 2 lần/s khi không có gì nhả); đoạn chặn vừa nhả → grant ở progress kế (≤ 300 ms) |
+| LSE-08 | I | Robot `unreachable` (hoặc gỡ khỏi sổ rồi có lại) báo tiến độ lại khi không còn tuyến | Đặt chỗ `blocked` cũ được nhả; `robot-plan` `idle` không còn `blockedSegments` (lộ trình mục 2: giữ tới khi robot báo lại hoặc người gỡ) |
+| LSE-09 | I | Robot nhận tuyến (lệnh `assign` của máy lease) mà đặt chỗ đầu bị chặn | Có dòng `robot_plan` `holding` kèm `taskId` ngay, trước grant đầu |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
@@ -190,7 +195,7 @@
 | ALC-07 | I | Tạo task có điểm không có trên bản đồ đang điều phối, hoặc không có đường | 400 `invalid_params` chỉ đúng tham số; không tạo task, không sự kiện, không lease |
 | ALC-08 | I | Tạo task khi bản đồ điều phối chưa nạp | Task vẫn tạo (không kiểm điểm); đọc lại bản đồ tối đa một lần mỗi khoảng chờ, log warn không lặp mỗi request; nạp xong thì kiểm điểm |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
-| PLN-02 | I | Robot mất liên lạc bị gỡ tuyến, đặt chỗ còn `blocked` | `robot-plan` có `blockedSegments` đúng các đoạn đó; robot báo lại mà chưa ai gỡ → vẫn còn; `traffic clear` → field biến mất, đúng một sự kiện plan |
+| PLN-02 | I | Robot mất liên lạc bị gỡ tuyến, đặt chỗ còn `blocked` | `robot-plan` có `blockedSegments` đúng các đoạn đó; robot báo lại hoặc `traffic clear` → field biến mất, đúng một sự kiện plan (sửa 2026-12-12: bản trước ghi "báo lại vẫn còn", trái lộ trình mục 2 — LSE-08) |
 | PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
 
 ## Q. Điều phối E2E (M3) — *thêm 2026-12-08: 10 kịch bản kiểm chứng của ADR-0020 trên `mechops-agent/sim`, E2E ở repo chính; số ID trùng số kịch bản. **COE-01, 02, 04, 09 phải xanh trên sim trước khi chạy điều phối trên robot thật***

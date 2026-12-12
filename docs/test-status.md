@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-12T15:46:17Z · commit `6296af1` · **0/170 ✅** (0%)
+> Cập nhật: 2026-12-12T16:36:00Z · commit `bf0f130` · **0/175 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -131,7 +131,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/54 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/59 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -164,6 +164,8 @@
 | ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
 | ⬜ | FLT-03 | [I] | File sổ robot hỏng → giữ sổ cũ | — | — |
 | ⬜ | FLT-04 | [I] | Device lạ → bỏ qua | — | — |
+| ⬜ | FLT-05 | [I] | Fencing khi ghi sổ robot | — | — |
+| ⬜ | FLT-06 | [I] | File thiếu tenant giữ sổ cũ | — | — |
 | ⬜ | TRF-01 | [U] | Cùng đoạn đồng thời → một được cấp | — | — |
 | ⬜ | TRF-02 | [I] | Ngã tư 100 ms + tin trùng → một grant | — | — |
 | ⬜ | TRF-03 | [U] | Robot unreachable vẫn chặn đoạn | — | — |
@@ -171,6 +173,7 @@
 | ⬜ | TRF-05 | [I] | File vật cản tĩnh áp theo digest, hỏng giữ bản cũ | — | — |
 | ⬜ | TRF-06 | [I] | traffic clear gỡ đặt chỗ, chỉ huy đọc lại | — | — |
 | ⬜ | TRF-07 | [I] | requestId quá hạn giữ → dọn | — | — |
+| ⬜ | TRF-08 | [I] | traffic clear kiểm tham số | — | — |
 | ⬜ | LSE-01 | [I] | Grant: expiry, không retained, epoch/seq/id | — | — |
 | ⬜ | LSE-02 | [I] | Gia hạn trước ttl/2 | — | — |
 | ⬜ | LSE-03 | [I] | Ack rejected → không gửi lại mù quáng | — | — |
@@ -178,6 +181,8 @@
 | ⬜ | LSE-05 | [I] | Có mạng lại → chỉ grant mới | — | — |
 | ⬜ | LSE-06 | [I] | Unreachable gỡ tuyến → plan không giữ lease cũ | — | — |
 | ⬜ | LSE-07 | [I] | Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay | — | — |
+| ⬜ | LSE-08 | [I] | Robot báo lại thì nhả chỗ bị chặn | — | — |
+| ⬜ | LSE-09 | [I] | Robot chờ đặt chỗ đầu có kế hoạch holding | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
