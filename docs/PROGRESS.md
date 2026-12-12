@@ -1,7 +1,7 @@
 # MechOps — Tiến độ
 
 > ⚙️ Sinh bởi `tools/report/progress.py` từ `docs/test-status.json` — **không sửa tay**.
-> Cập nhật: 2026-12-12T21:18:51Z · **0/179** (0%)
+> Cập nhật: 2026-12-12T22:13:32Z · **0/181** (0%)
 
 ## Việc tiếp theo
 
@@ -22,7 +22,7 @@ Milestone đang mở: **M1**
 | Milestone | Xong | Tổng | | Nhóm |
 |---|---|---|---|---|
 | **M1** ← | 0 | 17 | `░░░░░░░░░░░░░░░░░░░░` | ACL, PRV, TEL |
-| **M2** | 0 | 93 | `░░░░░░░░░░░░░░░░░░░░` | ALC, CMP, DSH, EVB, FLT, LDR, LSE, MAP, PEV, PLN, PRB, PRF, RBT, SVC, TAK, TRF |
+| **M2** | 0 | 95 | `░░░░░░░░░░░░░░░░░░░░` | ALC, CMP, DSH, EVB, FLT, LDR, LSE, MAP, PEV, PLN, PRB, PRF, RBT, SVC, TAK, TRF |
 | **M3** | 0 | 54 | `░░░░░░░░░░░░░░░░░░░░` | APP, CFG, COE, CRD, OTA, PKG |
 | **M4** | 0 | 8 | `░░░░░░░░░░░░░░░░░░░░` | ALT, TRM |
 | **M5** | 0 | 4 | `░░░░░░░░░░░░░░░░░░░░` | INS, WLB |
