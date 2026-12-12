@@ -93,7 +93,7 @@ CATALOG = {
   "LSE-03": ("I", "Ack rejected → không gửi lại mù quáng"), "LSE-04": ("I", "Mất progress → unreachable, ngừng gia hạn"),
   "LSE-05": ("I", "Có mạng lại → chỉ grant mới"),
   "LSE-06": ("I", "Unreachable gỡ tuyến → plan không giữ lease cũ"),
-  "LSE-07": ("I", "Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay"), "LSE-08": ("I", "Robot báo lại thì nhả chỗ bị chặn"), "LSE-09": ("I", "Robot chờ đặt chỗ đầu có kế hoạch holding"),
+  "LSE-07": ("I", "Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay"), "LSE-08": ("I", "Robot báo lại thì nhả chỗ bị chặn"), "LSE-09": ("I", "Robot chờ đặt chỗ đầu có kế hoạch holding"), "LSE-10": ("I", "Nhả từ ngoài đánh thức robot chờ"),
   "ALC-01": ("I", "Task mới → robot rảnh gần nhất"), "ALC-02": ("I", "Không robot rảnh → task pending"),
   "ALC-03": ("I", "Robot được giao rớt mạng → failed/giao lại"),
   "ALC-04": ("I", "Đi hết tuyến → running → done, nhận task kế"), "ALC-05": ("I", "Huỷ task đang chạy → release lease"),

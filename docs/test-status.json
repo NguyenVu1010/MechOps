@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T16:36:00Z",
-  "commit": "bf0f130",
+  "updated": "2026-12-12T17:07:16Z",
+  "commit": "8c8ed95",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1572,6 +1572,15 @@
       "status": "pending",
       "tier": "I",
       "desc": "Robot chờ đặt chỗ đầu có kế hoạch holding",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Nhả từ ngoài đánh thức robot chờ",
       "lastRun": null,
       "commit": null,
       "evidence": null,

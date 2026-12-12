@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-12T16:36:00Z · commit `bf0f130` · **0/175 ✅** (0%)
+> Cập nhật: 2026-12-12T17:07:16Z · commit `8c8ed95` · **0/176 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -131,7 +131,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/59 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/60 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -183,6 +183,7 @@
 | ⬜ | LSE-07 | [I] | Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay | — | — |
 | ⬜ | LSE-08 | [I] | Robot báo lại thì nhả chỗ bị chặn | — | — |
 | ⬜ | LSE-09 | [I] | Robot chờ đặt chỗ đầu có kế hoạch holding | — | — |
+| ⬜ | LSE-10 | [I] | Nhả từ ngoài đánh thức robot chờ | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
