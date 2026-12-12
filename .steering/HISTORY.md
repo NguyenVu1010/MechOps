@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 128 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 132 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-12T15:46:38Z` | risky | đóng [S0052](entries/2026-12-12T154602Z-S0052-risky-git-stash--u--q-git-rebase-origindevelop-2.md) **kept** → none |
+| `2026-12-12T15:46:36Z` | risky | đóng [S0051](entries/2026-12-12T154551Z-S0051-risky-git-fetch--q-origin-git-log---oneline--3-o.md) **kept** → none |
+| `2026-12-12T15:46:02Z` | risky | mở [S0052](entries/2026-12-12T154602Z-S0052-risky-git-stash--u--q-git-rebase-origindevelop-2.md) — git stash -u -q && git rebase origin/develop 2>&1 | tail -3; git diff |
+| `2026-12-12T15:45:51Z` | risky | mở [S0051](entries/2026-12-12T154551Z-S0051-risky-git-fetch--q-origin-git-log---oneline--3-o.md) — git fetch -q origin && git log --oneline -3 origin/develop && git reba |
 | `2026-12-10T14:10:29Z` | risky | đóng [S0050](entries/2026-12-10T141020Z-S0050-risky-for-d-in-2026-12-10t133554z-c7ab026-2026-1.md) **kept** → none |
 | `2026-12-10T14:10:20Z` | risky | mở [S0050](entries/2026-12-10T141020Z-S0050-risky-for-d-in-2026-12-10t133554z-c7ab026-2026-1.md) — for d in 2026-12-10T133554Z-c7ab026 2026-12-10T133608Z-c7ab026 2026-12 |
 | `2026-12-10T09:31:53Z` | risky | đóng [S0049](entries/2026-12-10T093057Z-S0049-risky-cd-c-usersnguyenvdappdatalocaltempclaudebb.md) **kept** → none |
