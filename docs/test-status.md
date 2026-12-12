@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-12T05:46:00Z · commit `c716ac0` · **0/169 ✅** (0%)
+> Cập nhật: 2026-12-12T15:46:17Z · commit `6296af1` · **0/170 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -131,7 +131,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/53 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/54 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -187,6 +187,7 @@
 | ⬜ | ALC-07 | [I] | Điểm lạ / không đường → từ chối lúc tạo | — | — |
 | ⬜ | ALC-08 | [I] | Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp | — | — |
 | ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
+| ⬜ | PLN-02 | [I] | Kế hoạch robot hiện đoạn bị chặn | — | — |
 | ⬜ | PRF-01 | [I] | 200 robot × 10 Hz p99 < 200 ms | — | — |
 
 ## Q · Điều phối E2E · M3 — 0/10 `░░░░░░░░░░`
