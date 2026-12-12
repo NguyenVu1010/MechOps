@@ -190,6 +190,7 @@
 | LSE-11 | I | Robot mất liên lạc, có lại, báo đang đứng trên một đoạn (không còn tuyến) | Giữ đúng đoạn đó `blocked` (vật cản đỗ), nhả các đoạn còn lại; robot khác không được cấp đoạn đó; `blockedSegments` = đoạn đó. Progress không kèm đoạn → không nhả gì, vẫn `unreachable` |
 | LSE-12 | I | Robot hết tuyến (tới đích) | `release` gửi robot; giữ đúng đoạn robot đang đứng `blocked` (vật cản đỗ), nhả phần còn lại; robot khác không được cấp đoạn đó; `blockedSegments` = đoạn đó; nhận tuyến mới thì đặt chỗ mới thay đoạn đỗ (đoạn không thuộc tuyến mới được nhả, robot đang chờ nó được cấp) |
 | LSE-13 | I | Robot đang đứng ở một đoạn nhận tuyến mới không chứa đoạn đó | Grant chỉ gồm cửa sổ mới, nhưng đoạn đang đứng vẫn giữ tới khi robot báo đã sang cửa sổ mới (cùng `leaseId`, không gửi grant thêm); robot khác chờ đoạn đó chỉ được cấp sau mốc này |
+| LSE-14 | I | Robot `holding` (đặt chỗ cửa sổ bị chặn) đang đứng trên một đoạn | Giữ đoạn đang đứng `blocked` trong lúc chờ; robot khác không được cấp đoạn đó; đặt chỗ thành công thì đoạn đó vào đặt chỗ mới |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
@@ -200,6 +201,7 @@
 | ALC-08 | I | Tạo task khi bản đồ điều phối chưa nạp | Task vẫn tạo (không kiểm điểm); đọc lại bản đồ tối đa một lần mỗi khoảng chờ, log warn không lặp mỗi request; nạp xong thì kiểm điểm |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
 | PLN-02 | I | Robot mất liên lạc bị gỡ tuyến, đặt chỗ còn `blocked` | `robot-plan` có `blockedSegments` đúng các đoạn đó; robot báo lại hoặc `traffic clear` → field biến mất, đúng một sự kiện plan (sửa 2026-12-12: bản trước ghi "báo lại vẫn còn", trái lộ trình mục 2 — LSE-08) |
+| PLN-03 | I | Robot `leased` còn giữ thêm đoạn đang đứng ngoài cửa sổ (LSE-13) | `robot-plan` có `blockedSegments` = đoạn đó; robot sang cửa sổ → field biến mất, đúng một sự kiện plan |
 | PRF-01 | I | 200 robot × 10 Hz (sim trong repo) | p99 progress→lease < 200 ms |
 
 ## Q. Điều phối E2E (M3) — *thêm 2026-12-08: 10 kịch bản kiểm chứng của ADR-0020 trên `mechops-agent/sim`, E2E ở repo chính; số ID trùng số kịch bản. **COE-01, 02, 04, 09 phải xanh trên sim trước khi chạy điều phối trên robot thật***
