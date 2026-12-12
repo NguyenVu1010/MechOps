@@ -1,11 +1,11 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-11T20:19:04Z · commit `cb8e92f` · **0/158 ✅** (0%)
+> Cập nhật: 2026-12-12T05:46:00Z · commit `c716ac0` · **0/169 ✅** (0%)
 
-> **Milestone đang mở: M1** — 0/16 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
+> **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
-## A · Provisioning · M1 — 0/5 `░░░░░`
+## A · Provisioning · M1 — 0/6 `░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@
 | ⬜ | PRV-03 | [I] | Cert tự gia hạn <30 ngày | — | — |
 | ⬜ | PRV-04 | [I] | Cert hết hạn hoàn toàn | — | — |
 | ⬜ | PRV-05 | [H] | Enroll Jetson+Pi <5 phút | — | — |
+| ⬜ | PRV-06 | [I] | Enroll lại sau hết hạn → lấy lại device | — | — |
 
 ## B · ACL cách ly · M1 — 0/4 `░░░░`
 
@@ -56,7 +57,7 @@
 | ⬜ | DSH-03 | [I] | Telemetry theo khoảng cho biểu đồ | — | — |
 | ⬜ | DSH-04 | [I] | Dashboard cùng origin, cookie + SSE proxy | — | — |
 
-## K · Quản lý robot · M2 — 0/5 `░░░░░`
+## K · Quản lý robot · M2 — 0/6 `░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -65,6 +66,7 @@
 | ⬜ | RBT-03 | [I] | Gỡ robot → thu hồi cert | — | — |
 | ⬜ | RBT-04 | [I] | Bỏ qua device của gateway | — | — |
 | ⬜ | RBT-05 | [I] | Gỡ đồng thời → agent vẫn bị thu hồi | — | — |
+| ⬜ | RBT-06 | [I] | Robot đã gỡ enroll lại → device hiện lại | — | — |
 
 ## L · Bản đồ 3D · M2 — 0/5 `░░░░░`
 
@@ -201,6 +203,20 @@
 | ⬜ | COE-08 | [I] | Platform restart → bắt hụt seq, tải lại | — | — |
 | ⬜ | COE-09 | [I] | E-stop ≤ 1 s không qua backend | — | — |
 | ⬜ | COE-10 | [I] | Tải 200 robot × 10 Hz p99 < 200 ms | — | — |
+
+## S · Sự kiện device · M2–M3 — 0/9 `░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | PEV-01 | [I] | 1000 thay đổi + restart → seq liền | — | — |
+| ⬜ | PEV-02 | [I] | Broker mất 10s → phát lại đủ, đúng thứ tự | — | — |
+| ⬜ | PEV-03 | [I] | Ảnh + sự kiện sau watermark = trạng thái thật | — | — |
+| ⬜ | PEV-04 | [I] | Cert service ngoài quyền → bị ngắt | — | — |
+| ⬜ | PEV-05 | [I] | Ảnh chỉ của tenant mình; CN lạ/thu hồi → 403 | — | — |
+| ⬜ | PEV-06 | [I] | Hai instance service cùng nhận một dãy seq | — | — |
+| ⬜ | PEV-07 | [I] | Thu hồi service đang nối → ngắt, renew 403 | — | — |
+| ⬜ | PEV-08 | [I] | Sự kiện >65KB → từ chối, không tốn seq | — | — |
+| ⬜ | PEV-09 | [I] | capabilities từ inventory → lưu, ảnh, sự kiện khi đổi | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 

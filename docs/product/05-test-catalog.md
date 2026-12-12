@@ -17,6 +17,7 @@
 | PRV-03 | I | Cert còn < 30 ngày | Agent tự gia hạn, không gián đoạn kết nối MQTT |
 | PRV-04 | I | Cert hết hạn hoàn toàn (robot tắt 4 tháng) | Agent báo lỗi rõ, hướng dẫn re-enroll; không crash-loop |
 | PRV-05 | H | Enroll trên Jetson + Pi từ script `curl \| sh` | Cài + enroll xong < 5 phút mỗi máy, theo đúng docs |
+| PRV-06 | I | Agent enroll lại sau khi cert hết hạn, khai lại `deviceId` cũ (thêm 2026-12-10, plan `m1-cert-het-han`; nửa phía platform của PRV-04) | Device về agent mới, giữ tên, nhóm, model và lịch sử; agent cũ bị thu hồi; device của agent còn hạn không đổi chủ |
 
 ## B. ACL & cách ly (M1) — *bộ test bán hàng: vendor sẽ hỏi đúng những câu này*
 
@@ -68,6 +69,7 @@
 | RBT-03 | I | Gỡ robot có agent chỉ một device | Cert agent bị thu hồi: kết nối MQTT và renew đều bị từ chối; lịch sử telemetry còn nguyên |
 | RBT-04 | I | Bỏ qua một device của gateway nhiều device | `inventory` sau đó không làm device đó hiện lại, dữ liệu của nó bị bỏ; các device khác của agent vẫn chạy |
 | RBT-05 | I | Gỡ đồng thời hai device cuối của một agent | Mọi thứ tự xen kẽ: agent luôn bị thu hồi (renew 403, broker ban), không bao giờ còn agent sống mà không còn device nào |
+| RBT-06 | I | Robot đã gỡ được enroll lại và khai lại device cũ | Device hiện lại dưới agent mới, giữ tên/nhóm/model và lịch sử telemetry, phát `device.added`; device từng bị bỏ qua riêng lẻ thì vẫn bị bỏ qua |
 
 ## L. Bản đồ & twin hình ảnh 3D (M2) — *thêm 2026-12-05: M2b, ADR-0022*
 
@@ -220,6 +222,20 @@
 | APP-09 | I | Manifest OTA một gói nhiều container, có giới hạn CPU/RAM, thiết bị, mạng | Agent tạo đúng các container với đúng giới hạn; một container không khoẻ → cả gói rollback |
 | APP-10 | I | Agent chạy ở chế độ máy edge | `inventory` khai `kind: edge`; agent không cần probe vẫn nhận và chạy gói |
 | APP-11 | I | Deployment có `replaces` (đổi chế độ) ở agent, gói mới không khoẻ | Gói cũ chạy lại; nửa phía agent của APP-04 |
+
+## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| PEV-01 | I | 1000 thay đổi thiết bị, server khởi động lại hai lần giữa chừng | `seq` liên tục, không trùng, không hụt |
+| PEV-02 | I | Broker mất 10 s trong lúc có thay đổi | Outbox phát lại đủ và đúng thứ tự |
+| PEV-03 | I | Tải ảnh trạng thái trong lúc đang có thay đổi | Ảnh cộng các sự kiện có `seq` > watermark cho ra đúng trạng thái thật |
+| PEV-04 | I | Cert service thử publish vào `services/platform/#`, subscribe `agents/+/#`, và chạm topic của tenant khác | Cả ba bị từ chối và bị ngắt kết nối |
+| PEV-05 | I | Cert service gọi endpoint ảnh trạng thái | Chỉ thấy thiết bị của tenant ghi trong `services`; CN lạ hoặc đã thu hồi nhận `403` |
+| PEV-06 | I | Hai instance `svc-coord-a` và `svc-coord-b` cùng kết nối | Cả hai giữ được phiên và nhận cùng dãy `seq` |
+| PEV-07 | I | Thu hồi một service đang kết nối | Phiên bị ngắt, kết nối lại bị từ chối, gia hạn cert nhận `403` |
+| PEV-08 | I | Sự kiện lớn hơn 65 KB (ví dụ `capabilities` rất dài) | Bị từ chối lúc ghi, transaction rollback, không tốn `seq`; sự kiện kế tiếp vẫn phát được với `seq` liền kề |
+| PEV-09 | I | Agent khai `capabilities` trong inventory, rồi khai khác đi | Lưu theo device; `device.added` và ảnh trạng thái mang đúng giá trị; đổi → đúng một `device.capabilities_changed` mang giá trị mới; khai lại y nguyên hoặc chỉ đổi thứ tự → không phát; thiếu field = rỗng |
 
 ## F. Alert & notification (M4)
 

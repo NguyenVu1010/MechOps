@@ -193,6 +193,7 @@ white-label logo/màu (M5) · installer (M5, INS-01/02).
 | RBT-03 | [I] | Gỡ robot (agent một device) → cert bị thu hồi: kết nối MQTT và renew đều bị từ chối; lịch sử còn |
 | RBT-04 | [I] | Bỏ qua một device của gateway → `inventory` sau đó không làm nó hiện lại; device khác vẫn chạy |
 | RBT-05 | [I] | Gỡ đồng thời hai device cuối của một agent → agent vẫn bị thu hồi (thêm 2026-12-05 từ audit) |
+| RBT-06 | [I] | Robot đã gỡ được enroll lại và khai lại device cũ → device hiện lại, giữ tên/nhóm/lịch sử (thêm 2026-12-12 từ bug) |
 | MAP-01 | [I] | Tải bản đồ ROS (pgm/png + yaml): sai định dạng/thiếu `resolution` → 400; đúng → toạ độ ô ↔ mét đúng theo `origin` |
 | MAP-02 | [I] | Telemetry có pose → sự kiện SSE `pose` tới đúng tenant ≤ 3 s; tenant khác không nhận |
 | MAP-03 | [I] | Tải model robot zip: zip slip, đuôi ngoài danh sách, quá 50 MB, `package://` ra ngoài zip → 400; zip hợp lệ → mesh phục vụ cùng origin |
