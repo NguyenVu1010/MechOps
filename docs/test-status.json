@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T20:00:31Z",
-  "commit": "af518ef",
+  "updated": "2026-12-12T21:18:51Z",
+  "commit": "441be5e",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1590,6 +1590,24 @@
       "status": "pending",
       "tier": "I",
       "desc": "Robot có lại giữ đoạn đang đứng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Robot đỗ ở đích giữ đoạn đang đứng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đoạn đang đứng giữ tới khi sang cửa sổ mới",
       "lastRun": null,
       "commit": null,
       "evidence": null,
