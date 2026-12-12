@@ -186,6 +186,7 @@
 | LSE-07 | I | Robot `holding` chờ đặt chỗ | Không thử lại ở mỗi progress (≤ 2 lần/s khi không có gì nhả); đoạn chặn vừa nhả → grant ở progress kế (≤ 300 ms) |
 | LSE-08 | I | Robot `unreachable` (hoặc gỡ khỏi sổ rồi có lại) báo tiến độ lại khi không còn tuyến | Đặt chỗ `blocked` cũ được nhả; `robot-plan` `idle` không còn `blockedSegments` (lộ trình mục 2: giữ tới khi robot báo lại hoặc người gỡ) |
 | LSE-09 | I | Robot nhận tuyến (lệnh `assign` của máy lease) mà đặt chỗ đầu bị chặn | Có dòng `robot_plan` `holding` kèm `taskId` ngay, trước grant đầu |
+| LSE-10 | I | Đoạn được nhả từ ngoài máy lease (`traffic clear`) khi robot đang `holding` chờ đoạn đó | Robot nhận grant trong ≤ 1 s, không đợi chu kỳ quét sổ (mặc định 5 s) |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
