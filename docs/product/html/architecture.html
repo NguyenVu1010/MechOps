@@ -199,14 +199,24 @@ footer p+p{margin-top:6px}
 .life-table td{font-size:13px}
 .cadence-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:8px 0}
 .cadence-wrap text{font-family:var(--mono)}
+
+/* Bản 2 so với bản 1 */
+.vs{display:grid;gap:18px;grid-template-columns:1fr;margin-top:12px}
+@media (min-width:900px){.vs{grid-template-columns:1fr 1fr}}
+.vs .box p b{display:inline;font-family:inherit;font-size:inherit}
+.vs-foot{font-size:13.5px;color:var(--ink-2);margin-top:12px}
+.meth{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.meth .card p{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.meth .card p b{color:var(--ink)}
+.meth .card .gap{border-left:3px solid var(--warn);padding-left:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-11 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> founder chốt ADR-0029 (2026-12-13): robotics-backend bản 1 là tag <code>v1.0.0</code> (điều phối biên dịch chung trong lõi, vá trên nhánh <code>release/v1</code>). Bản 2 trên <code>develop</code>: kernel chỉ giữ cơ chế (sổ gói, task, tài nguyên, robot, bản đồ, sự kiện); giao thông, phân công, tính tuyến và xử lý từng loại task thành gói cắm vào các khe có hợp đồng <code>traffic@1</code>, <code>allocation@1</code>, <code>routing@1</code>, <code>task-handler</code>, <code>resource</code>. Gói <code>traffic</code> giữ kênh C trực tiếp nên đường 10 Hz không thêm chặng. Catalog thêm nhóm T (EXT-01..45), tổng 227.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> thêm <a href="#ban2">mục 11</a>: robotics-backend bản 2 so với bản 1 khách đang chạy (tag <code>v1.0.0</code>), bảng đổi theo từng module và phương pháp ở mỗi module. Đợt 1 của bản 2 (sổ gói, EXT-01..11, 19, 22, 23) đã có code trên nhánh <code>feat/v2-so-goi</code>: gói có cert <code>pkg-&lt;id&gt;</code> đăng ký với kernel, loại task của gói hiện ngay, mất heartbeat thì tắt; giao thông, phân công, lease chưa đổi một dòng. Bản đồ module code (mục 03) thêm <code>rbe-packages</code>.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -555,8 +565,105 @@ footer p+p{margin-top:6px}
 <tr><td><code>mechops-hub</code> (mới, private)</td><td>web</td><td>MechOps Hub</td><td><code>api/hub.yaml</code></td></tr>
 </tbody></table></div>
 
+<!-- ============ 11. ROBOTICS-BACKEND BẢN 2 SO VỚI BẢN 1 ============ -->
+<h2 id="ban2"><span class="no">11</span>Robotics-backend bản 2 so với bản 1 khách đang chạy</h2>
+<p class="sec-lede">Mốc so sánh là <b>bản 1 = tag <code>v1.0.0</code></b> (commit <code>5c1dd85</code>), bản đang giao cho khách; vá lỗi trên nhánh <code>release/v1</code>. Bản 2 theo ADR-0029, làm theo bốn đợt. Mục này ghi rõ cái gì <b>đã có code</b> (đợt 1, plan <code>v2-so-goi</code>, nhánh <code>feat/v2-so-goi</code>, chưa merge) và cái gì <b>mới là thiết kế</b>.</p>
+
+<div class="vs">
+  <section class="zone">
+    <span class="tag">Bản 1 · v1.0.0</span><span class="owner">một binary rbe-service</span>
+    <div class="grid c2">
+      <div class="box"><b>Coord API (kênh A)</b><span class="stack">axum, mTLS, chỉ CN mechops-server</span><p>task-types, tasks, plan, maps, graph.</p></div>
+      <div class="box"><b>Kho task + máy trạng thái</b><span class="stack">rbe-tasks</span><p>Loại task chỉ từ thư mục JSON <code>--task-types-dir</code>; thêm loại phải khởi động lại.</p></div>
+      <div class="box"><b>Phân công</b><span class="stack">rbe-alloc</span><p>Biên dịch chung. Chỉ chạy task có <code>route</code>.</p></div>
+      <div class="box"><b>Giao thông + lease kênh C</b><span class="stack">rbe-traffic · rbe-lease · rbe-plan</span><p>Biên dịch chung, đường nóng 10 Hz trong tiến trình.</p></div>
+      <div class="box"><b>Bản đồ, sổ robot</b><span class="stack">rbe-maps · rbe-fleet</span></div>
+      <div class="box"><b>Outbox kênh B, chỉ huy</b><span class="stack">rbe-events · rbe-leader · rbe-obs</span></div>
+    </div>
+    <p class="vs-foot">Muốn đổi thuật toán giao thông, phân công, hay thêm việc mới (mở cửa, thang máy): <b>sửa và build lại chính robotics-backend</b>. Gói ngoài không có cổng nào để giữ tài nguyên hay nhận task.</p>
+  </section>
+  <section class="zone mechops">
+    <span class="tag">Bản 2 · develop</span><span class="owner">kernel + gói, mỗi gói một tiến trình</span>
+    <div class="grid c2">
+      <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-service + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1: sổ gói</span></p></div>
+      <div class="box"><b>Cổng cho gói</b><span class="stack">HTTPS mTLS, CN pkg-&lt;id&gt; · MQTT kênh B</span><p>Đăng ký, heartbeat, (sau) gọi ngược vào endpoint gói. Không thêm giao thức. <span class="st now">đợt 1</span></p></div>
+      <div class="box future"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st next">đợt 2</span></p></div>
+      <div class="box future"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st next">đợt 2</span></p></div>
+      <div class="box future"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st next">đợt 2</span></p></div>
+      <div class="box future"><b>Gói ngoài</b><span class="stack">task-handler · resource:&lt;kind&gt; · maps-source</span><p>Cửa, thang máy, SLAM… cắm vào khe, không sửa kernel. <span class="st next">đợt 3</span></p></div>
+    </div>
+    <p class="vs-foot">Robot và agent <b>không biết</b> bản 1 hay bản 2: kênh C trong <code>specs/</code> giữ nguyên. Platform chỉ thấy thêm path, không đổi nghĩa path cũ.</p>
+  </section>
+</div>
+
+<h3 class="sub-h">Đổi gì, ở module nào (bản 1 → bản 2 đợt 1)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>Bản 1 (v1.0.0)</th><th>Bản 2 đợt 1 (đã có code)</th><th>Tương thích với khách</th></tr></thead>
+<tbody>
+<tr><td><code>crates/rbe-packages</code> <span class="st now">mới</span></td><td>Không có.</td><td>Sổ gói: kiểm đăng ký, đăng ký nguyên khối, heartbeat, tính sống/chết, quét gỡ gói, liệt kê loại task của gói. 728 dòng, chỉ dùng crate đã có (sqlx, serde, thiserror, tracing).<span class="src">EXT-01..11, 19, 22, 23</span></td><td>Không ảnh hưởng khi không bật gói nào.</td></tr>
+<tr><td><code>rbe-service/src/tls.rs</code></td><td>Một CN duy nhất <code>mechops-server</code>; CN khác → 403.</td><td>Định tuyến theo cert ở mức kết nối: <code>mechops-server</code> → router platform; <code>pkg-&lt;id&gt;</code> hợp lệ → router gói, gắn <code>PackageCaller(id)</code> vào mọi request; còn lại vẫn 403.<span class="src">EXT-02, SVC-02</span></td><td>Platform giữ nguyên. Cert gói không gọi được API platform (fallback 403).</td></tr>
+<tr><td><code>rbe-service/src/packages.rs</code> <span class="st now">mới</span></td><td>—</td><td>Router gói (PUT registration, POST heartbeat, body ≤ 2 MiB), cổng <code>admit</code> ba lớp, vòng quét nền <code>--packages-scan-ms</code>.<span class="src">EXT-03, 04, 05</span></td><td>—</td></tr>
+<tr><td><code>rbe-service/src/api.rs</code></td><td><code>task-types</code> = danh mục file; tạo task chỉ loại builtin.</td><td><code>GET task-types</code> = builtin + loại của gói (kèm <code>handler</code>, <code>available</code>); <code>GET packages</code> trả <code>{items, seq}</code>; tạo task loại của gói đang chết → 503 <code>handler_unavailable</code>.<span class="src">EXT-01, 19, 22</span></td><td>Field mới là tuỳ chọn; client cũ bỏ qua field lạ.</td></tr>
+<tr><td><code>rbe-tasks/src/state.rs</code></td><td><code>pending → assigned → running → done|failed</code>, huỷ từ mọi trạng thái chưa kết thúc.</td><td>Thêm đúng một cạnh <code>pending → failed</code>, chỉ kernel dùng, lý do <code>type_removed</code> / <code>handler_gone</code>.<span class="src">TAK-04 (9 hợp lệ / 21 bị từ chối), EXT-11, 22</span></td><td>Task builtin không bao giờ đi cạnh này.</td></tr>
+<tr><td><code>rbe-tasks/src/store.rs</code>, <code>catalog.rs</code></td><td>Tạo task tra danh mục file.</td><td><code>create</code> nhận thêm loại của gói kèm cờ sống; <code>fail_pending_of</code> cho kernel; file builtin bị cấm tự khai <code>handler</code>/<code>available</code>.<span class="src">EXT-10, 11</span></td><td>Builtin giữ nguyên hành vi.</td></tr>
+<tr><td><code>rbe-events/src/outbox.rs</code></td><td>Loại sự kiện <code>task</code>, <code>map</code>, <code>plan</code>.</td><td>Thêm <code>package</code> → <code>services/coord/events/package</code>, sự kiện <code>package.changed</code>.<span class="src">EXT-01, 19, 22</span></td><td>Topic mới; subscriber cũ không nhận.</td></tr>
+<tr><td><code>migrations/20261220120000</code> <span class="st now">mới</span></td><td>—</td><td>Ba bảng <code>coord_package</code>, <code>coord_package_type</code>, <code>coord_package_type_schema</code> (theo tenant); mở ràng buộc <code>kind</code> của outbox.</td><td>Chỉ thêm; nâng cấp tự chạy migrate lúc khởi động.</td></tr>
+<tr><td><code>api/coord.yaml</code> 0.1.0 → 0.2.0, <code>events.yaml</code> 0.2.0, 2 schema mới, 11 test vector</td><td>Hợp đồng bản 1.</td><td>Thêm path <code>packages</code>, mã lỗi 403/409/413/503, kênh <code>packageEvents</code>.<span class="src">api-breaking: chỉ thêm so với coord-v0.1.0</span></td><td>Máy kiểm “chỉ thêm” chạy trong <code>./mo verify</code>.</td></tr>
+<tr><td><code>rbe-alloc</code>, <code>rbe-traffic</code>, <code>rbe-lease</code>, <code>rbe-plan</code>, <code>rbe-maps</code>, <code>rbe-fleet</code>, <code>rbe-leader</code>, <code>rbe-obs</code>, kênh C</td><td colspan="2">Không đổi một dòng ở đợt 1. Đợt 2 mới tách <code>alloc</code>/<code>traffic</code>/<code>lease</code>/<code>plan</code> thành gói, với điều kiện toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, PRF) xanh nguyên vẹn.</td><td>Đường 10 Hz và PRF-01 không bị chạm.</td></tr>
+</tbody></table></div>
+
+<h3 class="sub-h">Phương pháp đã áp dụng ở từng module đổi</h3>
+<div class="meth">
+  <div class="card"><h3>1 · Danh tính gói = CN của cert mTLS</h3>
+    <p><b>Cách làm.</b> <code>tls.rs</code> đọc CN của cert client ngay sau bắt tay, rồi chọn router cho <b>cả kết nối</b>: không có header hay token nào để giả. Id gói đi theo request bằng extension <code>PackageCaller</code>, handler so với <code>{packageId}</code> trên path.</p>
+    <p><b>Vì sao.</b> Tái dùng mTLS của RBE-0002 nên không thêm cơ chế xác thực, không thêm thư viện. Gói không gọi được API của platform vì router gói có fallback 403.</p>
+    <p><b>Đã loại.</b> Tin mọi cert <code>pkg-*</code> (gói đã gỡ vẫn dùng được); token riêng cho gói (thêm thứ phải xoay vòng).</p>
+    <p class="gap"><b>Còn hở:</b> cert <code>pkg-&lt;id&gt;</code> chưa gắn với tenant. Đóng ở EXT-45 (đợt 4).</p></div>
+  <div class="card"><h3>2 · Cấp quyền bằng danh sách cho phép, ba lớp</h3>
+    <p><b>Cách làm.</b> <code>admit</code> kiểm theo thứ tự: cert đúng gói trên path (403 <code>forbidden</code>) → tenant có thật (404) → gói đang bật ở tenant (403 <code>package_not_enabled</code>). Trong <code>validate</code>: interface khai phải nằm trong <code>provides</code> được bật (403), đúng major (409).</p>
+    <p><b>Nguồn danh sách.</b> Đợt 1 là file <code>--packages-file</code>, đọc chặt lúc khởi động (file hỏng thì không khởi động) và đọc lại mỗi vòng quét. Đích là sự kiện <code>package.enabled/disabled</code> của platform (ADR-0024). Đọc qua một <code>RwLock</code> nên đổi nguồn không đổi chỗ dùng.</p></div>
+  <div class="card"><h3>3 · Đăng ký nguyên khối, idempotent theo nội dung</h3>
+    <p><b>Cách làm.</b> Hai pha. <b>Pha thuần</b> (<code>validate</code>, không chạm DB): hình dạng → interface lạ (400) → chưa bật (403) → sai major (409) → endpoint https → ≤ 32 loại → tên có tiền tố <code>&lt;id&gt;.</code>, không trùng, schema ≤ 64 KiB và dịch được → không đụng tên builtin → <b>digest sha256 của dạng chuẩn</b>. <b>Pha ghi</b> trong <b>một transaction</b>: khoá advisory theo <code>(tenant, id)</code> rồi khoá dòng → cùng digest thì chỉ gia hạn, không sự kiện → kiểm trùng loại với gói khác → kiểm phiên bản schema → upsert gói, thay toàn bộ loại → task <code>pending</code> của loại bị bỏ thành <code>failed: type_removed</code> → ghi <code>package.changed</code> vào outbox → commit.</p>
+    <p><b>Vì sao.</b> Một loại lỗi là cả đăng ký bị từ chối (EXT-08): không có trạng thái “đăng ký được một nửa”. Khoá advisory cần thiết vì lần đăng ký đầu chưa có dòng nào để khoá; hai lần đầu chạy đồng thời phải đi lần lượt. Gói gửi lại y hệt sau khi khởi động lại không tạo sự kiện thừa (EXT-09).</p></div>
+  <div class="card"><h3>4 · Kho phiên bản schema bất biến, theo tenant</h3>
+    <p><b>Cách làm.</b> Mỗi <code>(tenant, loại, schemaVersion)</code> ghi một lần kèm digest. Gửi lại cùng version mà khác nội dung → 409 <code>schema_conflict</code>; version nhỏ hơn bản đã có → 409. Task cũ giữ <code>schemaVersion</code> của nó và vẫn tra được schema cũ (EXT-10).</p>
+    <p><b>Vì sao.</b> Cùng nguyên tắc với kho bản đồ bất biến theo digest của bản 1: đã công bố thì không sửa. Bảng tách theo tenant sau lượt kiểm hợp đồng: bản đầu dùng chung, nên gói cùng id ở tenant khác chặn lẫn nhau.</p></div>
+  <div class="card"><h3>5 · Sống/chết: tính lúc đọc, phát sự kiện khi đổi</h3>
+    <p><b>Cách làm.</b> <code>available = now − heartbeat_at &lt; ttl</code>, với <code>now</code> là <b>giờ của Postgres</b>, tính ngay trong câu đọc. Nhờ vậy <code>GET</code> luôn đúng mà không chờ vòng quét. Vòng quét (mặc định 2 s) chỉ để <b>phát sự kiện ở cạnh đổi</b>: so với cờ <code>announced</code> rồi lật, dùng <code>FOR UPDATE SKIP LOCKED</code> để hai instance không phát trùng.</p>
+    <p><b>Vì sao.</b> Một đồng hồ chung cho mọi instance, không lệch giờ máy. Heartbeat không sinh sự kiện, nên 15 s một nhịp × nhiều gói không làm đầy kênh B. Ranh giới kiểm tới từng ms ở tầng unit (EXT-23).</p>
+    <p><b>Đã loại.</b> Đồng hồ từng instance; phát sự kiện mỗi heartbeat.</p></div>
+  <div class="card"><h3>6 · Máy trạng thái: thêm đúng một cạnh</h3>
+    <p><b>Cách làm.</b> <code>(Pending, Fail) → Failed</code>, chỉ kernel gọi khi loại bị bỏ (<code>type_removed</code>) hoặc gói bị gỡ (<code>handler_gone</code>). Bảng chuyển vẫn là <code>match</code> đủ mọi cặp, không nhánh <code>_</code>; TAK-04 duyệt hết 30 cặp.</p>
+    <p><b>Vì sao không <code>cancelled</code>.</b> <code>cancelled</code> nghĩa là người dùng chủ động huỷ; để task treo <code>pending</code> mãi thì không ai chạy nó. Trạng thái sửa trong cùng transaction với việc gỡ gói, nên không có lúc task trỏ tới loại không còn.</p></div>
+  <div class="card"><h3>7 · Sự kiện gói qua outbox có seq</h3>
+    <p><b>Cách làm.</b> <code>package.changed</code> ghi vào outbox trong cùng transaction với thay đổi; bộ phát của chỉ huy đẩy lên <code>services/coord/events/package</code>. <code>GET packages</code> trả kèm <code>seq</code> lấy trong cùng snapshot, để platform hụt sự kiện thì tải lại ảnh rồi nối tiếp từ đúng chỗ.</p>
+    <p><b>Vì sao.</b> Đúng mẫu đã chạy ở bản 1 cho task, map, plan (EVB-01..04): không có thay đổi nào mà không có sự kiện, không có sự kiện cho thay đổi bị rollback.</p></div>
+  <div class="card"><h3>8 · Hợp đồng chỉ thêm, máy kiểm</h3>
+    <p><b>Cách làm.</b> Path, mã lỗi, schema, kênh đều thêm mới; <code>coord</code> lên minor 0.2.0. <code>api-breaking</code> so với tag <code>coord-v0.1.0</code> mỗi lần <code>./mo verify</code>. 6 vector hợp lệ + 5 vector sai cho schema mới. Field lạ trong body vẫn bị bỏ qua (gói gửi <code>route</code> cũng vậy).</p>
+    <p><b>Vì sao.</b> Platform của khách đang chạy bản 1 không phải đổi gì để nâng lên bản 2.</p></div>
+  <div class="card"><h3>9 · Kiểm thử: đỏ trước, có đối chứng</h3>
+    <p><b>Cách làm.</b> 14 test tích hợp EXT viết trước, chạy thấy đỏ đúng lý do (403/404) rồi mới code. Test “bị từ chối” có <b>đối chứng dương</b>: EXT-03 kiểm gói B đăng ký cho chính nó được 201, để test không xanh chỉ vì mọi thứ đều bị chặn. Ranh giới TTL kiểm cả unit (từng ms) lẫn qua API.</p>
+    <p><b>Kiểm hợp đồng.</b> spec-guardian lượt 1 bắt 4 lỗi (thiếu 503, <code>details</code> sai chỗ, schema rò giữa tenant, thiếu <code>seq</code>), lượt 2 bắt 1 lỗi (<code>route</code>). Đã sửa hết.</p></div>
+</div>
+
+<div class="side two-even" style="margin-top:14px">
+  <div class="card"><h3>Chưa làm ở bản 2</h3>
+    <ul>
+      <li><b>Đợt 2:</b> tách <code>coord-traffic</code>, <code>coord-alloc</code>, <code>coord-routing</code>, <code>coord-transport</code>; epoch và bàn giao chủ <code>exclusive</code>; CI kiểm kernel không phụ thuộc crate điều phối.</li>
+      <li><b>Đợt 3:</b> sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói, <code>capability_missing</code>, giới hạn tốc độ 429.</li>
+      <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
+      <li>Nguồn danh sách gói từ platform thay cho file.</li>
+    </ul></div>
+  <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
+    <ul>
+      <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
+      <li><b>Chưa xong:</b> một lượt <code>./mo test-integration</code> trọn bộ (hai lần bị dừng vì máy dev thiếu RAM), test-auditor, merge.</li>
+      <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
+    </ul></div>
+</div>
+
 <footer>
-  <p>Nguồn: <code>docs/adr/</code> 0001–0027, ADR đội ROB-0001..0003, WEB-0001..0002, RBE-0001, MOB-0001; <code>docs/product/</code> 01, 03, 08, 09, 11, 13, 14; <code>protocol-notes.md</code> và <code>asyncapi.yaml</code> của repo agent.</p>
+  <p>Nguồn: <code>docs/adr/</code> 0001–0029, ADR đội ROB-0001..0003, WEB-0001..0002, RBE-0001, MOB-0001; <code>docs/product/</code> 01, 03, 08, 09, 11, 13, 14; <code>protocol-notes.md</code> và <code>asyncapi.yaml</code> của repo agent.</p>
   <p>Trang này mô tả kiến trúc, không phải trạng thái test: tiến độ thật nằm ở <a href="tien-do.html">tien-do.html</a> và <code>docs/test-status.md</code>. Lộ trình chi tiết: <a href="master-plan.html">master-plan.html</a>.</p>
 </footer>
 
@@ -904,6 +1011,7 @@ const REPOS = [
    {p:'rbe-traffic', n:'traffic', s:'done', r:'Đồ thị đoạn đường theo <code>coord-graph</code> nạp cùng version bản đồ (<code>map import --graph</code>, kiểm ngữ nghĩa, tải qua <code>/graph</code>); sổ đặt chỗ đoạn + zone, tất cả hoặc không gì; Dijkstra tránh đoạn bị giữ; một tác vụ ghi dựng khi lên chỉ huy (<code>--traffic-map</code>); khoá chính Postgres + fencing epoch; <code>requestId</code> trả lại kết quả cũ; robot unreachable → <code>blocked</code>; vật cản tĩnh theo file (<code>--traffic-blocked-file</code>, áp theo sha256); <code>traffic clear</code>.', i:'yêu cầu đặt chỗ / tìm đường; file vật cản', o:'quyết định Granted / Conflict / NoRoute', h:'traffic_reservations, traffic_requests', t:'TRF-01..06, CMP-06', f:[8]},
    {p:'rbe-lease', n:'lease', s:'done', r:'Một tác vụ ở chỉ huy giữ lease mọi robot: grant kênh C QoS 1 không retained, expiry ceil(ttl/1000), <code>seq</code> mỗi device mỗi epoch; gia hạn 0,4×ttl cùng <code>leaseId</code>; cửa sổ trượt (<code>--lease-window</code>) đặt chỗ bằng <code>replace</code> rồi ghi <code>robot_plan</code> trước khi phát (ghi-rồi-phát ở task riêng, thứ tự theo robot); robot <code>holding</code> chỉ thử đặt chỗ lại khi robot chặn vừa nhả hoặc sau 500 ms; bảng phản ứng ack (không gửi lại mù quáng, <code>not_capable</code> → obstacle, <code>stale_epoch</code> → câm); không progress quá <code>--lease-unreachable-ms</code> → unreachable + blocked; mất phiên/đổi epoch → holding chờ progress. Kênh C chung phiên MQTT của chỉ huy (EMQX lấy CN làm client id).', i:'tuyến từ alloc (hoặc file tạm); coord/ack, coord/progress', o:'devices/{id}/coord/lease', h:'robot_plan (rbe-plan) → robot.plan_changed', t:'LSE-01..07, PRF-01', f:[8]},
    {p:'rbe-obs', n:'obs', s:'done', r:'Số đo trong tiến trình: histogram độ trễ progress → lease (bucket 1 ms tới 1000 ms + tràn, chỉ <code>AtomicU64</code>, không nhãn device); chỉ đo grant do progress kích hoạt; log <code>progress_to_lease</code> mỗi <code>--obs-log-secs</code> (60 s). Chưa có endpoint scrape (chờ founder chọn exporter chung).', i:'rbe-lease', o:'log JSON', h:'—', t:'PRF-01', f:[8]},
+   {p:'rbe-packages', n:'packages (bản 2)', s:'now', r:'Sổ gói của kernel (ADR-0029, đợt 1): cert <code>pkg-&lt;id&gt;</code> đăng ký nguyên khối, idempotent theo digest, trong một transaction có khoá advisory; loại task của gói có tiền tố <code>&lt;id&gt;.</code>, phiên bản schema bất biến theo tenant; sống = <code>now() − heartbeat_at &lt; ttl</code> theo giờ Postgres, vòng quét chỉ phát <code>package.changed</code> khi đổi; gỡ gói hoặc bỏ loại → task pending thành <code>failed</code>. Nguồn danh sách gói: file <code>--packages-file</code>, sau là sự kiện platform.', i:'PUT registration, POST heartbeat (mTLS pkg-*)', o:'GET packages, task-types; services/coord/events/package', h:'coord_package, coord_package_type, coord_package_type_schema', t:'EXT-01..11, 19, 22, 23', f:[8]},
    {p:'rbe-events', n:'events', s:'done', r:'Outbox có seq mỗi tenant (bảng đếm trong transaction, rollback không tốn seq, liên tục qua đổi chỉ huy); bộ phát chỉ ở chỉ huy, chờ PUBACK từng tin, xả lại từ con trỏ khi mất broker; snapshot REPEATABLE READ + watermark; tin tối đa 65 KB (EMQX 66KB), quá cỡ bị từ chối lúc ghi.', i:'—', o:'services/coord/events', h:'outbox', t:'EVB-01..04', f:[8]},
    {p:'rbe-fleet', n:'fleet', s:'done', r:'Sổ robot từ file tĩnh <code>--fleet-file</code> (đọc chặt, quét sha256, chỉ chỉ huy áp, một transaction mỗi digest); <code>CoordTarget</code> chỉ cấp cho robot active — đường duy nhất dựng topic lease; dấu <code>not_capable</code> ghi bền; robot gone → <code>ReleaseTarget</code> gửi một release, chỗ giữ blocked; <code>fleet clear</code>. Nguồn platform (ADR-0024) làm sau khi có hợp đồng.', i:'file sổ robot (sau: services/platform/events)', o:'CoordTarget / ReleaseTarget cho lease', h:'fleet_robots', t:'FLT-01..02', f:[8,16]}]]
  ]},
