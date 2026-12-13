@@ -250,6 +250,56 @@
 | PEV-08 | I | Sự kiện lớn hơn 65 KB (ví dụ `capabilities` rất dài) | Bị từ chối lúc ghi, transaction rollback, không tốn `seq`; sự kiện kế tiếp vẫn phát được với `seq` liền kề |
 | PEV-09 | I | Agent khai `capabilities` trong inventory, rồi khai khác đi | Lưu theo device; `device.added` và ảnh trạng thái mang đúng giá trị; đổi → đúng một `device.capabilities_changed` mang giá trị mới; khai lại y nguyên hoặc chỉ đổi thứ tự → không phát; thiếu field = rỗng |
 
+## T. Robotics-backend bản 2: kernel + gói (M3) — *thêm 2026-12-13: ADR-0029; EXT-44 E2E ở repo chính, còn lại ở robotics-backend*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| EXT-01 | I | Gói đang bật đăng ký `provides` hợp lệ và 1 loại task | Interface và loại task hiện trong `GET /packages`, `GET /task-types` ≤ 1 s. Kernel không khởi động lại |
+| EXT-02 | I | Cert không phải `pkg-*` (platform, device) gọi API gói | 403, không ghi gì |
+| EXT-03 | I | Cert `pkg-a` đăng ký cho id `b` | 403 |
+| EXT-04 | I | Gói không có trong danh sách đang bật của tenant | 403 `package_not_enabled` |
+| EXT-05 | I | Đăng ký interface không khai trong `provides` của manifest đã bật | 403 |
+| EXT-06 | I | Interface sai major (`traffic@2` khi kernel hỗ trợ `@1`) | 409 `interface_incompatible`, không đăng ký phần nào |
+| EXT-07 | I | Tên loại task không có tiền tố `<pkg>.`, hoặc trùng loại đã có | 400 hoặc 409. Loại đang có không đổi |
+| EXT-08 | I | Một trong N loại task sai schema, hoặc schema > 64 KiB, hoặc > 32 loại | 400, không loại nào được đăng ký (nguyên khối) |
+| EXT-09 | I | Gói khởi động lại, đăng ký lại y hệt | Idempotent: không sự kiện trùng, task đang chạy không đổi |
+| EXT-10 | I | Đăng ký lại, đổi schema, trong lúc có task đang chạy | Task cũ giữ phiên bản schema cũ. Task mới kiểm theo schema mới |
+| EXT-11 | I | Đăng ký lại, bỏ một loại task đang có task `pending` | Task `pending` → `failed: type_removed`. Task đã claim chạy tiếp |
+| EXT-12 | I | Gói thứ hai đăng ký `traffic@1` khi đã có chủ sống | 409 `slot_taken`. Chủ cũ không đổi |
+| EXT-13 | I | Đổi gói giao thông (gỡ A, bật B) khi robot đang chạy | Không lúc nào hai chủ cùng cấp (epoch). Robot dừng an toàn ở cuối đoạn đã cấp rồi đi tiếp dưới B. Không lease nào bị cấp trùng |
+| EXT-14 | I | Chủ `traffic` cũ (epoch cũ) còn sống, gửi lease sau bàn giao | Agent bỏ qua lease epoch cũ (theo LSE và COE hiện có). Kernel từ chối ghi |
+| EXT-15 | I | Chủ `traffic` chết giữa lúc 10 robot đang chạy | Lease hết hạn, robot dừng ở cuối đoạn đã cấp. Interface `unavailable`. Không robot nào đi vào đoạn chưa cấp |
+| EXT-16 | I | Chủ `traffic` sống lại hoặc chủ mới lên | Đọc lại trạng thái đã lưu. Đoạn robot đang đứng vẫn bị giữ (LSE-11). Cấp tiếp, không đâm (hai robot không cùng đoạn) |
+| EXT-17 | I | Không có gói `allocation`, tạo task `transport` | Task `pending` kèm `capability_missing: allocation`. Gói lên → task được giao |
+| EXT-18 | I | Tenant không có gói `traffic` nào | Tạo task cần robot đi → 503 `capability_missing`. Kernel vẫn phục vụ bản đồ, robot, task-types |
+| EXT-19 | I | Heartbeat ngừng quá TTL | Interface và loại task `available: false`. Tạo task loại đó → 503 `handler_unavailable`. Gói khác không ảnh hưởng |
+| EXT-20 | I | Handler chết khi robot đang chạy chặng của nó, quá ân hạn | Task `failed: handler_gone` đúng một sự kiện. Robot giữ đúng đoạn đang đứng (LSE-11). Tài nguyên gói giữ được nhả |
+| EXT-21 | I | Gói sống lại trong ân hạn | Giữ claim, robot và tài nguyên. Không có `failed` |
+| EXT-22 | I | Gói bị gỡ trên giao diện (`package.disabled`) | Như EXT-20 nhưng ngay lập tức. Gọi API sau đó → 403 |
+| EXT-23 | I | Heartbeat đúng ranh giới TTL (TTL − 1 ms và TTL + 1 ms) | Trước ranh giới: sống. Sau ranh giới: hết hạn. Không nhấp nháy `available` |
+| EXT-24 | I | Hai bản sao cùng handler claim một task cùng lúc | Đúng một bên thắng, bên kia 409 |
+| EXT-25 | I | Gói claim task của loại không phải của mình | 403 |
+| EXT-26 | I | Chuyển trạng thái sai (`done → running`, `pending → done`, chưa claim) | 409, trạng thái không đổi |
+| EXT-27 | I | Platform huỷ task khi handler đang chạy | Handler nhận sự kiện. Robot dừng giữ chỗ. Transition sau đó → 409 `task_cancelled` |
+| EXT-28 | I | Gửi lại transition cùng `idempotencyKey` | Một lần chuyển, một sự kiện |
+| EXT-29 | I | Đổi lãnh đạo kernel giữa lúc claim. Request mang epoch cũ | Lãnh đạo mới giữ claim. Request epoch cũ bị từ chối |
+| EXT-30 | I | Handler giữ robot đang làm task của handler khác | 409. Gói `allocation` không bao giờ giao robot đang bị giữ |
+| EXT-31 | I | Handler xin chặng cho robot mình không giữ | 403 |
+| EXT-32 | I | Chặng tới node không có trong bản đồ, hoặc không có đường | 422, robot không bị cấp gì |
+| EXT-33 | I | Robot rớt mạng giữa chặng của handler | `leg.failed: unreachable` gửi handler. Không quyết trong ân hạn → task `failed` |
+| EXT-34 | I | Thay `coord-routing` bằng gói tính tuyến giả (tuyến khác, cùng đồ thị) | `traffic` dùng tuyến của gói mới, không sửa kernel. Kernel binary giữ nguyên digest |
+| EXT-35 | I | Thay `coord-alloc` bằng gói phân công giả (chọn robot xa nhất) | Task được giao đúng robot gói giả chọn. Kernel giữ nguyên digest |
+| EXT-36 | I | Giữ `segment:*` đang trống | Kernel uỷ quyền cho chủ `traffic`, `hold.granted`. Không robot nào được lease đoạn đó tới khi nhả |
+| EXT-37 | I | Giữ đoạn đang có robot lease | `pending`. Không cấp đoạn cho robot mới. Robot đang ở trên đi tiếp. Granted khi robot rời |
+| EXT-38 | I | Giữ tài nguyên chưa khai | 403 |
+| EXT-39 | I | Hold hết TTL không gia hạn | Tự nhả, `hold.expired`. Robot chờ được cấp |
+| EXT-40 | I | Bộ 2 đoạn, một đoạn bận, và hai gói giữ chồng nhau | Không giữ đoạn nào tới khi cả bộ trống. Bên đến sau `pending` theo thứ tự. Không vòng chờ với robot |
+| EXT-41 | I | Giữ `segment:*` khi không có chủ `traffic` | 503 `capability_missing`, không giữ một nửa |
+| EXT-42 | I | Kiểm cây phụ thuộc của kernel | Kernel không phụ thuộc `rbe-lease`, `rbe-alloc`, crate traffic hay routing (`cargo tree` trong CI) |
+| EXT-43 | I | Toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, PRF-01) chạy trên kernel + 4 gói mặc định | Xanh nguyên vẹn, không sửa test. PRF-01 p99 < 200 ms. Gói treo hoặc gọi dồn API → 429 riêng gói đó, không ảnh hưởng PRF |
+| EXT-44 | I | E2E (repo chính, sim) | Bật gói mẫu từ Kho gói → form hiện → tạo task → robot sim chạy xong. Đổi gói giao thông từ giao diện khi robot chạy → không đâm, chạy tiếp. Gỡ gói → form mất. Kernel không redeploy |
+| EXT-45 | I | Gói tenant A đọc hoặc ghi task, tài nguyên, sự kiện, slot của tenant B | 403 hoặc 404, không lộ dữ liệu. Chủ `traffic` của A không nhận progress của robot tenant B |
+
 ## F. Alert & notification (M4)
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |

@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 134 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 135 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-13T00:00:00Z` | ADR | [ADR-0029: Robotics-backend bản 2 — kernel chỉ là interface, mọi chức năng (kể cả điều phối, điều hướng) là gói](../docs/adr/0029-package-api-robotics-backend.md) · accepted |
 | `2026-12-12T15:47:01Z` | risky | đóng [S0053](entries/2026-12-12T154651Z-S0053-risky-git-push--q---force-with-lease-origin-docs.md) **kept** → none |
 | `2026-12-12T15:46:51Z` | risky | mở [S0053](entries/2026-12-12T154651Z-S0053-risky-git-push--q---force-with-lease-origin-docs.md) — git push -q --force-with-lease origin docs/catalog-pln02 2>&1 | grep - |
 | `2026-12-12T15:46:38Z` | risky | đóng [S0052](entries/2026-12-12T154602Z-S0052-risky-git-stash--u--q-git-rebase-origindevelop-2.md) **kept** → none |

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T02:27:54Z",
-  "commit": "385c4fc",
+  "updated": "2026-12-13T06:41:35Z",
+  "commit": "4870668",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1635,6 +1635,411 @@
       "status": "pending",
       "tier": "I",
       "desc": "Gỡ kẹt hai robot chờ nhau bằng đường vòng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gói đăng ký → interface, loại task hiện ngay",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Cert không phải pkg-* → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "pkg-a đăng ký cho b → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gói chưa bật → 403 package_not_enabled",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Interface ngoài provides → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Interface sai major → 409, không đăng ký gì",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tên loại task sai tiền tố/trùng → 400/409",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đăng ký nguyên khối: một lỗi → không gì",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-09": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đăng ký lại y hệt idempotent",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đổi schema: task cũ giữ phiên bản cũ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-11": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bỏ loại task: pending → failed type_removed",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Slot traffic đã có chủ → 409 slot_taken",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đổi gói giao thông khi robot chạy, không cấp trùng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-14": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chủ traffic epoch cũ bị bỏ qua",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-15": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chủ traffic chết → robot dừng ở cuối đoạn đã cấp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-16": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chủ traffic lên lại → đọc trạng thái, không đâm",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-17": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thiếu allocation → task pending capability_missing",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-18": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thiếu traffic → 503, kernel vẫn phục vụ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-19": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Mất heartbeat → available false, 503",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-20": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Handler chết quá ân hạn → failed handler_gone",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-21": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gói sống lại trong ân hạn giữ claim",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-22": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gỡ gói → như chết, ngay lập tức",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-23": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Ranh giới TTL không nhấp nháy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-24": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hai bản sao claim → một thắng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-25": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Claim loại không phải của mình → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-26": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chuyển trạng thái sai → 409",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-27": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Huỷ khi handler chạy → task_cancelled",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-28": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Transition idempotencyKey",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-29": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đổi lãnh đạo kernel giữa claim, epoch cũ bị từ chối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-30": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ robot của handler khác → 409",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-31": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chặng cho robot không giữ → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-32": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Chặng không có đường → 422",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-33": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Robot rớt giữa chặng → leg.failed",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-34": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thay gói tính tuyến, kernel giữ digest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-35": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Thay gói phân công, kernel giữ digest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-36": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ đoạn trống → granted, không lease",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-37": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ đoạn có robot → pending",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-38": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ tài nguyên chưa khai → 403",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-39": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hold hết TTL tự nhả",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-40": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ bộ đoạn nguyên khối, không vòng chờ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-41": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Giữ segment không có traffic → 503",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-42": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kernel không phụ thuộc crate điều phối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-43": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Nhóm P xanh trên kernel + gói mặc định",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-44": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "E2E bật/đổi/gỡ gói từ giao diện",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-45": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Cách ly tenant giữa các gói",
       "lastRun": null,
       "commit": null,
       "evidence": null,
