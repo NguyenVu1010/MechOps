@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-12T22:13:32Z · commit `92cc543` · **0/181 ✅** (0%)
+> Cập nhật: 2026-12-13T02:27:54Z · commit `385c4fc` · **0/182 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -131,7 +131,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/65 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/66 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -188,6 +188,7 @@
 | ⬜ | LSE-12 | [I] | Robot đỗ ở đích giữ đoạn đang đứng | — | — |
 | ⬜ | LSE-13 | [I] | Đoạn đang đứng giữ tới khi sang cửa sổ mới | — | — |
 | ⬜ | LSE-14 | [I] | Robot holding giữ đoạn đang đứng | — | — |
+| ⬜ | LSE-15 | [I] | Gỡ kẹt hai robot chờ nhau bằng đường vòng | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |

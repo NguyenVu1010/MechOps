@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T22:13:32Z",
-  "commit": "92cc543",
+  "updated": "2026-12-13T02:27:54Z",
+  "commit": "385c4fc",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -1626,6 +1626,15 @@
       "status": "pending",
       "tier": "I",
       "desc": "Kế hoạch hiện đoạn giữ thêm khi leased",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-15": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gỡ kẹt hai robot chờ nhau bằng đường vòng",
       "lastRun": null,
       "commit": null,
       "evidence": null,
