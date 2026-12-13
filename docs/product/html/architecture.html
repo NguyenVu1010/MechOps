@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> thêm <a href="#ban2">mục 11</a>: robotics-backend bản 2 so với bản 1 khách đang chạy (tag <code>v1.0.0</code>), bảng đổi theo từng module và phương pháp ở mỗi module. Đợt 1 của bản 2 (sổ gói, EXT-01..11, 19, 22, 23) đã có code trên nhánh <code>feat/v2-so-goi</code>: gói có cert <code>pkg-&lt;id&gt;</code> đăng ký với kernel, loại task của gói hiện ngay, mất heartbeat thì tắt; giao thông, phân công, lease chưa đổi một dòng. Bản đồ module code (mục 03) thêm <code>rbe-packages</code>.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 2a</b> của bản 2 (plan <code>v2-tach-goi</code>, EXT-12, 17, 18, 42, 43): kernel <code>rbe-kernel</code> tách khỏi điều phối, bốn gói mặc định <code>coord-traffic</code>, <code>coord-routing</code>, <code>coord-alloc</code>, <code>coord-transport</code> đăng ký với kernel như gói ngoài; slot exclusive có epoch, 503 <code>capability_missing</code>, giới hạn tốc độ 429 theo gói. Nhóm P xanh không sửa test, PRF-01 p99 32 ms. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -585,11 +585,11 @@ footer p+p{margin-top:6px}
   <section class="zone mechops">
     <span class="tag">Bản 2 · develop</span><span class="owner">kernel + gói, mỗi gói một tiến trình</span>
     <div class="grid c2">
-      <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-service + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1: sổ gói</span></p></div>
+      <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-kernel + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1–2a</span></p></div>
       <div class="box"><b>Cổng cho gói</b><span class="stack">HTTPS mTLS, CN pkg-&lt;id&gt; · MQTT kênh B</span><p>Đăng ký, heartbeat, (sau) gọi ngược vào endpoint gói. Không thêm giao thức. <span class="st now">đợt 1</span></p></div>
-      <div class="box future"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st next">đợt 2</span></p></div>
-      <div class="box future"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st next">đợt 2</span></p></div>
-      <div class="box future"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st next">đợt 2</span></p></div>
+      <div class="box"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st now">đợt 2a: cùng tiến trình</span></p></div>
+      <div class="box"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st now">đợt 2a</span></p></div>
+      <div class="box"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st now">đợt 2a</span></p></div>
       <div class="box future"><b>Gói ngoài</b><span class="stack">task-handler · resource:&lt;kind&gt; · maps-source</span><p>Cửa, thang máy, SLAM… cắm vào khe, không sửa kernel. <span class="st next">đợt 3</span></p></div>
     </div>
     <p class="vs-foot">Robot và agent <b>không biết</b> bản 1 hay bản 2: kênh C trong <code>specs/</code> giữ nguyên. Platform chỉ thấy thêm path, không đổi nghĩa path cũ.</p>
@@ -646,18 +646,34 @@ footer p+p{margin-top:6px}
     <p><b>Kiểm hợp đồng.</b> spec-guardian lượt 1 bắt 4 lỗi (thiếu 503, <code>details</code> sai chỗ, schema rò giữa tenant, thiếu <code>seq</code>), lượt 2 bắt 1 lỗi (<code>route</code>). Đã sửa hết.</p></div>
 </div>
 
+<h3 class="sub-h">Đợt 2a: tách kernel và 4 gói mặc định (plan <code>v2-tach-goi</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-goi-mac-dinh</code> chồng lên <code>feat/v2-so-goi</code>, commit <code>d93afe0</code>, còn ở máy dev vì CI GitHub đang bị chặn billing. Vẫn <b>một binary</b> <code>rbe-service</code> (bản đóng gói), nhưng bên trong là kernel + bốn gói, mỗi gói đăng ký và heartbeat với kernel bằng đúng hàm mà path HTTP của gói ngoài gọi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>Trước (đợt 1)</th><th>Đợt 2a</th><th>Tương thích với khách</th></tr></thead>
+<tbody>
+<tr><td><code>crates/rbe-kernel</code> <span class="st now">mới</span></td><td>Nằm trong <code>rbe-service</code>.</td><td>Coord API, router gói, TLS, bản đồ, sổ robot, giới hạn tốc độ. <b>Không phụ thuộc</b> <code>rbe-lease</code>, <code>rbe-traffic</code> hay <code>coord-*</code>: test đi cây <code>Cargo.toml</code> + bước <code>cargo tree</code> trong <code>make lint</code>.<span class="src">EXT-42</span></td><td>—</td></tr>
+<tr><td><code>packages/coord-traffic</code> <span class="st now">mới</span></td><td><code>rbe-service</code> gọi thẳng <code>rbe-lease</code>.</td><td>Chủ <code>traffic@1</code>; chỉ nhận kênh C qua cổng <code>gate</code> khi đang giữ slot. Lease, sổ đặt chỗ vẫn là <code>rbe-lease</code>/<code>rbe-traffic</code>.</td><td>Kênh C không đổi một byte.</td></tr>
+<tr><td><code>packages/coord-routing</code>, <code>coord-alloc</code>, <code>coord-transport</code> <span class="st now">mới</span></td><td><code>rbe-alloc</code> một khối.</td><td>Tính tuyến (<code>routing@1</code>), chọn robot gần nhất (<code>allocation@1</code>), loại task <code>transport</code> (<code>task-handler@1</code>). Gọi nhau qua trait <code>rbe-iface</code>, dispatch tĩnh.</td><td>ALC xanh nguyên vẹn.</td></tr>
+<tr><td><code>crates/rbe-coordrt</code>, <code>rbe-graph</code>, <code>rbe-iface</code> <span class="st now">mới</span></td><td>Trong <code>rbe-service</code>/<code>rbe-traffic</code>.</td><td>Phiên MQTT + leader + outbox (một phiên mỗi tiến trình); cấu trúc đồ thị; hằng số và trait interface.</td><td>—</td></tr>
+<tr><td>Slot exclusive (bảng <code>coord_slot</code>)</td><td>Không có.</td><td>Mỗi tenant đúng một chủ <code>traffic@1</code>, <code>allocation@1</code>; đổi chủ thì <code>epoch</code> + 1; chủ còn sống → gói khác nhận 409 <code>slot_taken</code>; chủ bỏ interface thì nhả, slot trống không tính ai.<span class="src">EXT-12</span></td><td>Field <code>slots</code> tuỳ chọn.</td></tr>
+<tr><td>Thiếu năng lực</td><td>Không có.</td><td>Không có chủ <code>traffic@1</code> sống → tạo task đi đường 503 <code>capability_missing</code> (gửi lại cùng Idempotency-Key vẫn 200). Thiếu <code>allocation@1</code>/<code>routing@1</code> → task <code>pending</code>, <code>capabilityMissing</code> tính lúc đọc.<span class="src">EXT-17, 18</span></td><td>Bản 1 luôn có đủ 4 gói mặc định.</td></tr>
+<tr><td>Giới hạn tốc độ</td><td>Không có.</td><td>Thùng token theo (tenant, gói), mặc định 50/s dồn 100; vượt → 429 <code>rate_limited</code> + <code>Retry-After: 1</code>; gói khác không bị kéo theo. Viết tay, không thêm thư viện.<span class="src">EXT-43</span></td><td>Chỉ path gói.</td></tr>
+<tr><td><code>api/</code> coord 0.3.0, events 0.3.0</td><td>0.2.0</td><td>Thêm 3 mã lỗi, field <code>slots</code>, <code>capabilityMissing</code>, 7 vector.</td><td><code>api-breaking</code>: chỉ thêm so với coord-v0.1.0.</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, LDR) xanh mà không sửa file test; PRF-01 p99 32 ms (ngưỡng 200). Ba lượt spec-guardian bắt 7 lỗi (503 trước tra trùng key, slot không nhả, slot trống bị tính là có chủ, thiếu sự kiện khi đổi chủ…) — sửa hết, mỗi lỗi có test thấy đỏ trước. PLN-01 bắt thêm một race lúc khởi động (quét sổ gói trước khi gói mặc định đăng ký → <code>package.changed</code> giả).</p>
+
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
-      <li><b>Đợt 2:</b> tách <code>coord-traffic</code>, <code>coord-alloc</code>, <code>coord-routing</code>, <code>coord-transport</code>; epoch và bàn giao chủ <code>exclusive</code>; CI kiểm kernel không phụ thuộc crate điều phối.</li>
-      <li><b>Đợt 3:</b> sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói, <code>capability_missing</code>, giới hạn tốc độ 429.</li>
+      <li><b>Đợt 2b (kế tiếp):</b> bàn giao chủ <code>traffic@1</code> khi robot đang chạy, fencing theo epoch, chủ chết rồi sống lại (EXT-13..16).</li>
+      <li><b>Đợt 3:</b> sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói; <code>coord-transport</code> bỏ đường gọi thẳng kho task.</li>
       <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
       <li>Nguồn danh sách gói từ platform thay cho file.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> một lượt <code>./mo test-integration</code> trọn bộ (hai lần bị dừng vì máy dev thiếu RAM), test-auditor, merge.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh.</li>
       <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
     </ul></div>
 </div>
