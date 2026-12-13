@@ -118,6 +118,22 @@ CATALOG = {
   "PEV-05": ("I", "Ảnh chỉ của tenant mình; CN lạ/thu hồi → 403"), "PEV-06": ("I", "Hai instance service cùng nhận một dãy seq"),
   "PEV-07": ("I", "Thu hồi service đang nối → ngắt, renew 403"), "PEV-08": ("I", "Sự kiện >65KB → từ chối, không tốn seq"),
   "PEV-09": ("I", "capabilities từ inventory → lưu, ảnh, sự kiện khi đổi"),
+  # T. Robotics-backend bản 2: kernel + gói (ADR-0029)
+  "EXT-01": ("I", "Gói đăng ký → interface, loại task hiện ngay"), "EXT-02": ("I", "Cert không phải pkg-* → 403"), "EXT-03": ("I", "pkg-a đăng ký cho b → 403"),
+  "EXT-04": ("I", "Gói chưa bật → 403 package_not_enabled"), "EXT-05": ("I", "Interface ngoài provides → 403"), "EXT-06": ("I", "Interface sai major → 409, không đăng ký gì"),
+  "EXT-07": ("I", "Tên loại task sai tiền tố/trùng → 400/409"), "EXT-08": ("I", "Đăng ký nguyên khối: một lỗi → không gì"), "EXT-09": ("I", "Đăng ký lại y hệt idempotent"),
+  "EXT-10": ("I", "Đổi schema: task cũ giữ phiên bản cũ"), "EXT-11": ("I", "Bỏ loại task: pending → failed type_removed"), "EXT-12": ("I", "Slot traffic đã có chủ → 409 slot_taken"),
+  "EXT-13": ("I", "Đổi gói giao thông khi robot chạy, không cấp trùng"), "EXT-14": ("I", "Chủ traffic epoch cũ bị bỏ qua"), "EXT-15": ("I", "Chủ traffic chết → robot dừng ở cuối đoạn đã cấp"),
+  "EXT-16": ("I", "Chủ traffic lên lại → đọc trạng thái, không đâm"), "EXT-17": ("I", "Thiếu allocation → task pending capability_missing"), "EXT-18": ("I", "Thiếu traffic → 503, kernel vẫn phục vụ"),
+  "EXT-19": ("I", "Mất heartbeat → available false, 503"), "EXT-20": ("I", "Handler chết quá ân hạn → failed handler_gone"), "EXT-21": ("I", "Gói sống lại trong ân hạn giữ claim"),
+  "EXT-22": ("I", "Gỡ gói → như chết, ngay lập tức"), "EXT-23": ("I", "Ranh giới TTL không nhấp nháy"), "EXT-24": ("I", "Hai bản sao claim → một thắng"),
+  "EXT-25": ("I", "Claim loại không phải của mình → 403"), "EXT-26": ("I", "Chuyển trạng thái sai → 409"), "EXT-27": ("I", "Huỷ khi handler chạy → task_cancelled"),
+  "EXT-28": ("I", "Transition idempotencyKey"), "EXT-29": ("I", "Đổi lãnh đạo kernel giữa claim, epoch cũ bị từ chối"), "EXT-30": ("I", "Giữ robot của handler khác → 409"),
+  "EXT-31": ("I", "Chặng cho robot không giữ → 403"), "EXT-32": ("I", "Chặng không có đường → 422"), "EXT-33": ("I", "Robot rớt giữa chặng → leg.failed"),
+  "EXT-34": ("I", "Thay gói tính tuyến, kernel giữ digest"), "EXT-35": ("I", "Thay gói phân công, kernel giữ digest"), "EXT-36": ("I", "Giữ đoạn trống → granted, không lease"),
+  "EXT-37": ("I", "Giữ đoạn có robot → pending"), "EXT-38": ("I", "Giữ tài nguyên chưa khai → 403"), "EXT-39": ("I", "Hold hết TTL tự nhả"),
+  "EXT-40": ("I", "Giữ bộ đoạn nguyên khối, không vòng chờ"), "EXT-41": ("I", "Giữ segment không có traffic → 503"), "EXT-42": ("I", "Kernel không phụ thuộc crate điều phối"),
+  "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -147,7 +163,7 @@ MILESTONE = {
     # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
     "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
     "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
-    "COE": "M3", "APP": "M3", "PEV": "M2–M3",
+    "COE": "M3", "APP": "M3", "PEV": "M2–M3", "EXT": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -178,7 +194,7 @@ GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Tel
           ("K · Quản lý robot", "RBT"), ("L · Bản đồ 3D", "MAP"), ("E · OTA ⭐", "OTA"),
           ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("O · Điều phối (agent)", "CRD"),
           ("P · Điều phối (robotics-backend)", ("SVC", "LDR", "EVB", "TAK", "CMP", "FLT", "TRF", "LSE", "ALC", "PLN", "PRF")),
-          ("Q · Điều phối E2E", "COE"), ("S · Sự kiện device", "PEV"),
+          ("Q · Điều phối E2E", "COE"), ("S · Sự kiện device", "PEV"), ("T · Kernel + gói (bản 2)", "EXT"),
           ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]

@@ -1,7 +1,7 @@
 # ADR-0029: Robotics-backend bản 2 — kernel chỉ là interface, mọi chức năng (kể cả điều phối, điều hướng) là gói
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-13
-- Covers: [] (bộ EXT-01..45 ở mục "Bộ test biên đề xuất" — vào catalog khi founder duyệt)
+- Covers: [EXT-01, EXT-02, EXT-03, EXT-04, EXT-05, EXT-06, EXT-07, EXT-08, EXT-09, EXT-10, EXT-11, EXT-12, EXT-13, EXT-14, EXT-15, EXT-16, EXT-17, EXT-18, EXT-19, EXT-20, EXT-21, EXT-22, EXT-23, EXT-24, EXT-25, EXT-26, EXT-27, EXT-28, EXT-29, EXT-30, EXT-31, EXT-32, EXT-33, EXT-34, EXT-35, EXT-36, EXT-37, EXT-38, EXT-39, EXT-40, EXT-41, EXT-42, EXT-43, EXT-44, EXT-45]
 - Liên quan: ADR-0020 (hợp đồng robotics-backend), ADR-0024 (sự kiện platform), ADR-0025 (gói
   tính năng), ADR-0028 (repo mechops-packages), RBE-0002 (mTLS Coord API)
 
