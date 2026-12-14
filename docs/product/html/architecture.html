@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 2a</b> của bản 2 (plan <code>v2-tach-goi</code>, EXT-12, 17, 18, 42, 43): kernel <code>rbe-kernel</code> tách khỏi điều phối, bốn gói mặc định <code>coord-traffic</code>, <code>coord-routing</code>, <code>coord-alloc</code>, <code>coord-transport</code> đăng ký với kernel như gói ngoài; slot exclusive có epoch, 503 <code>capability_missing</code>, giới hạn tốc độ 429 theo gói. Nhóm P xanh không sửa test, PRF-01 p99 32 ms. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 2b</b> của bản 2 (plan <code>v2-ban-giao</code>, EXT-13..16): đổi chủ <code>traffic@1</code> khi robot đang chạy có fencing epoch. Chỉ huy tăng epoch trên khoá đang giữ (re-epoch), nên cổng phát, câu ghi có fence và agent xử lý y như đổi chỉ huy; chủ chết thì robot dừng ở cuối đoạn đã cấp, chủ mới hoặc chủ cũ sống lại cấp tiếp mà vẫn giữ đoạn robot mất liên lạc đang đứng. Test với 10 robot giả, 0 vi phạm; PRF-01 p99 48 ms. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -587,7 +587,7 @@ footer p+p{margin-top:6px}
     <div class="grid c2">
       <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-kernel + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1–2a</span></p></div>
       <div class="box"><b>Cổng cho gói</b><span class="stack">HTTPS mTLS, CN pkg-&lt;id&gt; · MQTT kênh B</span><p>Đăng ký, heartbeat, (sau) gọi ngược vào endpoint gói. Không thêm giao thức. <span class="st now">đợt 1</span></p></div>
-      <div class="box"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st now">đợt 2a: cùng tiến trình</span></p></div>
+      <div class="box"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st now">đợt 2a: cùng tiến trình · đợt 2b: bàn giao có epoch</span></p></div>
       <div class="box"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st now">đợt 2a</span></p></div>
       <div class="box"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st now">đợt 2a</span></p></div>
       <div class="box future"><b>Gói ngoài</b><span class="stack">task-handler · resource:&lt;kind&gt; · maps-source</span><p>Cửa, thang máy, SLAM… cắm vào khe, không sửa kernel. <span class="st next">đợt 3</span></p></div>
@@ -662,10 +662,22 @@ footer p+p{margin-top:6px}
 </tbody></table></div>
 <p class="sec-lede"><b>Kiểm:</b> toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, LDR) xanh mà không sửa file test; PRF-01 p99 32 ms (ngưỡng 200). Ba lượt spec-guardian bắt 7 lỗi (503 trước tra trùng key, slot không nhả, slot trống bị tính là có chủ, thiếu sự kiện khi đổi chủ…) — sửa hết, mỗi lỗi có test thấy đỏ trước. PLN-01 bắt thêm một race lúc khởi động (quét sổ gói trước khi gói mặc định đăng ký → <code>package.changed</code> giả).</p>
 
+<h3 class="sub-h">Đợt 2b: bàn giao chủ <code>traffic</code> có fencing epoch (plan <code>v2-ban-giao</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-ban-giao</code> chồng lên <code>feat/v2-goi-mac-dinh</code>, commit <code>fbe0031</code>. Không đổi <code>specs/</code>: field <code>epoch</code> kênh C vẫn là epoch chỉ huy từ advisory lock, chỉ tăng thêm lúc bàn giao.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>Đợt 2a</th><th>Đợt 2b</th><th>Tương thích với khách</th></tr></thead>
+<tbody>
+<tr><td><code>crates/rbe-leader</code></td><td>Epoch tăng khi giành khoá.</td><td>Thêm <b>re-epoch</b>: chỉ huy tăng epoch trên chính kết nối giữ khoá khi chủ <code>traffic@1</code> đổi. Lỗi khi tăng → hạ quyền như mất kết nối.</td><td>Agent: lease cũ thành <code>epoch_changed</code>, như đổi chỉ huy.</td></tr>
+<tr><td><code>packages/coord-traffic</code> (cổng)</td><td>Mở khi gói giữ slot.</td><td>Máy trạng thái theo epoch slot: đã cấp ở epoch <i>u</i> mà chủ đổi (kể cả đúng lúc mất phiên broker) → xin re-epoch, chỉ mở lại ở phiên epoch &gt; <i>u</i>.<span class="src">EXT-13, 14</span></td><td>Câu ghi epoch cũ bị <code>stale_epoch</code>/<code>Fenced</code>.</td></tr>
+<tr><td><code>crates/rbe-coordrt</code></td><td>Đổi vai trò → <code>offline</code> rồi nối lại.</td><td>Re-epoch không phát <code>offline</code>; phiên mới phát <code>online</code> kèm epoch mới.</td><td><code>api/events.yaml</code> thêm một câu mô tả (đội web cần duyệt).</td></tr>
+<tr><td><code>rbe-service</code></td><td>Một gói <code>coord-traffic</code>.</td><td>Cờ <code>--traffic-package-ids</code>: bản đóng gói chạy được nhiều id gói <code>traffic</code>, mỗi id đăng ký riêng; đổi id = bàn giao thật qua kernel. Danh sách rỗng = instance chỉ là kernel.<span class="src">EXT-15, 16</span></td><td>Mặc định <code>coord-traffic</code>, như bản 1.</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> 10 robot giả trên một đường chung (tuyến chồng nhau), người quan sát kiểm suốt lần chạy: không hai robot cùng giữ lease còn hạn trên một đoạn, không cấp đoạn có robot đứng, epoch không giảm. Đổi gói: 20 grant ở E1 rồi ~130 ở E2, khoảng trống ~350 ms, 0 vi phạm. Chủ chết (kill tiến trình, kernel instance khác còn sống): không tin lease nào, robot đứng yên, gói <code>available: false</code>, tạo task 503. Chủ mới/chủ cũ sống lại với một robot mất liên lạc: đoạn nó đứng vẫn <code>blocked</code>, robot sau dừng trước đó. Đỏ chứng minh bằng đột biến (bỏ re-epoch, cổng bỏ qua chủ, tiếp quản nhả hết hold). spec-guardian bắt 2 lỗi (offline giả ở kênh B; đổi chủ lúc mất phiên không tăng epoch), test-auditor bắt EXT-14 thiếu đối chứng — đã sửa, mỗi lỗi có test đỏ trước.</p>
+
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
-      <li><b>Đợt 2b (kế tiếp):</b> bàn giao chủ <code>traffic@1</code> khi robot đang chạy, fencing theo epoch, chủ chết rồi sống lại (EXT-13..16).</li>
+      <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
       <li><b>Đợt 3:</b> sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói; <code>coord-transport</code> bỏ đường gọi thẳng kho task.</li>
       <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
       <li>Nguồn danh sách gói từ platform thay cho file.</li>
@@ -673,7 +685,7 @@ footer p+p{margin-top:6px}
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a và 2b đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 89/214).</li>
       <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
     </ul></div>
 </div>
