@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 3a</b> của bản 2 (plan <code>v2-task-handler</code>, EXT-24..29): gói ngoài nhận và chuyển trạng thái task của loại mình qua ba path gói (liệt kê, claim, transition), theo máy trạng thái chung của kernel. Hai bản sao gói cùng claim thì đúng một bên được; lệnh ghi mang epoch chỉ huy làm fencing token, epoch cũ bị 409. Hợp đồng <code>api/</code> lên 0.4.0, chỉ thêm. Tracker 95/214. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 3b</b> của bản 2 (plan <code>v2-chang</code>, EXT-20, 21, 30..33): gói ngoài giữ robot cho task đã claim, xin chặng tới một node, kernel tính tuyến và cấp lease thay nó. Robot bị giữ không bị phân công cho task khác; gói chết hay robot rớt mạng giữa chặng thì task chỉ <code>failed</code> sau ân hạn. Tìm và sửa một bug lease: robot rảnh không giữ đoạn đang đứng (LSE-16). Hợp đồng <code>api/</code> vẫn 0.4.0, chỉ thêm. Tracker 102/215. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -686,18 +686,31 @@ footer p+p{margin-top:6px}
 </tbody></table></div>
 <p class="sec-lede"><b>Kiểm:</b> 8 bản sao claim song song trên 5 task: mỗi task 1×200, 7×409. Đổi chỉ huy (kill instance A): claim/start bằng epoch cũ qua B → 409, bằng epoch mới → 200. Đột biến bỏ fence, bỏ idempotency, bỏ điều kiện <code>pending</code> làm EXT-29, 28, 24 đỏ. spec-guardian chặn một lỗi hợp đồng (schema body cấm field lạ, trái luật chung) — đã sửa. Toàn bộ nhóm tích hợp xanh; PRF-01 qua (p99 80 ms, lần trước 48 ms — đợt này không chạm đường lease, theo dõi tiếp).</p>
 
+<h3 class="sub-h">Đợt 3b: gói giữ robot và xin chặng (plan <code>v2-chang</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-chang</code> chồng lên <code>feat/v2-task-handler</code>, commit <code>9fcfff1</code>. Gói không thấy đồ thị hay lease: nó giữ robot cho task đã claim, xin chặng tới một node, rồi kéo trạng thái chặng. Kernel tính tuyến bằng <code>routing@1</code> và giao cho <code>traffic@1</code> như tuyến của task <code>transport</code>; crate mới <code>rbe-legs</code> làm việc đó.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Path gói (cert <code>pkg-&lt;id&gt;</code>)</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><code>POST …/tasks/{taskId}/robots/{deviceId}/hold</code> · <code>/release</code></td><td>Thêm/bớt robot trong <code>robots</code> của task. Nhả thì chặng đang chạy → <code>failed: released</code>.</td><td>Khoá theo (tenant, robot): robot đã thuộc task khác hoặc đang chạy tuyến → 409 <code>robot_busy</code>; allocation không giao robot đang bị giữ. Robot không có trong sổ → 404 <code>unknown_robot</code>.</td><td>EXT-30</td></tr>
+<tr><td><code>POST …/tasks/{taskId}/legs</code></td><td>Tuyến từ đoạn robot đứng tới node <code>to</code>; chặng mới thay chặng cũ (<code>replaced</code>).</td><td>Robot không do task giữ → 403 <code>robot_not_held</code>; node lạ/không đường → 422 <code>no_route</code>, không cấp gì; cùng <code>idempotencyKey</code> → 200, không giao tuyến lần hai.</td><td>EXT-31, 32</td></tr>
+<tr><td><code>GET …/tasks/{taskId}/legs</code></td><td>256 chặng gần nhất, mới nhất trước: <code>running</code> → <code>done</code> (tới đích) hoặc <code>failed</code>.</td><td>Mô hình kéo (gói hỏi theo chu kì), chưa có callback.</td><td>EXT-32, 33</td></tr>
+<tr><td>Ân hạn <code>--package-grace-ms</code> (mặc định 30 s)</td><td>Chỉ huy quét mỗi vòng.</td><td>Gói im quá TTL + ân hạn → task <code>failed: handler_gone</code>, robot dừng tại chỗ và giữ đoạn đứng (<code>Traffic::stop</code>). Chặng <code>failed: unreachable</code> mà gói không quyết trong ân hạn → task <code>failed: unreachable</code>. Gói sống lại trong ân hạn → giữ nguyên claim, robot, chặng.</td><td>EXT-20, 21, 33</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Bug tìm được (LSE-16):</b> robot rảnh chưa từng có tuyến báo đứng trên một đoạn thì máy lease không giữ đoạn đó, robot khác được cấp đè lên. Sửa: giữ đoạn đứng làm vật cản đỗ như khi tới đích; giữ hỏng thì thử lại sau 500 ms, không mỗi progress. Kéo theo ALC-05 (huỷ task: chỉ còn đoạn robot đứng) và ALC-06 (hai robot giả không còn đứng chung một đoạn). <code>coord-transport</code> giờ bỏ qua sự kiện của task không thuộc loại có <code>route</code>, nếu không nó đóng nhầm task của gói khác.</p>
+<p class="sec-lede"><b>Kiểm:</b> trọn bộ tích hợp trên <code>9fcfff1</code> xanh (ext 37, lse 17, nhóm khác 34 + 62 + 9), PRF-01 p99 63 ms. Đột biến bỏ kiểm bận, bỏ quét gói chết, ân hạn 0, bỏ lọc loại task, bỏ quét chặng mất liên lạc, bỏ giữ đoạn robot rảnh làm EXT-30, 20, 21, 21+33, 33, LSE-16 đỏ. Bài học công cụ: script đột biến hoàn tác bằng <code>mv</code> giữ mtime cũ nên cargo giữ binary còn đột biến, gây một loạt đỏ chập chờn giả (S0041). spec-guardian vòng 1 chặn 4 lệch hợp đồng (503 chưa khai, thứ tự danh sách chặng, mô tả lý do, chặng <code>done</code> ngay khi đã ở đích), vòng 2 PASS.</p>
+
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
       <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
-      <li><b>Đợt 3:</b> 3b robot, chặng, tính tuyến cho gói (EXT-30..35), handler chết giữa chặng (EXT-20, 21); 3c sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói (EXT-36..41); <code>coord-transport</code> bỏ đường gọi thẳng kho task.</li>
+      <li><b>Đợt 3:</b> 3c gói tính tuyến/phân công ngoài tiến trình, kernel gọi endpoint gói (EXT-34, 35); 3d sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói (EXT-36..41); <code>coord-transport</code> bỏ đường gọi thẳng kho task.</li>
       <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
       <li>Nguồn danh sách gói từ platform thay cho file.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 95/214).</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 102/215). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
       <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
     </ul></div>
 </div>

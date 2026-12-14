@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 138 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 140 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-14T09:53:08Z` | risky | đóng [S0057](entries/2026-12-14T095259Z-S0057-risky-grep--n-pub-async-fn-clean--a20-cratesrbe.md) **kept** → none |
+| `2026-12-14T09:52:59Z` | risky | mở [S0057](entries/2026-12-14T095259Z-S0057-risky-grep--n-pub-async-fn-clean--a20-cratesrbe.md) — grep -n pub async fn clean -A20 crates/rbe-service/tests/common/pkg. |
 | `2026-12-13T19:20:03Z` | risky | mở [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) — MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | `2026-12-13T19:19:33Z` | risky | mở [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) — MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | `2026-12-13T07:12:55Z` | risky | mở [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) — MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
