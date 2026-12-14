@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 3c</b> của bản 2 (plan <code>v2-goi-ngoai</code>, EXT-34, 35): gói tính tuyến và gói phân công chạy ngoài tiến trình, kernel gọi <code>endpoint</code> của gói qua mTLS và kiểm câu trả lời (tuyến phải liền, robot phải là ứng viên). Hợp đồng mới <code>api/interfaces/</code>, chỉ thêm. Tracker 104/215. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 3d</b> của bản 2 (plan <code>v2-tai-nguyen</code>, EXT-36..41): gói giữ đoạn đường theo tên <code>segment:&lt;bản đồ&gt;/&lt;đoạn&gt;</code> qua sổ hold của kernel; bộ giữ nguyên khối, cấp theo thứ tự đến, bộ chờ rào robot ngoài bộ nhưng để robot đang trên bộ đi tiếp; hết hạn, gói chết thì tự nhả. Hợp đồng chỉ thêm 4 path. Tracker 110/215. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -711,18 +711,29 @@ footer p+p{margin-top:6px}
 </tbody></table></div>
 <p class="sec-lede"><b>Kiểm:</b> EXT-34 có bốn lượt: gói mặc định đi đường ngắn; gói ngoài trả đường vòng thì robot được cấp đúng đường vòng; tuyến đứt hoặc 404 sai mã thì không cấp gì, task chờ. EXT-35: gói chọn robot xa nhất thì task giao robot đó (gói mặc định sẽ chọn robot gần); gói bịa robot thì task chờ. Đột biến bỏ kiểm tuyến, bỏ gói tính tuyến ngoài, bỏ gói phân công ngoài, bỏ kiểm ứng viên, tin mọi 404 đều làm test đỏ. spec-guardian vòng 1 chặn 404 tin mù, mẩu body có thể lọt vào log, mô tả 503 thiếu; vòng 2 PASS. Trọn bộ tích hợp xanh (ext 39, lse 17, nhóm khác 34 + 66 + 9), PRF-01 qua.</p>
 
+<h3 class="sub-h">Đợt 3d: gói giữ tài nguyên qua sổ hold của kernel (plan <code>v2-tai-nguyen</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-tai-nguyen</code> chồng lên <code>feat/v2-goi-ngoai</code>, commit <code>b9d8d92</code> + <code>64c6cbc</code>. Gói giữ đoạn đường (cửa, thang, trạm sạc…) theo tên <code>segment:&lt;bản đồ&gt;/&lt;đoạn&gt;</code>, không cần biết crate traffic: kernel giữ hàng, hạn và thứ tự đến; chủ <code>traffic@1</code> giữ đoạn thật trong cùng sổ đặt chỗ với robot, nên robot không bao giờ được lease đoạn gói đang giữ.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Hợp đồng <code>coord.yaml</code></td><td>Bốn path: <code>POST …/packages/{id}/holds</code> (bộ 1..64 tên, <code>ttlMs</code> 1000..600000, <code>idempotencyKey</code>), <code>GET …/holds/{holdId}</code>, <code>…/renew</code>, <code>…/release</code>. Schema <code>package-hold</code>, <code>resource-hold</code> (trạng thái <code>pending</code>, <code>granted</code>, <code>released</code>, <code>expired</code>).</td><td>Chỉ thêm (api-check: 21 schema, 94 vector). Tên sai loại, sai bản đồ, đoạn không có → 403 <code>resource_undeclared</code>; không có chủ <code>traffic@1</code> còn sống → 503 <code>capability_missing</code>; gia hạn hold đã hết → 409 <code>hold_ended</code>. Không ghi gì khi lỗi.</td><td>EXT-38, 41</td></tr>
+<tr><td>Crate <code>rbe-holds</code></td><td>Bảng <code>coord_resource_hold</code> (giờ PostgreSQL, <code>seq</code> là thứ tự đến). Vòng của chỉ huy mỗi chu kỳ quét: hết hạn → <code>expired</code>; gói chết quá ttl + ân hạn → <code>released</code> (<code>handler_gone</code>); đồng bộ mọi hold còn sống với chủ <code>traffic</code>; ghi <code>granted</code>.</td><td>Chỉ phụ thuộc <code>rbe-iface</code> (EXT-42 giữ). Quá <code>expiresAt</code> là hết ngay, không chờ vòng quét. Log <code>hold.granted</code>/<code>expired</code>/<code>released</code>.</td><td>EXT-36, 39</td></tr>
+<tr><td><code>rbe-traffic</code>: <code>Book::plan_sync</code></td><td>Holder loại <code>package</code>. Bộ <b>nguyên khối</b>: giữ đủ cả bộ hoặc không giữ gì; cấp theo thứ tự đến, bộ sau chồng bộ trước còn chờ thì chờ theo. Bộ chờ thành <b>rào</b>: robot ngoài bộ không được cấp đoạn của bộ, robot đang ở trên bộ đi tiếp (không vòng chờ robot–hàng đợi).</td><td>Rào chỉ ở bộ nhớ, đổi chỉ huy thì lượt sync đầu dựng lại. Robot miễn rào nếu ở trên bất kỳ bộ chờ nào chứa đoạn đó.</td><td>EXT-37, 40</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> sáu test đỏ trước (path chưa có), xanh sau. Tám đột biến đều làm đúng test đỏ: bỏ rào, giữ nửa bộ, bỏ thứ tự đến, rào không miễn robot trên bộ, bỏ kiểm <code>traffic@1</code>, bỏ kiểm tên đoạn, không bao giờ hết hạn, robot đi xuyên hold gói. spec-guardian vòng 1 chặn 404 <code>unknown_tenant</code> chưa khai, lỗi kho trả nhầm <code>capability_missing</code>, gia hạn được hold đã quá hạn; test-auditor vòng 1 chặn vì EXT-36 chưa có đột biến; vòng 2 cả hai PASS. Phát hiện kèm (S0048): vòng hold gửi lệnh rỗng vào writer mỗi chu kỳ làm lộ race đọc sổ của LSE-16, đã sửa cả hai phía. Trọn bộ tích hợp xanh (ext 45, lse 17, nhóm khác 34 + 69 + 9), PRF-01 p99 51 ms. Testcase EXT-36/37 ghi "dừng ở s35/s4" lệch với cửa sổ lease 2 đoạn; test kiểm hành vi đúng, lệch ghi ở S0046.</p>
+
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
       <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
-      <li><b>Đợt 3:</b> 3d sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói (EXT-36..41); <code>coord-transport</code> bỏ đường gọi thẳng kho task.</li>
+      <li><b>Đợt 3:</b> <code>coord-transport</code> bỏ đường gọi thẳng kho task. Loại tài nguyên khác <code>segment</code> (cửa, thang) qua interface <code>resource:&lt;kind&gt;@1</code> kernel gọi ngược gói: chưa có gói nào cần. Chưa có test cho hold của gói chết bị nhả (<code>handler_gone</code>).</li>
       <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
       <li>Nguồn danh sách gói từ platform thay cho file.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 104/215). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 110/215). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
       <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
     </ul></div>
 </div>
