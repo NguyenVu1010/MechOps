@@ -300,6 +300,7 @@
 | EXT-43 | I | Toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, PRF-01) chạy trên kernel + 4 gói mặc định | Xanh nguyên vẹn, không sửa test. PRF-01 p99 < 200 ms. Gói treo hoặc gọi dồn API → 429 riêng gói đó, không ảnh hưởng PRF |
 | EXT-44 | I | E2E (repo chính, sim) | Bật gói mẫu từ Kho gói → form hiện → tạo task → robot sim chạy xong. Đổi gói giao thông từ giao diện khi robot chạy → không đâm, chạy tiếp. Gỡ gói → form mất. Kernel không redeploy |
 | EXT-45 | I | Gói tenant A đọc hoặc ghi task, tài nguyên, sự kiện, slot của tenant B | 403 hoặc 404, không lộ dữ liệu. Chủ `traffic` của A không nhận progress của robot tenant B |
+| EXT-46 | I | E2E (repo chính, không trình duyệt, ADR-0030) | Ghi `--packages-file` bật gói mẫu → loại task và form hiện trong `GET /task-types` → tạo task → robot sim chạy xong. Đổi chủ `traffic@1` khi robot chạy → không hai robot cùng giữ một đoạn, robot chạy tiếp. Gỡ gói → loại task mất. Kernel không khởi động lại |
 
 ## F. Alert & notification (M4)
 

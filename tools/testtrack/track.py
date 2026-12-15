@@ -133,7 +133,7 @@ CATALOG = {
   "EXT-34": ("I", "Thay gói tính tuyến, kernel giữ digest"), "EXT-35": ("I", "Thay gói phân công, kernel giữ digest"), "EXT-36": ("I", "Giữ đoạn trống → granted, không lease"),
   "EXT-37": ("I", "Giữ đoạn có robot → pending"), "EXT-38": ("I", "Giữ tài nguyên chưa khai → 403"), "EXT-39": ("I", "Hold hết TTL tự nhả"),
   "EXT-40": ("I", "Giữ bộ đoạn nguyên khối, không vòng chờ"), "EXT-41": ("I", "Giữ segment không có traffic → 503"), "EXT-42": ("I", "Kernel không phụ thuộc crate điều phối"),
-  "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"),
+  "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"), "EXT-46": ("I", "E2E bật/đổi/gỡ gói qua API"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
