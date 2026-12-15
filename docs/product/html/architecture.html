@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 3d</b> của bản 2 (plan <code>v2-tai-nguyen</code>, EXT-36..41): gói giữ đoạn đường theo tên <code>segment:&lt;bản đồ&gt;/&lt;đoạn&gt;</code> qua sổ hold của kernel; bộ giữ nguyên khối, cấp theo thứ tự đến, bộ chờ rào robot ngoài bộ nhưng để robot đang trên bộ đi tiếp; hết hạn, gói chết thì tự nhả. Hợp đồng chỉ thêm 4 path. Tracker 110/215. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 4a</b> của bản 2 (plan <code>v2-cach-ly</code>, EXT-45): cert gói mang tenant ở trường <code>O</code>; kernel chặn mọi path gói khác tenant của cert trước mọi handler (403, cùng câu trả lời dù tenant có tồn tại hay không). Progress của robot tenant khác không lọt vào lease (đã đúng sẵn, giờ có test canh). Đóng chỗ hở cert gói chưa gắn tenant. Tracker 111/215. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -618,7 +618,7 @@ footer p+p{margin-top:6px}
     <p><b>Cách làm.</b> <code>tls.rs</code> đọc CN của cert client ngay sau bắt tay, rồi chọn router cho <b>cả kết nối</b>: không có header hay token nào để giả. Id gói đi theo request bằng extension <code>PackageCaller</code>, handler so với <code>{packageId}</code> trên path.</p>
     <p><b>Vì sao.</b> Tái dùng mTLS của RBE-0002 nên không thêm cơ chế xác thực, không thêm thư viện. Gói không gọi được API của platform vì router gói có fallback 403.</p>
     <p><b>Đã loại.</b> Tin mọi cert <code>pkg-*</code> (gói đã gỡ vẫn dùng được); token riêng cho gói (thêm thứ phải xoay vòng).</p>
-    <p class="gap"><b>Còn hở:</b> cert <code>pkg-&lt;id&gt;</code> chưa gắn với tenant. Đóng ở EXT-45 (đợt 4).</p></div>
+    <p class="gap"><b>Đã đóng (EXT-45):</b> cert <code>pkg-&lt;id&gt;</code> mang tenant ở <code>O</code>. <b>Còn phụ thuộc:</b> platform phải cấp cert gói có <code>O</code> khi bật gói (APP-06).</p></div>
   <div class="card"><h3>2 · Cấp quyền bằng danh sách cho phép, ba lớp</h3>
     <p><b>Cách làm.</b> <code>admit</code> kiểm theo thứ tự: cert đúng gói trên path (403 <code>forbidden</code>) → tenant có thật (404) → gói đang bật ở tenant (403 <code>package_not_enabled</code>). Trong <code>validate</code>: interface khai phải nằm trong <code>provides</code> được bật (403), đúng major (409).</p>
     <p><b>Nguồn danh sách.</b> Đợt 1 là file <code>--packages-file</code>, đọc chặt lúc khởi động (file hỏng thì không khởi động) và đọc lại mỗi vòng quét. Đích là sự kiện <code>package.enabled/disabled</code> của platform (ADR-0024). Đọc qua một <code>RwLock</code> nên đổi nguồn không đổi chỗ dùng.</p></div>
@@ -722,18 +722,29 @@ footer p+p{margin-top:6px}
 </tbody></table></div>
 <p class="sec-lede"><b>Kiểm:</b> sáu test đỏ trước (path chưa có), xanh sau. Tám đột biến đều làm đúng test đỏ: bỏ rào, giữ nửa bộ, bỏ thứ tự đến, rào không miễn robot trên bộ, bỏ kiểm <code>traffic@1</code>, bỏ kiểm tên đoạn, không bao giờ hết hạn, robot đi xuyên hold gói. spec-guardian vòng 1 chặn 404 <code>unknown_tenant</code> chưa khai, lỗi kho trả nhầm <code>capability_missing</code>, gia hạn được hold đã quá hạn; test-auditor vòng 1 chặn vì EXT-36 chưa có đột biến; vòng 2 cả hai PASS. Phát hiện kèm (S0048): vòng hold gửi lệnh rỗng vào writer mỗi chu kỳ làm lộ race đọc sổ của LSE-16, đã sửa cả hai phía. Trọn bộ tích hợp xanh (ext 45, lse 17, nhóm khác 34 + 69 + 9), PRF-01 p99 51 ms. Testcase EXT-36/37 ghi "dừng ở s35/s4" lệch với cửa sổ lease 2 đoạn; test kiểm hành vi đúng, lệch ghi ở S0046.</p>
 
+
+<h3 class="sub-h">Đợt 4a: cách ly tenant giữa các gói (plan <code>v2-cach-ly</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-cach-ly</code> chồng lên <code>feat/v2-tai-nguyen</code>, commit <code>d489885</code>. Trước đợt này, một id gói bật ở hai tenant thì cùng một cert gọi được cả hai (test đỏ: cert của A đăng ký lại được ở B).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Hợp đồng <code>coord.yaml</code></td><td>Chỉ thêm câu mô tả: subject cert gói có đúng một <code>O</code> là tenant được cấp. CN giữ <code>pkg-&lt;id&gt;</code> như ADR-0025.</td><td>Không đổi path, schema, mã lỗi (api-breaking OK).</td><td>EXT-45</td></tr>
+<tr><td><code>rbe-kernel::tls</code>: <code>tenant_guard</code></td><td>Lớp bọc router gói đọc <code>{tenant}</code> trên path, so với <code>O</code> của cert. Lệch, thiếu <code>O</code>, tenant không phục vụ → 403 <code>forbidden</code>, cùng thân, kiểm trước <code>unknown_tenant</code>.</td><td>Một chỗ cho mọi path gói hiện có và sau này. Log <code>package.tenant_mismatch</code> chỉ có packageId và hai tenant.</td><td>EXT-45</td></tr>
+<tr><td>Kênh C</td><td>Lease đã chỉ nghe topic của tenant mình và sổ robot theo tenant: robot tenant khác (kể cả trùng <code>deviceId</code>) không đổi được sổ đặt chỗ.</td><td>Thêm test canh; không sửa code.</td><td>EXT-45</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> đỏ trước khi cài, xanh sau. Đột biến guard chỉ cần có <code>O</code>, guard nhận cert không <code>O</code>, bỏ lọc tenant ở kênh C đều làm test đỏ. Cert nhiều <code>O</code> chưa có test (công cụ cấp cert của test không dựng được), code vẫn từ chối. 34 chỗ test cũ đổi sang cert có <code>O</code>, không assert nào đổi. spec-guardian và test-auditor PASS vòng 1. Trọn bộ tích hợp xanh (ext 47, lse 17, nhóm khác 34 + 69 + 9), PRF-01 p99 46 ms.</p>
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
       <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
       <li><b>Đợt 3:</b> <code>coord-transport</code> bỏ đường gọi thẳng kho task. Loại tài nguyên khác <code>segment</code> (cửa, thang) qua interface <code>resource:&lt;kind&gt;@1</code> kernel gọi ngược gói: chưa có gói nào cần. Chưa có test cho hold của gói chết bị nhả (<code>handler_gone</code>).</li>
-      <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
+      <li><b>Đợt 4b:</b> E2E EXT-44 ở repo chính (bật gói từ Kho gói, đổi gói giao thông khi robot chạy, gỡ gói). Platform cấp cert gói có <code>O</code> (APP-06).</li>
       <li>Nguồn danh sách gói từ platform thay cho file.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 110/215). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d, 4a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker 111/215). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
       <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
     </ul></div>
 </div>
