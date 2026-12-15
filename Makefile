@@ -1,4 +1,4 @@
-.PHONY: verify lint gen test-integration hw-test status progress trace fmt-dirty check-merge
+.PHONY: verify lint gen test-integration e2e-track hw-test status progress trace fmt-dirty check-merge
 
 # Makefile định nghĩa VIỆC. `./mo` quyết định việc đó chạy ở đâu (container hay host).
 # Gọi thẳng `make` chỉ đúng khi máy đã có go+python3+make — trên máy dev Windows thì không (ADR 0010).
@@ -35,7 +35,10 @@ verify: check-merge gen lint
 	@echo "verify: repo chính không có test đơn vị; E2E nằm ở e2e/ (chưa có test)"
 
 test-integration:
-	@echo "E2E chưa có test — xem e2e/README.md"
+	@echo "E2E chạy bằng ./mo e2e (cần docker trên host) — xem e2e/README.md"
+
+e2e-track: ## đưa output E2E (e2e/out/last.txt) vào tracker
+	python3 tools/testtrack/track.py --cargo e2e/out/last.txt
 
 hw-test:
 	python3 tools/testtrack/hwtest.py $(ID) --tester $(TESTER) --hardware "$(HW)"

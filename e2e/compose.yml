@@ -1,0 +1,55 @@
+# E2E repo chính (ADR-0030, plan v2-e2e). KHÔNG phải file deploy.
+# Runner dựng từ docker/dev.Dockerfile của robotics-backend (cùng toolchain Rust), gắn bản clone các repo
+# đội: máy dev dùng ../mechops-* (mặc định), CI trỏ E2E_RB_DIR/E2E_PK_DIR sang repos/*.
+# Máy dev nên đặt E2E_CARGO_TARGET/E2E_CARGO_HOME = volume cargo của robotics-backend để khỏi build lại
+# kernel (xem tools/e2e.sh).
+name: mechops-e2e
+
+services:
+  runner:
+    build:
+      context: ${E2E_RB_DIR:-../../mechops-robotics-backend}
+      dockerfile: docker/dev.Dockerfile
+    volumes:
+      # Gắn ở /w như container dev robotics-backend: volume target dùng chung giữ đường dẫn tuyệt đối.
+      - ${E2E_RB_DIR:-../../mechops-robotics-backend}:/w
+      - ${E2E_PK_DIR:-../../mechops-packages}:/pk
+      - .:/e2e
+      - cargo-target:/cache/target
+      - cargo-home:/cache/cargo
+      - e2e-ca:/ca
+    environment:
+      CARGO_BUILD_JOBS: "2"
+      DATABASE_URL: postgres://rbe:e2e-mat-khau@postgres:5432/rbe
+      E2E_RB_DIR: /w
+      E2E_RBE_BIN: /cache/target/debug
+      E2E_PK_BIN: /cache/target/e2e-pk/debug
+      E2E_MQTT_CA: /ca
+      E2E_MQTT_HOST: emqx
+      E2E_WORK: /tmp/e2e
+    init: true
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: rbe
+      POSTGRES_PASSWORD: e2e-mat-khau
+      POSTGRES_DB: rbe
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rbe"]
+      interval: 2s
+      retries: 30
+
+  emqx:
+    image: emqx/emqx:5.8.6
+    volumes:
+      - e2e-ca:/ca:ro
+    # Cùng cấu hình broker với test [I] của robotics-backend (mTLS, CN làm client id).
+    env_file: ${E2E_RB_DIR:-../../mechops-robotics-backend}/docker/it/emqx.env
+
+volumes:
+  cargo-target:
+    name: ${E2E_CARGO_TARGET:-mechops-e2e_cargo-target}
+  cargo-home:
+    name: ${E2E_CARGO_HOME:-mechops-e2e_cargo-home}
+  e2e-ca:

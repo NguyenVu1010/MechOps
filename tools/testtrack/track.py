@@ -152,6 +152,10 @@ CATALOG = {
 # mà tracker không thấy, vì nhóm APP vào catalog nhưng quên vào regex.
 _PREFIXES = sorted({tid.split("-", 1)[0] for tid in CATALOG})
 ID_RE = re.compile(rf"({'|'.join(_PREFIXES)})-?(\d{{2}})(?!\d)")
+# E2E Rust (ADR-0030): tên test snake_case `ext46_mo_ta`; ID phải đứng đầu một đoạn.
+RS_ID_RE = re.compile(rf"(?<![a-z0-9])({'|'.join(x.lower() for x in _PREFIXES)})[-_]?(\d{{2}})(?!\d)")
+# Dòng kết quả của libtest — định dạng ổn định, không cần `--format json` (nightly).
+CARGO_LINE_RE = re.compile(r"^test (\S+) \.\.\. (ok|FAILED|ignored)\b")
 
 # Milestone của từng nhóm ID. Nguồn: tiêu đề nhóm trong docs/product/05-test-catalog.md
 # ("## A. Provisioning & danh tính (M1)"). trace.py kiểm map này KHỚP tiêu đề đó —
@@ -289,6 +293,43 @@ def ingest_go_json(state, stream):
     return changed
 
 
+def norm_id_rs(name):
+    """ID trong tên test Rust: chỉ nhìn đoạn cuối của đường dẫn `mod::tests::ten_test`."""
+    m = RS_ID_RE.search(name.rsplit("::", 1)[-1].lower())
+    return f"{m.group(1).upper()}-{m.group(2)}" if m else None
+
+
+def ingest_cargo(state, stream):
+    """Parse output thường của `cargo test` (E2E Rust, ADR-0030). `ignored` tính là fail: test có
+    ID mà bị `#[ignore]` là test đỏ bị giấu (cùng lý do cấm t.Skip)."""
+    ts = now()
+    lines, results = [], {}
+    for line in stream:
+        lines.append(line if line.endswith("\n") else line + "\n")
+        m = CARGO_LINE_RE.match(line.strip())
+        if not m:
+            continue
+        tid = norm_id_rs(m.group(1))
+        if tid and tid in CATALOG:
+            res = "pass" if m.group(2) == "ok" else "fail"
+            results[tid] = "fail" if results.get(tid) == "fail" else res
+    if not results:
+        return []
+    ev_dir = os.path.join(EVIDENCE_DIR, f"{ts.replace(':', '')}-{git_commit()}")
+    os.makedirs(ev_dir, exist_ok=True)
+    raw_path = os.path.join(ev_dir, "raw.txt")
+    with open(raw_path, "w") as raw:
+        raw.writelines(lines)
+    rel = os.path.relpath(raw_path, ROOT)
+    changed = []
+    for tid, res in results.items():
+        t = state["tests"][tid]
+        t.update(status=res, lastRun=now(), commit=git_commit(), evidence=rel,
+                 runs=t["runs"] + 1)
+        changed.append((tid, res))
+    return changed
+
+
 def set_hw(state, tid, result, evidence):
     if tid not in CATALOG:
         sys.exit(f"ID không có trong catalog: {tid}")
@@ -354,6 +395,7 @@ def render(state):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--go-json", help="file jsonl từ `go test -json`, hoặc - cho stdin")
+    p.add_argument("--cargo", help="output `cargo test` (E2E), hoặc - cho stdin")
     p.add_argument("--hw", help="ID test phần cứng, ví dụ OTA-04")
     p.add_argument("--result", choices=["pass", "fail"])
     p.add_argument("--evidence", help="đường dẫn biên bản evidence (bắt buộc với --hw)")
@@ -362,7 +404,10 @@ def main():
 
     state = load()
     changed = []
-    if a.go_json:
+    if a.cargo:
+        stream = sys.stdin if a.cargo == "-" else open(a.cargo)
+        changed = ingest_cargo(state, stream)
+    elif a.go_json:
         stream = sys.stdin if a.go_json == "-" else open(a.go_json)
         changed = ingest_go_json(state, stream)
     elif a.hw:

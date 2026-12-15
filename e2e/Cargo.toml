@@ -1,0 +1,25 @@
+[package]
+name = "mechops-e2e"
+version = "0.1.0"
+description = "E2E repo chính (ADR-0030): điều phối tiến trình thật của các repo đội, kiểm qua API"
+edition = "2024"
+rust-version = "1.91"
+license = "LicenseRef-MechOps-Proprietary"
+publish = false
+
+# Chỉ crate đã có trong stack robotics-backend (ADR-0030 Q4).
+[dev-dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-manual-roots"] }
+rumqttc = { version = "0.25", default-features = false, features = ["use-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+print_stdout = "deny"
+dbg_macro = "deny"
