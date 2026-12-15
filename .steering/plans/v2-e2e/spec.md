@@ -1,16 +1,16 @@
 ---
 plan: v2-e2e
 milestone: M3
-status: locked
+status: frozen
 created: 2026-12-15T18:30:27Z
 contract: []
 supersedes: []
 branch: feat/v2-e2e
 reviewed:
 reviewed_why:
-closed:
-closed_as:
-why_closed:
+closed: 2026-12-15T18:58:29Z
+closed_as: frozen
+why_closed: "bước 1 ADR-0030 xong: khung E2E + EXT-46 xanh"
 covers: [EXT-46]
 adr: [0030]
 requirements:

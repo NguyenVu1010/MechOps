@@ -1,7 +1,7 @@
 ---
 plan: v2-e2e
 milestone: M3
-status: answered
+status: frozen
 created: 2026-12-15T18:30:27Z
 covers: [EXT-46]
 adr: [0030]

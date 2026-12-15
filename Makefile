@@ -32,7 +32,7 @@ check-merge: ## conflict marker lọt vào commit = file máy sinh vỡ im lặn
 		exit 1; fi
 
 verify: check-merge gen lint
-	@echo "verify: repo chính không có test đơn vị; E2E nằm ở e2e/ (chưa có test)"
+	@echo "verify: repo chính không có test đơn vị; E2E chạy bằng ./mo e2e (e2e/, ADR-0030)"
 
 test-integration:
 	@echo "E2E chạy bằng ./mo e2e (cần docker trên host) — xem e2e/README.md"

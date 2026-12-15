@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T06:41:35Z",
-  "commit": "4870668",
+  "updated": "2026-12-15T18:57:22Z",
+  "commit": "2f7b39f",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2044,6 +2044,24 @@
       "commit": null,
       "evidence": null,
       "runs": 0
+    },
+    "LSE-16": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Robot rảnh chưa từng có tuyến giữ đoạn đang đứng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-46": {
+      "status": "pass",
+      "tier": "I",
+      "desc": "E2E bật/đổi/gỡ gói qua API",
+      "lastRun": "2026-12-15T18:57:22Z",
+      "commit": "2f7b39f",
+      "evidence": "docs/evidence/ci/2026-12-15T185722Z-2f7b39f/raw.txt",
+      "runs": 2
     }
   }
 }

@@ -1,11 +1,13 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 148 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 150 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
 | `2026-12-16T00:00:00Z` | ADR | [ADR-0030: E2E ở repo chính — harness Rust điều phối tiến trình thật, làm hai bước (API trước, giao diện sau)](../docs/adr/0030-e2e-repo-chinh.md) · accepted |
+| `2026-12-15T18:58:29Z` | plan | **frozen** plan [v2-e2e](plans/v2-e2e/) — bước 1 ADR-0030 xong: khung E2E + EXT-46 xanh |
+| `2026-12-15T18:58:24Z` | decision | đóng [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) **kept** → EXT-46 |
 | `2026-12-15T18:56:23Z` | decision | mở [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) — v2-e2e: khung E2E Rust đầu tiên ở repo chính và bài EXT-46 (ADR-0030 bước 1) · **quyết định:** (1) e2e/ là crate Rust riêng; runner dựng từ dev.Dockerfile robotics-backend, gắn robotics-backend ở /w (volume target dùng chung giữ đường dẫn tuyệt đối — gắn /rb làm cache vỡ), mechops-packages ở /pk; Postgres + EMQX (emqx.env của robotics-backend) trong compose mechops-e2e. ./mo e2e chạy tools/e2e.sh trên host; output vào track.py --cargo (port parser cargo từ robotics-backend; không --nocapture vì println chen vào dòng 'test ... ok'). (2) Bài ext46_bat_doi_go_goi_qua_api: tenant mới mỗi lượt (e2e<giây>) vì Postgres giữ dữ liệu và bản đồ phải là xuong-1@1; trước khi bật chờ log kernel package.not_enabled của goi-mau; robot-000 bước 300 ms đuổi robot-001 bước 700 ms để có tranh chấp thật (bản đầu cùng tốc độ: đột biến M2 sống); người quan sát lease theo luật EXT-13..16 cộng vị trí thật từ stdout sim-robot, vi phạm thì dừng ngay; kernel chỉ 'migrate xong' một lần. (3) LỆCH PLAN đã lock: spec ghi 'goi.di-toi' (gõ nhầm, đúng là goi-mau.di-toi); testcases ghi tenant 'e2e' (thực tế e2e<giây>); bỏ chờ /plan vì /plan không liệt kê robot rảnh (lượt đỏ đầu tiên là lỗi harness này). |
 | `2026-12-15T18:31:05Z` | cổng | chốt `tasks.md` của [v2-e2e](plans/v2-e2e/) |
 | `2026-12-15T18:31:03Z` | cổng | chốt `testcases.md` của [v2-e2e](plans/v2-e2e/) |

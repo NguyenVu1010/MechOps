@@ -1,13 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 57 mục nhật ký · 4 chưa đóng · decision 6 · discovery 1 · risky 48 · wrong 2
-
-## Plan đang mở
-
-| Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
-|---|---|---|---|---|---|---|
-| [v2-e2e](plans/v2-e2e/) | M3 | 4/4 chốt | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
+> 2 plan · 57 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 48 · wrong 2
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -16,12 +10,12 @@
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
 | [m1-contract-v01](plans/m1-contract-v01/) | M1 | **abandoned** · 2026-11-09 | TEL-01, TEL-07 | 0001 | — | [5 mục](plans/m1-contract-v01/JOURNAL.md) |
+| [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
 
 ## ⚠️ Chưa đóng — nợ chưa trả
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
-| [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) | decision | infra | v2-e2e: khung E2E Rust đầu tiên ở repo chính và bài EXT-46 (ADR-0030 bước 1) |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
@@ -30,7 +24,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
-| [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) | 2026-12-15 | decision | open | infra | EXT-46 | — | v2-e2e: khung E2E Rust đầu tiên ở repo chính và bài EXT-46 (ADR-0030 bước 1) |
+| [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) | 2026-12-15 | decision | kept | infra | EXT-46 | EXT-46 | v2-e2e: khung E2E Rust đầu tiên ở repo chính và bài EXT-46 (ADR-0030 bước 1) |
 
 ## M1
 

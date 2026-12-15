@@ -23,7 +23,7 @@ import os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools", "testtrack"))
-from track import CATALOG, GROUPS, MILESTONE, norm_id  # một nguồn sự thật, không parse lại catalog md
+from track import CATALOG, GROUPS, MILESTONE, norm_id, norm_id_rs  # một nguồn sự thật, không parse lại catalog md
 
 CATALOG_MD = os.path.join("docs", "product", "05-test-catalog.md")
 
@@ -87,6 +87,14 @@ def collect_test_ids():
     thì một ID nhắc trong comment cũng thành "đã có test".
     """
     ids = set()
+    # E2E Rust (ADR-0030): chỉ e2e/ — repos/* là bản ghim của repo đội, test của họ không phải của
+    # repo chính. Chỉ nhìn tên hàm ngay sau thuộc tính test, không cả file.
+    for path in walk_files("e2e", (".rs",)):
+        text = open(path, encoding="utf-8").read()
+        for m in RS_TEST_FN_RE.finditer(text):
+            tid = norm_id_rs(m.group(1))
+            if tid and tid in CATALOG:
+                ids.add(tid)
     for path in walk_files(".", ("_test.go",)):
         text = open(path, encoding="utf-8").read()
         for m in list(TEST_FUNC_RE.finditer(text)) + list(SUBTEST_RE.finditer(text)):
@@ -573,6 +581,8 @@ def check_exec_bits():
     return errs
 
 
+RS_TEST_FN_RE = re.compile(r"#\[(?:tokio::)?test[^\]]*\]\s*(?:#\[[^\]]*\]\s*)*(?:async\s+)?fn\s+(\w+)")
+RS_IGNORE_RE = re.compile(r"^\s*#\[ignore\b")
 SKIP_RE = re.compile(r"(?<![A-Za-z0-9_])t[.]Skip(?:Now|f)?[ ]*[(]")
 
 
@@ -592,6 +602,13 @@ def check_no_skip():
                 continue
             if SKIP_RE.search(line):
                 errs.append(f"{rel}:{i}: có t.Skip — test đỏ nghĩa là việc chưa xong "
+                            "(CLAUDE.md, mục Cấm tuyệt đối). Để nó đỏ, đừng giấu.")
+    # Rust (E2E): `#[ignore]` là t.Skip của libtest.
+    for path in walk_files("e2e", (".rs",)):
+        rel = os.path.relpath(path, ROOT)
+        for i, line in enumerate(open(path, encoding="utf-8"), 1):
+            if RS_IGNORE_RE.search(line):
+                errs.append(f"{rel}:{i}: có #[ignore] — test đỏ nghĩa là việc chưa xong "
                             "(CLAUDE.md, mục Cấm tuyệt đối). Để nó đỏ, đừng giấu.")
     return errs
 

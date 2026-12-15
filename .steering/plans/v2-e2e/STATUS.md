@@ -3,15 +3,19 @@
 > ⚙️ Máy sinh (`./mo steer plan sync`) — **không sửa tay**.
 > Milestone **M3** · ADR [0030] · nguồn: xem `spec.md`
 
+> 🚫 **Plan này đã frozen** lúc `2026-12-15T18:58:29Z` — bước 1 ADR-0030 xong: khung E2E + EXT-46 xanh
+>
+> Giữ lại để truy vết, không làm tiếp. Nhật ký lý do: `JOURNAL.md`.
+
 ## Cổng chốt
 
 | Artifact | Trạng thái | Nội dung |
 |---|---|---|
-| [spec.md](spec.md) | 🔒 locked | CÁI GÌ |
-| [clarify.md](clarify.md) | ✅ answered | CHƯA RÕ GÌ |
-| [plan.md](plan.md) | 🔒 locked | LÀM THẾ NÀO |
-| [testcases.md](testcases.md) | 🔒 locked | LÀM SAO BIẾT XONG |
-| [tasks.md](tasks.md) | 🔒 locked | THỨ TỰ |
+| [spec.md](spec.md) | 🧊 frozen | CÁI GÌ |
+| [clarify.md](clarify.md) | 🧊 frozen | CHƯA RÕ GÌ |
+| [plan.md](plan.md) | 🧊 frozen | LÀM THẾ NÀO |
+| [testcases.md](testcases.md) | 🧊 frozen | LÀM SAO BIẾT XONG |
+| [tasks.md](tasks.md) | 🧊 frozen | THỨ TỰ |
 
 ## Tiến độ
 
@@ -22,4 +26,4 @@
 |---|---|
 | `EXT-46` | ✅ |
 
-- Nhật ký: [1 mục](JOURNAL.md) · ⚠️ **1 chưa đóng**
+- Nhật ký: [1 mục](JOURNAL.md)
