@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 155 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 157 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-16T15:12:23Z` | risky | đóng [S0061](entries/2026-12-16T151140Z-S0061-risky-msysnopathconv1-timeout-300-wsl--e-bash--c.md) **kept** → none |
+| `2026-12-16T15:11:40Z` | risky | mở [S0061](entries/2026-12-16T151140Z-S0061-risky-msysnopathconv1-timeout-300-wsl--e-bash--c.md) — MSYS_NO_PATHCONV=1 timeout 300 wsl -e bash -c 'docker rm 02a5e9e3c8ae |
 | `2026-12-16T06:26:04Z` | risky | đóng [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) **kept** → none |
 | `2026-12-16T06:23:03Z` | risky | mở [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) — rm -rf target/tmp/plan && git add agent/ docker-compose.dev.yml docs/p |
 | `2026-12-16T06:04:54Z` | wrong | đóng [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) **kept** → none |

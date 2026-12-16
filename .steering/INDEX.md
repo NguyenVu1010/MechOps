@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 59 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 49 · wrong 3
+> 2 plan · 60 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 50 · wrong 3
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -30,6 +30,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0061](entries/2026-12-16T151140Z-S0061-risky-msysnopathconv1-timeout-300-wsl--e-bash--c.md) | 2026-12-16 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 timeout 300 wsl -e bash -c 'docker rm 02a5e9e3c8ae |
 | [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) | 2026-12-16 | risky | kept | infra | — | none | rm -rf target/tmp/plan && git add agent/ docker-compose.dev.yml docs/p |
 | [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) | 2026-12-16 | wrong | kept | infra | EXT-44 | none | ADR-0031 viết Context từ bản develop cũ của platform ở máy |
 | [S0057](entries/2026-12-14T095259Z-S0057-risky-grep--n-pub-async-fn-clean--a20-cratesrbe.md) | 2026-12-14 | risky | kept | infra | — | none | grep -n pub async fn clean -A20 crates/rbe-service/tests/common/pkg. |
