@@ -11,10 +11,13 @@ ADR-0030 làm xong bước 1 (EXT-46): kernel thật, robot giả, gói mẫu ch
 danh sách gói bật đọc từ file. Bước 2 (EXT-44) là cùng kịch bản nhưng người dùng làm trên dashboard.
 
 Ngày 2026-12-16, những mảnh còn thiếu:
-- Platform chưa có phần điều phối deployment (OTA-09 ⬜), chưa có Kho gói (APP-01..03, 05, 07 ⬜), chưa phát
-  sự kiện nào trên kênh B. `mechops-platform/api/events.yaml` mà robotics-backend trỏ tới chưa tồn tại.
-- `package-manifest.schema.json` (ADR-0025) chưa có.
-- Agent đã có OTA, gói nhiều container, chế độ edge, `replaces` (APP-09..11 ✅).
+- Platform đã có Kho gói (APP-01, 02, 03, 05, 07 ✅, WEB-0007): nạp manifest có chữ ký, bật/gỡ/đổi chế độ.
+  Nhưng "bật gói" mới **ghi ý định** (bản cài đặt `state: recorded`), chưa đẩy gì xuống robot: platform
+  chưa có phần điều phối deployment (OTA-09 ⬜) vì lúc đó `specs/` chưa có lệnh deploy.
+- `api/package-manifest.schema.json` và `api/events.yaml` (sự kiện `device`, outbox WEB-0005) đã có ở
+  platform. Chưa có sự kiện gói.
+- Agent đã có OTA, gói nhiều container, chế độ edge, `replaces` (APP-09..11 ✅); hợp đồng 0.5.0 có lệnh
+  `ota.deploy` và manifest OTA nhưng chưa gắn tag `spec-v`.
 - **Chưa có cách nào đưa cert `pkg-<id>` (O = tenant, EXT-45) vào container gói chạy trên máy edge.**
   Manifest OTA không có trường danh tính. ADR-0025 nói "mỗi thành phần `fleet` có danh tính riêng" mà
   không nói cấp thế nào.
@@ -73,10 +76,10 @@ Founder chốt ngày 2026-12-16: làm trọn chuỗi, trình duyệt bằng fant
 
 | File | Repo | Thêm gì |
 |---|---|---|
-| `api/package-manifest.schema.json` | platform | Manifest ADR-0025 (`id`, `version`, `tier`, `kind`, `components`, `requires`, `provides`, `mode`, `config`, `ros`, `health`, `licenses`) |
-| `api/events.yaml` | platform | Kênh B platform → robotics-backend: `services/platform/events/package`, `package.enabled`/`package.disabled`, luồng `seq` theo tenant như ADR-0024 |
-| `api/openapi.yaml` | platform | Kho gói (`/v1/packages`, nạp, bật, gỡ), `/v1/package-certs` (agent xin cert gói) |
-| `specs/schemas/ota-manifest.schema.json` | agent | `Container.packageIdentity: boolean` (mặc định `false`) |
+| `api/events.yaml` + schema | platform | Kênh `services/platform/events/package`: `package.enabled`/`package.disabled` mang `packageId`, `version`, `provides`; chung luồng `seq` với sự kiện `device` của tenant (WEB-0005) |
+| `api/openapi.yaml` | platform | Ảnh trạng thái `GET /v1/services/me/packages` (gói đang bật của tenant + `seq`); `POST /v1/package-certs` (agent xin cert gói) |
+| `api/package-manifest.schema.json` | platform | Không đổi nếu đủ; thiếu gì cho gói trong tiến trình kernel (Q4) thì chỉ thêm |
+| `specs/schemas/ota-manifest.schema.json` | agent | `Container.packageIdentity: boolean` (mặc định `false`); gắn tag `spec-v` gồm cả 0.5.0 |
 
 ### Test ID mới
 
@@ -89,9 +92,10 @@ Founder chốt ngày 2026-12-16: làm trọn chuỗi, trình duyệt bằng fant
 
 ### Thứ tự đợt
 
-1. **5a hợp đồng:** bốn file trên, tag `spec-v…` (agent) và `api-v…` (platform).
-2. **5b platform deployment:** tạo deployment, gửi `ota.deploy`, theo `ota/state`, wave dừng-khi-fail (OTA-09).
-3. **5c platform Kho gói:** APP-01, 02, 03, 05, 07, 13, 14; outbox sự kiện gói.
+1. **5a hợp đồng:** các file trên, tag `spec-v…` (agent) và `api-v…` (platform).
+2. **5b platform deployment:** bản cài đặt `recorded` thành deployment: gửi `ota.deploy`, theo `ota/state`,
+   wave dừng-khi-fail (OTA-09). Platform ghim `spec-v` mới.
+3. **5c platform gói:** APP-13, APP-14; sự kiện gói qua outbox WEB-0005; ảnh trạng thái gói.
 4. **5d agent:** APP-12.
 5. **5e robotics-backend:** EXT-47.
 6. **5f dashboard:** trang Kho gói, form tạo task dựng từ `paramsSchema`.

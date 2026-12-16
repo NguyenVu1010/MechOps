@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 57 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 48 · wrong 2
+> 2 plan · 58 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 48 · wrong 3
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -30,6 +30,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) | 2026-12-16 | wrong | kept | infra | EXT-44 | none | ADR-0031 viết Context từ bản develop cũ của platform ở máy |
 | [S0057](entries/2026-12-14T095259Z-S0057-risky-grep--n-pub-async-fn-clean--a20-cratesrbe.md) | 2026-12-14 | risky | kept | infra | — | none | grep -n pub async fn clean -A20 crates/rbe-service/tests/common/pkg. |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | open | infra | — | — | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | open | infra | — | — | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
