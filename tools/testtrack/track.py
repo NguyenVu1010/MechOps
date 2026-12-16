@@ -112,6 +112,9 @@ CATALOG = {
   "APP-07": ("I", "Gỡ gói đang được cần → chặn"), "APP-08": ("I", "slam-2d → bản đồ vào backend + 3D"),
   "APP-09": ("I", "Gói nhiều container, giới hạn tài nguyên, rollback cả gói"), "APP-10": ("I", "inventory kind edge, chạy gói không cần probe"),
   "APP-11": ("I", "replaces: gói mới lỗi → gói cũ chạy lại"),
+  "APP-12": ("I", "Agent xin hộ cert gói, gắn chỉ đọc vào container"),
+  "APP-13": ("I", "Platform chỉ ký cert gói cho agent là đích deployment"),
+  "APP-14": ("I", "Bật gói exclusive thứ hai = thay thế, seq liên tiếp"),
   # S. Sự kiện device của platform (ADR-0024, WEB-0005)
   "PEV-01": ("I", "1000 thay đổi + restart → seq liền"), "PEV-02": ("I", "Broker mất 10s → phát lại đủ, đúng thứ tự"),
   "PEV-03": ("I", "Ảnh + sự kiện sau watermark = trạng thái thật"), "PEV-04": ("I", "Cert service ngoài quyền → bị ngắt"),
@@ -133,7 +136,7 @@ CATALOG = {
   "EXT-34": ("I", "Thay gói tính tuyến, kernel giữ digest"), "EXT-35": ("I", "Thay gói phân công, kernel giữ digest"), "EXT-36": ("I", "Giữ đoạn trống → granted, không lease"),
   "EXT-37": ("I", "Giữ đoạn có robot → pending"), "EXT-38": ("I", "Giữ tài nguyên chưa khai → 403"), "EXT-39": ("I", "Hold hết TTL tự nhả"),
   "EXT-40": ("I", "Giữ bộ đoạn nguyên khối, không vòng chờ"), "EXT-41": ("I", "Giữ segment không có traffic → 503"), "EXT-42": ("I", "Kernel không phụ thuộc crate điều phối"),
-  "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"), "EXT-46": ("I", "E2E bật/đổi/gỡ gói qua API"),
+  "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"), "EXT-46": ("I", "E2E bật/đổi/gỡ gói qua API"), "EXT-47": ("I", "Kernel nhận danh sách gói từ kênh B platform"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),

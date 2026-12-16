@@ -236,6 +236,9 @@
 | APP-09 | I | Manifest OTA một gói nhiều container, có giới hạn CPU/RAM, thiết bị, mạng | Agent tạo đúng các container với đúng giới hạn; một container không khoẻ → cả gói rollback |
 | APP-10 | I | Agent chạy ở chế độ máy edge | `inventory` khai `kind: edge`; agent không cần probe vẫn nhận và chạy gói |
 | APP-11 | I | Deployment có `replaces` (đổi chế độ) ở agent, gói mới không khoẻ | Gói cũ chạy lại; nửa phía agent của APP-04 |
+| APP-12 | I | Container trong manifest OTA có `packageIdentity: true` (ADR-0031) | Agent sinh khoá trên máy, xin cert qua platform bằng cert agent, gắn cert/khoá/CA chỉ đọc vào container; khoá không xuất hiện trong MQTT hay log; gia hạn trước hạn |
+| APP-13 | I | Agent xin cert gói `pkg-<id>` (ADR-0031) | Agent không phải đích của deployment đang hiệu lực của gói đó trong tenant → 403; đúng → cert CN `pkg-<id>`, đúng một `O` = tenant, hạn ngắn |
+| APP-14 | I | Bật gói thứ hai cùng interface `exclusive` (ví dụ `traffic@1`, ADR-0031) | Thay thế trong một thao tác: `package.disabled` gói cũ rồi `package.enabled` gói mới, `seq` liên tiếp; không lúc nào hai gói cùng chủ |
 
 ## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
 
@@ -301,6 +304,7 @@
 | EXT-44 | I | E2E (repo chính, sim) | Bật gói mẫu từ Kho gói → form hiện → tạo task → robot sim chạy xong. Đổi gói giao thông từ giao diện khi robot chạy → không đâm, chạy tiếp. Gỡ gói → form mất. Kernel không redeploy |
 | EXT-45 | I | Gói tenant A đọc hoặc ghi task, tài nguyên, sự kiện, slot của tenant B | 403 hoặc 404, không lộ dữ liệu. Chủ `traffic` của A không nhận progress của robot tenant B |
 | EXT-46 | I | E2E (repo chính, không trình duyệt, ADR-0030) | Ghi `--packages-file` bật gói mẫu → loại task và form hiện trong `GET /task-types` → tạo task → robot sim chạy xong. Đổi chủ `traffic@1` khi robot chạy → không hai robot cùng giữ một đoạn, robot chạy tiếp. Gỡ gói → loại task mất. Kernel không khởi động lại |
+| EXT-47 | I | Platform phát `package.enabled`/`package.disabled` trên kênh B (ADR-0031) | Kernel đổi danh sách gói đang bật không khởi động lại; tin có `seq` cũ hơn tin đã áp bị bỏ; `--packages-file` chỉ còn cho dev và test |
 
 ## F. Alert & notification (M4)
 
