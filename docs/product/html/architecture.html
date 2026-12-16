@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 4b bước 1</b> của bản 2 (ADR-0030, EXT-46): E2E đầu tiên ở repo chính, chạy bằng <code>./mo e2e</code>. Kernel thật, robot giả độc lập (<code>sim-robot</code>), gói mẫu Rust <code>goi-mau</code> ở mechops-packages. Bật gói → loại task hiện → hai robot chạy xong; đổi gói giao thông khi robot đang chạy → không hai robot một đoạn; gỡ gói → loại task mất; kernel không khởi động lại. Ba đột biến đều làm bài đỏ đúng chỗ. EXT-44 (có giao diện) chờ bước 2. Code ở máy dev (CI GitHub đang bị chặn), chưa merge.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <a href="#ban2">mục 11</a> thêm <b>đợt 4b bước 2</b> (ADR-0031, trọn chuỗi Kho gói → deployment → máy edge). Xong hai mảnh: <b>EXT-47</b> ở robotics-backend (kernel lấy danh sách gói đang bật từ kênh B của platform thay cho file: theo dõi <code>seq</code>, hụt thì tải lại ảnh, platform lỗi thì giữ danh sách cũ, không khởi động lại) và <b>APP-12</b> ở agent (agent xin hộ cert <code>pkg-&lt;id&gt;</code> cho container gói; hợp đồng <code>spec-v0.6.0</code>). Platform đang làm deployment (OTA-09) và sự kiện gói (APP-13, APP-14). Code ở máy dev, chưa push.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -744,19 +744,31 @@ footer p+p{margin-top:6px}
 </tbody></table></div>
 <p class="sec-lede"><b>Kịch bản EXT-46:</b> kernel chạy với gói chưa bật → gói bị từ chối đăng ký → bật bằng file gói → loại và form hiện → tạo hai task, robot nhanh đuổi robot chậm để có tranh chấp thật → đổi chủ <code>traffic@1</code> giữa chừng (epoch tăng) → hai task xong, robot ở đích → gỡ gói → loại mất. Kernel chỉ khởi động một lần. Xanh trong khoảng 18 giây.</p>
 <p class="sec-lede"><b>Kiểm:</b> ba đột biến đều đỏ đúng chỗ: gói không kết thúc task; kernel không đọc lại file gói; giao thông bỏ loại trừ (bài bắt được "robot-000 được cấp s6 khi robot-001 đang đứng trên đó"). Bản đầu cho hai robot cùng tốc độ nên đột biến thứ ba sống; đã sửa. spec-guardian và test-auditor PASS. Lúc commit phát hiện một lỗi cũ: <code>.gitignore</code> thời Go chặn <code>crates/*/src/bin</code>, nên công cụ cert của test tích hợp chưa từng vào git; đã sửa.</p>
+<h3 class="sub-h">Đợt 4b bước 2: trọn chuỗi từ Kho gói (ADR-0031, đang làm)</h3>
+<p class="sec-lede">Founder chốt: trình duyệt test bằng <code>fantoccini</code>; làm trọn chuỗi Kho gói → deployment → máy edge; cert gói do agent xin hộ. Chia bảy phần 5a–5g.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Repo</th><th>Test</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr><td>Kernel nhận danh sách gói từ kênh B</td><td>robotics-backend <code>feat/v2-goi-tu-platform</code></td><td>EXT-47</td><td><span class="st now">xanh, chưa push</span></td></tr>
+<tr><td>Agent xin hộ cert gói, gắn chỉ đọc vào container</td><td>agent <code>feat/app12-cert-goi</code>, tag <code>spec-v0.6.0</code></td><td>APP-12</td><td><span class="st now">xanh, chưa push</span></td></tr>
+<tr><td>Deployment bật gói xuống máy edge</td><td>platform <code>feat/m3-trien-khai</code></td><td>OTA-09</td><td><span class="st next">đang làm</span></td></tr>
+<tr><td>Sự kiện <code>package.enabled</code>/<code>disabled</code>, ảnh trạng thái, interface độc quyền</td><td>platform</td><td>APP-13, APP-14</td><td><span class="st next">sau OTA-09</span></td></tr>
+<tr><td>Trang Kho gói, form từ <code>paramsSchema</code></td><td>platform (dashboard)</td><td>—</td><td><span class="st next">chưa</span></td></tr>
+<tr><td>E2E có giao diện, agent + probe thật</td><td>repo chính</td><td>APP-06, EXT-44</td><td><span class="st next">chưa</span></td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>EXT-47 kiểm gì:</b> ảnh trạng thái seq 10 → gói trong ảnh đăng ký được, gói khác 403 <code>package_not_enabled</code>, gói giao thông mặc định không được bật ngầm; tin bật/gỡ áp đúng thứ tự, sự kiện <code>device</code> cùng luồng seq không bị coi là hụt; tin trùng bị bỏ; hụt seq → tải lại ảnh; platform trả 503 khi hụt → giữ danh sách cũ, không áp tin hụt, platform sống lại thì hồi phục. Bốn đột biến đều đỏ. spec-guardian FAIL lần đầu (không kiểm major <code>v</code>; field sai kiểu làm mất seq) — đã sửa: major lạ bỏ tin, tin gói hỏng vẫn tính seq và cảnh báo, ảnh cũ hơn watermark bị bỏ, <code>--check-config</code> kiểm cả cert platform.</p>
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
       <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
       <li><b>Đợt 3:</b> <code>coord-transport</code> bỏ đường gọi thẳng kho task. Loại tài nguyên khác <code>segment</code> (cửa, thang) qua interface <code>resource:&lt;kind&gt;@1</code> kernel gọi ngược gói: chưa có gói nào cần. Chưa có test cho hold của gói chết bị nhả (<code>handler_gone</code>).</li>
       <li><b>Đợt 4b bước 2:</b> EXT-44, cùng kịch bản nhưng bật gói từ Kho gói trên dashboard, agent và probe thật thay robot giả; cần platform (Kho gói, deployment, cert gói có <code>O</code>, APP-06) và ADR thư viện trình duyệt.</li>
-      <li>Nguồn danh sách gói từ platform thay cho file.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d, 4a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker robotics-backend 111/216). Đợt 4b bước 1: E2E EXT-46 xanh ở repo chính. Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
-      <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d, 4a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker robotics-backend 111/216). Đợt 4b bước 1: E2E EXT-46 xanh ở repo chính. Đợt 4b bước 2: EXT-47 xanh trong lượt tích hợp trọn bộ (tracker robotics-backend 112/217). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
+      <li><b>Theo dõi:</b> LDR-02 và EXT-20 mỗi test đỏ một lần khi máy tải nặng, chạy riêng xanh 3/3; lượt trọn bộ gần nhất xanh hết.</li>
     </ul></div>
 </div>
 
