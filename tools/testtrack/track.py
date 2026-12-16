@@ -51,6 +51,9 @@ CATALOG = {
   "MAP-01": ("I", "Tải bản đồ ROS pgm+yaml"), "MAP-02": ("I", "Pose realtime qua SSE theo tenant"),
   "MAP-03": ("I", "Tải model URDF zip an toàn"), "MAP-04": ("I", "Sai frame → không vẽ, cảnh báo"),
   "MAP-05": ("H", "200 robot 3D ≥30 fps"),
+  "MAP-06": ("I", "map.published → platform kéo theo digest"), "MAP-07": ("I", "Hụt seq luồng coord → tải lại ảnh bản đồ"),
+  "MAP-08": ("I", "Mesh glb căn frame với lưới 2D"), "MAP-09": ("I", "Đã khai maps → khoá tải bản đồ tay"),
+  "MAP-10": ("I", "Bản đồ cách ly tenant"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
@@ -83,6 +86,7 @@ CATALOG = {
   "CMP-04": ("I", "Bản đồ tenant khác / không có → cùng 404"),
   "CMP-05": ("I", "Nạp bản đồ sai → từ chối, không ghi gì"),
   "CMP-06": ("I", "Bản đồ kèm graph.json, tải theo graph.uri"),
+  "CMP-07": ("I", "Gói mapping nạp bản đồ qua Package API"), "CMP-08": ("I", "Nạp đồng thời cùng mapId → version liên tiếp"),
   "FLT-01": ("I", "Không coord → vật cản, không lease"), "FLT-02": ("I", "Device gỡ/thu hồi → nhả lease, giữ đoạn"), "FLT-03": ("I", "File sổ robot hỏng → giữ sổ cũ"), "FLT-04": ("I", "Device lạ → bỏ qua"), "FLT-05": ("I", "Fencing khi ghi sổ robot"), "FLT-06": ("I", "File thiếu tenant giữ sổ cũ"),
   "TRF-01": ("U", "Cùng đoạn đồng thời → một được cấp"), "TRF-02": ("I", "Ngã tư 100 ms + tin trùng → một grant"),
   "TRF-03": ("U", "Robot unreachable vẫn chặn đoạn"),
@@ -137,6 +141,14 @@ CATALOG = {
   "EXT-37": ("I", "Giữ đoạn có robot → pending"), "EXT-38": ("I", "Giữ tài nguyên chưa khai → 403"), "EXT-39": ("I", "Hold hết TTL tự nhả"),
   "EXT-40": ("I", "Giữ bộ đoạn nguyên khối, không vòng chờ"), "EXT-41": ("I", "Giữ segment không có traffic → 503"), "EXT-42": ("I", "Kernel không phụ thuộc crate điều phối"),
   "EXT-43": ("I", "Nhóm P xanh trên kernel + gói mặc định"), "EXT-44": ("I", "E2E bật/đổi/gỡ gói từ giao diện"), "EXT-45": ("I", "Cách ly tenant giữa các gói"), "EXT-46": ("I", "E2E bật/đổi/gỡ gói qua API"), "EXT-47": ("I", "Kernel nhận danh sách gói từ kênh B platform"),
+  # U. Pipeline bản đồ SLAM (ADR-0032)
+  "SLM-01": ("I", "Một robot quét → 2D + glb lên giao diện"), "SLM-02": ("I", "Ba robot một môi trường → một bản đồ ghép"),
+  "SLM-03": ("I", "Quét thêm vào bản đồ cũ → version mới"), "SLM-04": ("I", "Không vùng chồng → no_overlap, giữ bản cũ"),
+  "SLM-05": ("I", "Đứt mạng robot-edge giữa phiên"), "SLM-06": ("I", "Zenoh từ chối tenant khác, cert sai"),
+  "SLM-07": ("I", "Tắt gói giữa phiên → huỷ, bridge dừng"), "SLM-08": ("I", "Phiên thứ hai cùng mapId → session_busy"),
+  "SLM-09": ("I", "Dữ liệu suy biến → insufficient_data"), "SLM-10": ("I", "Pose realtime ≤3s, lệch ≤0,5 m"),
+  "SLM-11": ("I", "Băng thông, ba robot theo kịp thời gian thực"), "SLM-12": ("I", "Mesh quá cỡ → giảm hoặc chỉ nạp 2D"),
+  "SLM-13": ("I", "Edge chết giữa phiên → lỗi sạch, mở lại được"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),

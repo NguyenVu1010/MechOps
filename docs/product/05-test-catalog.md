@@ -80,6 +80,11 @@
 | MAP-03 | I | Tải model robot (zip URDF + mesh) | Zip slip, đuôi ngoài danh sách cho phép, quá 50 MB, `package://` trỏ ra ngoài zip → 400; zip hợp lệ → mesh phục vụ cùng origin, có kiểm tenant |
 | MAP-04 | I | Pose khác frame của bản đồ | Dashboard không vẽ robot đó và hiện cảnh báo sai frame |
 | MAP-05 | H | Hiệu năng bản đồ 3D | 200 robot trên bản đồ 4000×4000 ô ≥ 30 fps trên laptop đồ hoạ tích hợp |
+| MAP-06 | I | Robotics-backend phát `map.published` (ADR-0032) | Platform kéo file theo `uri`, kiểm `digest`, lưu bản sao hiển thị; dashboard đang mở đổi sang bản đồ mới ≤ 5 s không tải lại trang. Digest lệch → không lưu, giữ bản cũ, cảnh báo. Version cũ vẫn xem được |
+| MAP-07 | I | Hụt `seq` hoặc nối lại broker trên `services/coord/events/#` | Platform tải lại `GET /v1/tenants/{t}/maps`; sự kiện `task`/`plan` cùng luồng không bị coi là hụt; tin trùng không tạo bản sao thứ hai |
+| MAP-08 | I | Bản đồ `glb` (`{mapId}-3d`) | Dashboard nạp mesh, căn đúng `frame` với lưới 2D cùng `mapId`, robot vẽ trên mesh theo pose. Mesh quá cỡ hoặc không phải glTF → không vẽ, báo lỗi, lưới 2D vẫn hiện |
+| MAP-09 | I | Robotics-backend đã khai năng lực `maps` | Nút tải bản đồ lên ẩn; `POST /v1/maps` → 409 `maps_managed_by_coord`. Chưa khai → tải lên như MAP-01 |
+| MAP-10 | I | Bản đồ của tenant A được phát | Client tenant B không nhận sự kiện SSE, không thấy bản đồ trong `/v1/maps`, tải file → 404 |
 
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
@@ -163,6 +168,8 @@
 | CMP-04 | I | Bản đồ của tenant khác, version không có | Cùng một 404 `not_found`; không khai `maps` → `not_supported`; log không có `uri` |
 | CMP-05 | I | Nạp bản đồ sai | File rỗng, quá cỡ, sai chữ ký, `mapId`/`frame` sai → thoát khác 0, không ghi hàng nào |
 | CMP-06 | I | Nạp bản đồ kèm `graph.json` | `map-meta.graph` đúng schema; tải `graph.uri` khớp digest; đồ thị sai → không ghi; không có đồ thị → `/graph` 404 |
+| CMP-07 | I | Gói nạp bản đồ qua Package API (ADR-0032) | Gói khai `mapping` và đang bật → version mới + đúng một `map.published`. Gói không khai `mapping` hoặc chưa bật → 403. File sai → 400 như CMP-05, không ghi hàng nào. Trùng digest → không version mới |
+| CMP-08 | I | Hai lần nạp đồng thời cùng `mapId` | Ra version liên tiếp, không trùng số; mỗi version đúng một `map.published`, theo thứ tự `seq` |
 | FLT-01 | I | Robot không có `coord` | `obstacle`, không có tin nào tới `coord/lease` của nó |
 | FLT-02 | I | Device bị gỡ hoặc thu hồi | Nhả lease, đoạn của nó giữ như vật cản |
 | FLT-03 | I | File sổ robot hỏng khi đang chạy | Giữ sổ cũ, log lỗi nêu tên file; robot đang có lease không bị ảnh hưởng |
@@ -305,6 +312,24 @@
 | EXT-45 | I | Gói tenant A đọc hoặc ghi task, tài nguyên, sự kiện, slot của tenant B | 403 hoặc 404, không lộ dữ liệu. Chủ `traffic` của A không nhận progress của robot tenant B |
 | EXT-46 | I | E2E (repo chính, không trình duyệt, ADR-0030) | Ghi `--packages-file` bật gói mẫu → loại task và form hiện trong `GET /task-types` → tạo task → robot sim chạy xong. Đổi chủ `traffic@1` khi robot chạy → không hai robot cùng giữ một đoạn, robot chạy tiếp. Gỡ gói → loại task mất. Kernel không khởi động lại |
 | EXT-47 | I | Platform phát `package.enabled`/`package.disabled` trên kênh B (ADR-0031) | Kernel đổi danh sách gói đang bật không khởi động lại; tin có `seq` cũ hơn tin đã áp bị bỏ; `--packages-file` chỉ còn cho dev và test |
+
+## U. Pipeline bản đồ SLAM (M3) — *thêm 2026-12-17: ADR-0032; gói `ban-do-slam` ở mechops-packages, E2E mô phỏng ở repo chính (ROS 2 Jazzy + Gazebo Harmonic, robot và thế giới của `graph_slam`). "Ngưỡng" là tham số ghi trong plan, số đo vào evidence*
+
+| ID | Tầng | Kịch bản | Kết quả mong đợi |
+|---|---|---|---|
+| SLM-01 | I | Một robot mô phỏng quét thế giới kho, đóng phiên | `{mapId}` (lưới 2D) và `{mapId}-3d` (mesh `glb`) version 1 vào robotics-backend và hiện trên dashboard, không thao tác tay. Lưới 2D khớp tường thật của thế giới Gazebo (IoU ≥ ngưỡng) |
+| SLM-02 | I | Ba agent robot trong một môi trường, quét cùng lúc vùng chồng nhau | Một bản đồ ghép; dữ liệu ba robot không lẫn nhau (namespace theo `deviceId`); sai lệch ghép ≤ ngưỡng so với ground truth; ba robot hiện đúng vị trí trên cùng bản đồ |
+| SLM-03 | I | Quét thêm vào bản đồ cũ: phiên mới trên `mapId` đã có, có vùng chồng với version N | Version N+1 chứa vùng cũ và vùng mới, vùng chồng lệch ≤ ngưỡng; version N vẫn tải được, không đổi |
+| SLM-04 | I | Quét thêm không có vùng chồng, hoặc ghép khớp kém | Không ghép bừa: phiên lỗi `no_overlap`, không version mới, version cũ giữ nguyên |
+| SLM-05 | I | Đứt mạng robot ↔ edge giữa phiên rồi có lại | SLAM không chết; dưới ngưỡng thời gian → phiên chạy tiếp; quá ngưỡng → phiên lỗi rõ ràng. Không version dở nào được nạp |
+| SLM-06 | I | Robot tenant khác hoặc cert gói sai nối vào router zenoh | Bị từ chối, không message nào vào SLAM; robot đúng tenant không bị ảnh hưởng |
+| SLM-07 | I | Tắt gói `ban-do-slam` giữa phiên quét | Phiên huỷ, không nạp version dở; bridge trên robot dừng, dữ liệu cảm biến ngừng ra khỏi robot |
+| SLM-08 | I | Mở phiên thứ hai trên cùng `mapId` khi phiên trước chưa đóng | 409 `session_busy`; `mapId` khác chạy song song được |
+| SLM-09 | I | Robot đứng yên, hoặc môi trường suy biến (hành lang dài không đặc điểm) | Không nạp bản đồ rỗng hay hỏng: dưới ngưỡng keyframe/điểm → lỗi `insufficient_data` |
+| SLM-10 | I | Robot hiện realtime khi quét và khi vận hành | Pose trong frame bản đồ tới dashboard ≤ 3 s, lệch ≤ 0,5 m so với ground truth Gazebo; robot ở frame khác → không vẽ (MAP-04) |
+| SLM-11 | I | Băng thông và tài nguyên | Sau lọc voxel, dữ liệu mỗi robot ≤ ngưỡng Mbit/s; ba robot cùng lúc SLAM theo kịp thời gian thực (scan bị rơi ≤ ngưỡng). Số đo ghi vào evidence |
+| SLM-12 | I | Mesh vượt ngưỡng tam giác hoặc cỡ file | Bộ xuất giảm tới ngưỡng; vẫn vượt → không nạp `-3d`, lưới 2D vẫn nạp, lỗi rõ |
+| SLM-13 | I | Thành phần `fleet` chết giữa phiên (container edge bị kill) | Phiên đánh dấu lỗi, không bản đồ dở; agent dựng lại container, phiên mới mở được; robot không phải khởi động lại |
 
 ## F. Alert & notification (M4)
 
