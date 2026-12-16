@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 60 mục nhật ký · 3 chưa đóng · decision 6 · discovery 1 · risky 50 · wrong 3
+> 2 plan · 63 mục nhật ký · 4 chưa đóng · decision 6 · discovery 1 · risky 53 · wrong 3
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -16,6 +16,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | infra | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
@@ -30,6 +31,9 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | open | infra | — | — | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
+| [S0063](entries/2026-12-16T153024Z-S0063-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
+| [S0062](entries/2026-12-16T152406Z-S0062-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && t=/tmp/tmp.qHIgpvzJrC && g |
 | [S0061](entries/2026-12-16T151140Z-S0061-risky-msysnopathconv1-timeout-300-wsl--e-bash--c.md) | 2026-12-16 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 timeout 300 wsl -e bash -c 'docker rm 02a5e9e3c8ae |
 | [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) | 2026-12-16 | risky | kept | infra | — | none | rm -rf target/tmp/plan && git add agent/ docker-compose.dev.yml docs/p |
 | [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) | 2026-12-16 | wrong | kept | infra | EXT-44 | none | ADR-0031 viết Context từ bản develop cũ của platform ở máy |
