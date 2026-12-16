@@ -51,9 +51,9 @@ CATALOG = {
   "MAP-01": ("I", "Tải bản đồ ROS pgm+yaml"), "MAP-02": ("I", "Pose realtime qua SSE theo tenant"),
   "MAP-03": ("I", "Tải model URDF zip an toàn"), "MAP-04": ("I", "Sai frame → không vẽ, cảnh báo"),
   "MAP-05": ("H", "200 robot 3D ≥30 fps"),
-  "MAP-06": ("I", "map.published → platform kéo theo digest"), "MAP-07": ("I", "Hụt seq luồng coord → tải lại ảnh bản đồ"),
-  "MAP-08": ("I", "Mesh glb căn frame với lưới 2D"), "MAP-09": ("I", "Đã khai maps → khoá tải bản đồ tay"),
-  "MAP-10": ("I", "Bản đồ cách ly tenant"),
+  "MAP-11": ("I", "map.published → platform kéo theo digest"), "MAP-12": ("I", "Hụt seq luồng coord → tải lại ảnh bản đồ"),
+  "MAP-13": ("I", "Mesh glb căn frame với lưới 2D"), "MAP-14": ("I", "Đã khai maps → khoá tải bản đồ tay"),
+  "MAP-15": ("I", "Bản đồ cách ly tenant"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),

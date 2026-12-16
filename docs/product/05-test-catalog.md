@@ -80,11 +80,11 @@
 | MAP-03 | I | Tải model robot (zip URDF + mesh) | Zip slip, đuôi ngoài danh sách cho phép, quá 50 MB, `package://` trỏ ra ngoài zip → 400; zip hợp lệ → mesh phục vụ cùng origin, có kiểm tenant |
 | MAP-04 | I | Pose khác frame của bản đồ | Dashboard không vẽ robot đó và hiện cảnh báo sai frame |
 | MAP-05 | H | Hiệu năng bản đồ 3D | 200 robot trên bản đồ 4000×4000 ô ≥ 30 fps trên laptop đồ hoạ tích hợp |
-| MAP-06 | I | Robotics-backend phát `map.published` (ADR-0032) | Platform kéo file theo `uri`, kiểm `digest`, lưu bản sao hiển thị; dashboard đang mở đổi sang bản đồ mới ≤ 5 s không tải lại trang. Digest lệch → không lưu, giữ bản cũ, cảnh báo. Version cũ vẫn xem được |
-| MAP-07 | I | Hụt `seq` hoặc nối lại broker trên `services/coord/events/#` | Platform tải lại `GET /v1/tenants/{t}/maps`; sự kiện `task`/`plan` cùng luồng không bị coi là hụt; tin trùng không tạo bản sao thứ hai |
-| MAP-08 | I | Bản đồ `glb` (`{mapId}-3d`) | Dashboard nạp mesh, căn đúng `frame` với lưới 2D cùng `mapId`, robot vẽ trên mesh theo pose. Mesh quá cỡ hoặc không phải glTF → không vẽ, báo lỗi, lưới 2D vẫn hiện |
-| MAP-09 | I | Robotics-backend đã khai năng lực `maps` | Nút tải bản đồ lên ẩn; `POST /v1/maps` → 409 `maps_managed_by_coord`. Chưa khai → tải lên như MAP-01 |
-| MAP-10 | I | Bản đồ của tenant A được phát | Client tenant B không nhận sự kiện SSE, không thấy bản đồ trong `/v1/maps`, tải file → 404 |
+| MAP-11 | I | Robotics-backend phát `map.published` (ADR-0032) | Platform kéo file theo `uri`, kiểm `digest`, lưu bản sao hiển thị; dashboard đang mở đổi sang bản đồ mới ≤ 5 s không tải lại trang. Digest lệch → không lưu, giữ bản cũ, cảnh báo. Version cũ vẫn xem được |
+| MAP-12 | I | Hụt `seq` hoặc nối lại broker trên `services/coord/events/#` | Platform tải lại `GET /v1/tenants/{t}/maps`; sự kiện `task`/`plan` cùng luồng không bị coi là hụt; tin trùng không tạo bản sao thứ hai |
+| MAP-13 | I | Bản đồ `glb` (`{mapId}-3d`) | Dashboard nạp mesh, căn đúng `frame` với lưới 2D cùng `mapId`, robot vẽ trên mesh theo pose. Mesh quá cỡ hoặc không phải glTF → không vẽ, báo lỗi, lưới 2D vẫn hiện |
+| MAP-14 | I | Robotics-backend đã khai năng lực `maps` | Nút tải bản đồ lên ẩn; `POST /v1/maps` → 409 `maps_managed_by_coord`. Chưa khai → tải lên như MAP-01 |
+| MAP-15 | I | Bản đồ của tenant A được phát | Client tenant B không nhận sự kiện SSE, không thấy bản đồ trong `/v1/maps`, tải file → 404 |
 
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
