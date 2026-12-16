@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 63 mục nhật ký · 4 chưa đóng · decision 6 · discovery 1 · risky 53 · wrong 3
+> 2 plan · 64 mục nhật ký · 4 chưa đóng · decision 7 · discovery 1 · risky 53 · wrong 3
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -31,6 +31,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) | 2026-12-16 | decision | kept | flow | SLM-01, SLM-02, SLM-03, SLM-04 | ADR-0032 | graph_slam dev riêng; gói ban-do-slam dùng image ghim digest, giao diện theo semver của graph_slam |
 | [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | open | infra | — | — | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0063](entries/2026-12-16T153024Z-S0063-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0062](entries/2026-12-16T152406Z-S0062-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && t=/tmp/tmp.qHIgpvzJrC && g |

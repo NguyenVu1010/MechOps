@@ -1,10 +1,13 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 162 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 165 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T00:00:00Z` | ADR | [ADR-0032: Pipeline bản đồ — gói `ban-do-slam`: robot stream cảm biến qua zenoh, SLAM tập trung bằng `graph_slam` trên máy edge, bản đồ 2D + mesh `.glb` vào robotics-backend rồi lên giao diện](../docs/adr/0032-pipeline-ban-do-slam-tap-trung.md) · accepted |
+| `2026-12-16T18:30:38Z` | decision | đóng [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) **kept** → ADR-0032 |
+| `2026-12-16T18:30:32Z` | decision | mở [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) — graph_slam dev riêng; gói ban-do-slam dùng image ghim digest, giao diện theo semver của graph_slam · **quyết định:** graph_slam (../graph_slam) không chứa mã hay khái niệm MechOps. MechOps dùng image runtime của nó ghim theo digest trong manifest gói ban-do-slam (mechops-packages). Giao diện: vào /lidar/points, /imu/data, /wheel/odom (/gnss/fix), namespace theo robot, overlay YAML; ra /mss/save → .pcd + quỹ đạo keyframe, frame map; đổi giao diện là major. Contract test ở mechops-packages chạy image đã ghim trên bag ghi sẵn. Ghép nhiều robot và quét thêm bản đồ cũ làm ở bộ xuất Open3D của gói tới khi graph_slam có multi-session (backlog L25). License graph_slam phải có trước khi phát hành gói |
 | `2026-12-16T15:52:11Z` | risky | đóng [S0063](entries/2026-12-16T153024Z-S0063-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-16T15:52:08Z` | risky | đóng [S0062](entries/2026-12-16T152406Z-S0062-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-16T15:35:56Z` | risky | mở [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
@@ -84,7 +87,7 @@
 | `2026-12-05T06:13:23Z` | risky | mở [S0033](entries/2026-12-05T061323Z-S0033-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; rm -rf docs/evidence/ |
 | `2026-12-05T06:13:07Z` | risky | mở [S0032](entries/2026-12-05T061307Z-S0032-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; source /tmp/dxp.sh; d |
 | `2026-12-05T06:07:09Z` | risky | mở [S0031](entries/2026-12-05T060709Z-S0031-risky-cd-cusersnguyenvdworkspacewt-nightly-git-m.md) — cd /c/Users/NguyenVD/workspace/wt-nightly; git merge --abort; cd ../me |
-| `2026-12-05T00:00:00Z` | ADR | [ADR-0022: Twin hình ảnh 3D ngay trong Phase 0 — three.js + urdf-loader trong dashboard](../docs/adr/0022-twin-hinh-anh-3d-trong-phase-0.md) · accepted |
+| `2026-12-05T00:00:00Z` | ADR | [ADR-0022: Twin hình ảnh 3D ngay trong Phase 0 — three.js + urdf-loader trong dashboard](../docs/adr/0022-twin-hinh-anh-3d-trong-phase-0.md) · accepted; |
 | `2026-12-05T00:00:00Z` | ADR | [ADR-0023: Cài gói cho robot qua hệ thống ngoài — platform điều phối, provider thực thi](../docs/adr/0023-trien-khai-goi-qua-he-thong-ngoai.md) · accepted |
 | `2026-12-03T20:35:39Z` | risky | đóng [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
 | `2026-12-03T20:35:19Z` | risky | mở [S0030](entries/2026-12-03T203519Z-S0030-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; gh pr merge 7 --squas |
