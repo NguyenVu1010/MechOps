@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 153 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 155 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-16T06:26:04Z` | risky | đóng [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) **kept** → none |
+| `2026-12-16T06:23:03Z` | risky | mở [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) — rm -rf target/tmp/plan && git add agent/ docker-compose.dev.yml docs/p |
 | `2026-12-16T06:04:54Z` | wrong | đóng [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) **kept** → none |
 | `2026-12-16T06:04:46Z` | wrong | mở [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) — ADR-0031 viết Context từ bản develop cũ của platform ở máy · **quyết định:** Sửa Context và bảng hợp đồng của ADR-0031 trước khi đẩy (chưa push, chưa ai đọc). Quy tắc: khảo sát repo đội luôn từ origin/<nhánh> sau git fetch. |
 | `2026-12-16T00:00:00Z` | ADR | [ADR-0030: E2E ở repo chính — harness Rust điều phối tiến trình thật, làm hai bước (API trước, giao diện sau)](../docs/adr/0030-e2e-repo-chinh.md) · accepted |
