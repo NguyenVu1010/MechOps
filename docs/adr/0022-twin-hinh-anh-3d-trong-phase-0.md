@@ -1,5 +1,5 @@
 # ADR-0022: Twin hình ảnh 3D ngay trong Phase 0 — three.js + urdf-loader trong dashboard
-- Status: accepted
+- Status: accepted; một phần thay bởi ADR-0032 (dữ liệu lidar cho gói `ban-do-slam`, bản đồ 3D dạng mesh `.glb` từ SLAM)
 - Date: 2026-12-05
 - Covers: [] (nhóm MAP-xx thêm vào catalog trước bài test đầu tiên — `docs/product/11-chuc-nang-platform.md` mục 6)
 - Liên quan: ADR-0017 (Next.js), ADR-0020 (bản đồ thuộc robotics-backend), ADR-0007 (SSE)
