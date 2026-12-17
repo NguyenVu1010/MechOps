@@ -13,7 +13,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use common::{Api, Env, Proc, Shared, eventually, free_port, watch};
 use serde_json::{Value, json};
 
-const LOAI: &str = "goi-mau.di-toi";
+const TASK_TYPE: &str = "sample-task-handler.go-to";
 const LEN: usize = 30;
 /// `(robot, đoạn đứng, node đích, đoạn cuối)`: hai tuyến chồng nhau trên s4..s19.
 const ROBOTS: [(&str, &str, &str, &str); 2] = [
@@ -34,16 +34,16 @@ fn graph() -> String {
     json!({"v": 1, "frame": "map", "nodes": nodes, "segments": segs}).to_string()
 }
 
-/// File gói đang bật: ba gói mặc định, gói `traffic` id `traffic`, thêm `goi-mau` nếu `mau`.
-fn write_packages(path: &Path, tenant: &str, traffic: &str, mau: bool) {
+/// File gói đang bật: ba gói mặc định, gói `traffic` id `traffic`, thêm `sample-task-handler` nếu `sample`.
+fn write_packages(path: &Path, tenant: &str, traffic: &str, sample: bool) {
     let mut list = vec![
         json!({"id": "coord-alloc", "provides": ["allocation@1"]}),
         json!({"id": "coord-routing", "provides": ["routing@1"]}),
         json!({"id": "coord-transport", "provides": ["task-handler@1"]}),
         json!({"id": traffic, "provides": ["traffic@1"]}),
     ];
-    if mau {
-        list.push(json!({"id": "goi-mau", "provides": ["task-handler@1"]}));
+    if sample {
+        list.push(json!({"id": "sample-task-handler", "provides": ["task-handler@1"]}));
     }
     let tmp = path.with_extension("tmp");
     std::fs::write(&tmp, json!({"tenants": {tenant: list}}).to_string()).unwrap();
@@ -58,7 +58,7 @@ async fn has_type(c: &Api, tenant: &str) -> Option<Value> {
     v["items"]
         .as_array()?
         .iter()
-        .find(|t| t["type"] == LOAI)
+        .find(|t| t["type"] == TASK_TYPE)
         .cloned()
 }
 
@@ -98,13 +98,13 @@ fn fail(procs: &[&Proc], world: &Shared, msg: &str) -> ! {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-async fn ext46_bat_doi_go_goi_qua_api() {
+async fn ext46_enable_swap_disable_package_via_api() {
     let env = Env::load();
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_secs();
-    // Tenant mới mỗi lượt: Postgres của hạ tầng giữ dữ liệu giữa các lượt, bản đồ phải là xuong-1@1.
+    // Tenant mới mỗi lượt: Postgres của hạ tầng giữ dữ liệu giữa các lượt, bản đồ phải là factory-1@1.
     let tenant = format!("e2e{}", secs % 1_000_000_000);
     let work = env.work.join(&tenant);
     std::fs::create_dir_all(&work).unwrap();
@@ -118,7 +118,13 @@ async fn ext46_bat_doi_go_goi_qua_api() {
     // Cert Coord API của lượt: kernel, platform, gói mẫu (O = tenant).
     let api_dir = work.join("api");
     let o = Command::new(env.rbe_bin.join("e2e-certs"))
-        .args([&s(&api_dir), "--tenant", &tenant, "--package", "goi-mau"])
+        .args([
+            &s(&api_dir),
+            "--tenant",
+            &tenant,
+            "--package",
+            "sample-task-handler",
+        ])
         .output()
         .unwrap();
     assert!(
@@ -155,7 +161,7 @@ async fn ext46_bat_doi_go_goi_qua_api() {
         ])
         .args([
             "--map-id",
-            "xuong-1",
+            "factory-1",
             "--format",
             "ros-occupancy",
             "--frame",
@@ -209,7 +215,7 @@ async fn ext46_bat_doi_go_goi_qua_api() {
             ])
             .args(["--mqtt-ca", &ca("ca.pem")])
             .args(["--tenants", &tenant, "--task-types-dir", &s(&types)])
-            .args(["--public-base-url", &base, "--traffic-map", "xuong-1@1"])
+            .args(["--public-base-url", &base, "--traffic-map", "factory-1@1"])
             .args(["--lease-routes-file", &s(&routes)])
             .args(["--fleet-file", &s(&fleet), "--fleet-poll-ms", "200"])
             .args([
@@ -279,19 +285,22 @@ async fn ext46_bat_doi_go_goi_qua_api() {
     // không cần chờ ở đây (Coord API không có cổng đọc vị trí robot rảnh).
 
     // Gói mẫu chạy nhưng chưa bật: kernel từ chối đăng ký, loại task chưa có.
-    let goi = Proc::spawn(
-        "goi-mau",
-        Command::new(env.pk_bin.join("goi-mau"))
+    let pkg = Proc::spawn(
+        "sample-task-handler",
+        Command::new(env.pk_bin.join("sample-task-handler"))
             .args(["--base-url", &base, "--tenant", &tenant])
-            .args(["--cert", &s(&api_dir.join("pkg-goi-mau.pem"))])
-            .args(["--key", &s(&api_dir.join("pkg-goi-mau.key"))])
+            .args(["--cert", &s(&api_dir.join("pkg-sample-task-handler.pem"))])
+            .args(["--key", &s(&api_dir.join("pkg-sample-task-handler.key"))])
             .args(["--ca", &s(&api_dir.join("api-ca.pem"))])
             .args(["--poll-ms", "300", "--heartbeat-ms", "2000"]),
         None,
     );
-    let procs = [&kernel as &Proc, &goi, &robots[0], &robots[1]];
+    let procs = [&kernel as &Proc, &pkg, &robots[0], &robots[1]];
     let refused = eventually(Duration::from_secs(20), || {
-        let k = kernel.has(&["package.not_enabled", "\"packageId\":\"goi-mau\""]);
+        let k = kernel.has(&[
+            "package.not_enabled",
+            "\"packageId\":\"sample-task-handler\"",
+        ]);
         async move { k }
     })
     .await;
@@ -299,7 +308,7 @@ async fn ext46_bat_doi_go_goi_qua_api() {
         fail(
             &procs,
             &world,
-            "kernel chưa từng từ chối đăng ký của goi-mau (gói chưa bật)",
+            "kernel chưa từng từ chối đăng ký của sample-task-handler (gói chưa bật)",
         );
     }
     if has_type(&plat, &tenant).await.is_some() {
@@ -322,7 +331,7 @@ async fn ext46_bat_doi_go_goi_qua_api() {
         fail(
             &procs,
             &world,
-            "bật gói mà loại goi-mau.di-toi không hiện trong /task-types",
+            "bật gói mà loại sample-task-handler.go-to không hiện trong /task-types",
         );
     }
     let ty = has_type(&plat, &tenant).await.unwrap();
@@ -343,7 +352,7 @@ async fn ext46_bat_doi_go_goi_qua_api() {
             .post(
                 &format!("/v1/tenants/{tenant}/tasks"),
                 &format!("e2e-{tenant}-{dev}"),
-                &json!({"type": LOAI, "params": {"robot": dev, "to": to}}),
+                &json!({"type": TASK_TYPE, "params": {"robot": dev, "to": to}}),
             )
             .await;
         if st != 201 {
@@ -457,7 +466,11 @@ async fn ext46_bat_doi_go_goi_qua_api() {
     })
     .await;
     if !gone {
-        fail(&procs, &world, "gỡ gói mà loại goi-mau.di-toi vẫn còn");
+        fail(
+            &procs,
+            &world,
+            "gỡ gói mà loại sample-task-handler.go-to vẫn còn",
+        );
     }
 
     // Kernel không khởi động lại suốt bài.

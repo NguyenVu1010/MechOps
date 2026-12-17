@@ -19,7 +19,7 @@ use serde_json::Value;
 pub struct Env {
     /// Thư mục binary robotics-backend: `rbe-service`, `e2e-certs`, `sim-robot`.
     pub rbe_bin: PathBuf,
-    /// Thư mục binary mechops-packages: `goi-mau`.
+    /// Thư mục binary mechops-packages: `sample-task-handler`.
     pub pk_bin: PathBuf,
     /// Bản clone robotics-backend (đọc `api/testvectors`).
     pub rb_dir: PathBuf,
@@ -50,7 +50,7 @@ impl Env {
             e.rbe_bin.join("rbe-service"),
             e.rbe_bin.join("e2e-certs"),
             e.rbe_bin.join("sim-robot"),
-            e.pk_bin.join("goi-mau"),
+            e.pk_bin.join("sample-task-handler"),
             e.mqtt_ca.join("ca.pem"),
         ] {
             assert!(
