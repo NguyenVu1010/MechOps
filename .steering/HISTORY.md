@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 167 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 171 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T13:17:49Z` | risky | đóng [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
+| `2026-12-17T13:11:21Z` | risky | mở [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
+| `2026-12-17T12:59:47Z` | risky | đóng [S0067](entries/2026-12-17T125526Z-S0067-risky-sc-usersnguyenvdappdatalocaltempclaudebb65.md) **kept** → none |
+| `2026-12-17T12:55:26Z` | risky | mở [S0067](entries/2026-12-17T125526Z-S0067-risky-sc-usersnguyenvdappdatalocaltempclaudebb65.md) — S=C /Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f69 |
 | `2026-12-17T12:39:50Z` | decision | đóng [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) **kept** → none |
 | `2026-12-17T12:39:37Z` | decision | mở [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) — Quy ước tên tiếng Anh cho mọi thành phần ứng dụng; gói ban-do-slam đổi id thành slam-mapping · **quyết định:** Mọi định danh trong ứng dụng dùng tiếng Anh: id gói, thành phần manifest, thư mục, module, file, hàm, biến, khoá cấu hình, mã lỗi, tên container/image, chuỗi log và thông báo lỗi người dùng thấy; tên test slmNN_<english>. Giữ tiếng Việt: tài liệu, plan/spec/clarify trong .steering, mục steering, commit message, mô tả test ID trong catalog; comment trong mã nên tiếng Anh. Gói của ADR-0032 (ban-do-slam) có id slam-mapping; ADR-0032 bất biến nên giữ tên cũ trong văn bản, catalog nhóm U ghi chú đổi tên. Nhánh mechops-packages feat/ban-do-slam đổi thành feat/slam-mapping; tên plan .steering ban-do-slam giữ (tài liệu, không xoá thư mục plan) |
 | `2026-12-17T00:00:00Z` | ADR | [ADR-0032: Pipeline bản đồ — gói `ban-do-slam`: robot stream cảm biến qua zenoh, SLAM tập trung bằng `graph_slam` trên máy edge, bản đồ 2D + mesh `.glb` vào robotics-backend rồi lên giao diện](../docs/adr/0032-pipeline-ban-do-slam-tap-trung.md) · accepted |

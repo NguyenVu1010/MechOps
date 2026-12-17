@@ -10,6 +10,7 @@ paths:
 
 ## Naming — đây là hợp đồng với tracker
 - Test Go: `Test<ID bỏ dấu gạch><số>_<MôTảNgắn>` — ví dụ `TestOTA07_DigestMismatch`, `TestPRB03_ProbeDeath`.
+- Mô tả sau tiền tố ID viết bằng **tiếng Anh** (ADR-0033); Rust/Python/TS: `<id thường>_<english_description>`, ví dụ `ota07_digest_mismatch_does_not_start`.
 - Một test cover nhiều ID → dùng subtest: `t.Run("OTA02_HealthFailRollback", ...)`.
 - ID không có trong catalog → tracker bỏ qua. Muốn thêm ID mới: sửa CATALOG trong track.py + docs/05-test-catalog.md CÙNG một commit (quy tắc "bug mới → test ID mới trước khi sửa").
 

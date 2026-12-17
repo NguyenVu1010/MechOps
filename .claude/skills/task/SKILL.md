@@ -15,7 +15,7 @@ Trình kế hoạch và **chờ founder xác nhận**:
 
 1. **Test ID** đang làm, tầng của nó ([U]/[I]/[H]) — nếu là [H] thì DỪNG, đó là việc của người.
 2. **Contract cần đổi gì**: schema/topic/asyncapi. Nếu có → đọc skill `contract-guard` trước.
-3. **Test viết trước**: tên đầy đủ theo skill `test-evidence` (`Test<ID bỏ gạch>_<MôTả>`).
+3. **Test viết trước**: tên đầy đủ theo skill `test-evidence` (`Test<ID bỏ gạch>_<MôTả>`, mô tả tiếng Anh — ADR-0033).
 4. **File sẽ chạm**: liệt kê đường dẫn, không mô tả chung chung.
 
 Không có xác nhận thì không sửa file. Giả định sai bị giết ở đây rẻ hơn trong code.
