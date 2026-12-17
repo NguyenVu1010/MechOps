@@ -248,6 +248,8 @@
 | APP-12 | I | Container trong manifest OTA có `packageIdentity: true` (ADR-0031) | Agent sinh khoá trên máy, xin cert qua platform bằng cert agent, gắn cert/khoá/CA chỉ đọc vào container; khoá không xuất hiện trong MQTT hay log; gia hạn trước hạn |
 | APP-13 | I | Agent xin cert gói `pkg-<id>` (ADR-0031) | Agent không phải đích của deployment đang hiệu lực của gói đó trong tenant → 403; đúng → cert CN `pkg-<id>`, đúng một `O` = tenant, hạn ngắn |
 | APP-14 | I | Bật gói thứ hai cùng interface `exclusive` (ví dụ `traffic@1`, ADR-0031) | Thay thế trong một thao tác: `package.disabled` gói cũ rồi `package.enabled` gói mới, `seq` liên tiếp; không lúc nào hai gói cùng chủ |
+| APP-15 | U | Bật gói mà thành phần khai cấu hình chạy: `network`, `resources`, `devices`, `env`, `command`, `volumes`, `packageIdentity` (thêm 2026-12-18, bug: platform chỉ gửi image + digest) | Manifest OTA của từng vai mang đủ cấu hình đó theo đúng dạng `ota-manifest` (mạng → `network.mode`, thiết bị → `{host}`), qua được kiểu sinh từ `specs/`; thành phần không khai gì → container chỉ có image + digest như cũ |
+| APP-16 | U | Container của gói chạy trên máy có agent (thêm 2026-12-18, ADR-0032: thành phần gói cần biết robot của mình) | Agent thêm `MECHOPS_DEVICE_ID` = deviceId của agent vào env mọi container nó dựng, ghi đè biến cùng tên trong manifest; giá trị không vào log |
 
 ## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
 
@@ -342,6 +344,10 @@
 | SLM-21 | U | Bộ nạp: kernel từ chối hoặc lỗi (mechops-packages) | 403 (`interface_not_enabled`…), 400, 409, 413 → lỗi rõ mã, không thử lại; 429, 5xx, đứt kết nối → thử lại có giới hạn rồi lỗi; log không chứa cert, khoá, bytes hay `uri` |
 | SLM-22 | U | Manifest `slam-mapping` và kiểm giấy phép (mechops-packages) | Kind `robot+fleet`, interface `maps-source@1`, image bên thứ ba ghim `@sha256:<digest>`, image tự build để `@sha256:CI` (CI điền lúc phát hành, còn để thì chặn phát hành), mỗi thành phần khai giấy phép; allowlist zenoh của robot chỉ có topic cảm biến; giấy phép `graph_slam` chưa có → kiểm giấy phép `fail` nêu tên thành phần (chặn phát hành, không chặn build dev) |
 | SLM-23 | I | Contract test với image `graph_slam` đã ghim, trên bag ghi sẵn dưới namespace robot (mechops-packages) | `/<ns>/mss/save` trả thành công; `map.pcd` hợp lệ, không rỗng, và `kf_opt.tum` có keyframe; bộ xuất chạy trên đó ra lưới 2D + `glb` hợp lệ. Cỡ, thời gian, RAM ghi vào evidence |
+| SLM-24 | U | Đóng phiên quét: lưu bản đồ mọi robot của phiên, xuất, nạp (thêm 2026-12-17, mechops-packages) | Phiên đi `open → closing → done`; mỗi robot gọi `/<ns>/mss/save` một lần, bộ xuất nhận đúng các thư mục `save-*` của phiên. Xuất hoặc nạp lỗi → phiên `failed` kèm mã của bộ xuất/bộ nạp, không có version nào được giữ trong kho |
+| SLM-25 | U | Thành phần `slam` khởi động lại khi còn phiên `open` hoặc `closing` (thêm 2026-12-17, mechops-packages) | Phiên cũ thành `failed` mã `component_restarted`, không xuất, không nạp; mở phiên mới trên cùng `mapId` được ngay |
+| SLM-26 | U | Huỷ phiên, hoặc thành phần nhận SIGTERM khi đang quét (thêm 2026-12-17, mechops-packages) | Phiên `cancelled`, tiến trình `mss_node` của phiên dừng, bộ xuất và bộ nạp không được gọi |
+| SLM-27 | U | Kho bản đồ của gói giữ đám mây ghép theo version (thêm 2026-12-17, mechops-packages) | Nạp thành công → `merged.pcd` lưu theo `mapId` và version robotics-backend trả về; lần xuất sau trên `mapId` đó nhận bản mới nhất làm `--previous`; version cũ trong kho không đổi; nạp lỗi → kho không đổi |
 
 ## F. Alert & notification (M4)
 
