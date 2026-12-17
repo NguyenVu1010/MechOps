@@ -67,6 +67,7 @@ CATALOG = {
   "OTA-18": ("I", "Rollback thủ công sau replaces → gói bị thay chạy lại"),
   "OTA-19": ("U", "Bản build mặc định không có công tắc hw-fault"),
   "OTA-20": ("I", "Deployment kẹt không chặn deployment mới"),
+  "OTA-21": ("I", "Dashboard hiện trạng thái wave của deployment"),
   "CFG-01": ("I", "Desired → reported cùng version"), "CFG-02": ("I", "Offline chỉ nhận bản mới nhất"),
   "CFG-03": ("I", "Sai schema → 400, không publish"), "CFG-04": ("I", "Áp lỗi → hiện lệch + lỗi"),
   "PKG-01": ("I", "Webhook provider ký HMAC"), "PKG-02": ("I", "Provider timeout → wave dừng"),

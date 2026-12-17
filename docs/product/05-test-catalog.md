@@ -110,6 +110,7 @@
 | OTA-18 | I | `ota.rollback` thủ công sau deploy có `replaces` (thêm 2026-12-10, founder quyết) | Gói bị thay chạy lại đúng container đã giữ và trở lại `installed`; gói hiện tại dừng-giữ (lần cài đầu thì rời `installed`); không lúc nào hai gói cùng chạy |
 | OTA-19 | U | Bản build mặc định không mang công tắc `hw-fault` (thêm 2026-12-10, clarify m3-ota-v1 mục 13) | Feature mặc định không bật `hw-fault`/`integration`; binary mặc định không đọc `MECHOPS_OTA_PAUSE` |
 | OTA-20 | I | Deployment kẹt (đích đã nhận lệnh, im lặng, chưa quá hạn) nhiều hơn một trang quét (thêm 2026-12-17, bug ở APP-13) | Deployment mới vẫn được gửi trong 10 s; lượt điều phối đi hết các deployment `running`, không dừng ở 50 cái cũ nhất |
+| OTA-21 | I | Deployment nhiều wave đang chạy, wave 1 fail (thêm 2026-12-17, tách vế dashboard của OTA-09) | Trang deployment trên dashboard hiện từng wave và trạng thái từng đích (chờ, đã gửi, xong, fail, dừng) theo `GET /v1/deployments/{id}`; wave bị dừng hiện rõ lý do |
 
 ## M. Cấu hình robot (M3) — *thêm 2026-12-05: twin trạng thái, `11-chuc-nang-platform.md` mục 3.4*
 
