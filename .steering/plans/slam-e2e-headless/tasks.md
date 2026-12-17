@@ -13,4 +13,4 @@ locked: 2026-12-17T19:09:22Z
 
 # slam-e2e-headless · tasks — THỨ TỰ
 
-- [ ] T1 — Giàn compose `map` + kernel + test đường dữ liệu bản đồ · `SLM-30`
+- [x] T1 — Giàn compose `map` + kernel + test đường dữ liệu bản đồ · `SLM-30`

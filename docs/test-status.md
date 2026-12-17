@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-17T15:21:00Z · commit `548671a` · **1/265 ✅** (0%)
+> Cập nhật: 2026-12-17T19:30:31Z · commit `93970ba` · **2/279 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -293,7 +293,7 @@
 | ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-17 `548671a` | [log](docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt) |
 | ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
 
-## U · Bản đồ SLAM · M3 — 0/23 `░░░░░░░░░░░░░░░░░░░░░░░`
+## U · Bản đồ SLAM · M3 — 1/31 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -320,6 +320,14 @@
 | ⬜ | SLM-21 | [U] | Bộ nạp: 4xx không thử lại, 5xx thử có hạn, log sạch | — | — |
 | ⬜ | SLM-22 | [U] | Manifest slam-mapping + kiểm giấy phép chặn phát hành | — | — |
 | ⬜ | SLM-23 | [I] | Contract test image graph_slam trên bag | — | — |
+| ⬜ | SLM-24 | [U] | Đóng phiên: lưu, xuất, nạp; lỗi thì failed | — | — |
+| ⬜ | SLM-25 | [U] | Khởi động lại khi còn phiên: failed component_restarted | — | — |
+| ⬜ | SLM-26 | [U] | Huỷ phiên hoặc SIGTERM: cancelled, không xuất | — | — |
+| ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
+| ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
+| ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-17 `93970ba` | [log](docs/evidence/ci/2026-12-17T193031Z-93970ba/raw.txt) |
+| ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17T15:21:00Z",
-  "commit": "548671a",
+  "updated": "2026-12-17T19:30:31Z",
+  "commit": "93970ba",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2382,6 +2382,132 @@
       "status": "pending",
       "tier": "I",
       "desc": "Contract test image graph_slam trên bag",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-15": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Manifest OTA mang đủ cấu hình thành phần của gói",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-16": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Agent thêm MECHOPS_DEVICE_ID vào container",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-17": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Cert gói ký bằng CA trung gian theo tenant",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-18": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Agent gắn tenant-ca.pem cho container gói",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-19": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Chỗ giữ ${config.…}/${tenant}/${backend.url} trong env",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-20": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bật gói kèm config kiểm theo schema",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-24": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Đóng phiên: lưu, xuất, nạp; lỗi thì failed",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-25": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Khởi động lại khi còn phiên: failed component_restarted",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-26": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Huỷ phiên hoặc SIGTERM: cancelled, không xuất",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-27": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Kho merged.pcd theo version, làm previous lần sau",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-28": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-29": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-30": {
+      "status": "pass",
+      "tier": "I",
+      "desc": "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1",
+      "lastRun": "2026-12-17T19:30:31Z",
+      "commit": "93970ba",
+      "evidence": "docs/evidence/ci/2026-12-17T193031Z-93970ba/raw.txt",
+      "runs": 1
+    },
+    "SLM-31": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "slam và mapper ghi chung volume data (bug quyền ghi)",
       "lastRun": null,
       "commit": null,
       "evidence": null,

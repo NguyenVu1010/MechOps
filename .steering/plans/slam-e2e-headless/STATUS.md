@@ -15,11 +15,11 @@
 
 ## Tiến độ
 
-- Task: **0/1** `░░░░░░░░░░░░` — dấu tích do máy điền từ tracker
-- Test ID: **0/1** `░░░░░░░░░░░░`
+- Task: **1/1** `████████████` — dấu tích do máy điền từ tracker
+- Test ID: **1/1** `████████████`
 
 | Test ID | Trạng thái |
 |---|---|
-| `SLM-30` | ⬜ |
+| `SLM-30` | ✅ |
 
-- Nhật ký: [2 mục](JOURNAL.md) · ⚠️ **1 chưa đóng**
+- Nhật ký: [3 mục](JOURNAL.md)
