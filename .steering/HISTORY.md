@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 172 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 174 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T14:00:44Z` | wrong | đóng [S0069](entries/2026-12-17T140039Z-S0069-wrong-adr-0033-noi-tracker-khop-theo-tien-to-id.md) **kept** → none |
+| `2026-12-17T14:00:39Z` | wrong | mở [S0069](entries/2026-12-17T140039Z-S0069-wrong-adr-0033-noi-tracker-khop-theo-tien-to-id.md) — ADR-0033 nói tracker khớp theo tiền tố ID — sai ở mechops-agent |
 | `2026-12-17T13:17:49Z` | risky | đóng [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-17T13:11:21Z` | risky | mở [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | `2026-12-17T12:59:47Z` | risky | đóng [S0067](entries/2026-12-17T125526Z-S0067-risky-sc-usersnguyenvdappdatalocaltempclaudebb65.md) **kept** → none |

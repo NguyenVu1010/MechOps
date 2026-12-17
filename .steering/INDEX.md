@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 67 mục nhật ký · 4 chưa đóng · decision 8 · discovery 1 · risky 55 · wrong 3
+> 2 plan · 68 mục nhật ký · 4 chưa đóng · decision 8 · discovery 1 · risky 55 · wrong 4
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -31,6 +31,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0069](entries/2026-12-17T140039Z-S0069-wrong-adr-0033-noi-tracker-khop-theo-tien-to-id.md) | 2026-12-17 | wrong | kept | flow | — | none | ADR-0033 nói tracker khớp theo tiền tố ID — sai ở mechops-agent |
 | [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | [S0067](entries/2026-12-17T125526Z-S0067-risky-sc-usersnguyenvdappdatalocaltempclaudebb65.md) | 2026-12-17 | risky | kept | infra | — | none | S=C /Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f69 |
 | [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) | 2026-12-17 | decision | kept | flow | SLM-14, SLM-22 | none | Quy ước tên tiếng Anh cho mọi thành phần ứng dụng; gói ban-do-slam đổi id thành slam-mapping |
