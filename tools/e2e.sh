@@ -59,6 +59,8 @@ if [[ " $SUITES " == *" map "* ]]; then
     rc=$r
   fi
   map_clean
+else
+  info "bỏ qua suite map (E2E_SUITES=\"$SUITES\"): SLM-30 không chạy lượt này (ADR-0035)"
 fi
 ./mo e2e-track
 exit "$rc"
