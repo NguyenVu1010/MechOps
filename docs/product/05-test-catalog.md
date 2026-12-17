@@ -348,6 +348,8 @@
 | SLM-25 | U | Thành phần `slam` khởi động lại khi còn phiên `open` hoặc `closing` (thêm 2026-12-17, mechops-packages) | Phiên cũ thành `failed` mã `component_restarted`, không xuất, không nạp; mở phiên mới trên cùng `mapId` được ngay |
 | SLM-26 | U | Huỷ phiên, hoặc thành phần nhận SIGTERM khi đang quét (thêm 2026-12-17, mechops-packages) | Phiên `cancelled`, tiến trình `mss_node` của phiên dừng, bộ xuất và bộ nạp không được gọi |
 | SLM-27 | U | Kho bản đồ của gói giữ đám mây ghép theo version (thêm 2026-12-17, mechops-packages) | Nạp thành công → `merged.pcd` lưu theo `mapId` và version robotics-backend trả về; lần xuất sau trên `mapId` đó nhận bản mới nhất làm `--previous`; version cũ trong kho không đổi; nạp lỗi → kho không đổi |
+| SLM-28 | U | Khởi động bridge zenoh của gói theo vai `robot`/`edge` (thêm 2026-12-18, mechops-packages; bug: cấu hình trỏ cert sai chỗ, không nằm trong image nào) | Phía robot: namespace = deviceId từ `MECHOPS_DEVICE_ID` (cùng luật đổi tên với thành phần `slam`), nối tới endpoint edge đã khai, chế độ client; hai phía dùng đúng cert/khoá/CA agent gắn (`MECHOPS_PACKAGE_*`). Thiếu deviceId, deviceId không thành namespace, thiếu endpoint hoặc cert → thoát mã khác 0 kèm lý do, không chạy bridge |
+| SLM-29 | I | Robot gửi cảm biến qua cặp bridge zenoh mTLS tới máy edge (thêm 2026-12-18, mechops-packages) | Topic cảm biến trong allowlist xuất hiện ở edge dưới `/<deviceId>/…`; topic ngoài allowlist không qua; robot không nhận topic nào từ edge; cert không do CA gói ký → không nối được |
 
 ## F. Alert & notification (M4)
 

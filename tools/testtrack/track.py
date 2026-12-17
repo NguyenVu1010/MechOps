@@ -160,6 +160,7 @@ CATALOG = {
   "SLM-22": ("U", "Manifest slam-mapping + kiểm giấy phép chặn phát hành"), "SLM-23": ("I", "Contract test image graph_slam trên bag"),
   "SLM-24": ("U", "Đóng phiên: lưu, xuất, nạp; lỗi thì failed"), "SLM-25": ("U", "Khởi động lại khi còn phiên: failed component_restarted"),
   "SLM-26": ("U", "Huỷ phiên hoặc SIGTERM: cancelled, không xuất"), "SLM-27": ("U", "Kho merged.pcd theo version, làm previous lần sau"),
+  "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
