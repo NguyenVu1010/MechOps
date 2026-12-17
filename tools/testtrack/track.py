@@ -150,6 +150,11 @@ CATALOG = {
   "SLM-09": ("I", "Dữ liệu suy biến → insufficient_data"), "SLM-10": ("I", "Pose realtime ≤3s, lệch ≤0,5 m"),
   "SLM-11": ("I", "Băng thông, ba robot theo kịp thời gian thực"), "SLM-12": ("I", "Mesh quá cỡ → giảm hoặc chỉ nạp 2D"),
   "SLM-13": ("I", "Edge chết giữa phiên → lỗi sạch, mở lại được"),
+  "SLM-14": ("U", "Bộ xuất: lưới 2D ros-occupancy, cùng digest"), "SLM-15": ("U", "Bộ xuất: mesh glb Poisson ≤ trần tam giác"),
+  "SLM-16": ("U", "Mesh quá trần cỡ → chỉ 2D, mesh_too_large"), "SLM-17": ("U", "Ghép FGR+ICP hai đám mây chồng nhau"),
+  "SLM-18": ("U", "Không chồng lấn → no_overlap, không ghi file"), "SLM-19": ("U", "Quá ít dữ liệu → insufficient_data"),
+  "SLM-20": ("U", "Bộ nạp maps-source@1 qua mTLS cert gói"), "SLM-21": ("U", "Bộ nạp: 4xx không thử lại, 5xx thử có hạn, log sạch"),
+  "SLM-22": ("U", "Manifest ban-do-slam + kiểm giấy phép chặn phát hành"), "SLM-23": ("I", "Contract test image graph_slam trên bag"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -183,7 +188,7 @@ MILESTONE = {
     # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
     "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
     "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
-    "COE": "M3", "APP": "M3", "PEV": "M2–M3", "EXT": "M3",
+    "COE": "M3", "APP": "M3", "PEV": "M2–M3", "EXT": "M3", "SLM": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -215,6 +220,7 @@ GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Tel
           ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("O · Điều phối (agent)", "CRD"),
           ("P · Điều phối (robotics-backend)", ("SVC", "LDR", "EVB", "TAK", "CMP", "FLT", "TRF", "LSE", "ALC", "PLN", "PRF")),
           ("Q · Điều phối E2E", "COE"), ("S · Sự kiện device", "PEV"), ("T · Kernel + gói (bản 2)", "EXT"),
+          ("U · Bản đồ SLAM", "SLM"),
           ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]

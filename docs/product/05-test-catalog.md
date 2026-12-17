@@ -314,7 +314,7 @@
 | EXT-46 | I | E2E (repo chính, không trình duyệt, ADR-0030) | Ghi `--packages-file` bật gói mẫu → loại task và form hiện trong `GET /task-types` → tạo task → robot sim chạy xong. Đổi chủ `traffic@1` khi robot chạy → không hai robot cùng giữ một đoạn, robot chạy tiếp. Gỡ gói → loại task mất. Kernel không khởi động lại |
 | EXT-47 | I | Platform phát `package.enabled`/`package.disabled` trên kênh B (ADR-0031) | Kernel đổi danh sách gói đang bật không khởi động lại; tin có `seq` cũ hơn tin đã áp bị bỏ; `--packages-file` chỉ còn cho dev và test |
 
-## U. Pipeline bản đồ SLAM (M3) — *thêm 2026-12-17: ADR-0032; gói `ban-do-slam` ở mechops-packages, E2E mô phỏng ở repo chính (ROS 2 Jazzy + Gazebo Harmonic, robot và thế giới của `graph_slam`). "Ngưỡng" là tham số ghi trong plan, số đo vào evidence*
+## U. Pipeline bản đồ SLAM (M3) — *thêm 2026-12-17: ADR-0032; gói `ban-do-slam` ở mechops-packages, E2E mô phỏng ở repo chính (ROS 2 Jazzy + Gazebo Harmonic, robot và thế giới của `graph_slam`). SLM-14..23 là test của gói, chạy ở mechops-packages. "Ngưỡng" là tham số ghi trong plan, số đo vào evidence*
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
 |---|---|---|---|
@@ -331,6 +331,16 @@
 | SLM-11 | I | Băng thông và tài nguyên | Sau lọc voxel, dữ liệu mỗi robot ≤ ngưỡng Mbit/s; ba robot cùng lúc SLAM theo kịp thời gian thực (scan bị rơi ≤ ngưỡng). Số đo ghi vào evidence |
 | SLM-12 | I | Mesh vượt ngưỡng tam giác hoặc cỡ file | Bộ xuất giảm tới ngưỡng; vẫn vượt → không nạp `-3d`, lưới 2D vẫn nạp, lỗi rõ |
 | SLM-13 | I | Thành phần `fleet` chết giữa phiên (container edge bị kill) | Phiên đánh dấu lỗi, không bản đồ dở; agent dựng lại container, phiên mới mở được; robot không phải khởi động lại |
+| SLM-14 | U | Bộ xuất: đám mây `.pcd` + quỹ đạo keyframe → lưới 2D (mechops-packages) | Zip `ros-occupancy` (`map.yaml` + `map.pgm`): chỉ điểm trong dải chiều cao cấu hình thành ô chiếm, sàn thành ô trống, còn lại chưa biết; `resolution`, `origin` đúng cấu hình và dữ liệu; xuất hai lần cùng đầu vào → cùng digest |
+| SLM-15 | U | Bộ xuất: mesh `glb` bằng Poisson (mechops-packages) | glTF binary bản 2 hợp lệ (accessor nằm trong buffer), số tam giác ≤ trần cấu hình sau khi giảm; toạ độ ở đúng frame bản đồ của lưới 2D (bao của mesh nằm trong bao đám mây + biên) |
+| SLM-16 | U | Bộ xuất: mesh vẫn quá trần cỡ file sau khi giảm (mechops-packages) | Không có `-3d`, lưới 2D vẫn xuất; kết quả ghi lý do `mesh_too_large` kèm số đo |
+| SLM-17 | U | Bộ xuất: ghép hai đám mây chồng nhau (hai robot, hoặc phiên mới với bản cũ) bằng FGR + ICP của Open3D (mechops-packages) | Khôi phục phép biến đổi biết trước, lệch ≤ 0,1 m và ≤ 2°; bản ghép ở frame của bản cũ (hoặc robot đầu) |
+| SLM-18 | U | Bộ xuất: hai đám mây không chồng lấn đủ (mechops-packages) | Lỗi `no_overlap` kèm độ chồng đo được; không file nào được ghi |
+| SLM-19 | U | Bộ xuất: quá ít điểm hoặc keyframe (robot đứng yên) (mechops-packages) | Lỗi `insufficient_data` kèm số đo và ngưỡng; không file nào được ghi |
+| SLM-20 | U | Bộ nạp: nạp lưới và mesh qua Package API `maps-source@1` (mechops-packages) | `POST …/packages/ban-do-slam/maps/{mapId}/versions` và `…/{mapId}-3d/versions` bằng cert gói (mTLS); query đúng `coord.yaml` 0.5.0 (`glb` không có `resolution`/`origin`); body đúng bytes file; `digest` = sha256 của body; 201 và 200 (trùng bản mới nhất) đều là thành công |
+| SLM-21 | U | Bộ nạp: kernel từ chối hoặc lỗi (mechops-packages) | 403 (`interface_not_enabled`…), 400, 409, 413 → lỗi rõ mã, không thử lại; 429, 5xx, đứt kết nối → thử lại có giới hạn rồi lỗi; log không chứa cert, khoá, bytes hay `uri` |
+| SLM-22 | U | Manifest `ban-do-slam` và kiểm giấy phép (mechops-packages) | Kind `robot+fleet`, interface `maps-source@1`, mọi image ghim `@sha256`, mỗi thành phần khai giấy phép; allowlist zenoh của robot chỉ có topic cảm biến; giấy phép `graph_slam` chưa có → kiểm giấy phép `fail` nêu tên thành phần (chặn phát hành, không chặn build dev) |
+| SLM-23 | I | Contract test với image `graph_slam` đã ghim, trên bag ghi sẵn dưới namespace robot (mechops-packages) | `/<ns>/mss/save` trả thành công; `map.pcd` hợp lệ, không rỗng, và `kf_opt.tum` có keyframe; bộ xuất chạy trên đó ra lưới 2D + `glb` hợp lệ. Cỡ, thời gian, RAM ghi vào evidence |
 
 ## F. Alert & notification (M4)
 
