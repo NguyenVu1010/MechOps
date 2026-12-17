@@ -32,7 +32,10 @@ Founder đồng ý hướng CA trung gian theo tenant ngày 2026-12-18.
 ### Q1. Cách ly tenant cho mTLS giữa thành phần gói
 
 1. **CA trung gian theo tenant.** ← chọn
-   - Platform ký cert gói bằng một CA trung gian riêng của tenant. CA này do CA gói của platform ký.
+   - Platform ký cert gói bằng một CA trung gian riêng của tenant.
+   - CA trung gian do một **CA gói gốc mới** của platform ký (`pathLen 1`). Không dùng CA hiện có, vì CA
+     đó có `pathLen 0` (`server/src/ca.rs`) nên không được ký CA trung gian. CA hiện có vẫn ký cert
+     agent như cũ.
    - Agent gắn CA trung gian đó làm gốc tin cậy cho kết nối **giữa thành phần gói**.
    - Router zenoh của tenant A chỉ nhận chuỗi cert về CA của A, nên không cần zenoh hiểu `O`.
    - Bên kiểm theo gốc platform (kernel, Package API) vẫn xác thực được, vì `tls.crt` gửi kèm cả chuỗi.
@@ -76,6 +79,8 @@ Founder đồng ý hướng CA trung gian theo tenant ngày 2026-12-18.
 
 | File | Repo | Thêm gì |
 |---|---|---|
+| `init-ca` của server | platform | Sinh thêm CA gói gốc (`pathLen 1`) cạnh CA hiện có; CA trung gian theo tenant tạo khi xin cert gói lần đầu, khoá mã hoá như khoá CA |
+| `--client-ca` của kernel | robotics-backend (cấu hình) | Gộp gốc CA gói với gốc platform. Cert gói cũ (hạn 24 giờ, do CA hiện có ký) vẫn qua trong lúc chuyển |
 | `api/openapi.yaml` `POST /v1/package-certs` | platform | Response thêm `tenantCaPem` (CA trung gian của tenant). `certPem` gồm leaf + CA trung gian. `caPem` giữ nguyên nghĩa. |
 | `api/openapi.yaml` bật gói | platform | Body nhận `config` (object), kiểm theo `config` của manifest, lỗi `400 config_invalid`; ảnh trạng thái bản cài trả `config` |
 | `api/package-manifest.schema.json` | platform | Mô tả `env`: giá trị được có chỗ giữ `${config.…}`, `${tenant}`, `${backend.url}` (pattern không đổi) |
@@ -115,6 +120,7 @@ chối; robot tenant A không bị ảnh hưởng.
 + Cách ly tenant cho mọi gói có thành phần nói chuyện với nhau, không cần thêm công cụ.
 + Kernel và Package API không đổi cách kiểm.
 + Gói nhận cấu hình theo tenant mà không phải tự gọi về platform. Agent không phải đổi gì cho Q3.
-− Platform phải giữ một khoá CA cho mỗi tenant (tạo khi xin cert gói lần đầu) và quản thêm chuỗi cert.
+− Platform giữ thêm khoá CA gói gốc và một khoá CA cho mỗi tenant (tạo khi xin cert gói lần đầu).
+− Kernel phải tin thêm gốc CA gói (đổi cấu hình triển khai, không đổi mã).
 − Trong cùng tenant và cùng gói, thành phần có thể giả nhau (Q2).
 − Giá trị env vẫn giới hạn 1024 ký tự. Cấu hình lớn hơn phải chờ cách khác.
