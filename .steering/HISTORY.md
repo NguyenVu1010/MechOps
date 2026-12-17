@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 180 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 182 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T18:25:46Z` | risky | đóng [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
+| `2026-12-17T18:25:33Z` | risky | mở [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages; git add docs/test-sta |
 | `2026-12-17T18:18:50Z` | risky | đóng [S0072](entries/2026-12-17T181634Z-S0072-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → SLM-29 |
 | `2026-12-17T18:18:48Z` | risky | đóng [S0071](entries/2026-12-17T181603Z-S0071-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → SLM-29 |
 | `2026-12-17T18:16:34Z` | risky | mở [S0072](entries/2026-12-17T181634Z-S0072-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages; sed -i '/Keep retryin |

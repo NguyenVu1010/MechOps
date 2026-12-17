@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 71 mục nhật ký · 4 chưa đóng · decision 9 · discovery 1 · risky 57 · wrong 4
+> 2 plan · 72 mục nhật ký · 4 chưa đóng · decision 9 · discovery 1 · risky 58 · wrong 4
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -31,6 +31,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; git add docs/test-sta |
 | [S0072](entries/2026-12-17T181634Z-S0072-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | SLM-29 | cd /c/Users/NguyenVD/workspace/mechops-packages; sed -i '/Keep retryin |
 | [S0071](entries/2026-12-17T181603Z-S0071-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | SLM-29 | cd /c/Users/NguyenVD/workspace/mechops-packages; perl -0pi -e 's/( ech |
 | [S0070](entries/2026-12-17T151726Z-S0070-decision-adr-0033-o-e2e-ext-46-theo-goi-mau-sample.md) | 2026-12-17 | decision | kept | flow | EXT-46 | none | ADR-0033 ở e2e/: EXT-46 theo gói mẫu sample-task-handler, định danh e2e sang tiếng Anh |
