@@ -1,7 +1,7 @@
 ---
 plan: slam-e2e-headless
 milestone: M3
-status: answered
+status: frozen
 created: 2026-12-17T19:08:37Z
 covers: [SLM-30]
 adr: [0032, 0030]

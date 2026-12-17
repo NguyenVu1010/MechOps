@@ -3,12 +3,6 @@
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
 > 3 plan · 75 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 60 · wrong 4
 
-## Plan đang mở
-
-| Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
-|---|---|---|---|---|---|---|
-| [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | 4/4 chốt | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
-
 ## Plan đã đóng — giữ nguyên, không xoá
 
 > `frozen` = feature xong. `abandoned` = bỏ giữa đường — lý do ở `why_closed:` trong `spec.md` và ở mục nhật ký cùng plan.
@@ -16,6 +10,7 @@
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
 | [m1-contract-v01](plans/m1-contract-v01/) | M1 | **abandoned** · 2026-11-09 | TEL-01, TEL-07 | 0001 | — | [5 mục](plans/m1-contract-v01/JOURNAL.md) |
+| [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | **frozen** · 2026-12-17 | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
 | [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
 
 ## ⚠️ Chưa đóng — nợ chưa trả

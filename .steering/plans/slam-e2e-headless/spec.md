@@ -1,16 +1,16 @@
 ---
 plan: slam-e2e-headless
 milestone: M3
-status: locked
+status: frozen
 created: 2026-12-17T19:08:37Z
 contract: []
 supersedes: []
 branch: feat/slam-e2e
 reviewed:
 reviewed_why:
-closed:
-closed_as:
-why_closed:
+closed: 2026-12-17T19:30:45Z
+closed_as: frozen
+why_closed: "SLM-30 xanh trên 93970ba; spec-guardian PASS vòng 2, test-auditor PASS phần code, evidence đã ghi"
 covers: [SLM-30]
 adr: [0032, 0030]
 requirements:

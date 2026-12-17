@@ -1,12 +1,13 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 196 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 197 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
 | `2026-12-18T00:00:00Z` | ADR | [ADR-0034: Cách ly tenant giữa thành phần gói bằng CA trung gian theo tenant; cấu hình gói theo tenant đi vào env của thành phần](../docs/adr/0034-cach-ly-tenant-va-cau-hinh-goi.md) · accepted |
 | `2026-12-18T00:00:00Z` | ADR | [ADR-0035: E2E của gói chạy bằng image ROS: compose và test Python, cạnh harness Rust](../docs/adr/0035-e2e-goi-co-image-ros.md) · accepted |
+| `2026-12-17T19:30:45Z` | plan | **frozen** plan [slam-e2e-headless](plans/slam-e2e-headless/) — SLM-30 xanh trên 93970ba; spec-guardian PASS vòng 2, test-auditor PASS phần code, evidence đã ghi |
 | `2026-12-17T19:30:41Z` | decision | đóng [S0075](entries/2026-12-17T192554Z-S0075-decision-slam-e2e-headless-gian-compose-python-can.md) **kept** → SLM-30, ADR-0035 |
 | `2026-12-17T19:28:23Z` | risky | đóng [S0076](entries/2026-12-17T192743Z-S0076-risky-cd-cusersnguyenvdworkspacemechops-mdocker.md) **kept** → SLM-30 |
 | `2026-12-17T19:27:43Z` | risky | mở [S0076](entries/2026-12-17T192743Z-S0076-risky-cd-cusersnguyenvdworkspacemechops-mdocker.md) — cd /c/Users/NguyenVD/workspace/MechOps; M=(docker compose -f e2e/compo |
