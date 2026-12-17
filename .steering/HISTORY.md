@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 165 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 167 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T12:39:50Z` | decision | đóng [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) **kept** → none |
+| `2026-12-17T12:39:37Z` | decision | mở [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) — Quy ước tên tiếng Anh cho mọi thành phần ứng dụng; gói ban-do-slam đổi id thành slam-mapping · **quyết định:** Mọi định danh trong ứng dụng dùng tiếng Anh: id gói, thành phần manifest, thư mục, module, file, hàm, biến, khoá cấu hình, mã lỗi, tên container/image, chuỗi log và thông báo lỗi người dùng thấy; tên test slmNN_<english>. Giữ tiếng Việt: tài liệu, plan/spec/clarify trong .steering, mục steering, commit message, mô tả test ID trong catalog; comment trong mã nên tiếng Anh. Gói của ADR-0032 (ban-do-slam) có id slam-mapping; ADR-0032 bất biến nên giữ tên cũ trong văn bản, catalog nhóm U ghi chú đổi tên. Nhánh mechops-packages feat/ban-do-slam đổi thành feat/slam-mapping; tên plan .steering ban-do-slam giữ (tài liệu, không xoá thư mục plan) |
 | `2026-12-17T00:00:00Z` | ADR | [ADR-0032: Pipeline bản đồ — gói `ban-do-slam`: robot stream cảm biến qua zenoh, SLAM tập trung bằng `graph_slam` trên máy edge, bản đồ 2D + mesh `.glb` vào robotics-backend rồi lên giao diện](../docs/adr/0032-pipeline-ban-do-slam-tap-trung.md) · accepted |
 | `2026-12-16T18:30:38Z` | decision | đóng [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) **kept** → ADR-0032 |
 | `2026-12-16T18:30:32Z` | decision | mở [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) — graph_slam dev riêng; gói ban-do-slam dùng image ghim digest, giao diện theo semver của graph_slam · **quyết định:** graph_slam (../graph_slam) không chứa mã hay khái niệm MechOps. MechOps dùng image runtime của nó ghim theo digest trong manifest gói ban-do-slam (mechops-packages). Giao diện: vào /lidar/points, /imu/data, /wheel/odom (/gnss/fix), namespace theo robot, overlay YAML; ra /mss/save → .pcd + quỹ đạo keyframe, frame map; đổi giao diện là major. Contract test ở mechops-packages chạy image đã ghim trên bag ghi sẵn. Ghép nhiều robot và quét thêm bản đồ cũ làm ở bộ xuất Open3D của gói tới khi graph_slam có multi-session (backlog L25). License graph_slam phải có trước khi phát hành gói |

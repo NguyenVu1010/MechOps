@@ -154,7 +154,7 @@ CATALOG = {
   "SLM-16": ("U", "Mesh quá trần cỡ → chỉ 2D, mesh_too_large"), "SLM-17": ("U", "Ghép FGR+ICP hai đám mây chồng nhau"),
   "SLM-18": ("U", "Không chồng lấn → no_overlap, không ghi file"), "SLM-19": ("U", "Quá ít dữ liệu → insufficient_data"),
   "SLM-20": ("U", "Bộ nạp maps-source@1 qua mTLS cert gói"), "SLM-21": ("U", "Bộ nạp: 4xx không thử lại, 5xx thử có hạn, log sạch"),
-  "SLM-22": ("U", "Manifest ban-do-slam + kiểm giấy phép chặn phát hành"), "SLM-23": ("I", "Contract test image graph_slam trên bag"),
+  "SLM-22": ("U", "Manifest slam-mapping + kiểm giấy phép chặn phát hành"), "SLM-23": ("I", "Contract test image graph_slam trên bag"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
