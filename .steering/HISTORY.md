@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 174 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 176 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-17T15:21:18Z` | decision | đóng [S0070](entries/2026-12-17T151726Z-S0070-decision-adr-0033-o-e2e-ext-46-theo-goi-mau-sample.md) **kept** → none |
+| `2026-12-17T15:17:26Z` | decision | mở [S0070](entries/2026-12-17T151726Z-S0070-decision-adr-0033-o-e2e-ext-46-theo-goi-mau-sample.md) — ADR-0033 ở e2e/: EXT-46 theo gói mẫu sample-task-handler, định danh e2e sang tiếng Anh · **quyết định:** E2E đi theo tên mới: build.sh -p sample-task-handler, harness kiểm binary sample-task-handler, bài bật gói id sample-task-handler với cert pkg-sample-task-handler và loại sample-task-handler.go-to. Định danh tiếng Việt khác trong e2e/ đổi sang tiếng Anh. Chuỗi trên dây đổi được vì gói mẫu chưa phát hành, chỉ E2E nội bộ dùng. |
 | `2026-12-17T14:00:44Z` | wrong | đóng [S0069](entries/2026-12-17T140039Z-S0069-wrong-adr-0033-noi-tracker-khop-theo-tien-to-id.md) **kept** → none |
 | `2026-12-17T14:00:39Z` | wrong | mở [S0069](entries/2026-12-17T140039Z-S0069-wrong-adr-0033-noi-tracker-khop-theo-tien-to-id.md) — ADR-0033 nói tracker khớp theo tiền tố ID — sai ở mechops-agent |
 | `2026-12-17T13:17:49Z` | risky | đóng [S0068](entries/2026-12-17T131121Z-S0068-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
