@@ -355,6 +355,7 @@
 | SLM-28 | U | Khởi động bridge zenoh của gói theo vai `robot`/`edge` (thêm 2026-12-18, mechops-packages; bug: cấu hình trỏ cert sai chỗ, không nằm trong image nào) | Phía robot: namespace = deviceId từ `MECHOPS_DEVICE_ID` (cùng luật đổi tên với thành phần `slam`), nối tới endpoint edge đã khai, chế độ client; hai phía dùng đúng cert/khoá/CA agent gắn (`MECHOPS_PACKAGE_*`). Thiếu deviceId, deviceId không thành namespace, thiếu endpoint hoặc cert → thoát mã khác 0 kèm lý do, không chạy bridge |
 | SLM-29 | I | Robot gửi cảm biến qua cặp bridge zenoh mTLS tới máy edge (thêm 2026-12-18, mechops-packages) | Topic cảm biến trong allowlist xuất hiện ở edge dưới `/<deviceId>/…`; topic ngoài allowlist không qua; robot không nhận topic nào từ edge; cert không do CA gói ký → không nối được |
 | SLM-30 | I | Đường dữ liệu bản đồ không qua giao diện: bag ghi sẵn phát trên robot → cặp bridge zenoh mTLS → phiên quét → `mapper` → robotics-backend thật (thêm 2026-12-18, repo chính, E2E) | Phiên `done`; robotics-backend có `{mapId}` (lưới 2D, `ros-occupancy`) và `{mapId}-3d` (`glb`) version 1, tải về được và đúng định dạng; lưới không rỗng. Không có agent, platform, giao diện (phần đó là SLM-01) |
+| SLM-31 | I | `slam` và `mapper` dùng chung volume `data` (thêm 2026-12-18, mechops-packages; bug: `slam` chạy root tạo `/data` trước, `mapper` uid 10001 không ghi được, phiên `store_failed` — lộ ra ở SLM-30) | Volume mới, `slam` ghi `saves/` trước; `mapper` vẫn tạo và ghi được `store/`, `work/`, đọc được `saves/` |
 
 ## F. Alert & notification (M4)
 

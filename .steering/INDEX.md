@@ -1,7 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 2 plan · 72 mục nhật ký · 4 chưa đóng · decision 9 · discovery 1 · risky 58 · wrong 4
+> 3 plan · 74 mục nhật ký · 5 chưa đóng · decision 10 · discovery 1 · risky 59 · wrong 4
+
+## Plan đang mở
+
+| Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
+|---|---|---|---|---|---|---|
+| [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | 4/4 chốt | SLM-30 | 0032, 0030 | — | [2 mục](plans/slam-e2e-headless/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -16,6 +22,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0075](entries/2026-12-17T192554Z-S0075-decision-slam-e2e-headless-gian-compose-python-can.md) | decision | infra | slam-e2e-headless: giàn compose + Python cần ADR-0035; thứ tự test khác testcases |
 | [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | infra | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
@@ -25,6 +32,8 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0075](entries/2026-12-17T192554Z-S0075-decision-slam-e2e-headless-gian-compose-python-can.md) | 2026-12-17 | decision | open | infra | SLM-30 | — | slam-e2e-headless: giàn compose + Python cần ADR-0035; thứ tự test khác testcases |
+| [S0074](entries/2026-12-17T192146Z-S0074-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | SLM-31 | cd /c/Users/NguyenVD/workspace/mechops-packages; cp packages/slam-mapp |
 | [S0058](entries/2026-12-15T185623Z-S0058-decision-v2-e2e-khung-e2e-rust-dau-tien-o-repo-chin.md) | 2026-12-15 | decision | kept | infra | EXT-46 | EXT-46 | v2-e2e: khung E2E Rust đầu tiên ở repo chính và bài EXT-46 (ADR-0030 bước 1) |
 
 ## M1

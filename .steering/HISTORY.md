@@ -1,10 +1,21 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 182 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 193 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-18T00:00:00Z` | ADR | [ADR-0034: Cách ly tenant giữa thành phần gói bằng CA trung gian theo tenant; cấu hình gói theo tenant đi vào env của thành phần](../docs/adr/0034-cach-ly-tenant-va-cau-hinh-goi.md) · accepted |
+| `2026-12-18T00:00:00Z` | ADR | [ADR-0035: E2E của gói chạy bằng image ROS: compose và test Python, cạnh harness Rust](../docs/adr/0035-e2e-goi-co-image-ros.md) · accepted |
+| `2026-12-17T19:25:54Z` | decision | mở [S0075](entries/2026-12-17T192554Z-S0075-decision-slam-e2e-headless-gian-compose-python-can.md) — slam-e2e-headless: giàn compose + Python cần ADR-0035; thứ tự test khác testcases · **quyết định:** Viết ADR-0035 (E2E gói có image: compose + pyunit). Thứ tự trong test là đúng; testcases.md mục Thao tác hiểu theo thứ tự này. Thêm kiểm map.yaml (image, resolution) và digest hai file so metadata |
+| `2026-12-17T19:22:08Z` | risky | đóng [S0074](entries/2026-12-17T192146Z-S0074-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → SLM-31 |
+| `2026-12-17T19:21:46Z` | risky | mở [S0074](entries/2026-12-17T192146Z-S0074-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages; cp packages/slam-mapp |
+| `2026-12-17T19:09:22Z` | cổng | chốt `tasks.md` của [slam-e2e-headless](plans/slam-e2e-headless/) |
+| `2026-12-17T19:09:18Z` | cổng | chốt `testcases.md` của [slam-e2e-headless](plans/slam-e2e-headless/) |
+| `2026-12-17T19:09:15Z` | cổng | chốt `plan.md` của [slam-e2e-headless](plans/slam-e2e-headless/) |
+| `2026-12-17T19:09:11Z` | GATE NGƯỜI | founder trả lời 3 câu clarify của [slam-e2e-headless](plans/slam-e2e-headless/) |
+| `2026-12-17T19:09:11Z` | cổng | chốt `spec.md` của [slam-e2e-headless](plans/slam-e2e-headless/) |
+| `2026-12-17T19:08:37Z` | plan | mở plan **[slam-e2e-headless](plans/slam-e2e-headless/)** · M3 · covers [SLM-30] |
 | `2026-12-17T18:25:46Z` | risky | đóng [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-17T18:25:33Z` | risky | mở [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages; git add docs/test-sta |
 | `2026-12-17T18:18:50Z` | risky | đóng [S0072](entries/2026-12-17T181634Z-S0072-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → SLM-29 |

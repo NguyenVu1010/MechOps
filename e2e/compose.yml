@@ -47,9 +47,134 @@ services:
     # Cùng cấu hình broker với test [I] của robotics-backend (mTLS, CN làm client id).
     env_file: ${E2E_RB_DIR:-../../mechops-robotics-backend}/docker/it/emqx.env
 
+  # --- SLM-30 (plan slam-e2e-headless): map pipeline without UI, profile `map` -----------------
+  # Edge side (bridge edge, slam, mapper, kernel, test) shares the edge bridge's network namespace,
+  # like `network: host` components on a real edge machine. Robot side: robot bridge + bag player.
+  # Bridge certs: the SLM-29 fixture of mechops-packages (package CA of this run, edge SAN bridge-edge).
+  map-certs:
+    profiles: [map]
+    image: mechops-packages/slam-mapping-slam:dev
+    entrypoint: ["sh", "/fixture/mint_certs.sh"]
+    volumes:
+      - ${E2E_PK_DIR:-../../mechops-packages}/packages/slam-mapping/test/bridge:/fixture:ro
+      - map-certs:/certs
+
+  map-edge:
+    profiles: [map]
+    build: {context: "${E2E_PK_DIR:-../../mechops-packages}/packages/slam-mapping", dockerfile: components/bridge/Dockerfile}
+    image: mechops-packages/slam-mapping-bridge:dev
+    mem_limit: 512m
+    depends_on: {map-certs: {condition: service_completed_successfully}}
+    networks: {default: {aliases: [bridge-edge]}}
+    environment:
+      BRIDGE_ROLE: edge
+      ROS_DOMAIN_ID: "12"
+      MECHOPS_PACKAGE_CERT: /certs/edge/tls.crt
+      MECHOPS_PACKAGE_KEY: /certs/edge/tls.key
+      MECHOPS_PACKAGE_CA: /certs/edge/ca.pem
+    volumes: [map-certs:/certs:ro]
+
+  map-robot:
+    profiles: [map]
+    image: mechops-packages/slam-mapping-bridge:dev
+    mem_limit: 256m
+    depends_on: [map-edge]
+    environment:
+      BRIDGE_ROLE: robot
+      MECHOPS_DEVICE_ID: amr-01
+      SLAM_EDGE_ENDPOINT: tls/bridge-edge:7447
+      ROS_DOMAIN_ID: "11"
+      MECHOPS_PACKAGE_CERT: /certs/robot/tls.crt
+      MECHOPS_PACKAGE_KEY: /certs/robot/tls.key
+      MECHOPS_PACKAGE_CA: /certs/robot/ca.pem
+    volumes: [map-certs:/certs:ro]
+
+  map-robot-ros:
+    profiles: [map]
+    image: mechops-packages/slam-mapping-slam:dev
+    mem_limit: 1g
+    network_mode: service:map-robot
+    depends_on: [map-robot]
+    environment: {ROS_DOMAIN_ID: "11", FASTDDS_BUILTIN_TRANSPORTS: UDPv4, PLAY_S: "${MAP_PLAY_S:-60}"}
+    entrypoint: ["bash", "/e2e-map/robot_play.sh"]
+    volumes:
+      - ./map:/e2e-map:ro
+      - map-signal:/signal
+      # Recorded bag from the graph_slam repo (read-only; that repo is never modified).
+      - ${E2E_GRAPH_SLAM_BAG:-../../graph_slam/results/explorer/recordings/ROOM-01/bag}:/bag:ro
+
+  map-slam:
+    profiles: [map]
+    build:
+      context: ${E2E_PK_DIR:-../../mechops-packages}/packages/slam-mapping/components/slam
+      args: {GRAPH_SLAM: "${GRAPH_SLAM_IMAGE:-graph_slam:local}"}
+    image: mechops-packages/slam-mapping-slam:dev
+    mem_limit: 3g
+    network_mode: service:map-edge
+    depends_on: [map-edge]
+    environment:
+      ROS_DOMAIN_ID: "12"
+      FASTDDS_BUILTIN_TRANSPORTS: UDPv4
+      USE_SIM_TIME: "true"
+      OVERLAY: /ws/install/mss_ros2/share/mss_ros2/config/sim/warehouse_e07.yaml
+    volumes: [map-data:/data]
+
+  map-mapper:
+    profiles: [map]
+    build: {context: "${E2E_PK_DIR:-../../mechops-packages}/packages/slam-mapping/components/mapper", target: runtime}
+    image: mechops-packages/slam-mapping-mapper:dev
+    mem_limit: 2g
+    network_mode: service:map-edge
+    depends_on: [map-kernel]
+    command: ["serve"]
+    environment:
+      SLAM_MAPPING_BASE_URL: https://localhost:8443
+      SLAM_MAPPING_TENANT: acme-map
+      MECHOPS_PACKAGE_CERT: /mapwork/api/pkg-slam-mapping.pem
+      MECHOPS_PACKAGE_KEY: /mapwork/api/pkg-slam-mapping.key
+      MECHOPS_PACKAGE_CA: /mapwork/api/api-ca.pem
+    volumes: [map-data:/data, map-work:/mapwork:ro]
+
+  map-kernel:
+    profiles: [map]
+    image: mechops-e2e-runner
+    mem_limit: 1g
+    network_mode: service:map-edge
+    depends_on:
+      map-edge: {condition: service_started}
+      postgres: {condition: service_healthy}
+      emqx: {condition: service_started}
+    entrypoint: ["bash", "/e2e-map/kernel.sh"]
+    environment:
+      DATABASE_URL: postgres://rbe:e2e-mat-khau@postgres:5432/rbe
+      MAP_TENANT: acme-map
+    volumes:
+      - ./map:/e2e-map:ro
+      - cargo-target:/cache/target:ro
+      - e2e-ca:/ca:ro
+      - map-work:/mapwork
+
+  map-test:
+    profiles: [map]
+    image: mechops-packages/slam-mapping-slam:dev
+    mem_limit: 768m
+    network_mode: service:map-edge
+    depends_on: [map-slam, map-mapper, map-kernel, map-robot-ros]
+    environment: {ROS_DOMAIN_ID: "12", FASTDDS_BUILTIN_TRANSPORTS: UDPv4, USE_SIM_TIME: "true", MAP_TENANT: acme-map}
+    entrypoint: ["bash", "-c", ". /opt/ros/jazzy/setup.bash && exec python3 -u /runner/pyunit.py /e2e-map"]
+    volumes:
+      - ./map:/e2e-map:ro
+      - ${E2E_PK_DIR:-../../mechops-packages}/tools/testtrack/pyunit.py:/runner/pyunit.py:ro
+      - map-work:/mapwork:ro
+      - map-signal:/signal
+
 volumes:
   cargo-target:
     name: ${E2E_CARGO_TARGET:-mechops-e2e_cargo-target}
   cargo-home:
     name: ${E2E_CARGO_HOME:-mechops-e2e_cargo-home}
   e2e-ca:
+  map-certs:
+  map-data:
+  map-work:
+  map-signal:
