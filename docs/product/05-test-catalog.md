@@ -250,6 +250,10 @@
 | APP-14 | I | Bật gói thứ hai cùng interface `exclusive` (ví dụ `traffic@1`, ADR-0031) | Thay thế trong một thao tác: `package.disabled` gói cũ rồi `package.enabled` gói mới, `seq` liên tiếp; không lúc nào hai gói cùng chủ |
 | APP-15 | U | Bật gói mà thành phần khai cấu hình chạy: `network`, `resources`, `devices`, `env`, `command`, `volumes`, `packageIdentity` (thêm 2026-12-18, bug: platform chỉ gửi image + digest) | Manifest OTA của từng vai mang đủ cấu hình đó theo đúng dạng `ota-manifest` (mạng → `network.mode`, thiết bị → `{host}`), qua được kiểu sinh từ `specs/`; thành phần không khai gì → container chỉ có image + digest như cũ |
 | APP-16 | U | Container của gói chạy trên máy có agent (thêm 2026-12-18, ADR-0032: thành phần gói cần biết robot của mình) | Agent thêm `MECHOPS_DEVICE_ID` = deviceId của agent vào env mọi container nó dựng, ghi đè biến cùng tên trong manifest; giá trị không vào log |
+| APP-17 | U | Cert gói theo tenant (thêm 2026-12-18, ADR-0034, mechops-platform) | Cert gói của hai tenant ký bởi hai CA trung gian khác nhau cùng gốc CA gói; `tenantCaPem` là CA trung gian đúng tenant; `certPem` gồm leaf + CA trung gian, xác thực được tới gốc |
+| APP-18 | U | Agent gắn CA tenant cho container gói (thêm 2026-12-18, ADR-0034, mechops-agent) | Response có `tenantCaPem` → file `tenant-ca.pem` chỉ đọc cạnh `tls.crt`, env `MECHOPS_PACKAGE_TENANT_CA`; không có → như cũ |
+| APP-19 | U | Chỗ giữ cấu hình trong `env` của thành phần (thêm 2026-12-18, ADR-0034, mechops-platform) | `${config.<đường>}`, `${tenant}`, `${backend.url}` được điền trong lệnh OTA (chuỗi nguyên, số/bool thành chuỗi, object thành JSON); đường không có giá trị → `config_missing`, không gửi lệnh |
+| APP-20 | U | Bật gói kèm cấu hình theo tenant (thêm 2026-12-18, ADR-0034, mechops-platform) | `config` sai `config` schema của manifest → 400 `config_invalid`; trường thiếu có `default` → điền mặc định; ảnh trạng thái bản cài trả `config` |
 
 ## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
 
@@ -350,6 +354,7 @@
 | SLM-27 | U | Kho bản đồ của gói giữ đám mây ghép theo version (thêm 2026-12-17, mechops-packages) | Nạp thành công → `merged.pcd` lưu theo `mapId` và version robotics-backend trả về; lần xuất sau trên `mapId` đó nhận bản mới nhất làm `--previous`; version cũ trong kho không đổi; nạp lỗi → kho không đổi |
 | SLM-28 | U | Khởi động bridge zenoh của gói theo vai `robot`/`edge` (thêm 2026-12-18, mechops-packages; bug: cấu hình trỏ cert sai chỗ, không nằm trong image nào) | Phía robot: namespace = deviceId từ `MECHOPS_DEVICE_ID` (cùng luật đổi tên với thành phần `slam`), nối tới endpoint edge đã khai, chế độ client; hai phía dùng đúng cert/khoá/CA agent gắn (`MECHOPS_PACKAGE_*`). Thiếu deviceId, deviceId không thành namespace, thiếu endpoint hoặc cert → thoát mã khác 0 kèm lý do, không chạy bridge |
 | SLM-29 | I | Robot gửi cảm biến qua cặp bridge zenoh mTLS tới máy edge (thêm 2026-12-18, mechops-packages) | Topic cảm biến trong allowlist xuất hiện ở edge dưới `/<deviceId>/…`; topic ngoài allowlist không qua; robot không nhận topic nào từ edge; cert không do CA gói ký → không nối được |
+| SLM-30 | I | Đường dữ liệu bản đồ không qua giao diện: bag ghi sẵn phát trên robot → cặp bridge zenoh mTLS → phiên quét → `mapper` → robotics-backend thật (thêm 2026-12-18, repo chính, E2E) | Phiên `done`; robotics-backend có `{mapId}` (lưới 2D, `ros-occupancy`) và `{mapId}-3d` (`glb`) version 1, tải về được và đúng định dạng; lưới không rỗng. Không có agent, platform, giao diện (phần đó là SLM-01) |
 
 ## F. Alert & notification (M4)
 

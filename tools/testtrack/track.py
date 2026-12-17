@@ -122,7 +122,7 @@ CATALOG = {
   "APP-13": ("I", "Platform chỉ ký cert gói cho agent là đích deployment"),
   "APP-14": ("I", "Bật gói exclusive thứ hai = thay thế, seq liên tiếp"),
   "APP-15": ("U", "Manifest OTA mang đủ cấu hình thành phần của gói"),
-  "APP-16": ("U", "Agent thêm MECHOPS_DEVICE_ID vào container"),
+  "APP-16": ("U", "Agent thêm MECHOPS_DEVICE_ID vào container"), "APP-17": ("U", "Cert gói ký bằng CA trung gian theo tenant"), "APP-18": ("U", "Agent gắn tenant-ca.pem cho container gói"), "APP-19": ("U", "Chỗ giữ ${config.…}/${tenant}/${backend.url} trong env"), "APP-20": ("U", "Bật gói kèm config kiểm theo schema"),
   # S. Sự kiện device của platform (ADR-0024, WEB-0005)
   "PEV-01": ("I", "1000 thay đổi + restart → seq liền"), "PEV-02": ("I", "Broker mất 10s → phát lại đủ, đúng thứ tự"),
   "PEV-03": ("I", "Ảnh + sự kiện sau watermark = trạng thái thật"), "PEV-04": ("I", "Cert service ngoài quyền → bị ngắt"),
@@ -160,7 +160,7 @@ CATALOG = {
   "SLM-22": ("U", "Manifest slam-mapping + kiểm giấy phép chặn phát hành"), "SLM-23": ("I", "Contract test image graph_slam trên bag"),
   "SLM-24": ("U", "Đóng phiên: lưu, xuất, nạp; lỗi thì failed"), "SLM-25": ("U", "Khởi động lại khi còn phiên: failed component_restarted"),
   "SLM-26": ("U", "Huỷ phiên hoặc SIGTERM: cancelled, không xuất"), "SLM-27": ("U", "Kho merged.pcd theo version, làm previous lần sau"),
-  "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"),
+  "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"), "SLM-30": ("I", "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
