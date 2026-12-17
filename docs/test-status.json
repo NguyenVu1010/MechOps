@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-15T18:57:22Z",
-  "commit": "2f7b39f",
+  "updated": "2026-12-17T15:21:00Z",
+  "commit": "548671a",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2058,10 +2058,334 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E bật/đổi/gỡ gói qua API",
-      "lastRun": "2026-12-15T18:57:22Z",
-      "commit": "2f7b39f",
-      "evidence": "docs/evidence/ci/2026-12-15T185722Z-2f7b39f/raw.txt",
-      "runs": 2
+      "lastRun": "2026-12-17T15:21:00Z",
+      "commit": "548671a",
+      "evidence": "docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt",
+      "runs": 3
+    },
+    "MAP-11": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "map.published → platform kéo theo digest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Hụt seq luồng coord → tải lại ảnh bản đồ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Mesh glb căn frame với lưới 2D",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-14": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đã khai maps → khoá tải bản đồ tay",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-15": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bản đồ cách ly tenant",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-20": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Deployment kẹt không chặn deployment mới",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "OTA-21": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Dashboard hiện trạng thái wave của deployment",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CMP-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gói mapping nạp bản đồ qua Package API",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "CMP-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Nạp đồng thời cùng mapId → version liên tiếp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Agent xin hộ cert gói, gắn chỉ đọc vào container",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Platform chỉ ký cert gói cho agent là đích deployment",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-14": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Bật gói exclusive thứ hai = thay thế, seq liên tiếp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXT-47": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kernel nhận danh sách gói từ kênh B platform",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Một robot quét → 2D + glb lên giao diện",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-02": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Ba robot một môi trường → một bản đồ ghép",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Quét thêm vào bản đồ cũ → version mới",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Không vùng chồng → no_overlap, giữ bản cũ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-05": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Đứt mạng robot-edge giữa phiên",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Zenoh từ chối tenant khác, cert sai",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Tắt gói giữa phiên → huỷ, bridge dừng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Phiên thứ hai cùng mapId → session_busy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-09": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Dữ liệu suy biến → insufficient_data",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Pose realtime ≤3s, lệch ≤0,5 m",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-11": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Băng thông, ba robot theo kịp thời gian thực",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Mesh quá cỡ → giảm hoặc chỉ nạp 2D",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-13": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Edge chết giữa phiên → lỗi sạch, mở lại được",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-14": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bộ xuất: lưới 2D ros-occupancy, cùng digest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-15": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bộ xuất: mesh glb Poisson ≤ trần tam giác",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-16": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Mesh quá trần cỡ → chỉ 2D, mesh_too_large",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-17": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Ghép FGR+ICP hai đám mây chồng nhau",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-18": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Không chồng lấn → no_overlap, không ghi file",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-19": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Quá ít dữ liệu → insufficient_data",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-20": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bộ nạp maps-source@1 qua mTLS cert gói",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-21": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Bộ nạp: 4xx không thử lại, 5xx thử có hạn, log sạch",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-22": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Manifest slam-mapping + kiểm giấy phép chặn phát hành",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-23": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Contract test image graph_slam trên bag",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
     }
   }
 }
