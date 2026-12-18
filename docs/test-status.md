@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-17T19:30:31Z · commit `93970ba` · **2/279 ✅** (0%)
+> Cập nhật: 2026-12-18T19:29:37Z · commit `8ab4547` · **2/282 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -293,7 +293,7 @@
 | ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-17 `548671a` | [log](docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt) |
 | ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
 
-## U · Bản đồ SLAM · M3 — 1/31 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## U · Bản đồ SLAM · M3 — 1/32 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -326,8 +326,9 @@
 | ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
 | ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
 | ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
-| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-17 `93970ba` | [log](docs/evidence/ci/2026-12-17T193031Z-93970ba/raw.txt) |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-18 `8ab4547` | [log](docs/evidence/ci/2026-12-18T192936Z-8ab4547/raw.txt) |
 | ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
+| ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
