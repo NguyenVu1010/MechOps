@@ -95,6 +95,16 @@ def collect_test_ids():
             tid = norm_id_rs(m.group(1))
             if tid and tid in CATALOG:
                 ids.add(tid)
+    # E2E Python (ADR-0035): `def slm30_...` trong e2e/**/test_*.py, chạy bằng pyunit.py của
+    # mechops-packages.
+    for path in walk_files("e2e", (".py",)):
+        if not os.path.basename(path).startswith("test_"):
+            continue
+        text = open(path, encoding="utf-8").read()
+        for m in re.finditer(r"^\s*def\s+([a-z]{2,4}\d{2}_\w*)\s*\(", text, re.M):
+            tid = norm_id_rs(m.group(1))
+            if tid and tid in CATALOG:
+                ids.add(tid)
     for path in walk_files(".", ("_test.go",)):
         text = open(path, encoding="utf-8").read()
         for m in list(TEST_FUNC_RE.finditer(text)) + list(SUBTEST_RE.finditer(text)):
