@@ -386,6 +386,7 @@
 | INS-01 | H | Người ngoài team cài instance mới theo docs, VPS trống | Xong < 30 phút, không cần hỏi ai (đúng DoD của M5) |
 | INS-02 | I | `install.sh` chạy lại trên máy đã cài (idempotent) | Không phá dữ liệu, báo trạng thái đúng |
 | INS-03 | I | Backup/restore Postgres volume theo docs | Instance mới nhận dữ liệu cũ đầy đủ, device reconnect bình thường |
+| INS-04 | I | Sao lưu/khôi phục giữ CA gói gốc (thêm 2026-12-19, bug, ADR-0034, mechops-platform) | Sau khôi phục, CA gói gốc đúng như cũ nên cert gói do CA tenant trong DB ký vẫn hợp lệ; bản sao lưu cũ chưa có CA gói gốc vẫn khôi phục được |
 
 ## I. Tải & bền bỉ (M6 — hardening)
 

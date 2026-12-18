@@ -169,7 +169,7 @@ CATALOG = {
   "TRM-03": ("I", "Rớt mạng → phiên đóng sạch"), "TRM-04": ("I", "Log tail tự tắt theo TTL"),
   # H. White-label & Installer
   "WLB-01": ("I", "Theming không cần rebuild"), "INS-01": ("H", "Người ngoài cài <30 phút"),
-  "INS-02": ("I", "install.sh idempotent"), "INS-03": ("I", "Backup/restore Postgres"),
+  "INS-02": ("I", "install.sh idempotent"), "INS-03": ("I", "Backup/restore Postgres"), "INS-04": ("I", "Sao lưu/khôi phục giữ CA gói gốc"),
   # I. Load
   "LOD-01": ("I", "50 agent 72h không mất QoS1"), "LOD-02": ("I", "Bão reconnect có backpressure"),
   "LOD-03": ("H", "30 ngày fleet thật, 0 brick"),
