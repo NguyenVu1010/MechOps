@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 199 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 201 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-18T19:35:13Z` | risky | đóng [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
+| `2026-12-18T19:34:14Z` | risky | mở [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | `2026-12-18T03:17:14Z` | risky | đóng [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-18T03:15:53Z` | risky | mở [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | `2026-12-18T00:00:00Z` | ADR | [ADR-0034: Cách ly tenant giữa thành phần gói bằng CA trung gian theo tenant; cấu hình gói theo tenant đi vào env của thành phần](../docs/adr/0034-cach-ly-tenant-va-cau-hinh-goi.md) · accepted |

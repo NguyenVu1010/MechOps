@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 3 plan · 76 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 61 · wrong 4
+> 3 plan · 77 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 62 · wrong 4
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -35,6 +35,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; git add docs/test-sta |
 | [S0072](entries/2026-12-17T181634Z-S0072-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | SLM-29 | cd /c/Users/NguyenVD/workspace/mechops-packages; sed -i '/Keep retryin |
