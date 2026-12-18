@@ -255,7 +255,7 @@
 | APP-19 | U | Chỗ giữ cấu hình trong `env` của thành phần (thêm 2026-12-18, ADR-0034, mechops-platform) | `${config.<đường>}`, `${tenant}`, `${backend.url}` được điền trong lệnh OTA (chuỗi nguyên, số/bool thành chuỗi, object thành JSON); đường không có giá trị → `config_missing`, không gửi lệnh |
 | APP-20 | U | Bật gói kèm cấu hình theo tenant (thêm 2026-12-18, ADR-0034, mechops-platform) | `config` sai `config` schema của manifest → 400 `config_invalid`; trường thiếu có `default` → điền mặc định; ảnh trạng thái bản cài trả `config` |
 | APP-21 | I | Cấu hình gói của tenant còn khi gói thôi bật (thêm 2026-12-19, bug, mechops-platform) | Đổi chế độ đi rồi về, bị gói exclusive khác thay, hoặc gỡ khỏi robot cuối rồi bật lại không gửi `config` → đúng cấu hình đã lưu; tenant khác không thấy |
-| APP-22 | U | `init-ca` bị ngắt giữa lúc ghi CA (thêm 2026-12-19, bug, mechops-platform) | Chạy lại `init-ca` tự sinh phần dở; không kẹt ở trạng thái có khoá mà không có cert |
+| APP-22 | U | `init-ca` bị ngắt giữa lúc ghi CA (thêm 2026-12-19, bug, mechops-platform) | Chạy lại `init-ca` tự sinh phần dở; không kẹt ở trạng thái có khoá mà không có cert. Đã kẹt sẵn từ bản cũ (có khoá, thiếu cert) thì không sinh đè, lỗi nêu tên file |
 
 ## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
 
