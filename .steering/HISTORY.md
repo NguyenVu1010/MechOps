@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 197 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 199 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-18T03:17:14Z` | risky | đóng [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
+| `2026-12-18T03:15:53Z` | risky | mở [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | `2026-12-18T00:00:00Z` | ADR | [ADR-0034: Cách ly tenant giữa thành phần gói bằng CA trung gian theo tenant; cấu hình gói theo tenant đi vào env của thành phần](../docs/adr/0034-cach-ly-tenant-va-cau-hinh-goi.md) · accepted |
 | `2026-12-18T00:00:00Z` | ADR | [ADR-0035: E2E của gói chạy bằng image ROS: compose và test Python, cạnh harness Rust](../docs/adr/0035-e2e-goi-co-image-ros.md) · accepted |
 | `2026-12-17T19:30:45Z` | plan | **frozen** plan [slam-e2e-headless](plans/slam-e2e-headless/) — SLM-30 xanh trên 93970ba; spec-guardian PASS vòng 2, test-auditor PASS phần code, evidence đã ghi |

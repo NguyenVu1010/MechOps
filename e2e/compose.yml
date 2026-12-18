@@ -50,7 +50,8 @@ services:
   # --- SLM-30 (plan slam-e2e-headless): map pipeline without UI, profile `map` -----------------
   # Edge side (bridge edge, slam, mapper, kernel, test) shares the edge bridge's network namespace,
   # like `network: host` components on a real edge machine. Robot side: robot bridge + bag player.
-  # Bridge certs: the SLM-29 fixture of mechops-packages (package CA of this run, edge SAN bridge-edge).
+  # Bridge certs: the SLM-29/SLM-06 fixture of mechops-packages, shaped like the platform's (ADR-0034:
+  # tenant CA under the package root, no SAN; bridges trust tenant-ca.pem, the robot skips the name check).
   map-certs:
     profiles: [map]
     image: mechops-packages/slam-mapping-slam:dev
@@ -72,6 +73,7 @@ services:
       MECHOPS_PACKAGE_CERT: /certs/edge/tls.crt
       MECHOPS_PACKAGE_KEY: /certs/edge/tls.key
       MECHOPS_PACKAGE_CA: /certs/edge/ca.pem
+      MECHOPS_PACKAGE_TENANT_CA: /certs/edge/tenant-ca.pem  # ADR-0034
     volumes: [map-certs:/certs:ro]
 
   map-robot:
@@ -87,6 +89,7 @@ services:
       MECHOPS_PACKAGE_CERT: /certs/robot/tls.crt
       MECHOPS_PACKAGE_KEY: /certs/robot/tls.key
       MECHOPS_PACKAGE_CA: /certs/robot/ca.pem
+      MECHOPS_PACKAGE_TENANT_CA: /certs/robot/tenant-ca.pem  # ADR-0034
     volumes: [map-certs:/certs:ro]
 
   map-robot-ros:
