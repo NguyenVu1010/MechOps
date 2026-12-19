@@ -215,20 +215,68 @@ footer p+p{margin-top:6px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> <b>ADR-0034 xong và xanh ở cả ba repo</b>, kể cả bộ tích hợp agent (APP-12, APP-18) và E2E bản đồ với bridge chỉ tin CA tenant (SLM-30). Soát lại ra ba bug ở platform, đã sửa: cấu hình gói của tenant không còn mất khi đổi chế độ, bị gói khác thay hoặc gỡ gói (APP-21, bảng <code>tenant_package_configs</code>); <code>init-ca</code> bị ngắt giữa chừng thì chạy lại tự phục hồi (APP-22); sao lưu/khôi phục giữ CA gói gốc, trước đó khôi phục xong là mọi cert gói bị từ chối (INS-04). Còn: robotics-backend phải tin thêm <code>package-root.pem</code>; SLM-01 cần E2E bước 2 (ADR-0031). Code ở máy dev, chưa push.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-19 · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> thêm mục <a href="#pipeline">Đường ống dữ liệu giữa các module</a>: 8 đường ống vẽ theo code, gồm đường bản đồ SLAM, cert gói theo tenant và cấu hình gói (ADR-0032, ADR-0034), kèm 8 chỗ còn đứt cần review. Sửa các dòng cũ lệch code: telemetry lên dashboard bằng REST 10 s, không phải SSE; triển khai gói, cảnh báo và sự kiện platform đã có code. Code ở máy dev, chưa push.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
   và license do <b>MechOps Hub</b> quản lý. Trang này vẽ toàn bộ thành phần đã chốt bằng ADR, kèm mốc xuất hiện của từng thành phần.</p>
   <div class="legend">
-    <span><span class="st done">đã có</span> chạy trên develop</span>
+    <span><span class="st done">đã có</span> có code (từ 2026-12-13: trên nhánh local)</span>
     <span><span class="st now">đang làm</span> milestone đang mở</span>
     <span><span class="st next">đã chốt</span> có ADR/plan, làm ở M3b–M6</span>
     <span><span class="st later">phase sau</span> Phase 1–4, có gate</span>
     <span><span class="st open">chưa chốt</span> còn ADR treo</span>
   </div>
 </header>
+
+<!-- ============ ĐƯỜNG ỐNG DỮ LIỆU ============ -->
+<h2 id="pipeline"><span class="no">★</span>Đường ống dữ liệu giữa các module</h2>
+<p class="sec-lede">Vẽ theo code ngày 2026-12-19 trên các nhánh local của từng repo, không theo kế hoạch. Mỗi dải là một đường ống; mỗi cột là một nơi chạy. Nét liền: hai đầu đều có code. Nét đứt: còn thiếu ít nhất một đầu. Mọi mũi tên MQTT đều đi qua EMQX.</p>
+<div class="seq-legend">
+  <span><i style="background:var(--ts)"></i>MQTT (qua EMQX)</span>
+  <span><i style="background:var(--ok)"></i>HTTPS / REST / SSE</span>
+  <span><i style="background:var(--rust)"></i>zenoh mTLS</span>
+  <span><i style="background:var(--gate);height:0;border-top:2px dashed var(--gate)"></i>chưa nối được</span>
+</div>
+<div class="seq-scroll" id="pipes"></div>
+
+<h3 class="sub-h">Bên trong máy edge: gói <code>slam-mapping</code></h3>
+<div class="steps">
+  <div class="step"><b>robot-bridge (trên robot)</b>Chỉ cho ra 5 topic: <code>/lidar/points</code>, <code>/imu/data</code>, <code>/wheel/odom</code>, <code>/gnss/fix</code>, <code>/tf_static</code>. Không nhận topic nào về robot.<span class="src">config/robot-bridge.json5</span></div>
+  <div class="step"><b>edge-bridge</b>Nghe <code>tls/0.0.0.0:7447</code>, chỉ tin CA của tenant. Topic của mỗi robot nằm dưới <code>/&lt;deviceId&gt;</code>.<span class="src">SLM-06 · SLM-28 · SLM-29</span></div>
+  <div class="step"><b>slam</b>API phiên quét ở <code>127.0.0.1</code>. Mỗi robot một tiến trình graph_slam; đóng phiên thì lưu đám mây điểm vào volume <code>data</code>.<span class="src">SLM-08 · SLM-23..26</span></div>
+  <div class="step"><b>mapper</b>Đọc volume <code>data</code>, ghép các robot và bản đồ cũ, xuất lưới 2D <code>{mapId}</code> và mesh <code>{mapId}-3d</code>.<span class="src">SLM-14..19 · SLM-27</span></div>
+  <div class="step"><b>Nạp lên robotics-backend</b><code>POST …/packages/slam-mapping/maps/{mapId}/versions</code> bằng cert gói. Trùng nội dung thì không tạo version mới.<span class="src">SLM-20..21 · CMP-01 · CMP-07</span></div>
+</div>
+
+<h3 class="sub-h">Bảng đường ống</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Đường ống</th><th>Dữ liệu đi</th><th>Nằm lại ở đâu</th><th>Khi đứt</th><th>Kiểm tới đâu</th></tr></thead>
+<tbody>
+<tr><td><b>1 · Số đo và trạng thái</b></td><td>telemetry mỗi 2 s, state, events</td><td>agent: <code>buffer.db</code>; platform: Postgres + Timescale</td><td>agent đệm rồi phát lại ≤ 50 gói/s</td><td><span class="st done">test từng repo</span> TEL-01..06 · DSH-02..03 · MAP-02</td></tr>
+<tr><td><b>2 · Bật gói</b></td><td>manifest đã ký, cấu hình của tenant, lệnh <code>ota.deploy</code> đã điền <code>env</code></td><td>platform: <code>tenant_package_configs</code>, deployment; agent: <code>ota.db</code></td><td>agent tự rollback; thiếu cấu hình thì lệnh không được gửi (<code>config_missing</code>)</td><td><span class="st done">test từng repo</span> APP-09..11 · APP-15 · APP-19..21 · OTA-09</td></tr>
+<tr><td><b>3 · Cert gói</b></td><td>CSR lên; cert 24 giờ và <code>tenantCaPem</code> về. Khoá riêng không rời máy</td><td>agent: thư mục gắn chỉ đọc vào container; platform: CA theo tenant</td><td>cert cũ dùng tới hết hạn</td><td><span class="st done">test từng repo</span> APP-12..13 · APP-17..18</td></tr>
+<tr><td><b>4 · Danh sách gói và thiết bị</b></td><td><code>package.enabled/disabled</code>, <code>device.*</code>, một luồng <code>seq</code> mỗi tenant</td><td>platform: outbox; robotics-backend: sổ gói</td><td>hụt <code>seq</code> thì tải lại ảnh REST</td><td><span class="st done">gói</span> APP-14 · EXT-47 <span class="st open">thiết bị: chưa ai đọc</span></td></tr>
+<tr><td><b>5 · Bản đồ</b></td><td>cảm biến → đám mây điểm → lưới 2D + mesh <code>glb</code> → bản sao hiển thị</td><td>edge: volume <code>data</code>; robotics-backend: Postgres (bản gốc, bất biến); platform: bản sao</td><td>mạng robot: bridge nối lại; hụt <code>seq</code>: tải lại danh sách bản đồ</td><td><span class="st done">E2E</span> SLM-30: robot → robotics-backend. <span class="st done">test từng repo</span> MAP-11..15: robotics-backend → dashboard</td></tr>
+<tr><td><b>6 · Phiên quét</b></td><td>mở, đóng, huỷ phiên; chọn robot và <code>mapId</code></td><td>edge: volume <code>data</code></td><td>container khởi động lại thì phiên thành <code>failed</code></td><td><span class="st open">chỉ gọi được trên máy edge</span></td></tr>
+<tr><td><b>7 · Quyền đi (lease)</b></td><td>lease 2 s xuống; ack, progress lên</td><td>robotics-backend: Postgres; agent: <code>coord.db</code></td><td>hết hạn thì agent giữ robot ≤ ttl + 100 ms</td><td><span class="st done">test từng repo</span> LSE-01..16 · <span class="st done">E2E robot giả</span> EXT-46</td></tr>
+<tr><td><b>8 · Task</b></td><td>tạo task xuống; đổi trạng thái lên</td><td>robotics-backend: Postgres</td><td>hụt <code>seq</code>: tải lại ảnh</td><td><span class="st open">platform chưa có API tạo task</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-h">Chỗ đường ống còn đứt, cần bạn review</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Chỗ đứt</th><th>Hệ quả</th><th>Đề xuất</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>robotics-backend chưa được cấu hình tin <code>package-root.pem</code></td><td>mapper dùng cert do platform cấp sẽ bị từ chối khi nạp bản đồ (SLM-30 dùng cert của bài test nên không thấy)</td><td>Làm trước: gộp vào <code>--client-ca</code> (ADR-0034)</td></tr>
+<tr><td><b>2</b></td><td>Trang gói trên dashboard chưa có ô nhập cấu hình</td><td>gói <code>slam-mapping</code> bắt buộc có <code>edgeEndpoint</code>, nên chưa bật được từ giao diện</td><td>Dựng form từ khối <code>config</code> của manifest</td></tr>
+<tr><td><b>3</b></td><td>API phiên quét chỉ nghe <code>127.0.0.1</code> trên máy edge</td><td>người dùng không bấm "bắt đầu quét" trên dashboard được</td><td><b>Cần quyết kiến trúc (ADR):</b> lệnh đi qua agent edge, hay qua robotics-backend</td></tr>
+<tr><td><b>4</b></td><td>Chưa có probe ROS 2 thật (<code>probe/ros2</code> rỗng)</td><td>pin, pose, node của robot thật chưa vào hệ thống; robot chưa hiện vị trí trên bản đồ; lease hết hạn chưa dừng được robot thật</td><td>Làm probe trước khi chạy robot thật</td></tr>
+<tr><td><b>5</b></td><td>Platform chưa gọi API tạo task và bỏ qua nội dung sự kiện <code>task</code>, <code>plan</code>, <code>package</code></td><td>chưa giao việc cho robot từ dashboard được</td><td>Theo ADR-0031 (E2E bước 2, EXT-44)</td></tr>
+<tr><td><b>6</b></td><td>robotics-backend lấy danh sách robot từ file, chưa đọc <code>device.*</code> của platform</td><td>thêm robot phải sửa hai nơi</td><td>Đọc ảnh <code>/v1/services/me/devices</code> và sự kiện, như đã làm với gói (ADR-0024)</td></tr>
+<tr><td><b>7</b></td><td>Bản đồ chưa có đường xuống robot</td><td>robot chưa định vị hay dẫn đường trên bản đồ vừa quét</td><td>Đi cùng gói <code>localization</code> / <code>navigation</code></td></tr>
+<tr><td><b>8</b></td><td>Telemetry chưa có nén và xoá theo hạn (mục 05 ghi 7 và 90 ngày là kế hoạch)</td><td>database tăng mãi</td><td>Thêm chính sách Timescale trước khi giao khách</td></tr>
+</tbody></table></div>
 
 <!-- ============ 1. SƠ ĐỒ TẦNG ============ -->
 <h2><span class="no">01</span>Sơ đồ tầng</h2>
@@ -378,7 +426,7 @@ footer p+p{margin-top:6px}
 <tr><td><b>Theo device</b></td><td><code>devices/{id}/telemetry</code> QoS 0 mỗi 2 s · <code>state</code> retained · <code>events</code> · <code>logs/{stream}</code> (M4)<span class="src">protocol-notes §1.1</span></td><td>agent → server</td><td>payload tối đa 64 KB; buffer offline, replay có giới hạn tốc độ</td></tr>
 <tr><td><b>Twin cấu hình</b></td><td><code>devices/{id}/config</code> retained · <code>config/reported</code><span class="src">11-chuc-nang-platform §3.4 · chưa vào asyncapi</span></td><td>hai chiều</td><td>ACL theo deviceId</td></tr>
 <tr><td><b>Enroll, renew</b></td><td><code>POST /v1/enroll</code> (token một lần, TTL 24 h) · <code>POST /v1/agents/me/renew</code><span class="src">ADR-0016 · ROB-0001 · specs/agent-http.yaml</span></td><td>agent → server</td><td>HTTPS, <code>--ca-file</code>; renew qua mTLS</td></tr>
-<tr><td><b>Người dùng ↔ server</b></td><td>REST + SSE (<code>telemetry:{id}</code>, <code>pose</code>)<span class="src">ADR-0007 · api/openapi.yaml</span></td><td>hai chiều</td><td>JWT, RBAC; broker không ra Internet</td></tr>
+<tr><td><b>Người dùng ↔ server</b></td><td>REST + SSE (<code>device.status</code>, <code>pose</code>, <code>map</code>, <code>resync</code>)<span class="src">ADR-0007 · api/openapi.yaml</span></td><td>hai chiều</td><td>JWT, RBAC; broker không ra Internet</td></tr>
 <tr><td><b>Probe API</b></td><td>Unix socket NDJSON: <code>hello</code>/<code>helloAck</code>, <code>data</code>, <code>event</code>, <code>ping</code> 10 s, <code>cmd</code><span class="src">ADR-0004 · protocol-notes §7</span></td><td>probe ↔ agent</td><td>quyền file, không mở port</td></tr>
 <tr><td><b>A · Coord API</b></td><td>HTTP/JSON <code>coord.yaml</code>: task-types, tasks, <code>If-Match</code>, <code>Idempotency-Key</code><span class="src">ADR-0020</span></td><td>platform → robotics-backend</td><td>mTLS giữa hai service</td></tr>
 <tr><td><b>B · Sự kiện service</b></td><td>MQTT <code>services/{coord|platform}/events/…</code> QoS 1 có <code>seq</code>; danh sách robot = ảnh REST + sự kiện device<span class="src">ADR-0020 · ADR-0024</span></td><td>hai chiều</td><td>robotics-backend chỉ subscribe <code>services/platform/events/#</code></td></tr>
@@ -423,6 +471,7 @@ footer p+p{margin-top:6px}
   <span><i style="background:var(--steel)"></i>HTTPS / REST / SSE</span>
   <span><i style="background:var(--warn)"></i>Probe API (Unix socket)</span>
   <span><i style="background:var(--human)"></i>Hub · license · webhook</span>
+  <span><i style="background:var(--rust)"></i>zenoh / ROS 2</span>
   <span><i style="background:var(--ok)"></i>ghi đĩa (SQLite / Postgres)</span>
   <span><i style="background:var(--ink-3)"></i>việc nội bộ</span>
   <button type="button" id="seq-toggle">Mở tất cả</button>
@@ -440,7 +489,7 @@ footer p+p{margin-top:6px}
 <div class="table-wrap"><table class="life-table">
 <thead><tr><th>Dữ liệu</th><th>Sinh ra · nhịp</th><th>Kênh</th><th>Khi mất mạng (agent)</th><th>Lưu ở server</th><th>Hết hạn · xoá</th></tr></thead>
 <tbody>
-<tr><td><b>Telemetry</b><span class="src">protocol-notes §3.1, §6 · ADR-0006</span></td><td>probe <code>data</code> + <code>sysinfo</code> gộp thành envelope mỗi <b>2 s</b> (cấu hình được); <code>seq</code> đơn điệu, bền</td><td>MQTT QoS 0, không retained, ≤ 64 KB</td><td>downsample <b>1 mẫu / 30 s</b>, giữ <b>24 h</b>; đĩa gần đầy thì bỏ mẫu cũ nhất trước</td><td>ingest batch <b>1 s</b> → hypertable <code>telemetry</code>; SSE <code>telemetry:{id}</code></td><td>thô <b>7 ngày</b> (nén); tổng hợp 1 phút <b>90 ngày</b>; Phase 3: Parquet trên MinIO theo năm</td></tr>
+<tr><td><b>Telemetry</b><span class="src">protocol-notes §3.1, §6 · ADR-0006</span></td><td>probe <code>data</code> + <code>sysinfo</code> gộp thành envelope mỗi <b>2 s</b> (cấu hình được); <code>seq</code> đơn điệu, bền</td><td>MQTT QoS 0, không retained, ≤ 64 KB</td><td>downsample <b>1 mẫu / 30 s</b>, giữ <b>24 h</b>; đĩa gần đầy thì bỏ mẫu cũ nhất trước</td><td>ingest batch <b>1 s</b> → hypertable <code>telemetry</code>; dashboard đọc REST mỗi 10 s; SSE chỉ cho <code>pose</code></td><td>kế hoạch, <b>chưa có code</b>: thô <b>7 ngày</b> (nén); tổng hợp 1 phút <b>90 ngày</b>; Phase 3: Parquet trên MinIO theo năm</td></tr>
 <tr><td><b>State thiết bị</b><span class="src">§3.2</span></td><td>khi đổi (pin, pose, node, alarm đang bật)</td><td>MQTT QoS 1, <b>retained</b></td><td>đệm <b>tất cả</b>, replay theo <code>seq</code>, giữ <code>ts</code> gốc</td><td>upsert <code>device_state</code>; broker giữ bản retained cuối</td><td>chỉ bản mới nhất; lịch sử nằm ở events</td></tr>
 <tr><td><b>Events</b><span class="src">§3.3</span></td><td>khi xảy ra (<code>ROS_NODE_DOWN</code> ≤ 10 s, mission, <code>agent.clock_skew</code>...)</td><td>MQTT QoS 1</td><td>đệm <b>tất cả</b>, không bao giờ bỏ để lấy chỗ</td><td>bảng <code>events</code>; nguồn cho alert</td><td><span class="st open">chưa chốt</span></td></tr>
 <tr><td><b>Status agent</b><span class="src">§3.4</span></td><td>lúc connect; LWT do broker phát khi rớt</td><td>MQTT, retained + LWT</td><td>— (offline chính là trạng thái)</td><td><code>agents.online</code>; mọi device trong inventory → offline</td><td>bản retained bị ghi đè lần kế</td></tr>
@@ -786,7 +835,8 @@ const LANE = {
   ING:['Ingest','server'], PG:['Postgres','+ Timescale'], BRK:['EMQX','broker'],
   AGT:['Agent','robot / edge'], ADB:['SQLite agent','buffer·ota·coord'], PRB:['Probe','ros2-probe'],
   REG:['Registry','image + .sig'], DCK:['Docker','trên robot'], RB:['Robotics-backend','điều phối'],
-  HUB:['MechOps Hub','phía MechOps'], EXT:['Provider ngoài','webhook'], NTF:['Kênh báo','email·Telegram·Zalo']
+  HUB:['MechOps Hub','phía MechOps'], EXT:['Provider ngoài','webhook'],
+  RBR:['robot-bridge','trên robot'], EBR:['edge-bridge','máy edge'], SLAM:['slam','máy edge'], MAPR:['mapper','máy edge'], NTF:['Kênh báo','email·Telegram·Zalo']
 };
 const FLOWS = [
  {name:'Enroll và kết nối lần đầu', ids:'PRV-01..02 · ACL-01', when:'M1',
@@ -812,8 +862,8 @@ const FLOWS = [
   note:'Probe không biết MQTT tồn tại. Agent gộp dữ liệu probe với số đo hệ thống thành một envelope. Mất một mẫu QoS 0 không sao: mẫu sau thay thế.',
   lanes:['PRB','AGT','BRK','ING','PG','DSH'], steps:[
   ['PRB','AGT','data NDJSON mỗi 2 s (pin, pose, ROS graph)','p'],['AGT','AGT','gộp sysinfo → envelope v/ts/seq/metrics/profiles','l'],
-  ['AGT','AGT','từ chối nếu > 64 KB','l'],['AGT','BRK','devices/{id}/telemetry QoS 0','m'],['BRK','ING','shared subscription','m'],
-  ['ING','PG','batch insert mỗi 1 s → hypertable telemetry','d'],['ING','DSH','SSE telemetry:{deviceId}','h'],['DSH','DSH','vẽ ECharts','l'],
+  ['AGT','AGT','từ chối nếu > 64 KB','l'],['AGT','BRK','devices/{id}/telemetry QoS 0','m'],['BRK','ING','subscribe devices/+/telemetry','m'],
+  ['ING','PG','batch insert mỗi 1 s → hypertable telemetry','d'],['DSH','PG','REST qua server, tải lại mỗi 10 s','h'],['DSH','DSH','vẽ ECharts','l'],
   ['--','state đổi (pin thấp, node chết)'],['AGT','BRK','devices/{id}/state QoS 1 retained','m'],['ING','PG','upsert device_state','d'],
   ['--','payload lệch schema'],['ING','ING','bỏ + đếm metric, không chết','l']]},
  {name:'Mất mạng, đệm và phát lại', ids:'TEL-04..05', when:'M1',
@@ -901,13 +951,33 @@ const FLOWS = [
   ['DSH','SRV','deployment, provider = ngoài','h'],['SRV','EXT','webhook job, ký HMAC + X-MechOps-Timestamp','u'],
   ['EXT','SRV','POST /v1/provider-jobs/{id}/events','u'],['SRV','SRV','lệch giờ > 5 phút hoặc sai chữ ký → từ chối','l'],['SRV','DSH','trạng thái job','h']]},
  {name:'Robotics-backend biết danh sách robot', ids:'ADR-0024', when:'M2b–M3',
-  note:'Ảnh trạng thái qua REST lúc khởi động, rồi sự kiện thay đổi qua MQTT có <code>seq</code>; hụt <code>seq</code> thì lấy lại ảnh.',
+  note:'<b>Platform đã phát, robotics-backend chưa đọc</b> (đang dùng <code>--fleet-file</code>). Ảnh trạng thái qua REST lúc khởi động, rồi sự kiện thay đổi qua MQTT có <code>seq</code>; hụt <code>seq</code> thì lấy lại ảnh.',
   lanes:['RB','SRV','BRK'], steps:[
   ['RB','SRV','GET ảnh danh sách device (mTLS)','h'],['SRV','BRK','B · services/platform/events/device (seq)','m'],['BRK','RB','sự kiện (chỉ đọc nhánh này)','m'],
-  ['--','hụt seq'],['RB','SRV','lấy lại ảnh','h']]}
+  ['--','hụt seq'],['RB','SRV','lấy lại ảnh','h']]},
+ {name:'Quét bản đồ: từ cảm biến tới dashboard', ids:'SLM-06 · SLM-20..32 · CMP-07 · MAP-11..15', when:'đang làm',
+  note:'Bản gốc nằm ở robotics-backend, platform chỉ giữ bản sao để hiển thị. Đầu tới robotics-backend đã chạy E2E (SLM-30); cả chuỗi là SLM-01, chưa chạy. Mở và đóng phiên hiện chỉ gọi được trên máy edge.',
+  lanes:['RBR','EBR','SLAM','MAPR','RB','SRV','DSH'], steps:[
+  ['SLAM','SLAM','mở phiên {mapId, robot}','l'],['RBR','EBR','lidar, IMU, odom','z'],['EBR','SLAM','topic /<deviceId>/…','z'],
+  ['SLAM','SLAM','mỗi robot một graph_slam','l'],['SLAM','SLAM','đóng phiên: lưu đám mây điểm vào volume data','d'],
+  ['SLAM','MAPR','POST /v1/jobs (127.0.0.1)','h'],['MAPR','MAPR','ghép → lưới 2D + mesh glb','l'],
+  ['MAPR','RB','POST …/versions, cert gói','h'],['RB','RB','tx: version + map.published vào outbox','d'],
+  ['RB','SRV','map.published (seq)','m'],['SRV','RB','tải file theo uri','h'],['SRV','SRV','kiểm digest, lưu bản sao','d'],['SRV','DSH','SSE map → tải bản mới','h'],
+  ['--','robot của tenant khác'],['EBR','RBR','từ chối: cert không về CA của tenant','z'],
+  ['--','không đủ vùng chồng để ghép'],['MAPR','SLAM','no_overlap; không nạp gì','h'],
+  ['--','platform hụt seq'],['SRV','RB','GET /maps, tải lại danh sách','h']]},
+ {name:'Bật gói: cấu hình, cert và sự kiện', ids:'APP-12..14 · APP-17..21 · EXT-47', when:'M3b',
+  note:'Một lần bấm "bật" sinh hai đường: lệnh cài tới agent và sự kiện tới robotics-backend. Robotics-backend chỉ nhận dữ liệu từ gói đang bật.',
+  lanes:['DSH','SRV','PG','AGT','DCK','RB'], steps:[
+  ['DSH','SRV','bật gói + config','h'],['SRV','SRV','kiểm config theo manifest','l'],['SRV','PG','tx: cấu hình, bản cài, sự kiện','d'],
+  ['SRV','RB','package.enabled (seq)','m'],['SRV','SRV','điền ${config…}, ${tenant}, ${backend.url}','l'],
+  ['SRV','AGT','ota.deploy','m'],['AGT','AGT','sinh khoá gói + CSR','l'],['AGT','SRV','POST /v1/package-certs','h'],
+  ['SRV','AGT','cert 24 giờ + tenantCaPem','h'],['AGT','DCK','tạo container, gắn cert chỉ đọc','l'],['AGT','SRV','ota/state SUCCESS','m'],
+  ['--','cấu hình sai hoặc thiếu'],['SRV','DSH','400 config_invalid, hoặc lỗi config_missing','h'],
+  ['--','robotics-backend hụt seq'],['RB','SRV','GET /v1/services/me/packages','h']]}
 ];
 
-const KIND = {m:'--ts', h:'--steel', p:'--warn', u:'--human', d:'--ok', l:'--ink-3'};
+const KIND = {m:'--ts', h:'--steel', p:'--warn', u:'--human', d:'--ok', l:'--ink-3', z:'--rust'};
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; return e; }
 function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
@@ -982,8 +1052,8 @@ function renderFlows(){
 const LIFE = [
   ['agent','Sinh ra','probe data + sysinfo, envelope có seq','2 s'],
   ['agent','Mất mạng: đệm','buffer.db, 1 mẫu / 30 s; đĩa gần đầy bỏ cũ nhất','≤ 24 h'],
-  ['srv','Ingest','shared subscription, batch insert, ghi theo ts gốc','batch 1 s'],
-  ['srv','Thô (nén)','hypertable telemetry, SSE cho dashboard','7 ngày'],
+  ['srv','Ingest','batch insert, ghi theo ts gốc','batch 1 s'],
+  ['srv','Thô (nén)','hypertable telemetry; nén và xoá chưa có code','7 ngày'],
   ['srv','Tổng hợp 1 phút','continuous aggregate, biểu đồ 7 ngày / tuỳ chọn','90 ngày'],
   ['later','Kho năm (Phase 3)','Parquet trên MinIO, replay, dataset','theo năm']
 ];
@@ -1086,14 +1156,16 @@ const REPOS = [
    {p:'server/migrations/0001..0004', n:'schema', s:'done', r:'enroll_tokens, agents, devices, mqtt_acl, events, hypertable telemetry, users, groups, models, audit_log.', i:'sqlx migrate', o:'—', h:'các bảng', t:'—', f:[1,3]},
    {p:'protocol/ · specs/ (bản ghim)', n:'protocol', s:'done', r:'Topic + kiểu sinh từ bản ghim specs của agent.', i:'specs/', o:'kiểu Rust cho server', h:'—', t:'TEL-01', f:[3]}]],
   ['Server sắp làm',[
-   {p:'server: fleet', n:'fleet (deploy, wave)', s:'next', r:'Chia deployment thành wave, gửi ota.deploy, dừng wave khi có rollback.', i:'dashboard, ota/state', o:'cmd', h:'deployments, waves', t:'OTA-08..10', f:[7,14]},
-   {p:'server: coord client', n:'coord client', s:'next', r:'Gọi Coord API (kênh A), nghe events (kênh B) lên SSE.', i:'dashboard, services/coord/events', o:'POST /tasks', h:'—', t:'—', f:[8]},
+   {p:'server/src/deploy.rs', n:'deploy (wave)', s:'done', r:'Chia deployment thành wave, gửi ota.deploy, dừng wave khi có rollback.', i:'dashboard, ota/state', o:'cmd', h:'deployments, waves', t:'OTA-08..10', f:[7,14]},
+   {p:'server/src/coord.rs', n:'coord client', s:'now', r:'Đã có: đọc danh sách bản đồ, tải file, hỏi robot có đang giữ task không. Chưa có: tạo task, đưa sự kiện task lên SSE.', i:'dashboard, services/coord/events', o:'GET maps, tasks', h:'—', t:'—', f:[8]},
    {p:'server/src/coordmaps.rs · dashboard/app/map', n:'bản đồ từ coord', s:'done', r:'Nghe cả luồng <code>services/coord/events/#</code> theo <code>seq</code> (hụt hoặc nối lại thì tải lại ảnh); <code>map.published</code> → kéo file theo digest về bản sao chỉ đọc, SSE <code>map</code>; dashboard tự đổi version, ghép mesh <code>glb</code> (GLTFLoader); robotics-backend khai <code>maps</code> thì khoá tải tay (409). ADR-0032.', i:'services/coord/events, Coord API', o:'/v1/maps, /v1/map-meshes, SSE map', h:'volume assets', t:'MAP-11..15', f:[]},
-   {p:'server: alert', n:'alert', s:'next', r:'Rule, gộp cửa sổ 60 s, cooldown, thông báo.', i:'state, events, online', o:'email / Telegram / Zalo, SSE', h:'alert_rules, alarms', t:'ALT-01..04', f:[13]},
+   {p:'server/src/alerts.rs · notify.rs', n:'alert', s:'done', r:'Rule, gộp cửa sổ 60 s, cooldown, thông báo.', i:'state, events, online', o:'email / Telegram / webhook', h:'alarms, alert_notifications', t:'ALT-01..04', f:[13]},
    {p:'server: relay', n:'relay', s:'next', r:'WebSocket terminal giữa dashboard và agent, ghi audit.', i:'agent WS, dashboard', o:'byte hai chiều', h:'audit_log', t:'TRM-01..03', f:[12]},
    {p:'server: twin · logs', n:'twin · logs', s:'next', r:'desired/reported; mở/tắt log theo phiên.', i:'dashboard, config/reported', o:'devices/{id}/config, cmd', h:'—', t:'CFG-01 · TRM-04', f:[10,11]},
    {p:'server: license · hub sync · provider', n:'license · hub · provider', s:'next', r:'Kiểm license offline, đồng bộ Hub, webhook provider HMAC.', i:'Hub, provider', o:'402/409, webhook', h:'license, provider_jobs', t:'APP-*', f:[14,15]},
-   {p:'server: platform events', n:'platform events', s:'next', r:'Phát services/platform/events/device có seq; ảnh REST cho robotics-backend.', i:'ingest', o:'MQTT kênh B', h:'seq', t:'—', f:[16]},
+   {p:'server/src/outbox.rs · services.rs', n:'platform events', s:'done', r:'Phát services/platform/events/{device,package} chung một luồng seq; ảnh REST cho robotics-backend. Robotics-backend mới đọc phần package.', i:'ingest', o:'MQTT kênh B', h:'outbox, seq', t:'APP-14', f:[16,18]},
+   {p:'server/src/packages.rs', n:'kho gói', s:'done', r:'Nạp manifest đã ký; bật, gỡ, đổi chế độ; kiểm và giữ cấu hình gói theo tenant.', i:'dashboard', o:'deploy, platform events', h:'packages, package_installations, tenant_package_configs', t:'APP-01..03 · APP-20..21', f:[14,18]},
+   {p:'server/src/pkgcert.rs', n:'cert gói', s:'done', r:'Ký cert gói 24 giờ bằng CA riêng của tenant, dưới CA gói gốc (ADR-0034).', i:'CSR từ agent (mTLS)', o:'certPem, tenantCaPem', h:'tenant_package_cas', t:'APP-13 · APP-17', f:[18]},
    {p:'DB: retention · aggregate', n:'retention', s:'next', r:'Nén telemetry, continuous aggregate 1 phút, retention 7 / 90 ngày, backup.', i:'—', o:'—', h:'telemetry', t:'INS-03 · LOD-01', f:[3]}]],
   ['Dashboard',[
    {p:'dashboard/app/api/auth · api/v1/[...path]', n:'BFF · proxy', s:'done', r:'Đổi JWT lấy cookie httpOnly; chuyển /api/v1/* (cả SSE) sang server.', i:'trình duyệt', o:'server :8443', h:'cookie phiên', t:'DSH-04', f:[1,3]},
@@ -1131,7 +1203,7 @@ const REPOS = [
    {p:'packages/robotics-backend', n:'robotics-backend (manifest)', s:'next', r:'Manifest gói <code>fleet</code> đầu tiên, trỏ image do CI robotics-backend build theo digest.', i:'digest image từ repo robotics-backend', o:'ứng viên lên Hub', h:'—', t:'APP-06', f:[14]},
    {p:'packages/ros-bridge', n:'ros-bridge', s:'next', r:'Cầu ROS robot ↔ edge bằng Zenoh (rmw_zenoh), không để DDS ra mạng nhà máy.', i:'ROS 2 trên robot', o:'ROS 2 trên edge', h:'—', t:'—', f:[14]},
    {p:'packages/slam-2d', n:'slam-2d', s:'next', r:'SLAM 2D lidar; bản đồ tự vào <code>map import</code> của robotics-backend.', i:'lidar, odom', o:'bản đồ → map import', h:'volume của gói', t:'APP-08', f:[14]},
-   {p:'packages/slam-mapping', n:'slam-mapping', s:'now', r:'Gói <code>robot+fleet</code> (ADR-0032): robot stream lidar/IMU/odom qua zenoh; edge chạy image graph_slam ghim digest (dự án riêng của founder) mỗi robot một tiến trình, bộ xuất Open3D ra lưới 2D + mesh <code>glb</code>, ghép nhiều robot và quét thêm bản đồ cũ, nhập vào robotics-backend qua Package API (năng lực <code>mapping</code>).', i:'lidar, IMU, odom (zenoh)', o:'bản đồ → Package API', h:'volume của gói', t:'SLM-01..13', f:[14]},
+   {p:'packages/slam-mapping', n:'slam-mapping', s:'now', r:'Gói <code>robot+fleet</code> (ADR-0032): robot stream lidar/IMU/odom qua zenoh; edge chạy image graph_slam ghim digest (dự án riêng của founder) mỗi robot một tiến trình, bộ xuất Open3D ra lưới 2D + mesh <code>glb</code>, ghép nhiều robot và quét thêm bản đồ cũ, nhập vào robotics-backend qua Package API (năng lực <code>mapping</code>).', i:'lidar, IMU, odom (zenoh)', o:'bản đồ → Package API', h:'volume của gói', t:'SLM-01..13', f:[17,14]},
    {p:'packages/localization · navigation', n:'localization · navigation', s:'next', r:'Định vị trên bản đồ có sẵn; Nav2 cấu hình sẵn, đi theo lease của robotics-backend.', i:'bản đồ, lease (qua probe)', o:'lệnh vận tốc nội bộ robot', h:'—', t:'APP-*', f:[8,14]},
    {p:'packages/event-recorder · diagnostics', n:'event-recorder · diagnostics', s:'next', r:'rosbag quanh sự kiện; sức khoẻ pin, động cơ, cảm biến → telemetry.', i:'ROS 2 topic', o:'file bag, telemetry qua probe', h:'volume của gói', t:'—', f:[3,14]}]],
   ['Gói thêm (M5)',[
@@ -1197,6 +1269,72 @@ function tagFlows(){
   });
 }
 renderMods(); tagFlows();
+
+/* Đường ống dữ liệu: mỗi dải có ô [cột đầu, cột cuối, tên, phụ] và mũi tên [ô từ, ô tới, nhãn, loại, 'x' = chưa nối]. */
+const PCOL = ['Robot','Máy edge','Robotics-backend','Platform','Dashboard'];
+const PIPES = [
+ ['1 · Số đo và trạng thái', [[0,0,'agent','probe: chưa có'],[3,3,'ingest','Postgres + Timescale'],[4,4,'robot, cảnh báo','biểu đồ 10 s']],
+  [[0,1,'telemetry 2 s · state · events','m'],[1,2,'SSE status, pose','h']]],
+ ['2 · Bật gói và cấu hình', [[0,1,'agent trên robot và agent trên máy edge','OTA: tải, kiểm chữ ký, chạy, tự rollback'],[3,3,'kho gói · deploy','cấu hình theo tenant'],[4,4,'trang gói','chưa có ô cấu hình']],
+  [[2,1,'bật gói','h'],[2,1,'nhập cấu hình','h','x'],[1,0,'ota.deploy','m'],[0,1,'ota/state','m']]],
+ ['3 · Cert gói theo tenant', [[0,1,'agent','giữ khoá, gắn cert chỉ đọc vào container'],[3,3,'pkgcert','CA của tenant']],
+  [[0,1,'CSR (mTLS)','h'],[1,0,'cert 24 giờ + CA tenant','h']]],
+ ['4 · Danh sách gói và thiết bị', [[2,2,'sổ gói · sổ robot','sổ robot đọc từ file'],[3,3,'outbox','một luồng seq']],
+  [[1,0,'package.* ','m'],[1,0,'device.*','m','x']]],
+ ['5 · Bản đồ', [[0,0,'robot-bridge','lidar, IMU, odom'],[1,1,'slam → mapper','lưới 2D + mesh glb'],[2,2,'maps','bản gốc, bất biến'],[3,3,'coordmaps','bản sao hiển thị'],[4,4,'bản đồ 2D / 3D','tự đổi version']],
+  [[0,1,'5 topic cảm biến','z'],[1,2,'POST version','h'],[2,3,'map.published','m'],[3,2,'tải file + digest','h'],[3,4,'SSE map + file','h']]],
+ ['6 · Điều khiển phiên quét', [[1,1,'API phiên quét','127.0.0.1'],[4,4,'nút quét','chưa có']],
+  [[1,0,'mở / đóng phiên: chưa quyết đi đường nào','h','x']]],
+ ['7 · Quyền đi (lease)', [[0,0,'agent · coord','hết hạn thì giữ'],[2,2,'lease · traffic','chỉ huy, epoch']],
+  [[1,0,'lease 2 s','m'],[0,1,'ack · progress','m']]],
+ ['8 · Task', [[2,2,'tasks','máy trạng thái'],[3,3,'coord client','chỉ đọc'],[4,4,'trang task','chưa có']],
+  [[2,1,'tạo task','h','x'],[1,0,'POST /tasks','h','x'],[0,1,'task.changed','m','x']]]
+];
+function drawPipes(){
+  const box=document.getElementById('pipes'); box.textContent='';
+  const BW=126, GAP=124, L=14, rowA=27, W=L*2+BW*5+GAP*4, cx=c=>L+c*(BW+GAP);
+  const used=r=>{ const per={}; r[2].forEach(a=>{const k=Math.min(a[0],a[1]); per[k]=(per[k]||0)+1;}); return Math.max(...Object.values(per)); };
+  const hs=PIPES.map(r=>Math.max(46,used(r)*rowA+8));
+  const H=44+hs.reduce((a,h)=>a+h+36,0);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Tám đường ống dữ liệu giữa robot, máy edge, robotics-backend, platform và dashboard'});
+  const ink=css('--ink'), ink2=css('--ink-2'), rule=css('--rule'), surf=css('--surface'), sunk=css('--sunk'), paper=css('--paper'), gate=css('--gate');
+  const defs=el('defs',{}), cols={m:css(KIND.m),h:css('--ok'),z:css(KIND.z),x:gate};
+  for(const k in cols){ const m=el('marker',{id:'p-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'}); m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z',fill:cols[k]})); defs.appendChild(m); }
+  svg.appendChild(defs);
+  PCOL.forEach((n,c)=>{
+    svg.appendChild(el('rect',{x:cx(c),y:6,width:BW,height:24,rx:6,fill:sunk}));
+    svg.appendChild(el('text',{x:cx(c)+BW/2,y:22,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:ink},n));
+  });
+  let y=44;
+  PIPES.forEach(([name,boxes,arrows],ri)=>{
+    const h=hs[ri];
+    svg.appendChild(el('line',{x1:L,y1:y,x2:W-L,y2:y,stroke:rule}));
+    svg.appendChild(el('text',{x:L,y:y+17,'font-size':12,'font-weight':700,fill:ink},name));
+    const top=y+25;
+    boxes.forEach(([a,b,t,sub])=>{
+      const x=cx(a), w=cx(b)+BW-x;
+      svg.appendChild(el('rect',{x,y:top,width:w,height:h,rx:7,fill:surf,stroke:rule}));
+      svg.appendChild(el('text',{x:x+w/2,y:top+h/2-3,'text-anchor':'middle','font-size':11,'font-weight':700,fill:ink},t));
+      svg.appendChild(el('text',{x:x+w/2,y:top+h/2+11,'text-anchor':'middle','font-size':9.5,fill:ink2},sub));
+    });
+    const tot={}, seen={};
+    arrows.forEach(a=>{const k=Math.min(a[0],a[1]); tot[k]=(tot[k]||0)+1;});
+    arrows.forEach(([a,b,label,k,miss])=>{
+      const g=Math.min(a,b), i=seen[g]||0; seen[g]=i+1;
+      const xl=cx(boxes[g][1])+BW, xr=cx(boxes[g+1][0]);
+      const yy=top+h/2-(tot[g]*rowA)/2+i*rowA+19, c=miss?gate:cols[k];
+      const x1=a<b?xl+3:xr-3, x2=a<b?xr-3:xl+3;
+      const ln=el('line',{x1,y1:yy,x2,y2:yy,stroke:c,'stroke-width':1.8,'marker-end':`url(#p-${miss?'x':k})`});
+      if(miss) ln.setAttribute('stroke-dasharray','5 4');
+      svg.appendChild(ln);
+      svg.appendChild(halo(el('text',{x:(xl+xr)/2,y:yy-7,'text-anchor':'middle','font-size':10.5,fill:miss?gate:ink},label),paper));
+    });
+    y+=h+36;
+  });
+  box.appendChild(svg);
+}
+drawPipes();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawPipes);
 </script>
 
 </body>
