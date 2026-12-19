@@ -75,6 +75,7 @@ CATALOG = {
   # P. Điều phối — robotics-backend (ADR-0020, ADR-0024, RBE-0001)
   "SVC-01": ("U", "Test vector api/ qua kiểu typify"), "SVC-02": ("I", "Thiếu cert/sai CN → từ chối"),
   "SVC-03": ("I", "status retained online + LWT offline"), "SVC-04": ("U", "ttl ngoài 500–5000 → không khởi động"),
+  "SVC-07": ("I", "--client-ca gộp CA gói gốc → nhận cert gói 3 tầng"),
   "LDR-01": ("I", "Hai instance → một chỉ huy, epoch +1"), "LDR-02": ("I", "Mất PG → ngừng lease ≤ ttl/2"),
   "LDR-03": ("I", "Instance dự phòng không phát lease"),
   "EVB-01": ("I", "seq liên tục qua đổi chỉ huy"), "EVB-02": ("I", "Broker mất 10 s → phát lại đúng thứ tự"),

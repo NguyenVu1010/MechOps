@@ -1,7 +1,7 @@
 # ADR-0034: Cách ly tenant giữa thành phần gói bằng CA trung gian theo tenant; cấu hình gói theo tenant đi vào env của thành phần
 - Status: accepted
 - Date: 2026-12-18
-- Covers: [SLM-06, APP-17, APP-18, APP-19, APP-20]
+- Covers: [SLM-06, APP-17, APP-18, APP-19, APP-20, SVC-07]
 - Liên quan: ADR-0016 (CA, enroll), ADR-0025 (gói tính năng), ADR-0031 (cert gói do agent xin hộ),
   ADR-0032 (pipeline bản đồ, bridge zenoh)
 

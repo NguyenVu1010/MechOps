@@ -149,6 +149,7 @@
 | SVC-02 | I | Client không cert hoặc CN khác `mechops-server` | Bắt tay TLS bị từ chối hoặc 403, có log |
 | SVC-03 | I | Instance lên rồi bị kill -9 | `status` retained `online` kèm epoch, sau đó LWT `offline` |
 | SVC-04 | U | Cấu hình ttl ngoài 500–5000 | Không khởi động, lỗi rõ |
+| SVC-07 | I | `--client-ca` gộp CA của instance với CA gói gốc (thêm 2026-12-20, ADR-0034; SVC-05, SVC-06 đã giữ chỗ trong plan m2b-khung-service) | Cert gói ba tầng (CA gói gốc → CA tenant → leaf) gọi được Package API của đúng tenant, tenant khác → 403; cert gói cũ do CA instance ký và cert platform vẫn qua. File thiếu CA gói gốc → cert ba tầng bị từ chối ở bắt tay TLS, có log |
 | LDR-01 | I | Hai instance cùng khởi động | Đúng một bên giữ lock, epoch tăng đúng 1 |
 | LDR-02 | I | Cắt kết nối PG của bên chỉ huy | Ngừng phát lease trong ≤ ttl/2; bên kia lên với epoch+1 |
 | LDR-03 | I | Instance dự phòng | Không publish gì trên `devices/+/coord/lease` |
