@@ -18,4 +18,9 @@ requirements:
 > của nó đã pass trong tracker. Tick tay sẽ bị `./mo trace` chặn — đó là
 > cách tasks.md biến thành nguồn 'đã xong' thứ hai và nói dối.
 
-- [ ] T1 — <mô tả> · `<TEST-ID>`
+- [ ] T1 — Image Gazebo chạy `warehouse`, phát đủ lidar, IMU, odom; đo tốc độ và RAM · `SLM-01`
+- [ ] T2 — Gazebo trực tiếp qua cặp bridge vào `slam` (chưa có agent): đóng phiên ra được lưới; chốt cách xử lý dấu giờ · `SLM-01`
+- [ ] T3 — Hai máy dind với agent thật, enroll, kéo image từ registry nội bộ · `SLM-01`
+- [ ] T4 — Nạp gói ký khoá tạm, bật gói từ trình duyệt, bốn thành phần chạy khoẻ · `SLM-01`
+- [ ] T5 — Hàm IoU với `warehouse.sdf`, đo ba lượt, chốt ngưỡng rồi khoá testcases · `SLM-01`
+- [ ] T6 — Nối toàn chuỗi tới trang bản đồ đang mở; bài xanh và đỏ đúng khâu khi cố ý làm hỏng · `SLM-01`
