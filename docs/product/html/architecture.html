@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-19 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> thêm mục <a href="#pipeline">Đường ống dữ liệu giữa các module</a>: 8 đường ống vẽ theo code, gồm đường bản đồ SLAM, cert gói theo tenant và cấu hình gói (ADR-0032, ADR-0034), kèm 8 chỗ còn đứt cần review. Sửa các dòng cũ lệch code: telemetry lên dashboard bằng REST 10 s, không phải SSE; triển khai gói, cảnh báo và sự kiện platform đã có code. Code ở máy dev, chưa push.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-20):</b> robotics-backend nhận cert gói do platform cấp khi <code>--client-ca</code> gộp <code>ca.pem</code> và <code>package-root.pem</code> (SVC-07), nên chỗ đứt số 1 ở mục <a href="#pipeline">Đường ống dữ liệu</a> đã nối. Bịt hai khe để robot khác được cấp vào đoạn có xe: lúc huỷ task (LSE-17, <b>chờ founder quyết</b> vì đổi quyết định S0029) và lúc kho lỗi khi robot tới đích (LSE-18). Kho lỗi lúc ghi kết quả task không còn làm task kẹt hay thành <code>done</code> sai (ALC-09, ALC-10); còn ca hiếm ghi trong nhật ký. Bộ tích hợp 119 test ID xanh, PRF-01 p99 40 ms. Thứ tự tiếp: SLM-01, rồi thử robot tự khám phá. Code ở máy dev, chưa push.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -260,7 +260,7 @@ footer p+p{margin-top:6px}
 <tr><td><b>4 · Danh sách gói và thiết bị</b></td><td><code>package.enabled/disabled</code>, <code>device.*</code>, một luồng <code>seq</code> mỗi tenant</td><td>platform: outbox; robotics-backend: sổ gói</td><td>hụt <code>seq</code> thì tải lại ảnh REST</td><td><span class="st done">gói</span> APP-14 · EXT-47 <span class="st open">thiết bị: chưa ai đọc</span></td></tr>
 <tr><td><b>5 · Bản đồ</b></td><td>cảm biến → đám mây điểm → lưới 2D + mesh <code>glb</code> → bản sao hiển thị</td><td>edge: volume <code>data</code>; robotics-backend: Postgres (bản gốc, bất biến); platform: bản sao</td><td>mạng robot: bridge nối lại; hụt <code>seq</code>: tải lại danh sách bản đồ</td><td><span class="st done">E2E</span> SLM-30: robot → robotics-backend. <span class="st done">test từng repo</span> MAP-11..15: robotics-backend → dashboard</td></tr>
 <tr><td><b>6 · Phiên quét</b></td><td>mở, đóng, huỷ phiên; chọn robot và <code>mapId</code></td><td>edge: volume <code>data</code></td><td>container khởi động lại thì phiên thành <code>failed</code></td><td><span class="st open">chỉ gọi được trên máy edge</span></td></tr>
-<tr><td><b>7 · Quyền đi (lease)</b></td><td>lease 2 s xuống; ack, progress lên</td><td>robotics-backend: Postgres; agent: <code>coord.db</code></td><td>hết hạn thì agent giữ robot ≤ ttl + 100 ms</td><td><span class="st done">test từng repo</span> LSE-01..16 · <span class="st done">E2E robot giả</span> EXT-46</td></tr>
+<tr><td><b>7 · Quyền đi (lease)</b></td><td>lease 2 s xuống; ack, progress lên</td><td>robotics-backend: Postgres; agent: <code>coord.db</code></td><td>hết hạn thì agent giữ robot ≤ ttl + 100 ms</td><td><span class="st done">test từng repo</span> LSE-01..18 · <span class="st done">E2E robot giả</span> EXT-46</td></tr>
 <tr><td><b>8 · Task</b></td><td>tạo task xuống; đổi trạng thái lên</td><td>robotics-backend: Postgres</td><td>hụt <code>seq</code>: tải lại ảnh</td><td><span class="st open">platform chưa có API tạo task</span></td></tr>
 </tbody></table></div>
 
@@ -268,7 +268,7 @@ footer p+p{margin-top:6px}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>Chỗ đứt</th><th>Hệ quả</th><th>Đề xuất</th></tr></thead>
 <tbody>
-<tr><td><b>1</b></td><td>robotics-backend chưa được cấu hình tin <code>package-root.pem</code></td><td>mapper dùng cert do platform cấp sẽ bị từ chối khi nạp bản đồ (SLM-30 dùng cert của bài test nên không thấy)</td><td>Làm trước: gộp vào <code>--client-ca</code> (ADR-0034)</td></tr>
+<tr><td><b>1</b></td><td><span class="st done">đã nối</span> robotics-backend tin <code>package-root.pem</code></td><td>cert gói do platform cấp dùng được đúng tenant của nó; cert cũ vẫn qua (SVC-07)</td><td>Khi cài: gộp <code>ca.pem</code> và <code>package-root.pem</code> thành file <code>--client-ca</code>, rồi khởi động lại dịch vụ. Trọn chuỗi với platform thật kiểm ở SLM-01</td></tr>
 <tr><td><b>2</b></td><td>Trang gói trên dashboard chưa có ô nhập cấu hình</td><td>gói <code>slam-mapping</code> bắt buộc có <code>edgeEndpoint</code>, nên chưa bật được từ giao diện</td><td>Dựng form từ khối <code>config</code> của manifest</td></tr>
 <tr><td><b>3</b></td><td>API phiên quét chỉ nghe <code>127.0.0.1</code> trên máy edge</td><td>người dùng không bấm "bắt đầu quét" trên dashboard được</td><td><b>Cần quyết kiến trúc (ADR):</b> lệnh đi qua agent edge, hay qua robotics-backend</td></tr>
 <tr><td><b>4</b></td><td>Chưa có probe ROS 2 thật (<code>probe/ros2</code> rỗng)</td><td>pin, pose, node của robot thật chưa vào hệ thống; robot chưa hiện vị trí trên bản đồ; lease hết hạn chưa dừng được robot thật</td><td>Làm probe trước khi chạy robot thật</td></tr>
