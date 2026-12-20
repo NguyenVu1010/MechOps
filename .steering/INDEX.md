@@ -1,13 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 4 plan · 80 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 65 · wrong 4
+> 4 plan · 81 mục nhật ký · 5 chưa đóng · decision 10 · discovery 2 · risky 65 · wrong 4
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
-| [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [3 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
+| [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [4 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -23,6 +23,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | discovery | infra | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | infra | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
@@ -32,6 +33,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | 2026-12-20 | discovery | open | infra | SLM-01 | — | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |
 | [S0080](entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; F=packages/slam-mappi |
 | [S0079](entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; W=/tmp/form; rm -rf $ |

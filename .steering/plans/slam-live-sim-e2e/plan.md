@@ -75,4 +75,9 @@ Không có. `fantoccini` đã duyệt ở ADR-0031; Gazebo, dind và registry ch
 2. RAM 9 GB: instance, hai daemon, SLAM (trần 4 GB), Gazebo và trình duyệt cùng lúc.
 3. Dấu giờ mô phỏng so với giờ thật (mục 3).
 
-Ba điểm này làm trước (T1–T3). Hỏng điểm nào thì sửa plan trước khi viết bài test.
+4. Vị trí gắn lidar: `slam` không đọc `/tf_static` và gói không truyền thông số robot, nên SLAM coi lidar
+   trùng gốc IMU và không dùng odom bánh xe (`config/default.yaml` của `graph_slam`). Bài này sinh robot
+   mô phỏng bằng chính cấu hình mặc định đó. Robot thật gắn lidar lệch thì chưa được hỗ trợ: việc riêng,
+   ghi trong nhật ký, không che bằng `OVERLAY` đặt tay ở bài test.
+
+Các điểm 1–3 làm trước (T1–T3). Hỏng điểm nào thì sửa plan trước khi viết bài test.

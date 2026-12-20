@@ -15,11 +15,11 @@
 
 ## Tiến độ
 
-- Task: **0/1** `░░░░░░░░░░░░` — dấu tích do máy điền từ tracker
+- Task: **0/6** `░░░░░░░░░░░░` — dấu tích do máy điền từ tracker
 - Test ID: **0/1** `░░░░░░░░░░░░`
 
 | Test ID | Trạng thái |
 |---|---|
 | `SLM-01` | ⬜ |
 
-- Nhật ký: [3 mục](JOURNAL.md)
+- Nhật ký: [4 mục](JOURNAL.md) · ⚠️ **1 chưa đóng**

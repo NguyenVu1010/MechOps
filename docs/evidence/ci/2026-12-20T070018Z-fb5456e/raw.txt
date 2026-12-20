@@ -1,0 +1,62 @@
+ Container mechops-e2e-emqx-1 Running 
+ Container mechops-e2e-postgres-1 Running 
+ Volume mechops-e2e_map-certs Creating 
+ Volume mechops-e2e_map-certs Creating 
+ Volume mechops-e2e_map-signal Creating 
+ Volume mechops-e2e_map-signal Creating 
+ Volume mechops-e2e_map-data Creating 
+ Volume mechops-e2e_map-data Creating 
+ Volume mechops-e2e_map-work Creating 
+ Volume mechops-e2e_map-work Creating 
+ Volume mechops-e2e_map-certs Created 
+ Volume mechops-e2e_map-certs Created 
+ Container mechops-e2e-map-certs-1 Creating 
+ Volume mechops-e2e_map-work Created 
+ Volume mechops-e2e_map-work Created 
+ Volume mechops-e2e_map-signal Created 
+ Volume mechops-e2e_map-signal Created 
+ Volume mechops-e2e_map-data Created 
+ Volume mechops-e2e_map-data Created 
+ Container mechops-e2e-map-certs-1 Created 
+ Container mechops-e2e-map-edge-1 Creating 
+ Container mechops-e2e-map-edge-1 Created 
+ Container mechops-e2e-map-robot-1 Creating 
+ Container mechops-e2e-map-slam-1 Creating 
+ Container mechops-e2e-map-kernel-1 Creating 
+ Container mechops-e2e-map-robot-1 Created 
+ Container mechops-e2e-map-robot-ros-1 Creating 
+ Container mechops-e2e-map-kernel-1 Created 
+ Container mechops-e2e-map-mapper-1 Creating 
+ Container mechops-e2e-map-slam-1 Created 
+ Container mechops-e2e-map-mapper-1 Created 
+ Container mechops-e2e-map-robot-ros-1 Created 
+ Container mechops-e2e-map-certs-1 Starting 
+ Container mechops-e2e-map-certs-1 Started 
+ Container mechops-e2e-map-certs-1 Waiting 
+ Container mechops-e2e-map-certs-1 Exited 
+ Container mechops-e2e-map-edge-1 Starting 
+ Container mechops-e2e-map-edge-1 Started 
+ Container mechops-e2e-postgres-1 Waiting 
+ Container mechops-e2e-map-slam-1 Starting 
+ Container mechops-e2e-map-robot-1 Starting 
+ Container mechops-e2e-map-slam-1 Started 
+ Container mechops-e2e-map-robot-1 Started 
+ Container mechops-e2e-map-robot-ros-1 Starting 
+ Container mechops-e2e-map-robot-ros-1 Started 
+ Container mechops-e2e-postgres-1 Healthy 
+ Container mechops-e2e-map-kernel-1 Starting 
+ Container mechops-e2e-map-kernel-1 Started 
+ Container mechops-e2e-map-mapper-1 Starting 
+ Container mechops-e2e-map-mapper-1 Started 
+ Container mechops-e2e-map-test-run-fd96cad4f53e Creating 
+ Container mechops-e2e-map-test-run-fd96cad4f53e Created 
+slm30_bag_to_backend_map_versions (test_map_pipeline.MapPipeline.slm30_bag_to_backend_map_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 81.179s
+
+OK
+
+test slm30_bag_to_backend_map_versions ... ok
+
+pyunit: 1 test, 0 không xanh

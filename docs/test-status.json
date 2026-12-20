@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T19:29:37Z",
-  "commit": "8ab4547",
+  "updated": "2026-12-20T07:00:18Z",
+  "commit": "fb5456e",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2499,10 +2499,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1",
-      "lastRun": "2026-12-18T19:29:36Z",
-      "commit": "8ab4547",
-      "evidence": "docs/evidence/ci/2026-12-18T192936Z-8ab4547/raw.txt",
-      "runs": 2
+      "lastRun": "2026-12-20T07:00:18Z",
+      "commit": "fb5456e",
+      "evidence": "docs/evidence/ci/2026-12-20T070018Z-fb5456e/raw.txt",
+      "runs": 3
     },
     "SLM-31": {
       "status": "pending",
@@ -2535,6 +2535,78 @@
       "status": "pending",
       "tier": "U",
       "desc": "mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SVC-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "--client-ca gộp CA gói gốc → nhận cert gói 3 tầng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-17": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Huỷ task → đoạn đang đứng không lúc nào trống",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "LSE-18": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kho lỗi lúc hết tuyến → không nhả đoạn có xe",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-09": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kho lỗi lúc ghi done → không kẹt running",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "ALC-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Kho lỗi lúc ghi failed → không thành done",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "APP-23": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Form cấu hình gói dựng từ khối config của manifest",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-33": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "INS-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Sao lưu/khôi phục giữ CA gói gốc",
       "lastRun": null,
       "commit": null,
       "evidence": null,

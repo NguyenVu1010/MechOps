@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-18T19:29:37Z · commit `8ab4547` · **2/282 ✅** (0%)
+> Cập nhật: 2026-12-20T07:00:18Z · commit `fb5456e` · **2/290 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -138,7 +138,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/69 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/74 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -146,6 +146,7 @@
 | ⬜ | SVC-02 | [I] | Thiếu cert/sai CN → từ chối | — | — |
 | ⬜ | SVC-03 | [I] | status retained online + LWT offline | — | — |
 | ⬜ | SVC-04 | [U] | ttl ngoài 500–5000 → không khởi động | — | — |
+| ⬜ | SVC-07 | [I] | --client-ca gộp CA gói gốc → nhận cert gói 3 tầng | — | — |
 | ⬜ | LDR-01 | [I] | Hai instance → một chỉ huy, epoch +1 | — | — |
 | ⬜ | LDR-02 | [I] | Mất PG → ngừng lease ≤ ttl/2 | — | — |
 | ⬜ | LDR-03 | [I] | Instance dự phòng không phát lease | — | — |
@@ -199,6 +200,8 @@
 | ⬜ | LSE-14 | [I] | Robot holding giữ đoạn đang đứng | — | — |
 | ⬜ | LSE-15 | [I] | Gỡ kẹt hai robot chờ nhau bằng đường vòng | — | — |
 | ⬜ | LSE-16 | [I] | Robot rảnh chưa từng có tuyến giữ đoạn đang đứng | — | — |
+| ⬜ | LSE-17 | [I] | Huỷ task → đoạn đang đứng không lúc nào trống | — | — |
+| ⬜ | LSE-18 | [I] | Kho lỗi lúc hết tuyến → không nhả đoạn có xe | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
@@ -207,6 +210,8 @@
 | ⬜ | ALC-06 | [I] | Kill -9 sau assigned → không phân công lần hai | — | — |
 | ⬜ | ALC-07 | [I] | Điểm lạ / không đường → từ chối lúc tạo | — | — |
 | ⬜ | ALC-08 | [I] | Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp | — | — |
+| ⬜ | ALC-09 | [I] | Kho lỗi lúc ghi done → không kẹt running | — | — |
+| ⬜ | ALC-10 | [I] | Kho lỗi lúc ghi failed → không thành done | — | — |
 | ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
 | ⬜ | PLN-02 | [I] | Kế hoạch robot hiện đoạn bị chặn | — | — |
 | ⬜ | PLN-03 | [I] | Kế hoạch hiện đoạn giữ thêm khi leased | — | — |
@@ -293,7 +298,7 @@
 | ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-17 `548671a` | [log](docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt) |
 | ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
 
-## U · Bản đồ SLAM · M3 — 1/32 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## U · Bản đồ SLAM · M3 — 1/33 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -326,9 +331,10 @@
 | ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
 | ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
 | ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
-| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-18 `8ab4547` | [log](docs/evidence/ci/2026-12-18T192936Z-8ab4547/raw.txt) |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-20 `fb5456e` | [log](docs/evidence/ci/2026-12-20T070018Z-fb5456e/raw.txt) |
 | ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
+| ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
@@ -348,7 +354,7 @@
 | ⬜ | TRM-03 | [I] | Rớt mạng → phiên đóng sạch | — | — |
 | ⬜ | TRM-04 | [I] | Log tail tự tắt theo TTL | — | — |
 
-## H · White-label/Installer · M5 — 0/4 `░░░░`
+## H · White-label/Installer · M5 — 0/5 `░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -356,6 +362,7 @@
 | ⬜ | INS-01 | [H] | Người ngoài cài <30 phút | — | — |
 | ⬜ | INS-02 | [I] | install.sh idempotent | — | — |
 | ⬜ | INS-03 | [I] | Backup/restore Postgres | — | — |
+| ⬜ | INS-04 | [I] | Sao lưu/khôi phục giữ CA gói gốc | — | — |
 
 ## I · Tải & bền bỉ · M6 — 0/3 `░░░`
 
