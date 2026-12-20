@@ -1,10 +1,13 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 201 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 204 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-20T05:45:47Z` | GATE NGƯỜI | founder trả lời 8 câu clarify của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
+| `2026-12-20T05:45:47Z` | cổng | chốt `spec.md` của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
+| `2026-12-20T05:45:43Z` | plan | mở plan **[slam-live-sim-e2e](plans/slam-live-sim-e2e/)** · M3 · covers [SLM-01] |
 | `2026-12-18T19:35:13Z` | risky | đóng [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-18T19:34:14Z` | risky | mở [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | `2026-12-18T03:17:14Z` | risky | đóng [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
