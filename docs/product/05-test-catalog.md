@@ -261,7 +261,7 @@
 | APP-20 | U | Bật gói kèm cấu hình theo tenant (thêm 2026-12-18, ADR-0034, mechops-platform) | `config` sai `config` schema của manifest → 400 `config_invalid`; trường thiếu có `default` → điền mặc định; ảnh trạng thái bản cài trả `config` |
 | APP-21 | I | Cấu hình gói của tenant còn khi gói thôi bật (thêm 2026-12-19, bug, mechops-platform) | Đổi chế độ đi rồi về, bị gói exclusive khác thay, hoặc gỡ khỏi robot cuối rồi bật lại không gửi `config` → đúng cấu hình đã lưu; tenant khác không thấy |
 | APP-22 | U | `init-ca` bị ngắt giữa lúc ghi CA (thêm 2026-12-19, bug, mechops-platform) | Chạy lại `init-ca` tự sinh phần dở; không kẹt ở trạng thái có khoá mà không có cert. Đã kẹt sẵn từ bản cũ (có khoá, thiếu cert) thì không sinh đè, lỗi nêu tên file |
-| APP-23 | I | Form cấu hình gói trên trang Kho gói (thêm 2026-12-20, ADR-0034, mechops-platform) | Form dựng từ khối `config` của manifest bất kỳ gói nào; hiện cấu hình đang lưu; thiếu trường bắt buộc hoặc sai kiểu, dạng → báo tại trường, không gửi; trường để trống không gửi (platform điền mặc định); dạng schema lạ → ô JSON; chưa biết cấu hình đang lưu và không nhập gì → không gửi `config` |
+| APP-23 | I | Form cấu hình gói trên trang Kho gói (thêm 2026-12-20, ADR-0034, mechops-platform) | Form dựng từ khối `config` của manifest bất kỳ gói nào; hiện cấu hình đang lưu; thiếu trường bắt buộc hoặc sai kiểu, dạng → báo tại trường, không gửi; trường để trống không gửi (platform điền mặc định); dạng schema lạ → ô JSON; không sửa gì → không gửi `config` (platform dùng bản đang lưu). Kiểm ở mức logic; trang chạy thật kiểm ở SLM-01 |
 
 ## S. Sự kiện device của platform (M2–M3) — *thêm 2026-12-11: ADR-0024, WEB-0005 (repo platform); danh tính service, outbox có `seq`, ảnh trạng thái cho robotics-backend; cả nhóm ở platform*
 
@@ -333,7 +333,7 @@
 
 | ID | Tầng | Kịch bản | Kết quả mong đợi |
 |---|---|---|---|
-| SLM-01 | I | Một robot mô phỏng quét thế giới kho, đóng phiên | `{mapId}` (lưới 2D) và `{mapId}-3d` (mesh `glb`) version 1 vào robotics-backend và hiện trên dashboard, không thao tác tay. Lưới 2D khớp tường thật của thế giới Gazebo (IoU ≥ ngưỡng) |
+| SLM-01 | I | Admin bật gói và nhập cấu hình trên trang Kho gói bằng trình duyệt (APP-23); một robot mô phỏng quét thế giới kho, đóng phiên | Gói chạy với cấu hình vừa nhập; nhập sai thì trang báo tại trường và không gửi. `{mapId}` (lưới 2D) và `{mapId}-3d` (mesh `glb`) version 1 vào robotics-backend và hiện trên dashboard, không thao tác tay. Lưới 2D khớp tường thật của thế giới Gazebo (IoU ≥ ngưỡng) |
 | SLM-02 | I | Ba agent robot trong một môi trường, quét cùng lúc vùng chồng nhau | Một bản đồ ghép; dữ liệu ba robot không lẫn nhau (namespace theo `deviceId`); sai lệch ghép ≤ ngưỡng so với ground truth; ba robot hiện đúng vị trí trên cùng bản đồ |
 | SLM-03 | I | Quét thêm vào bản đồ cũ: phiên mới trên `mapId` đã có, có vùng chồng với version N | Version N+1 chứa vùng cũ và vùng mới, vùng chồng lệch ≤ ngưỡng; version N vẫn tải được, không đổi |
 | SLM-04 | I | Quét thêm không có vùng chồng, hoặc ghép khớp kém | Không ghép bừa: phiên lỗi `no_overlap`, không version mới, version cũ giữ nguyên |
