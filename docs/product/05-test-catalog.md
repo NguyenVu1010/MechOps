@@ -365,6 +365,7 @@
 | SLM-30 | I | Đường dữ liệu bản đồ không qua giao diện: bag ghi sẵn phát trên robot → cặp bridge zenoh mTLS → phiên quét → `mapper` → robotics-backend thật (thêm 2026-12-18, repo chính, E2E) | Phiên `done`; robotics-backend có `{mapId}` (lưới 2D, `ros-occupancy`) và `{mapId}-3d` (`glb`) version 1, tải về được và đúng định dạng; lưới không rỗng. Không có agent, platform, giao diện (phần đó là SLM-01) |
 | SLM-31 | I | `slam` và `mapper` dùng chung volume `data` (thêm 2026-12-18, mechops-packages; bug: `slam` chạy root tạo `/data` trước, `mapper` uid 10001 không ghi được, phiên `store_failed` — lộ ra ở SLM-30) | Volume mới, `slam` ghi `saves/` trước; `mapper` vẫn tạo và ghi được `store/`, `work/`, đọc được `saves/` |
 | SLM-32 | U | Thành phần `mapper` nhận cấu hình gói theo tenant qua env (thêm 2026-12-18, ADR-0034, mechops-packages) | `SLAM_MAPPING_CONFIG_JSON` (JSON của `${config}`) đè mặc định của bộ xuất, bỏ qua khoá của thành phần khác (`edgeEndpoint`); JSON hỏng hoặc khoá lạ → thoát mã 2 `bad_config`; `SLAM_MAPPING_TENANT`, `SLAM_MAPPING_BASE_URL` từ env |
+| SLM-33 | I | Máy khác trong cùng LAN, cùng `ROS_DOMAIN_ID` (thêm 2026-12-20, bug, mechops-packages: bridge và `slam` nghe ROS của cả mạng con, dữ liệu đi vòng qua mTLS) | Topic cảm biến của robot bên cạnh không bị bridge của robot này chở đi dưới tên nó; topic robot ở máy edge không lộ ra LAN, và máy khác trong LAN không bơm được cảm biến vào `slam`. Node ROS trên cùng máy vẫn thông |
 
 ## F. Alert & notification (M4)
 
