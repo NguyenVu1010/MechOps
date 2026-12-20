@@ -107,6 +107,7 @@ CATALOG = {
   "ALC-03": ("I", "Robot được giao rớt mạng → failed/giao lại"),
   "ALC-04": ("I", "Đi hết tuyến → running → done, nhận task kế"), "ALC-05": ("I", "Huỷ task đang chạy → release lease"),
   "ALC-06": ("I", "Kill -9 sau assigned → không phân công lần hai"), "ALC-07": ("I", "Điểm lạ / không đường → từ chối lúc tạo"), "ALC-08": ("I", "Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp"),
+  "ALC-09": ("I", "Kho lỗi lúc ghi done → không kẹt running"),
   "PLN-01": ("I", "Gia hạn không phát sự kiện plan"), "PLN-02": ("I", "Kế hoạch robot hiện đoạn bị chặn"), "PLN-03": ("I", "Kế hoạch hiện đoạn giữ thêm khi leased"), "PRF-01": ("I", "200 robot × 10 Hz p99 < 200 ms"),
   # Q. Điều phối E2E (ADR-0020, 10 kịch bản)
   "COE-01": ("I", "Backend chết → robot dừng ≤ ttl"), "COE-02": ("I", "Hai instance → chỉ theo epoch cao nhất"),
