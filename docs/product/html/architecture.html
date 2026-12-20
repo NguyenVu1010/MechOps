@@ -215,8 +215,8 @@ footer p+p{margin-top:6px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-19 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-20):</b> robotics-backend nhận cert gói do platform cấp khi <code>--client-ca</code> gộp <code>ca.pem</code> và <code>package-root.pem</code> (SVC-07), nên chỗ đứt số 1 ở mục <a href="#pipeline">Đường ống dữ liệu</a> đã nối. Bịt hai khe để robot khác được cấp vào đoạn có xe: lúc huỷ task (LSE-17, <b>chờ founder quyết</b> vì đổi quyết định S0029) và lúc kho lỗi khi robot tới đích (LSE-18). Kho lỗi lúc ghi kết quả task không còn làm task kẹt hay thành <code>done</code> sai (ALC-09, ALC-10); còn ca hiếm ghi trong nhật ký. Bộ tích hợp 119 test ID xanh, PRF-01 p99 40 ms. Thứ tự tiếp: SLM-01, rồi thử robot tự khám phá. Code ở máy dev, chưa push.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-20 · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-20, lần 2):</b> agent sẽ gắn vào <b>robot của hãng</b>, robot đầu tiên là <b>MiR100</b> (ADR-0036). Có <code>mir-probe</code>: đọc pin, vị trí, trạng thái, lỗi qua REST của robot, <b>chỉ đọc</b>, chạy trên máy của ta và không cài gì vào MiR (PRB-07..11 trên MiR giả; robot thật là PRB-12). MiR100 có lidar quét phẳng nên không dùng gói <code>slam-mapping</code>; gói này thành tuỳ chọn, SLM-01 và thử tự khám phá tạm hoãn. Máy lạ cùng mạng LAN không còn đọc hay bơm dữ liệu ROS của gói bản đồ bằng cách thông thường (SLM-33). Trang gói có form cấu hình (APP-23). Huỷ task thì <b>giữ</b> đoạn robot đang đứng (founder chốt, LSE-17). Code ở máy dev, chưa push.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -269,13 +269,15 @@ footer p+p{margin-top:6px}
 <thead><tr><th>#</th><th>Chỗ đứt</th><th>Hệ quả</th><th>Đề xuất</th></tr></thead>
 <tbody>
 <tr><td><b>1</b></td><td><span class="st done">đã nối</span> robotics-backend tin <code>package-root.pem</code></td><td>cert gói do platform cấp dùng được đúng tenant của nó; cert cũ vẫn qua (SVC-07)</td><td>Khi cài: gộp <code>ca.pem</code> và <code>package-root.pem</code> thành file <code>--client-ca</code>, rồi khởi động lại dịch vụ. Trọn chuỗi với platform thật kiểm ở SLM-01</td></tr>
-<tr><td><b>2</b></td><td>Trang gói trên dashboard chưa có ô nhập cấu hình</td><td>gói <code>slam-mapping</code> bắt buộc có <code>edgeEndpoint</code>, nên chưa bật được từ giao diện</td><td>Dựng form từ khối <code>config</code> của manifest</td></tr>
+<tr><td><b>2</b></td><td><span class="st done">đã nối</span> Trang gói có form cấu hình dựng từ manifest</td><td>bật được <code>slam-mapping</code> từ giao diện (APP-23)</td><td>Gói chỉ có phần fleet vẫn chưa bật được từ giao diện</td></tr>
 <tr><td><b>3</b></td><td>API phiên quét chỉ nghe <code>127.0.0.1</code> trên máy edge</td><td>người dùng không bấm "bắt đầu quét" trên dashboard được</td><td><b>Cần quyết kiến trúc (ADR):</b> lệnh đi qua agent edge, hay qua robotics-backend</td></tr>
-<tr><td><b>4</b></td><td>Chưa có probe ROS 2 thật (<code>probe/ros2</code> rỗng)</td><td>pin, pose, node của robot thật chưa vào hệ thống; robot chưa hiện vị trí trên bản đồ; lease hết hạn chưa dừng được robot thật</td><td>Làm probe trước khi chạy robot thật</td></tr>
+<tr><td><b>4</b></td><td>Mới có probe cho MiR, chưa thử trên robot thật; <code>probe/ros2</code> còn rỗng</td><td>robot ROS 2 chưa vào hệ thống. MiR chỉ đọc: điều phối coi nó là vật cản</td><td>Chạy PRB-12 với MiR100 thật. Ra lệnh cho MiR cần ADR riêng: mất Wi-Fi thì lệnh dừng không tới robot</td></tr>
 <tr><td><b>5</b></td><td>Platform chưa gọi API tạo task và bỏ qua nội dung sự kiện <code>task</code>, <code>plan</code>, <code>package</code></td><td>chưa giao việc cho robot từ dashboard được</td><td>Theo ADR-0031 (E2E bước 2, EXT-44)</td></tr>
 <tr><td><b>6</b></td><td>robotics-backend lấy danh sách robot từ file, chưa đọc <code>device.*</code> của platform</td><td>thêm robot phải sửa hai nơi</td><td>Đọc ảnh <code>/v1/services/me/devices</code> và sự kiện, như đã làm với gói (ADR-0024)</td></tr>
 <tr><td><b>7</b></td><td>Bản đồ chưa có đường xuống robot</td><td>robot chưa định vị hay dẫn đường trên bản đồ vừa quét</td><td>Đi cùng gói <code>localization</code> / <code>navigation</code></td></tr>
 <tr><td><b>8</b></td><td>Telemetry chưa có nén và xoá theo hạn (mục 05 ghi 7 và 90 ngày là kế hoạch)</td><td>database tăng mãi</td><td>Thêm chính sách Timescale trước khi giao khách</td></tr>
+<tr><td><b>9</b></td><td>Bản đồ có sẵn trong MiR chưa lấy về</td><td>có vị trí robot nhưng chưa có bản đồ để vẽ lên</td><td>Gói <code>maps-source</code> tải từ robot (ADR-0036 mục 4); chờ một phản hồi <code>GET maps/{guid}</code> thật</td></tr>
+<tr><td><b>10</b></td><td><code>slam-mapping</code> không biết lidar gắn lệch IMU, và coi robot chỉ có một máy chạy ROS</td><td>bản đồ có thể méo; không thấy cảm biến ở máy thứ hai</td><td>Thêm khai báo theo robot trước khi dùng với robot thật (nhật ký S0082)</td></tr>
 </tbody></table></div>
 
 <!-- ============ 1. SƠ ĐỒ TẦNG ============ -->
@@ -377,6 +379,9 @@ footer p+p{margin-top:6px}
             <b>OTA tự rollback</b> · lease <code>coord</code> · log · PTY.</p>
           <div class="meta"><span class="st now">M1 → M5</span><span class="src">ADR-0012 · ADR-0005 · ROB-0001..0003</span></div></div>
         <div class="socket">↕ Probe API · Unix socket NDJSON · /run/mechops/agent.sock</div>
+        <div class="box"><b>mir-probe</b><span class="stack">Rust · REST của MiR, chỉ GET</span>
+          <p>Pin, vị trí, trạng thái, lỗi của robot MiR. Chạy trên hộp gắn thêm hoặc máy tại xưởng, không trên máy của MiR.</p>
+          <div class="meta"><span class="st now">MiR giả</span><span class="src">ADR-0036 · PRB-07..12</span></div></div>
         <div class="box"><b>ros2-probe</b><span class="stack">C++17 rclcpp · humble/jazzy × amd64/arm64</span>
           <p>ROS graph, pin, pose, node chết. Chạy trong container ROS của robot.</p>
           <div class="meta"><span class="st next">M2</span><span class="src">ADR-0013 · ADR-0004</span></div></div>
@@ -455,6 +460,7 @@ footer p+p{margin-top:6px}
 <thead><tr><th>Bạn làm</th><th>Module của bạn</th><th>Luồng phải hiểu (mục 04)</th><th>Hợp đồng bạn không được tự đổi</th></tr></thead>
 <tbody>
 <tr><td><b>Agent (Rust trên robot)</b></td><td><code>agent/src/*</code>, <code>ota/*</code>, <code>protocol/</code></td><td>01–07 · 08 phía robot · 11–12</td><td><code>specs/</code> (bạn giữ, nhưng chỉ thêm, không đổi nghĩa) · Probe API</td></tr>
+<tr><td><b>Probe MiR</b></td><td><code>probe/mir</code></td><td>03 · 05</td><td>Probe API; chỉ <code>GET</code> tới robot</td></tr>
 <tr><td><b>Probe ROS 2</b></td><td><code>probe/ros2</code></td><td>03 · 05 · 08 (lease → hold) · 09</td><td>Probe API trong <code>specs/</code>: probe không biết MQTT</td></tr>
 <tr><td><b>Server</b></td><td><code>server/src/*</code>, <code>queries/</code>, <code>migrations/</code></td><td>01–07 phía server · 13–16</td><td><code>specs/</code> (đọc bản ghim) · <code>api/openapi.yaml</code> · <code>coord.yaml</code></td></tr>
 <tr><td><b>Dashboard</b></td><td><code>dashboard/app/*</code></td><td>01 (token) · 03 (SSE) · 07 · 08 · 13</td><td><code>api/openapi.yaml</code>; không gọi MQTT</td></tr>
@@ -1139,6 +1145,7 @@ const REPOS = [
    {p:'specs/ (asyncapi + schemas)', n:'specs', s:'done', r:'Hợp đồng MQTT + Probe API; chỉ thêm, không đổi nghĩa.', i:'—', o:'bản ghim ở platform, robotics-backend', h:'—', t:'TEL-01 (vector)', f:[1,3,6,7,8]},
    {p:'protocol/src/lib.rs', n:'protocol', s:'done', r:'Kiểu sinh bằng typify từ specs/schemas; không viết tay.', i:'specs/schemas', o:'kiểu Rust cho agent', h:'—', t:'TEL-01', f:[3]},
    {p:'protocol/src/topic.rs', n:'protocol::topic', s:'done', r:'Nơi duy nhất dựng chuỗi topic phía agent.', i:'—', o:'topic', h:'—', t:'TEL-01', f:[3,6,8]},
+   {p:'probe/mir', n:'mir-probe', s:'now', r:'Đọc <code>GET status</code> của robot MiR, chỉ đọc. Mỗi robot một kết nối: mất robot thì device <code>degraded</code>.', i:'REST của MiR', o:'Probe API', h:'—', t:'PRB-07..12', f:[3,5]},
    {p:'probe/ros2', n:'probe ROS 2', s:'later', r:'Đọc ROS graph, pin, pose; giữ robot khi lease hết hạn. Làm ở M2.', i:'ROS 2 topic', o:'Probe API', h:'—', t:'PRB-*', f:[3,5,8,9]},
    {p:'sim/ros2', n:'sim', s:'done', r:'Robot giả lập ROS 2 (compose, GPU tuỳ chọn) cho test và demo.', i:'—', o:'ROS 2 topic', h:'—', t:'—', f:[3]},
    {p:'tools/ota-it', n:'ota-it', s:'done', r:'Seed 13 image test vào registry dind, ký bằng cosign v2.4.3 thật; <code>seed-hw.sh</code> dựng ảnh arm64 đã ký cho test phần cứng; biến thể hỏng: blob hỏng, không ký, khoá lạ, chữ ký hỏng.', i:'—', o:'registry dind', h:'registry-data, ota-keys', t:'OTA-06..07 · OTA-13', f:[7]}]]
@@ -1273,7 +1280,7 @@ renderMods(); tagFlows();
 /* Đường ống dữ liệu: mỗi dải có ô [cột đầu, cột cuối, tên, phụ] và mũi tên [ô từ, ô tới, nhãn, loại, 'x' = chưa nối]. */
 const PCOL = ['Robot','Máy edge','Robotics-backend','Platform','Dashboard'];
 const PIPES = [
- ['1 · Số đo và trạng thái', [[0,0,'agent','probe: chưa có'],[3,3,'ingest','Postgres + Timescale'],[4,4,'robot, cảnh báo','biểu đồ 10 s']],
+ ['1 · Số đo và trạng thái', [[0,0,'agent','mir-probe: MiR giả'],[3,3,'ingest','Postgres + Timescale'],[4,4,'robot, cảnh báo','biểu đồ 10 s']],
   [[0,1,'telemetry 2 s · state · events','m'],[1,2,'SSE status, pose','h']]],
  ['2 · Bật gói và cấu hình', [[0,1,'agent trên robot và agent trên máy edge','OTA: tải, kiểm chữ ký, chạy, tự rollback'],[3,3,'kho gói · deploy','cấu hình theo tenant'],[4,4,'trang gói','chưa có ô cấu hình']],
   [[2,1,'bật gói','h'],[2,1,'nhập cấu hình','h','x'],[1,0,'ota.deploy','m'],[0,1,'ota/state','m']]],
