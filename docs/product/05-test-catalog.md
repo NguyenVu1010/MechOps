@@ -214,6 +214,7 @@
 | ALC-07 | I | Tạo task có điểm không có trên bản đồ đang điều phối, hoặc không có đường | 400 `invalid_params` chỉ đúng tham số; không tạo task, không sự kiện, không lease |
 | ALC-08 | I | Tạo task khi bản đồ điều phối chưa nạp | Task vẫn tạo (không kiểm điểm); đọc lại bản đồ tối đa một lần mỗi khoảng chờ, log warn không lặp mỗi request; nạp xong thì kiểm điểm |
 | ALC-09 | I | Robot tới đích đúng lúc kho không ghi được `done` (thêm 2026-12-20, bug, robotics-backend) | Kho hồi lại → task `done` đúng một lần, robot nhận task kế; không kẹt `running` |
+| ALC-10 | I | Robot mất liên lạc khi đang chạy trên đoạn cuối, kho không ghi được `failed`, rồi robot có lại (thêm 2026-12-20, bug, robotics-backend) | Kho hồi lại → task `failed` đúng một lần (ALC-03); không bao giờ `done` khi robot chưa báo `idle` ở đích |
 | PLN-01 | I | 200 lần gia hạn cùng đoạn | 0 sự kiện plan; đổi đoạn thì đúng 1 |
 | PLN-02 | I | Robot mất liên lạc bị gỡ tuyến, đặt chỗ còn `blocked` | `robot-plan` có `blockedSegments` đúng các đoạn đó; robot báo lại hoặc `traffic clear` → field biến mất, đúng một sự kiện plan (sửa 2026-12-12: bản trước ghi "báo lại vẫn còn", trái lộ trình mục 2 — LSE-08) |
 | PLN-03 | I | Robot `leased` còn giữ thêm đoạn đang đứng ngoài cửa sổ (LSE-13) | `robot-plan` có `blockedSegments` = đoạn đó; robot sang cửa sổ → field biến mất, đúng một sự kiện plan |
