@@ -50,6 +50,12 @@
 | PRB-04 | I | Probe restart, handshake lại | Device về trạng thái bình thường, inventory không nhân đôi |
 | PRB-05 | I | 2 probe đồng thời trên 1 agent (giả lập Mode B) | Inventory hợp nhất đúng N device; data không lẫn deviceId |
 | PRB-06 | H | Node ROS 2 chết trên robot thật (kill nav2) | Event `ROS_NODE_DOWN` ≤ 10s, alarm hiện trên dashboard |
+| PRB-07 | I | `mir-probe` đọc một MiR giả trả `GET status` (ADR-0036) | Pin, vị trí (độ → radian), `frame` = `mir-<map_id>` đúng trong `profiles.amr` |
+| PRB-08 | I | MiR mất kết nối, hoặc trả dữ liệu hỏng | Báo mất kết nối, không phát số cũ như số mới; có lại thì tự phục hồi |
+| PRB-09 | I | `errors` hoặc `state_id` của MiR đổi | Đúng một event mỗi lần đổi; không đổi thì không lặp |
+| PRB-10 | I | Ghi lại mọi request của `mir-probe` và mọi đầu ra của nó | Chỉ có `GET`; chuỗi đăng nhập không có trong log, telemetry, event |
+| PRB-11 | I | Một `mir-probe`, hai MiR, rồi một robot chết | Dữ liệu không lẫn `deviceId`; robot còn lại không bị ảnh hưởng |
+| PRB-12 | H | MiR100 thật | Pin và vị trí trên dashboard khớp màn hình của robot; ghi bản phần mềm MiR đã thử |
 
 ## J. Dashboard & người dùng (M2) — *thêm 2026-12-04: master plan M2 mục DSH chưa có ID*
 
