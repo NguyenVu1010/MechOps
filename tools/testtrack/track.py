@@ -128,6 +128,7 @@ CATALOG = {
   "APP-14": ("I", "Bật gói exclusive thứ hai = thay thế, seq liên tiếp"),
   "APP-15": ("U", "Manifest OTA mang đủ cấu hình thành phần của gói"),
   "APP-16": ("U", "Agent thêm MECHOPS_DEVICE_ID vào container"), "APP-17": ("U", "Cert gói ký bằng CA trung gian theo tenant"), "APP-18": ("U", "Agent gắn tenant-ca.pem cho container gói"), "APP-19": ("U", "Chỗ giữ ${config.…}/${tenant}/${backend.url} trong env"), "APP-20": ("U", "Bật gói kèm config kiểm theo schema"), "APP-21": ("I", "Cấu hình gói còn sau đổi chế độ/bị thay/gỡ rồi bật lại"), "APP-22": ("U", "init-ca bị ngắt giữa chừng → chạy lại tự phục hồi"),
+  "APP-23": ("I", "Form cấu hình gói dựng từ khối config của manifest"),
   # S. Sự kiện device của platform (ADR-0024, WEB-0005)
   "PEV-01": ("I", "1000 thay đổi + restart → seq liền"), "PEV-02": ("I", "Broker mất 10s → phát lại đủ, đúng thứ tự"),
   "PEV-03": ("I", "Ảnh + sự kiện sau watermark = trạng thái thật"), "PEV-04": ("I", "Cert service ngoài quyền → bị ngắt"),
