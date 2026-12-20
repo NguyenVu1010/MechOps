@@ -203,6 +203,7 @@
 | LSE-14 | I | Robot `holding` (đặt chỗ cửa sổ bị chặn) đang đứng trên một đoạn | Giữ đoạn đang đứng `blocked` trong lúc chờ; robot khác không được cấp đoạn đó; đặt chỗ thành công thì đoạn đó vào đặt chỗ mới |
 | LSE-15 | I | Hai robot chờ nhau (vòng chờ đặt chỗ: A giữ chỗ B cần, B giữ chỗ A cần) | Robot có đường vòng được tính lại tuyến tới đúng đích cũ, né đoạn/zone robot kia giữ, và được cấp; robot kia đi tiếp khi đoạn được nhả. Không có đường vòng: log `lease.deadlock` một lần mỗi vòng, metric, chờ người gỡ |
 | LSE-16 | I | Robot rảnh chưa từng có tuyến báo progress lần đầu trên một đoạn | Giữ đúng đoạn đó `blocked` (vật cản đỗ, như LSE-12); robot khác không được cấp đoạn đó tới khi robot rời đi; nhận tuyến thì đặt chỗ mới thay đoạn đỗ (bug tìm ở plan v2-chang 2026-12-14: robot đứng yên vô hình với robot khác) |
+| LSE-17 | I | Huỷ task của robot đang đứng trên đoạn mà robot khác đang chờ (thêm 2026-12-20, bug, robotics-backend) | Đoạn đang đứng không lúc nào trống, kể cả khi robot bị huỷ chưa gửi progress nào sau đó: robot chờ không được cấp; phần còn lại của tuyến được nhả; robot bị huỷ rời đi thì robot chờ được cấp |
 | ALC-01 | I | Task mới, có robot rảnh | `pending → assigned`, robot gần nhất theo đồ thị |
 | ALC-02 | I | Không robot rảnh | Task ở `pending`, không lỗi |
 | ALC-03 | I | Robot được giao rớt mạng | Task `failed` hoặc giao lại theo cấu hình, có sự kiện |
