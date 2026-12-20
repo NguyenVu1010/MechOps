@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 204 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 208 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-20T06:16:35Z` | risky | đóng [S0080](entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
+| `2026-12-20T06:16:32Z` | risky | đóng [S0079](entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-20T05:53:11Z` | risky | mở [S0080](entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages; F=packages/slam-mappi |
+| `2026-12-20T05:51:40Z` | risky | mở [S0079](entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) — cd /c/Users/NguyenVD/workspace/mechops-platform; W=/tmp/form; rm -rf $ |
 | `2026-12-20T05:45:47Z` | GATE NGƯỜI | founder trả lời 8 câu clarify của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
 | `2026-12-20T05:45:47Z` | cổng | chốt `spec.md` của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
 | `2026-12-20T05:45:43Z` | plan | mở plan **[slam-live-sim-e2e](plans/slam-live-sim-e2e/)** · M3 · covers [SLM-01] |

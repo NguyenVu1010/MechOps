@@ -1,11 +1,9 @@
 # slam-live-sim-e2e — nhật ký hành động
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Mục nhật ký nằm ở `../../entries/`.
-> 0 mục · 0 chưa đóng
+> 2 mục · 0 chưa đóng
 
-Chưa có mục nào. Gắn mục vào plan này bằng:
-
-```
-./mo steer new --kind attempt --plan slam-live-sim-e2e --area agent \
-    --title "..." --why "..."
-```
+| id | Loại | Kết cục | Test ID | Đã nâng thành | Tiêu đề |
+|---|---|---|---|---|---|
+| [S0080](../../entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | risky | kept | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; F=packages/slam-mappi |
+| [S0079](../../entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | kept | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; W=/tmp/form; rm -rf $ |

@@ -1,13 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 4 plan · 77 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 62 · wrong 4
+> 4 plan · 79 mục nhật ký · 4 chưa đóng · decision 10 · discovery 1 · risky 64 · wrong 4
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
-| [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [0 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
+| [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [2 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
 
@@ -32,6 +32,8 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0080](entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; F=packages/slam-mappi |
+| [S0079](entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; W=/tmp/form; rm -rf $ |
 | [S0076](entries/2026-12-17T192743Z-S0076-risky-cd-cusersnguyenvdworkspacemechops-mdocker.md) | 2026-12-17 | risky | kept | infra | — | SLM-30 | cd /c/Users/NguyenVD/workspace/MechOps; M=(docker compose -f e2e/compo |
 | [S0075](entries/2026-12-17T192554Z-S0075-decision-slam-e2e-headless-gian-compose-python-can.md) | 2026-12-17 | decision | kept | infra | SLM-30 | SLM-30, ADR-0035 | slam-e2e-headless: giàn compose + Python cần ADR-0035; thứ tự test khác testcases |
 | [S0074](entries/2026-12-17T192146Z-S0074-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | SLM-31 | cd /c/Users/NguyenVD/workspace/mechops-packages; cp packages/slam-mapp |
