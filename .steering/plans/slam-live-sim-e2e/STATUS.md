@@ -22,4 +22,4 @@
 |---|---|
 | `SLM-01` | ⬜ |
 
-- Nhật ký: [2 mục](JOURNAL.md)
+- Nhật ký: [3 mục](JOURNAL.md)
