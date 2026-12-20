@@ -102,6 +102,7 @@ CATALOG = {
   "LSE-06": ("I", "Unreachable gỡ tuyến → plan không giữ lease cũ"),
   "LSE-07": ("I", "Holding không thử đặt chỗ mỗi progress; nhả → cấp ngay"), "LSE-08": ("I", "Robot báo lại thì nhả các đoạn không đứng trên"), "LSE-09": ("I", "Robot chờ đặt chỗ đầu có kế hoạch holding"), "LSE-10": ("I", "Nhả từ ngoài đánh thức robot chờ"), "LSE-11": ("I", "Robot có lại giữ đoạn đang đứng"), "LSE-12": ("I", "Robot đỗ ở đích giữ đoạn đang đứng"), "LSE-13": ("I", "Đoạn đang đứng giữ tới khi sang cửa sổ mới"), "LSE-14": ("I", "Robot holding giữ đoạn đang đứng"), "LSE-15": ("I", "Gỡ kẹt hai robot chờ nhau bằng đường vòng"), "LSE-16": ("I", "Robot rảnh chưa từng có tuyến giữ đoạn đang đứng"),
   "LSE-17": ("I", "Huỷ task → đoạn đang đứng không lúc nào trống"),
+  "LSE-18": ("I", "Kho lỗi lúc hết tuyến → không nhả đoạn có xe"),
   "ALC-01": ("I", "Task mới → robot rảnh gần nhất"), "ALC-02": ("I", "Không robot rảnh → task pending"),
   "ALC-03": ("I", "Robot được giao rớt mạng → failed/giao lại"),
   "ALC-04": ("I", "Đi hết tuyến → running → done, nhận task kế"), "ALC-05": ("I", "Huỷ task đang chạy → release lease"),
