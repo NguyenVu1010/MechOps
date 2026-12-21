@@ -216,7 +216,7 @@ footer p+p{margin-top:6px}
 
 <header>
   <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-20 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-20, lần 2):</b> agent sẽ gắn vào <b>robot của hãng</b>, robot đầu tiên là <b>MiR100</b> (ADR-0036). Có <code>mir-probe</code>: đọc pin, vị trí, trạng thái, lỗi qua REST của robot, <b>chỉ đọc</b>, chạy trên máy của ta và không cài gì vào MiR (PRB-07..11 trên MiR giả; robot thật là PRB-12). MiR100 có lidar quét phẳng nên không dùng gói <code>slam-mapping</code>; gói này thành tuỳ chọn, SLM-01 và thử tự khám phá tạm hoãn. Máy lạ cùng mạng LAN không còn đọc hay bơm dữ liệu ROS của gói bản đồ bằng cách thông thường (SLM-33). Trang gói có form cấu hình (APP-23). Huỷ task thì <b>giữ</b> đoạn robot đang đứng (founder chốt, LSE-17). Code ở máy dev, chưa push.</p>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-21):</b> có gói <code>mir-maps</code> (mechops-packages): chạy trên máy edge, đọc bản đồ của MiR (<code>GET maps</code>, chỉ đọc) và nạp vào robotics-backend qua <code>maps-source@1</code>. Ảnh PNG của MiR giữ nguyên trong zip <code>ros-occupancy</code>; bản đồ và vị trí robot cùng <code>frame</code> <code>mir-&lt;guid&gt;</code>. Khuôn phản hồi lấy từ nguồn cộng đồng: màu điểm ảnh, gốc toạ độ và đơn vị góc là <b>đoán</b>, PRB-16 trên MiR100 thật kiểm lại (PRB-13..15 xanh trên MiR giả). Trước đó: <code>mir-probe</code> (PRB-07..11), huỷ task giữ đoạn robot đang đứng (LSE-17). Code ở máy dev, chưa push.</p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
@@ -276,7 +276,7 @@ footer p+p{margin-top:6px}
 <tr><td><b>6</b></td><td>robotics-backend lấy danh sách robot từ file, chưa đọc <code>device.*</code> của platform</td><td>thêm robot phải sửa hai nơi</td><td>Đọc ảnh <code>/v1/services/me/devices</code> và sự kiện, như đã làm với gói (ADR-0024)</td></tr>
 <tr><td><b>7</b></td><td>Bản đồ chưa có đường xuống robot</td><td>robot chưa định vị hay dẫn đường trên bản đồ vừa quét</td><td>Đi cùng gói <code>localization</code> / <code>navigation</code></td></tr>
 <tr><td><b>8</b></td><td>Telemetry chưa có nén và xoá theo hạn (mục 05 ghi 7 và 90 ngày là kế hoạch)</td><td>database tăng mãi</td><td>Thêm chính sách Timescale trước khi giao khách</td></tr>
-<tr><td><b>9</b></td><td>Bản đồ có sẵn trong MiR chưa lấy về</td><td>có vị trí robot nhưng chưa có bản đồ để vẽ lên</td><td>Gói <code>maps-source</code> tải từ robot (ADR-0036 mục 4); chờ một phản hồi <code>GET maps/{guid}</code> thật</td></tr>
+<tr><td><b>9</b></td><td>Bản đồ có sẵn trong MiR chưa lấy về</td><td>có vị trí robot nhưng chưa có bản đồ để vẽ lên</td><td>Gói <code>mir-maps</code> đã viết (PRB-13..15 trên MiR giả); còn đoán nghĩa màu điểm ảnh và gốc toạ độ, chờ MiR100 thật (PRB-16)</td></tr>
 <tr><td><b>10</b></td><td><code>slam-mapping</code> không biết lidar gắn lệch IMU, và coi robot chỉ có một máy chạy ROS</td><td>bản đồ có thể méo; không thấy cảm biến ở máy thứ hai</td><td>Thêm khai báo theo robot trước khi dùng với robot thật (nhật ký S0082)</td></tr>
 </tbody></table></div>
 
