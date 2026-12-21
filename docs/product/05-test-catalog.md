@@ -56,6 +56,10 @@
 | PRB-10 | I | Ghi lại mọi request của `mir-probe` và mọi đầu ra của nó | Chỉ có `GET`; chuỗi đăng nhập không có trong log, telemetry, event |
 | PRB-11 | I | Một `mir-probe`, hai MiR, rồi một robot chết | Dữ liệu không lẫn `deviceId`; robot còn lại không bị ảnh hưởng |
 | PRB-12 | H | MiR100 thật | Pin và vị trí trên dashboard khớp màn hình của robot; ghi bản phần mềm MiR đã thử |
+| PRB-13 | U | `mir-maps`: một bản đồ MiR (`GET maps/{guid}`) → zip `ros-occupancy` (ADR-0036, mechops-packages) | Ảnh PNG giữ nguyên byte; `map.yaml` có `resolution`, `origin` (yaw radian), ngưỡng chiếm chỗ; `mapId` và `frame` = `mir-<guid>`, khớp `frame` của `mir-probe`; cùng đầu vào → cùng digest |
+| PRB-14 | U | `mir-maps`: MiR trả bản đồ hỏng (không phải base64 hay PNG, thiếu hoặc sai `resolution`, quá cỡ) | Lỗi có mã, không nạp gì; các bản đồ khác vẫn nạp; log không có nội dung phản hồi, chuỗi đăng nhập |
+| PRB-15 | U | `mir-maps`: đồng bộ định kỳ với MiR giả và kernel giả (mTLS) | Chỉ `GET` tới MiR; mỗi bản đồ nạp một lần, không đổi thì không nạp lại, đổi thì nạp bản mới; kernel từ chối thì thử lại vòng sau, không chết |
+| PRB-16 | H | Bản đồ của MiR100 thật trên dashboard | Robot hiện đúng chỗ trên bản đồ (kiểm màu điểm ảnh và gốc toạ độ đã đoán, plan mir-maps); ghi bản phần mềm MiR |
 
 ## J. Dashboard & người dùng (M2) — *thêm 2026-12-04: master plan M2 mục DSH chưa có ID*
 

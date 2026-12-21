@@ -41,6 +41,8 @@ CATALOG = {
   "PRB-07": ("I", "mir-probe: pin, vị trí, frame đúng"), "PRB-08": ("I", "MiR mất kết nối → không phát số cũ"),
   "PRB-09": ("I", "MiR đổi trạng thái → một event"), "PRB-10": ("I", "mir-probe chỉ GET, không lộ mật khẩu"),
   "PRB-11": ("I", "Một mir-probe, hai MiR không lẫn"), "PRB-12": ("H", "MiR100 thật khớp dashboard"),
+  "PRB-13": ("U", "mir-maps: bản đồ MiR → ros-occupancy"), "PRB-14": ("U", "mir-maps: bản đồ hỏng → lỗi, không nạp"),
+  "PRB-15": ("U", "mir-maps: đồng bộ, chỉ GET, không nạp lặp"), "PRB-16": ("H", "Bản đồ MiR100 thật khớp vị trí robot"),
   "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
   "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"), "DSH-04": ("I", "Dashboard cùng origin, cookie + SSE proxy"),
   "RBT-01": ("I", "Enroll token gắn nhóm/model mặc định"), "RBT-02": ("I", "Sửa robot + RBAC + audit"),
