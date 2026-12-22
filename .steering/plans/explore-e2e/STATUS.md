@@ -21,7 +21,7 @@
 | Test ID | Trạng thái |
 |---|---|
 | `EXP-01` | ✅ |
-| `EXP-02` | ✅ |
-| `AMP-05` | ⬜ |
+| `EXP-02` | ⬜ |
+| `AMP-05` | ✅ |
 
 - Nhật ký: [8 mục](JOURNAL.md) · ⚠️ **8 chưa đóng**

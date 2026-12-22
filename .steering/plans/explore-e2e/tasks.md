@@ -20,6 +20,6 @@ locked: 2026-12-22T07:15:10Z
 - [x] T1 — image `e2e/explore-sim`: 3 TB3, Nav2 nhẹ, slam_toolbox, amcl, explore_lite tạm dừng lúc lên, ghi vị trí thật · `EXP-01`
 - [x] T2 — compose profile `explore` + script: Postgres timescale 2 DB, EMQX của platform, platform, rbe, agent + ros2-probe, gói explore-maps · `EXP-01`
 - [x] T3 — test: đăng nhập, mở/đóng phiên, đo phủ và lệch tường so với `tb3_sandbox.pgm` · `EXP-01`
-- [x] T4 — test: SSE ảnh xem trước và pose so với vị trí thật · `EXP-02`
-- [ ] T5 — test: quét bản hai, chọn lại bản đầu, robot định vị, khởi động lại platform · `AMP-05`
+- [ ] T4 — test: SSE ảnh xem trước và pose so với vị trí thật · `EXP-02`
+- [x] T5 — test: quét bản hai, chọn lại bản đầu, robot định vị, khởi động lại platform · `AMP-05`
 - [ ] T6 — `tools/e2e.sh` suite `explore`, README e2e, tracker · `EXP-01`, `EXP-02`, `AMP-05`

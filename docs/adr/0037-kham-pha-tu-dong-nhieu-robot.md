@@ -1,5 +1,5 @@
 # ADR-0037: Nhiều robot tự khám phá và quét bản đồ mới; bản đồ đang dùng của tenant
-- Status: accepted; phần gộp bản đồ bằng `map_merge` (mục 8) superseded by ADR-0039
+- Status: accepted; phần gộp bản đồ bằng `map_merge` (mục 8) superseded by ADR-0039; câu "đọc `/map_merged` nên không khám phá trùng chỗ" superseded by ADR-0041
 - Date: 2026-12-22
 - Covers: [EXP-01, EXP-02, EXP-03, EXP-04, EXP-05, EXP-06, EXP-07, EXP-08, EXP-09, EXP-10, AMP-01, AMP-02, AMP-03, AMP-04, AMP-05]
 
