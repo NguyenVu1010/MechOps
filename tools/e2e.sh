@@ -73,9 +73,10 @@ if [[ " $SUITES " == *" explore "* ]]; then
     docker volume rm mechops-e2e_x-state mechops-e2e_x-truth >/dev/null 2>&1 || true
   }
   dev_build() {  # <thư mục repo> <lệnh cargo...>
+    # cd vào repo rồi dùng đường dẫn tương đối: docker qua shim WSL không hiểu đường dẫn /c/... .
     local d=$1; shift
-    docker compose -f "$d/docker-compose.dev.yml" up -d dev >/dev/null
-    docker compose -f "$d/docker-compose.dev.yml" exec -T dev "$@"
+    (cd "$d" && docker compose -f docker-compose.dev.yml up -d dev >/dev/null \
+      && docker compose -f docker-compose.dev.yml exec -T dev "$@")
   }
   # Cùng gốc với compose: đường dẫn tính từ e2e/.
   PL_DIR="$(cd e2e && cd "${E2E_PLATFORM_DIR:-../../mechops-platform}" && pwd)"
