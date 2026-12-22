@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 240 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 242 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T12:09:28Z` | decision | mở [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) — ADR-0042: cấm cụm frontier khi robot đứng yên 20 s · **quyết định:** Gói explore-maps cấm cụm với robot giữ nó 20 s mà đi < 0,3 m; robot không biết vị trí không được giao |
 | `2026-12-22T11:44:50Z` | decision | mở [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) — Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) · **quyết định:** Phương án C: gói giao cụm frontier cho từng robot, che frontier của robot khác trong /<ns>/explore_map; explore_lite vẫn dẫn đường |
 | `2026-12-22T11:02:06Z` | risky | đóng [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) **kept** → none |
 | `2026-12-22T11:00:17Z` | risky | mở [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) — cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |
@@ -32,7 +33,8 @@
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0038: probe ros2 viết bằng Rust với `ros2-client` (thay ADR-0013)](../docs/adr/0038-probe-ros2-bang-rust.md) · accepted |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge](../docs/adr/0039-explore-maps-tu-ghep-ban-do.md) · accepted; |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0040: Đặt bản đồ của robot theo cả vị trí của robot trong bản đồ SLAM lúc mở phiên](../docs/adr/0040-dat-ban-do-robot-theo-vi-tri-trong-ban-do-slam.md) · accepted |
-| `2026-12-22T00:00:00Z` | ADR | [ADR-0041: Gói explore-maps phân công frontier cho từng robot, explore_lite chỉ thấy phần của mình](../docs/adr/0041-phan-cong-frontier-giua-cac-robot.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0041: Gói explore-maps phân công frontier cho từng robot, explore_lite chỉ thấy phần của mình](../docs/adr/0041-phan-cong-frontier-giua-cac-robot.md) · accepted; |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0042: Robot đứng yên trên cụm frontier được giao thì cấm cụm đó với robot ấy](../docs/adr/0042-cam-cum-frontier-khi-robot-dung-yen.md) · accepted |
 | `2026-12-20T06:51:40Z` | discovery | mở [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) — Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | `2026-12-20T06:35:36Z` | risky | đóng [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-20T06:20:36Z` | risky | mở [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |

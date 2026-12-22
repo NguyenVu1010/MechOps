@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 94 mục nhật ký · 14 chưa đóng · attempt 1 · decision 12 · discovery 5 · risky 69 · wrong 7
+> 5 plan · 95 mục nhật ký · 15 chưa đóng · attempt 1 · decision 13 · discovery 5 · risky 69 · wrong 7
 
 ## Plan đang mở
 
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | decision | infra | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
 | [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | decision | infra | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
 | [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) | attempt | infra | Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
 | [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) | decision | infra | Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt |
@@ -66,6 +67,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | 2026-12-22 | decision | open | infra | EXP-13 | — | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
 | [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-01, EXP-02, AMP-05 | — | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
 | [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |
 | [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps/e2e; export MSYS_NO_PATHCONV=1; |
