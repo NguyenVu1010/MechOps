@@ -2,7 +2,8 @@
 # Copyright (c) 2023 LG Electronics. Copyright (c) 2024 Open Navigation LLC. Apache-2.0.
 """3 TurtleBot3 trong tb3_sandbox (Gazebo Harmonic, không giao diện), mỗi robot: Nav2 + slam_toolbox
 (lifecycle `slam_toolbox`), amcl (lifecycle `amcl`, không ai quản, probe bật khi nạp bản đồ), explore_lite
-đọc `/map_merged` (frame `world`) do gói explore-maps phát khi có phiên quét.
+đọc `/<ns>/explore_map` (frame `world`): bản ghép của phiên mà gói explore-maps chỉ để lại cụm frontier
+giao cho robot đó (ADR-0041).
 
 Hệ toạ độ của nơi đó = frame thế giới Gazebo = frame `world`. Mỗi robot có TF tĩnh `world → map` bằng vị
 trí spawn (bản đồ SLAM của robot bắt đầu ở đó), để explore_lite đặt robot lên bản đồ chung.
@@ -70,8 +71,9 @@ def generate_launch_description():
                 Node(package="explore_lite", executable="explore", namespace=ns, name="explore",
                      remappings=tf, output="screen",
                      parameters=[{"use_sim_time": True, "robot_base_frame": "base_link",
-                                  "costmap_topic": "/map_merged",
-                                  "costmap_updates_topic": "/map_merged_updates",
+                                  # Bản đồ riêng: chỉ còn cụm frontier gói giao cho robot này (ADR-0041).
+                                  "costmap_topic": f"/{ns}/explore_map",
+                                  "costmap_updates_topic": f"/{ns}/explore_map_updates",
                                   "visualize": False, "planner_frequency": 0.5,
                                   "progress_timeout": 30.0, "potential_scale": 3.0,
                                   "orientation_scale": 0.0, "gain_scale": 1.0,
