@@ -527,11 +527,30 @@ fn exp02_preview_and_poses_while_scanning() {
                     worst.max((v["x"].as_f64().unwrap() - tx).hypot(v["y"].as_f64().unwrap() - ty));
             }
         }
-        eprintln!(
-            "EXP-02 {}: {} pose, khoảng lớn nhất {gap:.2} s, lệch lớn nhất {worst:.3} m",
+        // Chẩn đoán: lệch lớn nhất nếu vị trí báo trễ một khoảng cố định so với vị trí thật.
+        let (mut best_lag, mut best) = (0.0f64, f64::INFINITY);
+        for k in 0..=20 {
+            let lag = f64::from(k) * 0.1;
+            let mut w = 0.0f64;
+            for (_, _, v) in &poses {
+                let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0 - lag;
+                if let Some((tx, ty)) = truth_at(&track, ts) {
+                    w = w.max(
+                        (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
+                            .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty),
+                    );
+                }
+            }
+            if w < best {
+                (best_lag, best) = (lag, w);
+            }
+        }
+        log(format!(
+            "EXP-02 {}: {} pose, khoảng lớn nhất {gap:.2} s, lệch lớn nhất {worst:.3} m; \
+             nếu trễ {best_lag:.1} s thì lệch lớn nhất {best:.3} m",
             robot.0,
             poses.len()
-        );
+        ));
         assert!(gap <= 2.0, "{}: hai pose cách {gap:.2} s > 2", robot.0);
         assert!(worst <= 0.3, "{}: lệch {worst:.3} m > 0,3", robot.0);
     }
