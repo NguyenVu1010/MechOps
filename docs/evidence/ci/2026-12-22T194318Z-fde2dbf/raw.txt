@@ -1,0 +1,16 @@
+ Container mechops-e2e-x-test-run-10cb6b43d649 Creating 
+ Container mechops-e2e-x-test-run-10cb6b43d649 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 4 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... ok
+test exp02_preview_late_counts_from_when_a_robot_moved ... ok
+test exp02_preview_and_poses_while_scanning ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 372.65s
+

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22T18:16:30Z",
-  "commit": "f3ab68f",
+  "updated": "2026-12-22T19:43:18Z",
+  "commit": "fde2dbf",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2733,19 +2733,19 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao",
-      "lastRun": "2026-12-22T18:16:30Z",
-      "commit": "f3ab68f",
-      "evidence": "docs/evidence/ci/2026-12-22T181630Z-f3ab68f/raw.txt",
-      "runs": 31
+      "lastRun": "2026-12-22T19:43:18Z",
+      "commit": "fde2dbf",
+      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
+      "runs": 33
     },
     "EXP-02": {
       "status": "pass",
       "tier": "I",
       "desc": "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame",
-      "lastRun": "2026-12-22T18:16:30Z",
-      "commit": "f3ab68f",
-      "evidence": "docs/evidence/ci/2026-12-22T181630Z-f3ab68f/raw.txt",
-      "runs": 31
+      "lastRun": "2026-12-22T19:43:18Z",
+      "commit": "fde2dbf",
+      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
+      "runs": 33
     },
     "EXP-03": {
       "status": "pending",
@@ -2877,10 +2877,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: bật lại bản đồ cũ, 3 robot định vị đúng",
-      "lastRun": "2026-12-22T18:16:30Z",
-      "commit": "f3ab68f",
-      "evidence": "docs/evidence/ci/2026-12-22T181630Z-f3ab68f/raw.txt",
-      "runs": 31
+      "lastRun": "2026-12-22T19:43:18Z",
+      "commit": "fde2dbf",
+      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
+      "runs": 33
     },
     "AMP-06": {
       "status": "pending",
@@ -2904,6 +2904,33 @@
       "status": "pending",
       "tier": "U",
       "desc": "explore-maps: phân công frontier cho từng robot",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-16": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "dashboard: số đo bản đồ hiển thị gọn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-14": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "dashboard: khung nhìn ảnh xem trước khi quét",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-15": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "dashboard: /map lúc quét không hiện 'chưa có bản đồ'",
       "lastRun": null,
       "commit": null,
       "evidence": null,
