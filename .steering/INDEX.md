@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 95 mục nhật ký · 15 chưa đóng · attempt 1 · decision 13 · discovery 5 · risky 69 · wrong 7
+> 5 plan · 96 mục nhật ký · 15 chưa đóng · attempt 1 · decision 13 · discovery 5 · risky 70 · wrong 7
 
 ## Plan đang mở
 
@@ -67,6 +67,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0097](entries/2026-12-22T121401Z-S0097-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | 2026-12-22 | decision | open | infra | EXP-13 | — | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
 | [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-01, EXP-02, AMP-05 | — | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
 | [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |

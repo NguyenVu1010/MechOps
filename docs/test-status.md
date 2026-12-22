@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-22T12:04:54Z · commit `938033e` · **5/323 ✅** (1%)
+> Cập nhật: 2026-12-22T12:12:40Z · commit `f860568` · **4/323 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -349,12 +349,12 @@
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 | ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
 
-## V · Khám phá nhiều robot · M3 — 3/20 `███░░░░░░░░░░░░░░░░░`
+## V · Khám phá nhiều robot · M3 — 2/20 `██░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
-| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `938033e` | [log](docs/evidence/ci/2026-12-22T120454Z-938033e/raw.txt) |
-| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `938033e` | [log](docs/evidence/ci/2026-12-22T120454Z-938033e/raw.txt) |
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `f860568` | [log](docs/evidence/ci/2026-12-22T121239Z-f860568/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `f860568` | [log](docs/evidence/ci/2026-12-22T121239Z-f860568/raw.txt) |
 | ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
 | ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
 | ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
@@ -370,7 +370,7 @@
 | ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
 | ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
 | ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
-| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `938033e` | [log](docs/evidence/ci/2026-12-22T120454Z-938033e/raw.txt) |
+| ❌ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `f860568` | [log](docs/evidence/ci/2026-12-22T121239Z-f860568/raw.txt) |
 | ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
 | ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
 
