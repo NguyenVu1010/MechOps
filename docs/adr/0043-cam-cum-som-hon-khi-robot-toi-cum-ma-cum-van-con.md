@@ -1,5 +1,5 @@
 # ADR-0043: Cấm cụm sau 10 s đứng yên, hoặc sau 3 s đứng sát cụm mà cụm vẫn còn
-- Status: accepted
+- Status: accepted; mục 2 bổ sung điều kiện "cụm còn" by ADR-0044
 - Date: 2026-12-22
 - Covers: EXP-13, EXP-02
 - Supersedes: một phần ADR-0042, ngưỡng 20 s ở mục Decision 2

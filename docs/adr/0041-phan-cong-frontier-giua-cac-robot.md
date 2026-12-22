@@ -1,5 +1,5 @@
 # ADR-0041: Gói explore-maps phân công frontier cho từng robot, explore_lite chỉ thấy phần của mình
-- Status: accepted; cột "Hỏng thế nào" của phương án C superseded by ADR-0042
+- Status: accepted; cột "Hỏng thế nào" của phương án C superseded by ADR-0042; Decision 2–3 superseded một phần by ADR-0044
 - Date: 2026-12-22
 - Covers: EXP-13, EXP-01, EXP-02, AMP-05
 - Supersedes: một phần ADR-0037 mục Decision ("`explore_lite` của mỗi robot đọc `/map_merged`, nên hai
