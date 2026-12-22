@@ -1,13 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 87 mục nhật ký · 8 chưa đóng · decision 10 · discovery 5 · risky 68 · wrong 4
+> 5 plan · 88 mục nhật ký · 9 chưa đóng · decision 10 · discovery 5 · risky 68 · wrong 5
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
-| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [3 mục](plans/explore-e2e/JOURNAL.md) |
+| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [4 mục](plans/explore-e2e/JOURNAL.md) |
 | [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [6 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | wrong | infra | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
 | [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | discovery | infra | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | discovery | infra | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | discovery | infra | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
@@ -37,6 +38,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | 2026-12-22 | wrong | open | infra | EXP-01, AMP-05 | — | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
 | [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | open | infra | EXP-01, EXP-02, AMP-05 | — | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |

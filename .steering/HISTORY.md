@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 229 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 231 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T08:56:49Z` | wrong | mở [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) — Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
 | `2026-12-22T08:32:27Z` | discovery | mở [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) — E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | `2026-12-22T08:08:22Z` | discovery | mở [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) — Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | `2026-12-22T08:08:11Z` | discovery | mở [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) — Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
@@ -20,8 +21,9 @@
 | `2026-12-22T06:35:43Z` | risky | mở [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) — S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | `2026-12-22T02:47:42Z` | risky | đóng [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) **kept** → none |
 | `2026-12-22T02:38:29Z` | risky | mở [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) — sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
-| `2026-12-22T00:00:00Z` | ADR | [ADR-0037: Nhiều robot tự khám phá và quét bản đồ mới; bản đồ đang dùng của tenant](../docs/adr/0037-kham-pha-tu-dong-nhieu-robot.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0037: Nhiều robot tự khám phá và quét bản đồ mới; bản đồ đang dùng của tenant](../docs/adr/0037-kham-pha-tu-dong-nhieu-robot.md) · accepted; |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0038: probe ros2 viết bằng Rust với `ros2-client` (thay ADR-0013)](../docs/adr/0038-probe-ros2-bang-rust.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge](../docs/adr/0039-explore-maps-tu-ghep-ban-do.md) · accepted |
 | `2026-12-20T06:51:40Z` | discovery | mở [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) — Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | `2026-12-20T06:35:36Z` | risky | đóng [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-20T06:20:36Z` | risky | mở [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |

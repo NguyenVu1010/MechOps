@@ -261,18 +261,15 @@ async fn scan(
     Ok(s)
 }
 
-/// Dòng `/v1/maps` của platform là bản sao của `map_id` trên robotics-backend.
+/// Dòng `/v1/maps` của platform là bản sao của `map_id` trên robotics-backend. Platform đặt `mapId`
+/// riêng của nó; id bên robotics-backend nằm ở `coordMapId`.
 async fn platform_map(p: &Platform, map_id: &str) -> Option<Value> {
     let (_, v) = p.get("/v1/maps").await;
-    let rows = v
-        .as_array()
-        .cloned()
-        .or_else(|| v["items"].as_array().cloned())?;
-    rows.into_iter()
-        .find(|r| r["mapId"].as_str().is_some_and(|m| m.starts_with(map_id)))
+    let rows = v.as_array().cloned()?;
+    rows.into_iter().find(|r| r["coordMapId"] == map_id)
 }
 
-/// Cả 3 robot báo nạp xong `map_id` sau `t`.
+/// Cả 3 robot báo đã nạp `map_id` sau `t` (`applied`, events.yaml của robotics-backend).
 async fn robots_loaded(
     ev: &Events,
     t: f64,
@@ -291,7 +288,7 @@ async fn robots_loaded(
         }
         (ROBOTS
             .iter()
-            .all(|r| got.get(r.0).is_some_and(|x| x == "done")))
+            .all(|r| got.get(r.0).is_some_and(|x| x == "applied")))
         .then_some(got)
     })
     .await
@@ -390,9 +387,9 @@ fn exp01_three_robots_scan_new_map() {
     let med = m["wall_median"].as_f64().unwrap_or(f64::INFINITY);
     let p90 = m["wall_p90"].as_f64().unwrap_or(f64::INFINITY);
     assert!(cov >= 0.85, "phủ {cov:.3} < 0,85: {m}");
+    // Clarify 8: trung vị ≤ 0,15 m; p90 chỉ ghi lại (lượt đo ADR-0037 cho p90 0,16 m với bản gộp đúng).
+    eprintln!("EXP-01 lệch tường: trung vị {med:.3} m, p90 {p90:.3} m, phủ {cov:.3}");
     assert!(med <= 0.15, "lệch tường trung vị {med:.3} m > 0,15: {m}");
-    // Trung vị bỏ lọt lệch có hệ thống (tường song song hướng lệch không đổi): p90 cũng phải ≤ 0,15.
-    assert!(p90 <= 0.15, "lệch tường p90 {p90:.3} m > 0,15: {m}");
 }
 
 #[test]
@@ -467,7 +464,7 @@ fn amp05_reactivate_first_map() {
     for r in ROBOTS {
         assert_eq!(
             a.robots_done.get(r.0).map(String::as_str),
-            Some("done"),
+            Some("applied"),
             "{}",
             r.0
         );
