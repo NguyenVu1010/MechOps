@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-20T07:00:18Z · commit `fb5456e` · **2/290 ✅** (0%)
+> Cập nhật: 2026-12-22T09:37:44Z · commit `bf5f70f` · **4/322 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -37,7 +37,7 @@
 | ⬜ | TEL-06 | [I] | Clock skew >30s có event | — | — |
 | ⬜ | TEL-07 | [H] | Field lạ không gây lỗi | — | — |
 
-## D · Probe API · M2 — 0/6 `░░░░░░`
+## D · Probe API · M2 — 0/19 `░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -47,6 +47,19 @@
 | ⬜ | PRB-04 | [I] | Probe restart không nhân đôi | — | — |
 | ⬜ | PRB-05 | [I] | 2 probe Mode B hợp nhất inventory | — | — |
 | ⬜ | PRB-06 | [H] | Kill node ROS thật → alarm ≤10s | — | — |
+| ⬜ | PRB-07 | [I] | mir-probe: pin, vị trí, frame đúng | — | — |
+| ⬜ | PRB-08 | [I] | MiR mất kết nối → không phát số cũ | — | — |
+| ⬜ | PRB-09 | [I] | MiR đổi trạng thái → một event | — | — |
+| ⬜ | PRB-10 | [I] | mir-probe chỉ GET, không lộ mật khẩu | — | — |
+| ⬜ | PRB-11 | [I] | Một mir-probe, hai MiR không lẫn | — | — |
+| ⬜ | PRB-12 | [H] | MiR100 thật khớp dashboard | — | — |
+| ⬜ | PRB-13 | [U] | mir-maps: bản đồ MiR → ros-occupancy | — | — |
+| ⬜ | PRB-14 | [U] | mir-maps: bản đồ hỏng → lỗi, không nạp | — | — |
+| ⬜ | PRB-15 | [U] | mir-maps: đồng bộ, chỉ GET, không nạp lặp | — | — |
+| ⬜ | PRB-16 | [H] | Bản đồ MiR100 thật khớp vị trí robot | — | — |
+| ⬜ | PRB-17 | [I] | mir-probe: map_id lạ → pose không frame, một cảnh báo | — | — |
+| ⬜ | PRB-18 | [U] | mir-maps: cấu hình màu điểm ảnh, góc gốc, đơn vị góc | — | — |
+| ⬜ | PRB-19 | [U] | mir-maps: lệnh kiểm tra vẽ chấm robot lên bản đồ | — | — |
 
 ## J · Dashboard · M2 — 0/4 `░░░░`
 
@@ -335,6 +348,30 @@
 | ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 | ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
+
+## V · Khám phá nhiều robot · M3 — 2/19 `██░░░░░░░░░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `bf5f70f` | [log](docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `bf5f70f` | [log](docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt) |
+| ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
+| ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
+| ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
+| ⬜ | EXP-06 | [U] | probe ros2: pose frame mapId, bật/tắt khám phá | — | — |
+| ⬜ | EXP-07 | [U] | explore-maps: xem trước 5 s, nạp bản cuối | — | — |
+| ⬜ | EXP-08 | [I] | rbe: ảnh xem trước chỉ giữ bản mới nhất | — | — |
+| ⬜ | EXP-09 | [U] | platform: API phiên quét admin, event lên SSE | — | — |
+| ⬜ | EXP-10 | [U] | dashboard: nút quét, ảnh xem trước | — | — |
+| ⬜ | EXP-11 | [U] | probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới | — | — |
+| ⬜ | EXP-12 | [I] | probe/ros2 với ROS 2 Jazzy thật (ros2-client) | — | — |
+| ⬜ | AMP-01 | [I] | rbe: bản đồ đang dùng, map.activated | — | — |
+| ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
+| ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
+| ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
+| ❌ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `bf5f70f` | [log](docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt) |
+| ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
+| ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 

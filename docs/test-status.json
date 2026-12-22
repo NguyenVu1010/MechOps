@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20T07:00:18Z",
-  "commit": "fb5456e",
+  "updated": "2026-12-22T09:37:44Z",
+  "commit": "bf5f70f",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2607,6 +2607,294 @@
       "status": "pending",
       "tier": "I",
       "desc": "Sao lưu/khôi phục giữ CA gói gốc",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-07": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "mir-probe: pin, vị trí, frame đúng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "MiR mất kết nối → không phát số cũ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-09": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "MiR đổi trạng thái → một event",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-10": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "mir-probe chỉ GET, không lộ mật khẩu",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-11": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Một mir-probe, hai MiR không lẫn",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-12": {
+      "status": "pending",
+      "tier": "H",
+      "desc": "MiR100 thật khớp dashboard",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-13": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "mir-maps: bản đồ MiR → ros-occupancy",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-14": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "mir-maps: bản đồ hỏng → lỗi, không nạp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-15": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "mir-maps: đồng bộ, chỉ GET, không nạp lặp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-16": {
+      "status": "pending",
+      "tier": "H",
+      "desc": "Bản đồ MiR100 thật khớp vị trí robot",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-17": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "mir-probe: map_id lạ → pose không frame, một cảnh báo",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-18": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "mir-maps: cấu hình màu điểm ảnh, góc gốc, đơn vị góc",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "PRB-19": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "mir-maps: lệnh kiểm tra vẽ chấm robot lên bản đồ",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-01": {
+      "status": "pass",
+      "tier": "I",
+      "desc": "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao",
+      "lastRun": "2026-12-22T09:37:44Z",
+      "commit": "bf5f70f",
+      "evidence": "docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt",
+      "runs": 6
+    },
+    "EXP-02": {
+      "status": "pass",
+      "tier": "I",
+      "desc": "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame",
+      "lastRun": "2026-12-22T09:37:44Z",
+      "commit": "bf5f70f",
+      "evidence": "docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt",
+      "runs": 6
+    },
+    "EXP-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "rbe: API phiên quét, một phiên mở mỗi tenant",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-04": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "rbe: coord/scan start/stop có ack, gửi lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-05": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "agent: chuyển coord/scan, coord/map cho probe",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-06": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "probe ros2: pose frame mapId, bật/tắt khám phá",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-07": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "explore-maps: xem trước 5 s, nạp bản cuối",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-08": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "rbe: ảnh xem trước chỉ giữ bản mới nhất",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-09": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "platform: API phiên quét admin, event lên SSE",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-10": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "dashboard: nút quét, ảnh xem trước",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-11": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "EXP-12": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "probe/ros2 với ROS 2 Jazzy thật (ros2-client)",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-01": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "rbe: bản đồ đang dùng, map.activated",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-02": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "Settings: Dùng bản đồ này, /map mở bản đang dùng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-03": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "rbe: coord/map khi đổi và khi robot nối lại",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-04": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "probe ros2: đổi sang AMCL khi digest khớp",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-05": {
+      "status": "fail",
+      "tier": "I",
+      "desc": "E2E: bật lại bản đồ cũ, 3 robot định vị đúng",
+      "lastRun": "2026-12-22T09:37:44Z",
+      "commit": "bf5f70f",
+      "evidence": "docs/evidence/ci/2026-12-22T093744Z-bf5f70f/raw.txt",
+      "runs": 6
+    },
+    "AMP-06": {
+      "status": "pending",
+      "tier": "I",
+      "desc": "Gói đọc và tải file bản đồ đang dùng",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-07": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "explore-maps phát bản đồ đang dùng lên ROS",
       "lastRun": null,
       "commit": null,
       "evidence": null,
