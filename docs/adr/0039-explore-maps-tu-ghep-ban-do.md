@@ -1,5 +1,5 @@
 # ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge
-- Status: accepted
+- Status: accepted; công thức đặt bản đồ robot (mục Decision) superseded by ADR-0040
 - Date: 2026-12-22
 - Covers: EXP-07, EXP-01
 - Supersedes: một phần ADR-0037 mục 8 (dùng `map_merge` của m-explore-ros2 để gộp bản đồ)
