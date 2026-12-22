@@ -181,7 +181,7 @@ CATALOG = {
   "EXP-03": ("I", "rbe: API phiên quét, một phiên mở mỗi tenant"), "EXP-04": ("I", "rbe: coord/scan start/stop có ack, gửi lại"),
   "EXP-05": ("U", "agent: chuyển coord/scan, coord/map cho probe"), "EXP-06": ("U", "probe ros2: pose frame mapId, bật/tắt khám phá"),
   "EXP-07": ("U", "explore-maps: xem trước 5 s, nạp bản cuối"), "EXP-08": ("I", "rbe: ảnh xem trước chỉ giữ bản mới nhất"),
-  "EXP-09": ("U", "platform: API phiên quét admin, event lên SSE"), "EXP-10": ("U", "dashboard: nút quét, ảnh xem trước"), "EXP-11": ("U", "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới"),
+  "EXP-09": ("U", "platform: API phiên quét admin, event lên SSE"), "EXP-10": ("U", "dashboard: nút quét, ảnh xem trước"), "EXP-11": ("U", "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới"), "EXP-12": ("I", "probe/ros2 với ROS 2 Jazzy thật (ros2-client)"),
   "AMP-01": ("I", "rbe: bản đồ đang dùng, map.activated"), "AMP-02": ("U", "Settings: Dùng bản đồ này, /map mở bản đang dùng"),
   "AMP-03": ("I", "rbe: coord/map khi đổi và khi robot nối lại"), "AMP-04": ("U", "probe ros2: đổi sang AMCL khi digest khớp"),
   "AMP-05": ("I", "E2E: bật lại bản đồ cũ, 3 robot định vị đúng"),
