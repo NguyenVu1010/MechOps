@@ -62,6 +62,7 @@ CATALOG = {
   "MAP-11": ("I", "map.published → platform kéo theo digest"), "MAP-12": ("I", "Hụt seq luồng coord → tải lại ảnh bản đồ"),
   "MAP-13": ("I", "Mesh glb căn frame với lưới 2D"), "MAP-14": ("I", "Đã khai maps → khoá tải bản đồ tay"),
   "MAP-15": ("I", "Bản đồ cách ly tenant"),
+  "MAP-16": ("U", "dashboard: số đo bản đồ hiển thị gọn"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),
@@ -181,7 +182,7 @@ CATALOG = {
   "EXP-03": ("I", "rbe: API phiên quét, một phiên mở mỗi tenant"), "EXP-04": ("I", "rbe: coord/scan start/stop có ack, gửi lại"),
   "EXP-05": ("U", "agent: chuyển coord/scan, coord/map cho probe"), "EXP-06": ("U", "probe ros2: pose frame mapId, bật/tắt khám phá"),
   "EXP-07": ("U", "explore-maps: xem trước 5 s, nạp bản cuối"), "EXP-08": ("I", "rbe: ảnh xem trước chỉ giữ bản mới nhất"),
-  "EXP-09": ("U", "platform: API phiên quét admin, event lên SSE"), "EXP-10": ("U", "dashboard: nút quét, ảnh xem trước"), "EXP-11": ("U", "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới"), "EXP-12": ("I", "probe/ros2 với ROS 2 Jazzy thật (ros2-client)"), "EXP-13": ("U", "explore-maps: phân công frontier cho từng robot"),
+  "EXP-09": ("U", "platform: API phiên quét admin, event lên SSE"), "EXP-10": ("U", "dashboard: nút quét, ảnh xem trước"), "EXP-11": ("U", "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới"), "EXP-12": ("I", "probe/ros2 với ROS 2 Jazzy thật (ros2-client)"), "EXP-14": ("U", "dashboard: khung nhìn ảnh xem trước khi quét"), "EXP-15": ("U", "dashboard: /map lúc quét không hiện 'chưa có bản đồ'"), "EXP-13": ("U", "explore-maps: phân công frontier cho từng robot"),
   "AMP-01": ("I", "rbe: bản đồ đang dùng, map.activated"), "AMP-02": ("U", "Settings: Dùng bản đồ này, /map mở bản đang dùng"),
   "AMP-03": ("I", "rbe: coord/map khi đổi và khi robot nối lại"), "AMP-04": ("U", "probe ros2: đổi sang AMCL khi digest khớp"),
   "AMP-05": ("I", "E2E: bật lại bản đồ cũ, 3 robot định vị đúng"),
