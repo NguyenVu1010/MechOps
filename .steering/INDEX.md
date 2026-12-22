@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 100 mục nhật ký · 1 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 70 · wrong 8
+> 5 plan · 101 mục nhật ký · 1 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 71 · wrong 8
 
 ## Plan đang mở
 
@@ -53,6 +53,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0102](entries/2026-12-22T182807Z-S0102-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; X= |
 | [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | 2026-12-22 | wrong | kept | infra | EXP-02, AMP-05 | none | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
 | [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | 2026-12-22 | decision | kept | infra | EXP-13, AMP-05 | ADR-0045 | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
 | [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | 2026-12-22 | decision | kept | infra | EXP-02 | EXP-02 | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |

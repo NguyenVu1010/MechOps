@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 269 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 271 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T18:50:55Z` | risky | đóng [S0102](entries/2026-12-22T182807Z-S0102-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) **kept** → none |
+| `2026-12-22T18:28:07Z` | risky | mở [S0102](entries/2026-12-22T182807Z-S0102-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) — cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; X= |
 | `2026-12-22T15:25:26Z` | wrong | đóng [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) **kept** → none |
 | `2026-12-22T15:25:20Z` | decision | đóng [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) **kept** → ADR-0045 |
 | `2026-12-22T15:25:13Z` | decision | đóng [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) **kept** → EXP-02 |
