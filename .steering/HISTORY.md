@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 211 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 216 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T02:47:42Z` | risky | đóng [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) **kept** → none |
+| `2026-12-22T02:38:29Z` | risky | mở [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) — sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0037: Nhiều robot tự khám phá và quét bản đồ mới; bản đồ đang dùng của tenant](../docs/adr/0037-kham-pha-tu-dong-nhieu-robot.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0038: probe ros2 viết bằng Rust với `ros2-client` (thay ADR-0013)](../docs/adr/0038-probe-ros2-bang-rust.md) · accepted |
 | `2026-12-20T06:51:40Z` | discovery | mở [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) — Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | `2026-12-20T06:35:36Z` | risky | đóng [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-20T06:20:36Z` | risky | mở [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |
@@ -15,6 +19,7 @@
 | `2026-12-20T05:45:47Z` | GATE NGƯỜI | founder trả lời 8 câu clarify của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
 | `2026-12-20T05:45:47Z` | cổng | chốt `spec.md` của [slam-live-sim-e2e](plans/slam-live-sim-e2e/) |
 | `2026-12-20T05:45:43Z` | plan | mở plan **[slam-live-sim-e2e](plans/slam-live-sim-e2e/)** · M3 · covers [SLM-01] |
+| `2026-12-20T00:00:00Z` | ADR | [ADR-0036: Kết nối robot của hãng: probe cho từng hãng, MiR100 là robot đầu tiên](../docs/adr/0036-ket-noi-robot-cua-hang-mir100.md) · accepted |
 | `2026-12-18T19:35:13Z` | risky | đóng [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-18T19:34:14Z` | risky | mở [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | `2026-12-18T03:17:14Z` | risky | đóng [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
@@ -171,7 +176,7 @@
 | `2026-11-08T00:00:00Z` | ADR | [ADR-0019: Tách repo theo đội kỹ năng, repo chính là umbrella ghim submodule theo tag](../docs/adr/0019-tach-repo-theo-doi-umbrella-submodule.md) · accepted |
 | `2026-10-22T00:00:00Z` | ADR | [ADR-0018: Môi trường mô phỏng ROS 2 trên máy dev = ROS 2 Jazzy native trong WSL Ubuntu 24.04 cho việc hằng ngày + container theo distro cho ma trận](../docs/adr/0018-moi-truong-mo-phong-ros2-wsl-container.md) · accepted |
 | `2026-10-18T00:00:00Z` | ADR | [ADR-0012: Rust cho agent trên robot](../docs/adr/0012-rust-cho-agent.md) · accepted |
-| `2026-10-18T00:00:00Z` | ADR | [ADR-0013: ros2-probe viết bằng C++ (rclcpp), không phải Python (rclpy)](../docs/adr/0013-probe-cpp-rclcpp.md) · accepted |
+| `2026-10-18T00:00:00Z` | ADR | [ADR-0013: ros2-probe viết bằng C++ (rclcpp), không phải Python (rclpy)](../docs/adr/0013-probe-cpp-rclcpp.md) · superseded |
 | `2026-10-18T00:00:00Z` | ADR | [ADR-0014: EMQX dưới BSL 1.1 — giữ cho kênh vendor một node, quyết lại trước SaaS](../docs/adr/0014-emqx-bsl-11-mot-node.md) · accepted |
 | `2026-10-18T00:00:00Z` | ADR | [ADR-0015: OTA app-level tự xây, không wrap Mender / hawkBit / balena](../docs/adr/0015-ota-tu-xay-khong-wrap-mender.md) · accepted |
 | `2026-10-18T00:00:00Z` | ADR | [ADR-0016: PKI thiết bị — CA nằm trong server, cert 90 ngày, enroll token một lần](../docs/adr/0016-pki-ca-trong-server.md) · accepted |

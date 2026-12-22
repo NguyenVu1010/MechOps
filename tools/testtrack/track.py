@@ -43,6 +43,9 @@ CATALOG = {
   "PRB-11": ("I", "Một mir-probe, hai MiR không lẫn"), "PRB-12": ("H", "MiR100 thật khớp dashboard"),
   "PRB-13": ("U", "mir-maps: bản đồ MiR → ros-occupancy"), "PRB-14": ("U", "mir-maps: bản đồ hỏng → lỗi, không nạp"),
   "PRB-15": ("U", "mir-maps: đồng bộ, chỉ GET, không nạp lặp"), "PRB-16": ("H", "Bản đồ MiR100 thật khớp vị trí robot"),
+  "PRB-17": ("I", "mir-probe: map_id lạ → pose không frame, một cảnh báo"),
+  "PRB-18": ("U", "mir-maps: cấu hình màu điểm ảnh, góc gốc, đơn vị góc"),
+  "PRB-19": ("U", "mir-maps: lệnh kiểm tra vẽ chấm robot lên bản đồ"),
   "DSH-01": ("I", "Đăng nhập + RBAC admin/viewer"), "DSH-02": ("I", "Trạng thái realtime qua SSE"),
   "DSH-03": ("I", "Telemetry theo khoảng cho biểu đồ"), "DSH-04": ("I", "Dashboard cùng origin, cookie + SSE proxy"),
   "RBT-01": ("I", "Enroll token gắn nhóm/model mặc định"), "RBT-02": ("I", "Sửa robot + RBAC + audit"),
@@ -173,6 +176,15 @@ CATALOG = {
   "SLM-26": ("U", "Huỷ phiên hoặc SIGTERM: cancelled, không xuất"), "SLM-27": ("U", "Kho merged.pcd theo version, làm previous lần sau"),
   "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"), "SLM-30": ("I", "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1"), "SLM-31": ("I", "slam và mapper ghi chung volume data (bug quyền ghi)"), "SLM-32": ("U", "mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON"),
   "SLM-33": ("I", "Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS"),
+  # V. Khám phá nhiều robot, bản đồ đang dùng (ADR-0037)
+  "EXP-01": ("I", "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao"), "EXP-02": ("I", "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame"),
+  "EXP-03": ("I", "rbe: API phiên quét, một phiên mở mỗi tenant"), "EXP-04": ("I", "rbe: coord/scan start/stop có ack, gửi lại"),
+  "EXP-05": ("U", "agent: chuyển coord/scan, coord/map cho probe"), "EXP-06": ("U", "probe ros2: pose frame mapId, bật/tắt khám phá"),
+  "EXP-07": ("U", "explore-maps: xem trước 5 s, nạp bản cuối"), "EXP-08": ("I", "rbe: ảnh xem trước chỉ giữ bản mới nhất"),
+  "EXP-09": ("U", "platform: API phiên quét admin, event lên SSE"), "EXP-10": ("U", "dashboard: nút quét, ảnh xem trước"), "EXP-11": ("U", "probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới"),
+  "AMP-01": ("I", "rbe: bản đồ đang dùng, map.activated"), "AMP-02": ("U", "Settings: Dùng bản đồ này, /map mở bản đang dùng"),
+  "AMP-03": ("I", "rbe: coord/map khi đổi và khi robot nối lại"), "AMP-04": ("U", "probe ros2: đổi sang AMCL khi digest khớp"),
+  "AMP-05": ("I", "E2E: bật lại bản đồ cũ, 3 robot định vị đúng"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
@@ -206,7 +218,7 @@ MILESTONE = {
     # có một milestone trong trace, nên cả nhóm ghi M2–M3 như TEL.
     "SVC": "M2–M3", "LDR": "M2–M3", "EVB": "M2–M3", "TAK": "M2–M3", "CMP": "M2–M3",
     "FLT": "M2–M3", "TRF": "M2–M3", "LSE": "M2–M3", "ALC": "M2–M3", "PLN": "M2–M3", "PRF": "M2–M3",
-    "COE": "M3", "APP": "M3", "PEV": "M2–M3", "EXT": "M3", "SLM": "M3",
+    "COE": "M3", "APP": "M3", "PEV": "M2–M3", "EXT": "M3", "SLM": "M3", "EXP": "M3", "AMP": "M3",
     "ALT": "M4", "TRM": "M4–M5", "WLB": "M5", "INS": "M5", "LOD": "M6",
 }
 
@@ -238,7 +250,7 @@ GROUPS = [("A · Provisioning", "PRV"), ("B · ACL cách ly", "ACL"), ("C · Tel
           ("M · Cấu hình robot", "CFG"), ("N · Cài gói ngoài", "PKG"), ("O · Điều phối (agent)", "CRD"),
           ("P · Điều phối (robotics-backend)", ("SVC", "LDR", "EVB", "TAK", "CMP", "FLT", "TRF", "LSE", "ALC", "PLN", "PRF")),
           ("Q · Điều phối E2E", "COE"), ("S · Sự kiện device", "PEV"), ("T · Kernel + gói (bản 2)", "EXT"),
-          ("U · Bản đồ SLAM", "SLM"),
+          ("U · Bản đồ SLAM", "SLM"), ("V · Khám phá nhiều robot", ("EXP", "AMP")),
           ("F · Alert", "ALT"),
           ("G · Terminal/log", "TRM"), ("H · White-label/Installer", ("WLB", "INS")),
           ("I · Tải & bền bỉ", "LOD")]
