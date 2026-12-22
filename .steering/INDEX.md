@@ -1,13 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 86 mục nhật ký · 7 chưa đóng · decision 10 · discovery 4 · risky 68 · wrong 4
+> 5 plan · 87 mục nhật ký · 8 chưa đóng · decision 10 · discovery 5 · risky 68 · wrong 4
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
-| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [2 mục](plans/explore-e2e/JOURNAL.md) |
+| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [3 mục](plans/explore-e2e/JOURNAL.md) |
 | [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [6 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | discovery | infra | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | discovery | infra | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | discovery | infra | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | discovery | infra | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
@@ -36,6 +37,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | open | infra | EXP-01, EXP-02, AMP-05 | — | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-22 | risky | kept | infra | — | none | S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |

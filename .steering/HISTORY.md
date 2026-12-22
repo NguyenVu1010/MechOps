@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 228 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 229 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T08:32:27Z` | discovery | mở [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) — E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | `2026-12-22T08:08:22Z` | discovery | mở [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) — Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
 | `2026-12-22T08:08:11Z` | discovery | mở [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) — Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | `2026-12-22T08:07:51Z` | risky | đóng [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) **kept** → none |

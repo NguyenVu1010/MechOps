@@ -86,6 +86,12 @@ if [[ " $SUITES " == *" explore "* ]]; then
   dev_build "$PL_DIR" cargo build --locked -p mechops-server
   dev_build "$AG_DIR" cargo build --locked -p mechops-agent -p ros2-probe
   dev_build "$RB_DIR" cargo build --locked -p rbe-service -p rbe-testkit --bins
+  # Nhường RAM cho Gazebo + 3 Nav2: binary đã nằm trong volume target, container dev và broker/DB
+  # của các suite khác không cần nữa (S0088).
+  for d in "$PL_DIR" "$AG_DIR" "$RB_DIR"; do
+    (cd "$d" && docker compose -f docker-compose.dev.yml --profile ros stop >/dev/null 2>&1) || true
+  done
+  "${C[@]}" stop emqx postgres >/dev/null 2>&1 || true
   info "build image robot mô phỏng và gói explore-maps..."
   "${X[@]}" build x-sim x-maps
   x_clean
