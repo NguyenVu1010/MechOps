@@ -171,6 +171,136 @@ services:
       - map-work:/mapwork:ro
       - map-signal:/signal
 
+
+  # --- EXP-01, EXP-02, AMP-05 (plan explore-e2e): 3 robot mô phỏng quét bản đồ mới, profile `explore` ---
+  # Thành phần thật của bốn repo đội. Binary debug lấy từ volume cargo của bản clone từng repo (máy dev;
+  # E2E_*_TARGET trỏ chỗ khác). Nhóm DDS (robot, agent + ros2-probe, gói explore-maps) chung mạng của
+  # `x-net` như các thành phần `network: host` trên một máy edge; HTTP và MQTT đi mạng compose.
+  x-pg:
+    profiles: [explore]
+    image: timescale/timescaledb:2.17.2-pg16
+    environment: {POSTGRES_USER: mechops, POSTGRES_PASSWORD: e2e-mat-khau, POSTGRES_DB: mechops}
+    volumes:
+      - ./explore/pg-init.sql:/docker-entrypoint-initdb.d/10-rbe.sql:ro
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "mechops"], interval: 2s, retries: 30}
+
+  # Một lần: CA của platform, migration, admin, token enroll, cert MQTT của robotics-backend, cert gói.
+  x-init:
+    profiles: [explore]
+    image: ${E2E_PLATFORM_IMAGE:-mechops-platform-dev-dev}
+    environment: &xplat
+      DATABASE_URL: postgres://mechops:e2e-mat-khau@x-pg:5432/mechops
+      MECHOPS_CA_DIR: /x/ca
+      MECHOPS_CA_PASSPHRASE: e2e-ca-mat-khau-dai-du
+      MECHOPS_JWT_SECRET: e2e-jwt-secret-dai-hon-ba-muoi-hai-byte-0123456789
+      MECHOPS_MQTT_HOST: x-emqx
+      MECHOPS_MQTT_PUBLIC_HOST: x-emqx
+      MECHOPS_COORD_URL: https://x-rbe:8443
+      MECHOPS_ASSETS_DIR: /x/assets
+      MECHOPS_USER_PASSWORD: e2e-admin-mat-khau
+      RUST_LOG: info
+    entrypoint: ["bash", "/e2e/explore/init.sh"]
+    volumes: &xplatvol
+      - .:/e2e:ro
+      - x-plat-target:/cache/target:ro
+      - x-state:/x
+    depends_on: {x-pg: {condition: service_healthy}}
+
+  x-emqx:
+    profiles: [explore]
+    image: emqx/emqx:5.8.6
+    env_file: ${E2E_PLATFORM_DIR:-../../mechops-platform}/deploy/emqx/emqx.env
+    environment:
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CACERTFILE: /x/ca/ca.pem
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__CERTFILE: /x/ca/broker.pem
+      EMQX_LISTENERS__SSL__DEFAULT__SSL_OPTIONS__KEYFILE: /x/ca/broker.key
+      EMQX_AUTHORIZATION__SOURCES: >-
+        [{type = postgresql, enable = true, server = "x-pg:5432", database = mechops,
+          username = mechops, password = "e2e-mat-khau", pool_size = 4,
+          query = "SELECT permission, action, topic FROM mqtt_acl WHERE username = $${username}"}]
+    volumes: [x-state:/x:ro]
+
+  x-platform:
+    profiles: [explore]
+    image: ${E2E_PLATFORM_IMAGE:-mechops-platform-dev-dev}
+    environment: *xplat
+    entrypoint: ["/cache/target/debug/mechops-server", "serve"]
+    volumes: *xplatvol
+
+  x-rbe:
+    profiles: [explore]
+    image: ${E2E_RB_IMAGE:-mechops-robotics-backend-dev-dev}
+    environment: {DATABASE_URL: "postgres://rbe:e2e-mat-khau@x-pg:5432/rbe", RUST_LOG: info}
+    entrypoint: ["bash", "/e2e/explore/rbe.sh"]
+    volumes:
+      - .:/e2e:ro
+      - x-rb-target:/cache/target:ro
+      - x-state:/x
+
+  x-net:
+    profiles: [explore]
+    image: mechops-e2e/explore-sim:dev
+    entrypoint: ["sleep", "infinity"]
+    init: true
+
+  x-sim:
+    profiles: [explore]
+    build: ./explore-sim
+    image: mechops-e2e/explore-sim:dev
+    network_mode: service:x-net
+    environment: &xdds {ROS_DOMAIN_ID: "31", FASTDDS_BUILTIN_TRANSPORTS: UDPv4, TRUTH_DIR: /truth}
+    volumes: [x-truth:/truth]
+
+  x-agent:
+    profiles: [explore]
+    image: ${E2E_AGENT_IMAGE:-mechops-agent-dev-dev}
+    network_mode: service:x-net
+    environment: {ROS_DOMAIN_ID: "31", RUST_LOG: info}
+    entrypoint: ["bash", "/e2e/explore/agent.sh"]
+    volumes:
+      - .:/e2e:ro
+      - x-agent-target:/cache/target:ro
+      - x-state:/x
+
+  x-maps:
+    profiles: [explore]
+    build:
+      context: ${E2E_PK_DIR:-../../mechops-packages}/packages/explore-maps/components/bridge
+      target: runtime
+    image: mechops-packages/explore-maps-bridge:dev
+    network_mode: service:x-net
+    user: "0"
+    environment:
+      <<: *xdds
+      EXPLORE_MAPS_TENANT: default
+      EXPLORE_MAPS_BASE_URL: https://x-rbe:8443
+      EXPLORE_MAPS_CONFIG_JSON: >-
+        {"pollS": 1, "previewS": 5, "robots": [{"deviceId": "tb3-1", "namespace": "/tb3_1"},
+        {"deviceId": "tb3-2", "namespace": "/tb3_2"}, {"deviceId": "tb3-3", "namespace": "/tb3_3"}]}
+      MECHOPS_PACKAGE_CERT: /x/pkg/pkg-explore-maps.pem
+      MECHOPS_PACKAGE_KEY: /x/pkg/pkg-explore-maps.key
+      MECHOPS_PACKAGE_CA: /x/ca/ca.pem
+    volumes: [x-state:/x:ro]
+
+  x-test:
+    profiles: [explore]
+    image: mechops-e2e-runner
+    environment:
+      E2E_EXPLORE: "1"
+      E2E_X_PLATFORM: https://x-platform:8443
+      E2E_X_RBE: https://x-rbe:8443
+      E2E_X_STATE: /x
+      E2E_X_TRUTH: /truth
+      E2E_X_OUT: /e2e/out/explore
+      E2E_X_MAP: /e2e/explore/tb3_sandbox
+    entrypoint: ["bash", "/e2e/explore/test.sh"]
+    volumes:
+      - .:/e2e
+      - cargo-target:/cache/target
+      - cargo-home:/cache/cargo
+      - x-state:/x:ro
+      - x-truth:/truth:ro
+
 volumes:
   cargo-target:
     name: ${E2E_CARGO_TARGET:-mechops-e2e_cargo-target}
@@ -181,3 +311,14 @@ volumes:
   map-data:
   map-work:
   map-signal:
+  x-state:
+  x-truth:
+  x-plat-target:
+    name: ${E2E_PLATFORM_TARGET:-mechops-platform-dev_cargo-target}
+    external: true
+  x-rb-target:
+    name: ${E2E_RB_TARGET:-mechops-robotics-backend-dev_cargo-target}
+    external: true
+  x-agent-target:
+    name: ${E2E_AGENT_TARGET:-mechops-agent-dev_cargo-target}
+    external: true

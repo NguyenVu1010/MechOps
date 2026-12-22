@@ -4,7 +4,8 @@
 #   2. Test Rust trong e2e/; output vào e2e/out/last.txt rồi vào tracker (track.py --cargo).
 #   3. Bài bản đồ không giao diện (SLM-30, profile `map`): image thật của gói slam-mapping +
 #      rbe-service; output nối vào e2e/out/last.txt. Service và volume của bài dọn sau khi chạy.
-# E2E_SUITES: "rust map" (mặc định), hoặc một trong hai.
+# E2E_SUITES: "rust map" (mặc định), hoặc một phần; "explore" (EXP-01/02, AMP-05) chỉ chạy khi gọi tên.
+# E2E_KEEP=1 giữ service của bài explore sau khi chạy để xem log.
 # Biến: E2E_RB_DIR, E2E_PK_DIR (mặc định ../mechops-*, tính từ e2e/), E2E_CARGO_TARGET,
 # E2E_CARGO_HOME (tên volume cargo; máy dev nên trỏ về volume của robotics-backend).
 set -euo pipefail
@@ -61,6 +62,59 @@ if [[ " $SUITES " == *" map "* ]]; then
   map_clean
 else
   info "bỏ qua suite map (E2E_SUITES=\"$SUITES\"): SLM-30 không chạy lượt này (ADR-0035)"
+fi
+if [[ " $SUITES " == *" explore "* ]]; then
+  # EXP-01, EXP-02, AMP-05 (plan explore-e2e): binary debug của bản clone từng repo đội, image robot mô
+  # phỏng và image gói explore-maps; test trong runner. Service và volume của bài dọn sau khi chạy.
+  X=("${C[@]}" --profile explore)
+  X_SVC=(x-test x-agent x-sim x-maps x-net x-rbe x-platform x-emqx x-init x-pg)
+  x_clean() {
+    "${X[@]}" rm -sfv "${X_SVC[@]}" >/dev/null 2>&1 || true
+    docker volume rm mechops-e2e_x-state mechops-e2e_x-truth >/dev/null 2>&1 || true
+  }
+  dev_build() {  # <thư mục repo> <lệnh cargo...>
+    local d=$1; shift
+    docker compose -f "$d/docker-compose.dev.yml" up -d dev >/dev/null
+    docker compose -f "$d/docker-compose.dev.yml" exec -T dev "$@"
+  }
+  # Cùng gốc với compose: đường dẫn tính từ e2e/.
+  PL_DIR="$(cd e2e && cd "${E2E_PLATFORM_DIR:-../../mechops-platform}" && pwd)"
+  AG_DIR="$(cd e2e && cd "${E2E_AGENT_DIR:-../../mechops-agent}" && pwd)"
+  RB_DIR="$(cd e2e && cd "${E2E_RB_DIR:-../../mechops-robotics-backend}" && pwd)"
+  info "bài khám phá (EXP-01/02, AMP-05): build binary platform, agent, robotics-backend..."
+  dev_build "$PL_DIR" cargo build --locked -p mechops-server
+  dev_build "$AG_DIR" cargo build --locked -p mechops-agent -p ros2-probe
+  dev_build "$RB_DIR" cargo build --locked -p rbe-service -p rbe-testkit --bins
+  info "build image robot mô phỏng và gói explore-maps..."
+  "${X[@]}" build x-sim x-maps
+  x_clean
+  rm -rf e2e/out/explore
+  mkdir -p e2e/out/explore
+  "${X[@]}" up -d --wait x-pg
+  "${X[@]}" run --rm -T x-init
+  "${X[@]}" up -d x-emqx x-platform x-rbe x-net x-maps x-sim x-agent
+  set +e
+  "${X[@]}" run --rm -T x-test > e2e/out/explore/test.txt 2>&1 &
+  tpid=$!
+  # AMP-05: test xin khởi động lại platform bằng file tín hiệu (runner không có docker).
+  while kill -0 "$tpid" 2>/dev/null; do
+    if [ -f e2e/out/explore/restart-platform ] && [ ! -f e2e/out/explore/restart-platform.done ]; then
+      info "khởi động lại platform (AMP-05)..."
+      "${X[@]}" restart x-platform >/dev/null 2>&1 && touch e2e/out/explore/restart-platform.done
+    fi
+    sleep 2
+  done
+  wait "$tpid"
+  r=$?
+  set -e
+  cat e2e/out/explore/test.txt | tee -a e2e/out/last.txt
+  if [ "$r" -ne 0 ]; then
+    "${X[@]}" logs --no-color --tail 80 x-agent x-maps x-rbe x-platform x-init > e2e/out/explore/logs.txt 2>&1 || true
+    "${X[@]}" logs --no-color --tail 300 x-sim > e2e/out/explore/sim.txt 2>&1 || true
+    info "log thành phần: e2e/out/explore/logs.txt, sim.txt"
+    rc=$r
+  fi
+  [ -n "${E2E_KEEP:-}" ] || x_clean
 fi
 ./mo e2e-track
 exit "$rc"

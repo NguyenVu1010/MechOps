@@ -1,13 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 83 mục nhật ký · 5 chưa đóng · decision 10 · discovery 2 · risky 67 · wrong 4
+> 5 plan · 86 mục nhật ký · 7 chưa đóng · decision 10 · discovery 4 · risky 68 · wrong 4
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
-| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [0 mục](plans/explore-e2e/JOURNAL.md) |
+| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [2 mục](plans/explore-e2e/JOURNAL.md) |
 | [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [6 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
@@ -24,6 +24,8 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | discovery | infra | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
+| [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | discovery | infra | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | discovery | infra | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | infra | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
@@ -34,6 +36,8 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
+| [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | open | infra | EXP-01, EXP-02, AMP-05 | — | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-22 | risky | kept | infra | — | none | S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) | 2026-12-22 | risky | kept | infra | — | none | sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
 | [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | 2026-12-20 | discovery | open | infra | SLM-01 | — | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
@@ -49,6 +53,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps/e2e; export MSYS_NO_PATHCONV=1; |
 | [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
 | [S0073](entries/2026-12-17T182533Z-S0073-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-17 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; git add docs/test-sta |

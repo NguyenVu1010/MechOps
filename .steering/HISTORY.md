@@ -1,10 +1,14 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 224 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 228 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T08:08:22Z` | discovery | mở [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) — Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
+| `2026-12-22T08:08:11Z` | discovery | mở [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) — Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
+| `2026-12-22T08:07:51Z` | risky | đóng [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) **kept** → none |
+| `2026-12-22T07:53:11Z` | risky | mở [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) — cd /c/Users/NguyenVD/workspace/MechOps/e2e; export MSYS_NO_PATHCONV=1; |
 | `2026-12-22T07:15:10Z` | cổng | chốt `tasks.md` của [explore-e2e](plans/explore-e2e/) |
 | `2026-12-22T07:15:07Z` | cổng | chốt `testcases.md` của [explore-e2e](plans/explore-e2e/) |
 | `2026-12-22T07:15:03Z` | cổng | chốt `plan.md` của [explore-e2e](plans/explore-e2e/) |

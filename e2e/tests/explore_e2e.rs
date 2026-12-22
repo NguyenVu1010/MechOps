@@ -1,0 +1,488 @@
+//! EXP-01, EXP-02, AMP-05 (plan explore-e2e): 3 TurtleBot3 mô phỏng quét bản đồ mới từ dashboard, xem
+//! trước trong lúc quét, chọn lại bản đầu trong Settings. Thành phần thật của bốn repo đội (compose profile
+//! `explore`); chạy bằng `./mo e2e` với `E2E_SUITES=explore`.
+//!
+//! Cả lượt chạy một lần (`RUN`): AMP-05 cần bản đồ của EXP-01 và EXP-02 đo trong chính lượt quét đó. Mỗi
+//! hàm test chỉ kiểm phần của ID mình, để một ID đỏ không che hai ID kia (plan mục 4).
+#![cfg(feature = "explore")]
+#![allow(clippy::unwrap_used, clippy::expect_used, clippy::print_stdout)]
+
+mod xcommon;
+
+use std::collections::BTreeMap;
+use std::sync::OnceLock;
+use std::time::Duration;
+
+use reqwest::Method;
+use serde_json::{Value, json};
+use xcommon::{Env, Events, Platform, ROBOTS, Rbe, now, truth, truth_at};
+
+/// Khám phá tối đa (clarify 9).
+const EXPLORE_MAX_S: f64 = 360.0;
+/// Bản xem trước không đổi chừng này thì coi như hết biên.
+const QUIET_S: f64 = 30.0;
+
+#[derive(Debug, Default)]
+struct Scan {
+    map_id: String,
+    scan_id: String,
+    frame: String,
+    t_open: f64,
+    t_stop: f64,
+    /// `GET /maps/{mapId}/versions/1` ngay trước khi kết thúc: phải 404 (xem trước không thành phiên bản).
+    version_before_stop: u16,
+    done: bool,
+    measure: Value,
+    meta: Value,
+    on_platform: bool,
+}
+
+#[derive(Debug)]
+struct Run {
+    events: Vec<(f64, String, Value)>,
+    scan1: Result<Scan, String>,
+    amp05: Result<Amp05, String>,
+}
+
+#[derive(Debug, Default)]
+struct Amp05 {
+    scan2_done: bool,
+    t_put: f64,
+    put_status: u16,
+    robots_done: BTreeMap<String, String>,
+    frame: String,
+    /// deviceId → (lệch m so với vị trí thật, frame của pose).
+    pose_err: BTreeMap<String, (f64, String)>,
+    rbe_active: Value,
+    platform_active_after_restart: Value,
+}
+
+static RUN: OnceLock<Run> = OnceLock::new();
+
+fn run() -> &'static Run {
+    RUN.get_or_init(|| {
+        std::thread::spawn(|| tokio::runtime::Runtime::new().unwrap().block_on(scenario()))
+            .join()
+            .unwrap()
+    })
+}
+
+fn log(msg: impl AsRef<str>) {
+    eprintln!("[explore {:.0}] {}", now(), msg.as_ref());
+}
+
+async fn until<T>(
+    what: &str,
+    within: f64,
+    mut f: impl AsyncFnMut() -> Option<T>,
+) -> Result<T, String> {
+    let t0 = now();
+    loop {
+        if let Some(v) = f().await {
+            return Ok(v);
+        }
+        if now() - t0 > within {
+            return Err(format!("hết {within:.0} s chờ {what}"));
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+}
+
+fn since(ev: &Events, t: f64, name: &str) -> Vec<(f64, Value)> {
+    ev.lock()
+        .unwrap()
+        .iter()
+        .filter(|e| e.0 >= t && e.1 == name)
+        .map(|e| (e.0, e.2.clone()))
+        .collect()
+}
+
+async fn scenario() -> Run {
+    let env = Env::load();
+    std::fs::create_dir_all(&env.out).unwrap();
+    let p = Platform::login(&env).await;
+    let ev: Events = Default::default();
+    p.record(ev.clone());
+    let rbe = Rbe::new(&env);
+    let mut out = Run {
+        events: Vec::new(),
+        scan1: Err("chưa chạy".into()),
+        amp05: Err("chưa chạy".into()),
+    };
+
+    let ready = async {
+        // Robot lên đủ (truth.py ghi cả 3) và explore_lite của robot cuối đã chạy (≈ 50 s sau spawn đầu).
+        let first = until("vị trí thật của 3 robot", 600.0, async || {
+            let t: Vec<_> = ROBOTS.iter().map(|r| truth(&env, r.1)).collect();
+            t.iter()
+                .all(|v| !v.is_empty())
+                .then(|| t.iter().map(|v| v[0].0).fold(f64::MAX, f64::min))
+        })
+        .await?;
+        let wait = first + 75.0 - now();
+        if wait > 0.0 {
+            tokio::time::sleep(Duration::from_secs_f64(wait)).await;
+        }
+        until("platform thấy 3 robot", 180.0, async || {
+            let (s, v) = p.get("/v1/devices").await;
+            let txt = v.to_string();
+            (s == 200 && ROBOTS.iter().all(|r| txt.contains(r.0))).then_some(())
+        })
+        .await
+    };
+    if let Err(e) = ready.await {
+        out.scan1 = Err(format!("chưa sẵn sàng: {e}"));
+        out.amp05 = Err("không chạy vì EXP-01 chưa sẵn sàng".into());
+        out.events = ev.lock().unwrap().clone();
+        return out;
+    }
+
+    out.scan1 = scan(&env, &p, &rbe, &ev, "kho-1").await;
+    out.amp05 = match &out.scan1 {
+        Ok(s) if s.done => amp05(&env, &p, &rbe, &ev).await,
+        _ => Err("không chạy vì quét kho-1 chưa xong".into()),
+    };
+    out.events = ev.lock().unwrap().clone();
+    out
+}
+
+async fn scan(
+    env: &Env,
+    p: &Platform,
+    rbe: &Rbe,
+    ev: &Events,
+    map_id: &str,
+) -> Result<Scan, String> {
+    let robots: Vec<Value> = ROBOTS
+        .iter()
+        .map(|r| json!({"deviceId": r.0, "start": {"x": r.2, "y": r.3, "yaw": r.4}}))
+        .collect();
+    let mut s = Scan {
+        map_id: map_id.into(),
+        t_open: now(),
+        ..Default::default()
+    };
+    let (st, v) = p
+        .call(
+            Method::POST,
+            "/v1/scans",
+            Some(json!({"mapId": map_id, "robots": robots})),
+        )
+        .await;
+    if !(200..300).contains(&st) {
+        return Err(format!("POST /v1/scans {map_id}: {st} {v}"));
+    }
+    s.scan_id = v["scanId"].as_str().unwrap_or_default().to_string();
+    s.frame = v["frame"].as_str().unwrap_or(map_id).to_string();
+    log(format!(
+        "mở phiên {} ({}, frame {})",
+        s.scan_id, s.map_id, s.frame
+    ));
+
+    // Khám phá tới khi bản xem trước đứng yên QUIET_S hoặc hết EXPLORE_MAX_S.
+    let mut last_change = now();
+    let mut last_digest = String::new();
+    loop {
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        for (t, v) in since(ev, s.t_open, "scan") {
+            if v["kind"] == "preview" && v["scanId"] == s.scan_id.as_str() {
+                let d = v["digest"].as_str().unwrap_or_default();
+                if d != last_digest {
+                    last_digest = d.to_string();
+                    last_change = t;
+                }
+            }
+            if v["kind"] == "state" && v["scan"]["scanId"] == s.scan_id.as_str() {
+                let state = v["scan"]["state"].as_str().unwrap_or_default();
+                if matches!(state, "failed" | "cancelled") {
+                    return Err(format!("phiên {map_id} thành {state}: {v}"));
+                }
+            }
+        }
+        let el = now() - s.t_open;
+        if (el > 90.0 && now() - last_change > QUIET_S) || el > EXPLORE_MAX_S {
+            log(format!("{map_id}: dừng khám phá sau {el:.0} s"));
+            break;
+        }
+    }
+    s.version_before_stop = rbe.get(&format!("/maps/{map_id}/versions/1")).await.0;
+    s.t_stop = now();
+    let (st, v) = p
+        .call(Method::POST, &format!("/v1/scans/{}/stop", s.scan_id), None)
+        .await;
+    if !(200..300).contains(&st) {
+        return Err(format!("stop {map_id}: {st} {v}"));
+    }
+    let id = s.scan_id.clone();
+    s.done = until(&format!("{map_id} done"), 180.0, async || {
+        since(ev, s.t_stop, "scan")
+            .iter()
+            .any(|(_, v)| {
+                v["kind"] == "state"
+                    && v["scan"]["scanId"] == id.as_str()
+                    && v["scan"]["state"] == "done"
+            })
+            .then_some(())
+    })
+    .await
+    .is_ok();
+    if !s.done {
+        return Ok(s);
+    }
+    let (st, meta) = rbe.get(&format!("/maps/{map_id}/versions/1")).await;
+    s.meta = if st == 200 {
+        meta
+    } else {
+        json!({"status": st})
+    };
+    let (st, zip) = rbe.bytes(&format!("/maps/{map_id}/versions/1/file")).await;
+    if st == 200 {
+        let f = env.out.join(format!("{map_id}.zip"));
+        std::fs::write(&f, &zip).unwrap();
+        let starts: Vec<[f64; 2]> = ROBOTS.iter().map(|r| [r.2, r.3]).collect();
+        let o = std::process::Command::new("python3")
+            .arg(env.map.parent().unwrap().join("measure.py"))
+            .arg(&f)
+            .arg(env.map.with_extension("yaml"))
+            .arg(serde_json::to_string(&starts).unwrap())
+            .output()
+            .unwrap();
+        s.measure = serde_json::from_slice(&o.stdout)
+            .unwrap_or_else(|_| json!({"error": String::from_utf8_lossy(&o.stderr)}));
+        log(format!("{map_id}: {}", s.measure));
+    }
+    s.on_platform = until(
+        &format!("platform có bản sao {map_id}"),
+        60.0,
+        async || platform_map(p, map_id).await.map(|_| ()),
+    )
+    .await
+    .is_ok();
+    Ok(s)
+}
+
+/// Dòng `/v1/maps` của platform là bản sao của `map_id` trên robotics-backend.
+async fn platform_map(p: &Platform, map_id: &str) -> Option<Value> {
+    let (_, v) = p.get("/v1/maps").await;
+    let rows = v
+        .as_array()
+        .cloned()
+        .or_else(|| v["items"].as_array().cloned())?;
+    rows.into_iter()
+        .find(|r| r["mapId"].as_str().is_some_and(|m| m.starts_with(map_id)))
+}
+
+/// Cả 3 robot báo nạp xong `map_id` sau `t`.
+async fn robots_loaded(
+    ev: &Events,
+    t: f64,
+    map_id: &str,
+    within: f64,
+) -> Result<BTreeMap<String, String>, String> {
+    until(&format!("3 robot nạp {map_id}"), within, async || {
+        let mut got = BTreeMap::new();
+        for (_, v) in since(ev, t, "active-map-robot") {
+            if v["coordMapId"] == map_id {
+                got.insert(
+                    v["deviceId"].as_str().unwrap_or_default().to_string(),
+                    v["result"].as_str().unwrap_or_default().to_string(),
+                );
+            }
+        }
+        (ROBOTS
+            .iter()
+            .all(|r| got.get(r.0).is_some_and(|x| x == "done")))
+        .then_some(got)
+    })
+    .await
+}
+
+async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05, String> {
+    let mut a = Amp05::default();
+    // Phiên done tự thành bản đang dùng (AMP-01): chờ robot định vị trên kho-1 trước khi quét bản hai.
+    let t1 = run_start(ev);
+    robots_loaded(ev, t1, "kho-1", 240.0).await?;
+    let s2 = scan(env, p, rbe, ev, "kho-2").await?;
+    a.scan2_done = s2.done;
+    if !s2.done {
+        return Err("phiên kho-2 không done".into());
+    }
+    robots_loaded(ev, s2.t_stop, "kho-2", 240.0).await?;
+
+    // "Dùng bản đồ này" với bản đầu.
+    let row = platform_map(p, "kho-1")
+        .await
+        .ok_or("platform không có kho-1")?;
+    a.frame = row["frame"].as_str().unwrap_or("kho-1").to_string();
+    a.t_put = now();
+    let (st, v) = p
+        .call(
+            Method::PUT,
+            "/v1/active-map",
+            Some(json!({"mapId": row["mapId"]})),
+        )
+        .await;
+    a.put_status = st;
+    if !(200..300).contains(&st) {
+        return Err(format!("PUT /v1/active-map kho-1: {st} {v}"));
+    }
+    a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
+    // Cho AMCL hội tụ rồi đo trong 10 s.
+    tokio::time::sleep(Duration::from_secs(10)).await;
+    let t_meas = now();
+    tokio::time::sleep(Duration::from_secs(10)).await;
+    for r in ROBOTS {
+        let track = truth(env, r.1);
+        let mut worst: Option<(f64, String)> = None;
+        for (_, v) in since(ev, t_meas, "pose") {
+            if v["deviceId"] != r.0 {
+                continue;
+            }
+            let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0;
+            if let Some((tx, ty)) = truth_at(&track, ts) {
+                let d = (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
+                    .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty);
+                let frame = v["frame"].as_str().unwrap_or_default().to_string();
+                if worst.as_ref().is_none_or(|w| d > w.0 || frame != a.frame) {
+                    worst = Some((d, frame));
+                }
+            }
+        }
+        a.pose_err.insert(
+            r.0.into(),
+            worst.unwrap_or((f64::INFINITY, "không có pose".into())),
+        );
+    }
+    log(format!("AMP-05 lệch vị trí: {:?}", a.pose_err));
+    a.rbe_active = rbe.get("/active-map").await.1;
+
+    // Khởi động lại platform: tools/e2e.sh thấy tín hiệu thì `docker compose restart x-platform`.
+    let sig = env.out.join("restart-platform");
+    std::fs::write(&sig, b"").unwrap();
+    until("platform khởi động lại", 180.0, async || {
+        env.out.join("restart-platform.done").exists().then_some(())
+    })
+    .await?;
+    let p2 = Platform::login(env).await;
+    a.platform_active_after_restart = p2.get("/v1/active-map").await.1;
+    Ok(a)
+}
+
+fn run_start(ev: &Events) -> f64 {
+    ev.lock().unwrap().first().map_or(0.0, |e| e.0)
+}
+
+fn scan1() -> &'static Scan {
+    match &run().scan1 {
+        Ok(s) => s,
+        Err(e) => panic!("{e}"),
+    }
+}
+
+#[test]
+fn exp01_three_robots_scan_new_map() {
+    let s = scan1();
+    assert!(s.done, "phiên {} không thành done", s.scan_id);
+    assert_eq!(s.meta["format"], "ros-occupancy", "{}", s.meta);
+    assert!(s.on_platform, "platform không có bản sao kho-1");
+    let m = &s.measure;
+    let cov = m["coverage"].as_f64().unwrap_or(0.0);
+    let med = m["wall_median"].as_f64().unwrap_or(f64::INFINITY);
+    let p90 = m["wall_p90"].as_f64().unwrap_or(f64::INFINITY);
+    assert!(cov >= 0.85, "phủ {cov:.3} < 0,85: {m}");
+    assert!(med <= 0.15, "lệch tường trung vị {med:.3} m > 0,15: {m}");
+    // Trung vị bỏ lọt lệch có hệ thống (tường song song hướng lệch không đổi): p90 cũng phải ≤ 0,15.
+    assert!(p90 <= 0.15, "lệch tường p90 {p90:.3} m > 0,15: {m}");
+}
+
+#[test]
+fn exp02_preview_and_poses_while_scanning() {
+    let s = scan1();
+    let r = run();
+    let during: Vec<_> = r
+        .events
+        .iter()
+        .filter(|e| e.0 >= s.t_open && e.0 <= s.t_stop)
+        .collect();
+    let previews: Vec<f64> = during
+        .iter()
+        .filter(|e| {
+            e.1 == "scan" && e.2["kind"] == "preview" && e.2["scanId"] == s.scan_id.as_str()
+        })
+        .map(|e| e.0)
+        .collect();
+    assert!(previews.len() >= 2, "chỉ {} ảnh xem trước", previews.len());
+    let gap = previews.windows(2).map(|w| w[1] - w[0]).fold(0.0, f64::max);
+    eprintln!(
+        "EXP-02: {} ảnh xem trước, khoảng lớn nhất {gap:.1} s",
+        previews.len()
+    );
+    assert!(gap <= 10.0, "hai ảnh xem trước cách {gap:.1} s > 10");
+    assert_eq!(
+        s.version_before_stop, 404,
+        "xem trước đã tạo phiên bản kho-1"
+    );
+
+    // Vị trí: bỏ 20 s đầu (robot nhận lệnh, probe bắt đầu gửi theo frame phiên).
+    let from = s.t_open + 20.0;
+    let env = Env::load();
+    for robot in ROBOTS {
+        let poses: Vec<&(f64, String, Value)> = during
+            .iter()
+            .filter(|e| e.0 >= from && e.1 == "pose" && e.2["deviceId"] == robot.0)
+            .copied()
+            .collect();
+        assert!(poses.len() >= 10, "{}: chỉ {} pose", robot.0, poses.len());
+        let gap = poses
+            .windows(2)
+            .map(|w| w[1].0 - w[0].0)
+            .fold(0.0, f64::max);
+        let track = truth(&env, robot.1);
+        let mut worst = 0.0f64;
+        for (_, _, v) in &poses {
+            assert_eq!(v["frame"], s.frame.as_str(), "{}: frame {v}", robot.0);
+            let ts = v["ts"].as_f64().unwrap() / 1000.0;
+            if let Some((tx, ty)) = truth_at(&track, ts) {
+                worst =
+                    worst.max((v["x"].as_f64().unwrap() - tx).hypot(v["y"].as_f64().unwrap() - ty));
+            }
+        }
+        eprintln!(
+            "EXP-02 {}: {} pose, khoảng lớn nhất {gap:.2} s, lệch lớn nhất {worst:.3} m",
+            robot.0,
+            poses.len()
+        );
+        assert!(gap <= 2.0, "{}: hai pose cách {gap:.2} s > 2", robot.0);
+        assert!(worst <= 0.3, "{}: lệch {worst:.3} m > 0,3", robot.0);
+    }
+}
+
+#[test]
+fn amp05_reactivate_first_map() {
+    let a = match &run().amp05 {
+        Ok(a) => a,
+        Err(e) => panic!("{e}"),
+    };
+    assert!(a.scan2_done);
+    for r in ROBOTS {
+        assert_eq!(
+            a.robots_done.get(r.0).map(String::as_str),
+            Some("done"),
+            "{}",
+            r.0
+        );
+        let (d, frame) = &a.pose_err[r.0];
+        assert_eq!(frame, &a.frame, "{}: pose không theo frame của kho-1", r.0);
+        assert!(
+            *d <= 0.3,
+            "{}: lệch {d:.3} m > 0,3 sau khi chọn lại kho-1",
+            r.0
+        );
+    }
+    assert_eq!(a.rbe_active["active"]["mapId"], "kho-1", "{}", a.rbe_active);
+    let after = a.platform_active_after_restart.to_string();
+    assert!(
+        after.contains("kho-1"),
+        "sau khi khởi động lại platform: {after}"
+    );
+}

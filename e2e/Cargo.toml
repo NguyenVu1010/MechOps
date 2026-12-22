@@ -15,6 +15,10 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 serde_json = "1"
 tokio = { version = "1", features = ["full"] }
 
+[features]
+# explore-e2e (EXP-01, EXP-02, AMP-05): cần compose profile `explore`, chạy bằng E2E_SUITES=explore.
+explore = []
+
 [lints.rust]
 unsafe_code = "forbid"
 
