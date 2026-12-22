@@ -2,7 +2,7 @@
 id: S0091
 date: 2026-12-22T09:13:53Z
 kind: wrong
-outcome: open
+outcome: kept
 title: "Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: d0d2a2e
 evidence: "docs/evidence/ci/2026-12-22T091225Z-d0d2a2e"
-promoted_to: ""
+promoted_to: "AMP-05"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ ADR-0037: vị trí xuất phát khai theo hệ toạ độ chung của tenant; 
 lệch 5–9 m cỡ quãng robot đi trong 110 s quét; dashboard lib/scan.ts defaultStarts lấy pose hiện tại
 
 ## Kết luận
-<điền khi đóng>
+**kept** — AMP-05 khai vị trí đúng; xanh lượt 31
+
+_Đóng 2026-12-22T15:24:29Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+AMP-05

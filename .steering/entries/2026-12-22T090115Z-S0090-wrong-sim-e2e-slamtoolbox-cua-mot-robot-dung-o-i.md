@@ -2,7 +2,7 @@
 id: S0090
 date: 2026-12-22T09:01:15Z
 kind: wrong
-outcome: open
+outcome: kept
 title: "Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: d0d2a2e
 evidence: "docs/evidence/ci/2026-12-22T085918Z-d0d2a2e"
-promoted_to: ""
+promoted_to: "EXP-01"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ launch slam_toolbox bật node bằng chuỗi sự kiện configure→activate; 
 log x-sim: tb3_2.slam_toolbox Configuring rồi không có Activating; explore tb3_2 Timed out waiting for transform base_link→world
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Sim khởi động lại slam_toolbox đúng; lượt 31 cả ba xanh
+
+_Đóng 2026-12-22T15:24:23Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+EXP-01

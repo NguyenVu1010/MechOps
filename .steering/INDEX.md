@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 100 mục nhật ký · 19 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 70 · wrong 8
+> 5 plan · 100 mục nhật ký · 1 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 70 · wrong 8
 
 ## Plan đang mở
 
@@ -24,38 +24,20 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
-| [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | wrong | infra | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
-| [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | decision | infra | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
-| [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | decision | infra | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |
-| [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | decision | infra | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
-| [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | decision | infra | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
-| [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | decision | infra | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
-| [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) | attempt | infra | Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
-| [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) | decision | infra | Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt |
-| [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) | wrong | infra | Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
-| [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) | wrong | infra | Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
-| [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | wrong | infra | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
-| [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | discovery | infra | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
-| [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | discovery | infra | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
-| [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | discovery | infra | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | discovery | infra | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
-| [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | risky | infra | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
-| [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
-| [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
-| [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | risky | infra | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 
 ## M3
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
-| [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) | 2026-12-22 | attempt | open | infra | AMP-05 | — | Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
-| [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) | 2026-12-22 | decision | open | infra | AMP-05, AMP-03, AMP-04 | — | Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt |
-| [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) | 2026-12-22 | wrong | open | infra | AMP-05 | — | Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
-| [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) | 2026-12-22 | wrong | open | infra | EXP-01 | — | Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
-| [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | 2026-12-22 | wrong | open | infra | EXP-01, AMP-05 | — | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
-| [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
-| [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | 2026-12-22 | discovery | open | infra | EXP-01 | — | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
-| [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | open | infra | EXP-01, EXP-02, AMP-05 | — | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
+| [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) | 2026-12-22 | attempt | superseded | infra | AMP-05 | ADR-0040 | Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
+| [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) | 2026-12-22 | decision | kept | infra | AMP-05, AMP-03, AMP-04 | EXP-01 | Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt |
+| [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) | 2026-12-22 | wrong | kept | infra | AMP-05 | AMP-05 | Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
+| [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) | 2026-12-22 | wrong | kept | infra | EXP-01 | EXP-01 | Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
+| [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | 2026-12-22 | wrong | kept | infra | EXP-01, AMP-05 | EXP-01 | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
+| [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) | 2026-12-22 | discovery | kept | infra | EXP-01 | none | E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
+| [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) | 2026-12-22 | discovery | kept | infra | EXP-01 | none | Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |
+| [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | kept | infra | EXP-01, EXP-02, AMP-05 | none | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-22 | risky | kept | infra | — | none | S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) | 2026-12-22 | risky | kept | infra | — | none | sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
 | [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | 2026-12-20 | discovery | open | infra | SLM-01 | — | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
@@ -71,13 +53,13 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
-| [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | 2026-12-22 | wrong | open | infra | EXP-02, AMP-05 | — | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
-| [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | 2026-12-22 | decision | open | infra | EXP-13, AMP-05 | — | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
-| [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | 2026-12-22 | decision | open | infra | EXP-02 | — | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |
-| [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-02 | — | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
+| [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | 2026-12-22 | wrong | kept | infra | EXP-02, AMP-05 | none | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
+| [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | 2026-12-22 | decision | kept | infra | EXP-13, AMP-05 | ADR-0045 | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
+| [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | 2026-12-22 | decision | kept | infra | EXP-02 | EXP-02 | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |
+| [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | 2026-12-22 | decision | kept | infra | EXP-13, EXP-02 | ADR-0043 | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
 | [S0097](entries/2026-12-22T121401Z-S0097-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
-| [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | 2026-12-22 | decision | open | infra | EXP-13 | — | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
-| [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-01, EXP-02, AMP-05 | — | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
+| [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | 2026-12-22 | decision | kept | infra | EXP-13 | ADR-0042 | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
+| [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | 2026-12-22 | decision | kept | infra | EXP-13, EXP-01, EXP-02, AMP-05 | ADR-0041 | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
 | [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |
 | [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps/e2e; export MSYS_NO_PATHCONV=1; |
 | [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
@@ -91,16 +73,16 @@
 | [S0067](entries/2026-12-17T125526Z-S0067-risky-sc-usersnguyenvdappdatalocaltempclaudebb65.md) | 2026-12-17 | risky | kept | infra | — | none | S=C /Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f69 |
 | [S0066](entries/2026-12-17T123937Z-S0066-decision-quy-uoc-ten-tieng-anh-cho-moi-thanh-phan-u.md) | 2026-12-17 | decision | kept | flow | SLM-14, SLM-22 | none | Quy ước tên tiếng Anh cho mọi thành phần ứng dụng; gói ban-do-slam đổi id thành slam-mapping |
 | [S0065](entries/2026-12-16T183032Z-S0065-decision-graphslam-dev-rieng-goi-ban-do-slam-dung-i.md) | 2026-12-16 | decision | kept | flow | SLM-01, SLM-02, SLM-03, SLM-04 | ADR-0032 | graph_slam dev riêng; gói ban-do-slam dùng image ghim digest, giao diện theo semver của graph_slam |
-| [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | open | infra | — | — | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
+| [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0063](entries/2026-12-16T153024Z-S0063-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d |
 | [S0062](entries/2026-12-16T152406Z-S0062-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-16 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform && t=/tmp/tmp.qHIgpvzJrC && g |
 | [S0061](entries/2026-12-16T151140Z-S0061-risky-msysnopathconv1-timeout-300-wsl--e-bash--c.md) | 2026-12-16 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 timeout 300 wsl -e bash -c 'docker rm 02a5e9e3c8ae |
 | [S0060](entries/2026-12-16T062303Z-S0060-risky-rm--rf-targettmpplan-git-add-agent-docker.md) | 2026-12-16 | risky | kept | infra | — | none | rm -rf target/tmp/plan && git add agent/ docker-compose.dev.yml docs/p |
 | [S0059](entries/2026-12-16T060446Z-S0059-wrong-adr-0031-viet-context-tu-ban-develop-cu-cu.md) | 2026-12-16 | wrong | kept | infra | EXT-44 | none | ADR-0031 viết Context từ bản develop cũ của platform ở máy |
 | [S0057](entries/2026-12-14T095259Z-S0057-risky-grep--n-pub-async-fn-clean--a20-cratesrbe.md) | 2026-12-14 | risky | kept | infra | — | none | grep -n pub async fn clean -A20 crates/rbe-service/tests/common/pkg. |
-| [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | open | infra | — | — | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
-| [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | open | infra | — | — | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
-| [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | open | infra | — | — | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
+| [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
+| [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
+| [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) | 2026-12-13 | risky | kept | infra | — | none | MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace |
 | [S0053](entries/2026-12-12T154651Z-S0053-risky-git-push--q---force-with-lease-origin-docs.md) | 2026-12-12 | risky | kept | infra | — | none | git push -q --force-with-lease origin docs/catalog-pln02 2>&1 | grep - |
 | [S0052](entries/2026-12-12T154602Z-S0052-risky-git-stash--u--q-git-rebase-origindevelop-2.md) | 2026-12-12 | risky | kept | infra | — | none | git stash -u -q && git rebase origin/develop 2>&1 | tail -3; git diff |
 | [S0051](entries/2026-12-12T154551Z-S0051-risky-git-fetch--q-origin-git-log---oneline--3-o.md) | 2026-12-12 | risky | kept | infra | — | none | git fetch -q origin && git log --oneline -3 origin/develop && git reba |

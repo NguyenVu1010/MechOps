@@ -2,7 +2,7 @@
 id: S0101
 date: 2026-12-22T15:16:54Z
 kind: wrong
-outcome: open
+outcome: kept
 title: "Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 98259bc
 evidence: "docs/evidence/ci/2026-12-22T151604Z-98259bc"
-promoted_to: ""
+promoted_to: "none"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ Hạ ngưỡng ở 74892f5 để robot đứng sát frontier vẫn có scan mớ
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Trả 0,2 m / 0,2 rad; lượt 31 lệch ≤ 0,12 m
+
+_Đóng 2026-12-22T15:25:26Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

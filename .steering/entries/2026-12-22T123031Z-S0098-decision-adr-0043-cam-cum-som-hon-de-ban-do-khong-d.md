@@ -2,7 +2,7 @@
 id: S0098
 date: 2026-12-22T12:30:31Z
 kind: decision
-outcome: open
+outcome: kept
 title: "ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s"
 decision: "Gói explore-maps: 10 s đứng yên hoặc 3 s đứng sát cụm còn → cấm cụm; không nới EXP-02"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 1476793
 evidence: "docs/evidence/ci/2026-12-22T122716Z-1476793"
-promoted_to: ""
+promoted_to: "ADR-0043"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ Nới EXP-02 giấu hành vi robot đứng yên; đẩy ảnh trùng thì vướ
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — ADR-0043; vế 'cụm còn' thêm ở ADR-0044
+
+_Đóng 2026-12-22T15:25:07Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0043

@@ -2,7 +2,7 @@
 id: S0088
 date: 2026-12-22T08:32:27Z
 kind: discovery
-outcome: open
+outcome: kept
 title: "E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 11bda25
 evidence: "docs/evidence/ci/2026-12-22T082117Z-11bda25"
-promoted_to: ""
+promoted_to: "none"
 source: agent
 ---
 
@@ -40,7 +40,9 @@ WSL 10 GB trên máy 15,8 GB để Windows quá ít khi cache WSL đầy
 sau wsl --shutdown: Windows 7,6 GB trống
 
 ## Kết luận
-<điền khi đóng>
+**kept** — E2E chạy nền với run_in_background, lượt 12–31
+
+_Đóng 2026-12-22T15:24:11Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

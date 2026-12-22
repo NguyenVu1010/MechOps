@@ -2,7 +2,7 @@
 id: S0092
 date: 2026-12-22T09:42:14Z
 kind: decision
-outcome: open
+outcome: kept
 title: "Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt"
 decision: "Sửa ở repo đội rồi chạy lại E2E; giữ tiêu chí ảnh xem trước 10 s, đo thêm trước khi bàn nới"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 59f246f
 evidence: "docs/evidence/ci/2026-12-22T093744Z-bf5f70f"
-promoted_to: ""
+promoted_to: "EXP-01"
 source: agent
 ---
 
@@ -41,7 +41,9 @@ log sim chỉ giữ 300 dòng cuối nên không dựng lại được thời gi
 lượt 7 và 9 EXP-02 xanh với cùng sim; lượt 8 khoảng 34 s khi robot gần như đứng yên
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Hai lỗi sản phẩm đã sửa ở rbe và probe; E2E xanh lượt 31
+
+_Đóng 2026-12-22T15:24:37Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+EXP-01

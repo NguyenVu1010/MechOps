@@ -2,7 +2,7 @@
 id: S0064
 date: 2026-12-16T15:35:56Z
 kind: risky
-outcome: open
+outcome: kept
 title: "cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f d"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/v2-e2e-buoc2"
 commit: c076130
 evidence: "docs/evidence/ci/2026-12-15T185722Z-2f7b39f"
-promoted_to: ""
+promoted_to: "none"
 source: hook
 ---
 
@@ -31,7 +31,9 @@ cd /c/Users/NguyenVD/workspace/mechops-platform && docker compose -f docker-comp
 ```
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Lệnh cũ trong repo platform, đã xong
+
+_Đóng 2026-12-22T15:23:54Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

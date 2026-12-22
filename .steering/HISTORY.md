@@ -1,10 +1,28 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 251 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 269 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T15:25:26Z` | wrong | đóng [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) **kept** → none |
+| `2026-12-22T15:25:20Z` | decision | đóng [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) **kept** → ADR-0045 |
+| `2026-12-22T15:25:13Z` | decision | đóng [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) **kept** → EXP-02 |
+| `2026-12-22T15:25:07Z` | decision | đóng [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) **kept** → ADR-0043 |
+| `2026-12-22T15:24:58Z` | decision | đóng [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) **kept** → ADR-0042 |
+| `2026-12-22T15:24:52Z` | decision | đóng [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) **kept** → ADR-0041 |
+| `2026-12-22T15:24:46Z` | attempt | đóng [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) **superseded** → ADR-0040 |
+| `2026-12-22T15:24:37Z` | decision | đóng [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) **kept** → EXP-01 |
+| `2026-12-22T15:24:29Z` | wrong | đóng [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) **kept** → AMP-05 |
+| `2026-12-22T15:24:23Z` | wrong | đóng [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) **kept** → EXP-01 |
+| `2026-12-22T15:24:17Z` | wrong | đóng [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) **kept** → EXP-01 |
+| `2026-12-22T15:24:11Z` | discovery | đóng [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) **kept** → none |
+| `2026-12-22T15:24:06Z` | discovery | đóng [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) **kept** → none |
+| `2026-12-22T15:24:00Z` | discovery | đóng [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) **kept** → none |
+| `2026-12-22T15:23:54Z` | risky | đóng [S0064](entries/2026-12-16T153556Z-S0064-risky-cd-cusersnguyenvdworkspacemechops-platform.md) **kept** → none |
+| `2026-12-22T15:23:48Z` | risky | đóng [S0056](entries/2026-12-13T192003Z-S0056-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) **kept** → none |
+| `2026-12-22T15:23:43Z` | risky | đóng [S0055](entries/2026-12-13T191933Z-S0055-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) **kept** → none |
+| `2026-12-22T15:23:38Z` | risky | đóng [S0054](entries/2026-12-13T071255Z-S0054-risky-msysnopathconv1-wsl--e-bash--lc-cd-mntcuse.md) **kept** → none |
 | `2026-12-22T15:16:54Z` | wrong | mở [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) — Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
 | `2026-12-22T15:07:39Z` | decision | mở [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) — ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết · **quyết định:** Gói explore-maps: cụm cách cụm của robot khác ≤ 1 m không giao; độ dài cụm = ô chưa biết kề cụm |
 | `2026-12-22T14:55:54Z` | decision | mở [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) — EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh · **quyết định:** Founder chọn (AskUserQuestion): bản đồ đổi (robot đi xa ≥ 0,3 m khỏi chỗ đứng lúc có ảnh trước) → ảnh mới ≤ 10 s; mọi robot cùng đứng thì không bắt có ảnh |

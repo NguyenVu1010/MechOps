@@ -2,7 +2,7 @@
 id: S0100
 date: 2026-12-22T15:07:39Z
 kind: decision
-outcome: open
+outcome: kept
 title: "ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết"
 decision: "Gói explore-maps: cụm cách cụm của robot khác ≤ 1 m không giao; độ dài cụm = ô chưa biết kề cụm"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: c3e71e0
 evidence: "docs/evidence/ci/2026-12-22T150405Z-c3e71e0"
-promoted_to: ""
+promoted_to: "ADR-0045"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ Xem ADR-0045
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — ADR-0045; lượt 31 không còn va chạm, cả ba xanh
+
+_Đóng 2026-12-22T15:25:20Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0045

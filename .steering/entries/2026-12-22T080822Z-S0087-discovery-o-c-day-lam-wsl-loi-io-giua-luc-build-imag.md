@@ -2,7 +2,7 @@
 id: S0087
 date: 2026-12-22T08:08:22Z
 kind: discovery
-outcome: open
+outcome: kept
 title: "Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: e180af2
 evidence: "docs/evidence/ci/2026-12-20T070018Z-fb5456e"
-promoted_to: ""
+promoted_to: "none"
 source: agent
 ---
 
@@ -42,7 +42,9 @@ build explore-sim hỏng: read-only file system trong containerd; lệnh WSL bá
 ổ C 12,1 GB trống sau dọn; build explore-sim exit 0
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Đã dọn Docker, cấu hình .wslconfig; các lượt E2E 12–31 không còn lỗi IO
+
+_Đóng 2026-12-22T15:24:06Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

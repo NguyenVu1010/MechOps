@@ -2,7 +2,7 @@
 id: S0096
 date: 2026-12-22T12:09:28Z
 kind: decision
-outcome: open
+outcome: kept
 title: "ADR-0042: cấm cụm frontier khi robot đứng yên 20 s"
 decision: "Gói explore-maps cấm cụm với robot giữ nó 20 s mà đi < 0,3 m; robot không biết vị trí không được giao"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: d0907b6
 evidence: "docs/evidence/ci/2026-12-22T120454Z-938033e"
-promoted_to: ""
+promoted_to: "ADR-0042"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ explore_lite không phát danh sách loại trừ; bỏ giữ cụm thì đích 
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — ADR-0042, ngưỡng thay bởi ADR-0043
+
+_Đóng 2026-12-22T15:24:58Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0042

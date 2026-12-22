@@ -2,7 +2,7 @@
 id: S0086
 date: 2026-12-22T08:08:11Z
 kind: discovery
-outcome: open
+outcome: kept
 title: "Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: e180af2
 evidence: "docs/evidence/ci/2026-12-20T070018Z-fb5456e"
-promoted_to: ""
+promoted_to: "none"
 source: agent
 ---
 
@@ -41,7 +41,9 @@ tb3_sandbox.sdf.xacro chỉ nạp SceneBroadcaster khi không headless; khi nạ
 x-sim: 887 dòng poses.jsonl sau 75 s, tb3_1..3 đúng vị trí spawn (-2,-0.5) (-2,0.5) (0.55,0.55)
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Vị trí thật lấy qua truth.py ghi poses.jsonl; E2E explore dùng tới lượt 31
+
+_Đóng 2026-12-22T15:24:00Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

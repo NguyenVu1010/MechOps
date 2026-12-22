@@ -2,7 +2,7 @@
 id: S0093
 date: 2026-12-22T10:04:28Z
 kind: attempt
-outcome: open
+outcome: superseded
 title: "Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: a7d5621
 evidence: "docs/evidence/ci/2026-12-22T100321Z-5af033d"
-promoted_to: ""
+promoted_to: "ADR-0040"
 source: agent
 ---
 
@@ -39,7 +39,9 @@ log kịch bản chỉ in khi test chạy kịch bản đỏ: không thấy số
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**superseded** — AMP-05 lệch được sửa bởi ADR-0040 (agent S0031) và phân công frontier ADR-0041..0045; xanh lượt 31
+
+_Đóng 2026-12-22T15:24:46Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0040

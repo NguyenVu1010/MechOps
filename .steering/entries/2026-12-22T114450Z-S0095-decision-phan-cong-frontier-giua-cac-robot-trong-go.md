@@ -2,7 +2,7 @@
 id: S0095
 date: 2026-12-22T11:44:50Z
 kind: decision
-outcome: open
+outcome: kept
 title: "Phân công frontier giữa các robot trong gói explore-maps (ADR-0041)"
 decision: "Phương án C: gói giao cụm frontier cho từng robot, che frontier của robot khác trong /<ns>/explore_map; explore_lite vẫn dẫn đường"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: d26501c
 evidence: "docs/evidence/ci/2026-12-22T112950Z-a25a366"
-promoted_to: ""
+promoted_to: "ADR-0041"
 source: agent
 ---
 
@@ -40,7 +40,9 @@ Chặn đúng lỗi đã đo, giữ explore_lite/Nav2 và vai trò probe; không
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — ADR-0041 đã làm (packages frontier-assign); bổ sung ADR-0042..0045; E2E lượt 31 cả ba xanh
+
+_Đóng 2026-12-22T15:24:52Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0041

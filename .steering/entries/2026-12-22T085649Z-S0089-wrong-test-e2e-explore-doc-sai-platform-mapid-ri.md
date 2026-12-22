@@ -2,7 +2,7 @@
 id: S0089
 date: 2026-12-22T08:56:49Z
 kind: wrong
-outcome: open
+outcome: kept
 title: "Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 55ac701
 evidence: "docs/evidence/ci/2026-12-22T084347Z-55ac701"
-promoted_to: ""
+promoted_to: "EXP-01"
 source: agent
 ---
 
@@ -40,7 +40,9 @@ platform đặt mapId riêng (map-…), id bên robotics-backend ở coordMapId;
 GET /v1/maps trả coordMapId kho-1; log probe: đã nạp bản đồ, định vị bằng AMCL cho tb3-1..3 lúc 08:38:44–46
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Test đọc mapId đúng; EXP-01 xanh liên tục
+
+_Đóng 2026-12-22T15:24:17Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+EXP-01

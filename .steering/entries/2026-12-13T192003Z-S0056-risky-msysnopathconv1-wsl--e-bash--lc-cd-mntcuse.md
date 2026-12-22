@@ -2,7 +2,7 @@
 id: S0056
 date: 2026-12-13T19:20:03Z
 kind: risky
-outcome: open
+outcome: kept
 title: "MSYS_NO_PATHCONV=1 wsl -e bash -lc cd /mnt/c/Users/NguyenVD/workspace"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "fix/commit-msg-tien-to-tu-catalog"
 commit: 1ba2155
 evidence: "docs/evidence/ci/2026-07-14T193011Z-544e2a4"
-promoted_to: ""
+promoted_to: "none"
 source: hook
 ---
 
@@ -31,7 +31,9 @@ MSYS_NO_PATHCONV=1 wsl -e bash -lc "cd /mnt/c/Users/NguyenVD/workspace/mechops-r
 ```
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Lệnh WSL cũ, đã chạy xong, không để lại thay đổi
+
+_Đóng 2026-12-22T15:23:48Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+none

@@ -2,7 +2,7 @@
 id: S0099
 date: 2026-12-22T14:55:54Z
 kind: decision
-outcome: open
+outcome: kept
 title: "EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh"
 decision: "Founder chọn (AskUserQuestion): bản đồ đổi (robot đi xa ≥ 0,3 m khỏi chỗ đứng lúc có ảnh trước) → ảnh mới ≤ 10 s; mọi robot cùng đứng thì không bắt có ảnh"
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: 0f57237
 evidence: "docs/evidence/ci/2026-12-22T132115Z-74892f5"
-promoted_to: ""
+promoted_to: "EXP-02"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ E2E explore lượt 23–28: EXP-01, AMP-05 luôn xanh; EXP-02 đỏ 14,3/19,6/1
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — EXP-02 đo độ trễ; lượt 29–31 phần ảnh xem trước đạt (8,5 / 9,6 / xanh)
+
+_Đóng 2026-12-22T15:25:13Z · commit `17380d8`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+EXP-02
