@@ -63,6 +63,7 @@ CATALOG = {
   "MAP-13": ("I", "Mesh glb căn frame với lưới 2D"), "MAP-14": ("I", "Đã khai maps → khoá tải bản đồ tay"),
   "MAP-15": ("I", "Bản đồ cách ly tenant"),
   "MAP-16": ("U", "dashboard: số đo bản đồ hiển thị gọn"),
+  "MAP-17": ("U", "dashboard: tường 3D gộp khối liền nhau"),
   # E. OTA
   "OTA-01": ("I", "Deploy pass toàn state machine"), "OTA-02": ("I", "Health fail → tự rollback"),
   "OTA-03": ("I", "Crash-loop → tự rollback"), "OTA-04": ("H", "Rút điện giữa DOWNLOADING"),

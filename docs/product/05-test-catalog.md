@@ -99,6 +99,7 @@
 | MAP-14 | I | Robotics-backend đã khai năng lực `maps` | Nút tải bản đồ lên ẩn; `POST /v1/maps` → 409 `maps_managed_by_coord`. Chưa khai → tải lên như MAP-01 |
 | MAP-15 | I | Bản đồ của tenant A được phát | Client tenant B không nhận sự kiện SSE, không thấy bản đồ trong `/v1/maps`, tải file → 404 |
 | MAP-16 | U | dashboard: số đo của bản đồ hiển thị cho người đọc | Độ phân giải lưu dạng float32 (0,05 thành 0.05000000074505806) hiện gọn ≤ 4 chữ số thập phân, bỏ số 0 thừa (0.05, 0.1, 0.025) |
+| MAP-17 | U | dashboard: tường 3D gộp khối liền nhau | Trên mỗi hàng khối, các khối có ô chiếm liền nhau gộp thành một hộp dài (cùng phủ đúng các ô đó, không phủ khối trống); bản đồ kho 4000×4000 ô (trang `/map/bench`) còn < 5000 hộp — để MAP-05 đạt fps |
 
 ## E. OTA (M3) ⭐ — *bộ test quan trọng nhất Phase 0, mọi ID phải pass trên phần cứng thật*
 
