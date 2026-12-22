@@ -1,7 +1,7 @@
 # MechOps — Tiến độ
 
 > ⚙️ Sinh bởi `tools/report/progress.py` từ `docs/test-status.json` — **không sửa tay**.
-> Cập nhật: 2026-12-22T15:04:05Z · **3/323** (0%)
+> Cập nhật: 2026-12-22T15:16:04Z · **3/323** (0%)
 
 ## Việc tiếp theo
 
@@ -43,6 +43,6 @@ Trung bình 1.5 test/tuần · còn 320 test · **~213 tuần nữa** theo nhị
 
 | ID | Trạng thái | Lần cuối | Evidence |
 |---|---|---|---|
-| `EXP-02` | fail | 2026-12-22 | [log](docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt) |
-| `AMP-05` | fail | 2026-12-22 | [log](docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt) |
+| `EXP-02` | fail | 2026-12-22 | [log](docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt) |
+| `AMP-05` | fail | 2026-12-22 | [log](docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt) |
 
