@@ -116,8 +116,10 @@ if [[ " $SUITES " == *" explore "* ]]; then
   set -e
   cat e2e/out/explore/test.txt | tee -a e2e/out/last.txt
   if [ "$r" -ne 0 ]; then
-    "${X[@]}" logs --no-color --tail 80 x-agent x-maps x-rbe x-platform x-init > e2e/out/explore/logs.txt 2>&1 || true
-    "${X[@]}" logs --no-color --tail 300 x-sim > e2e/out/explore/sim.txt 2>&1 || true
+    # Cả lượt, không cắt đuôi: lỗi của lượt explore thường nằm giữa lượt (S0092). Bỏ cảnh báo
+    # mạng của rustdds (hàng nghìn dòng mỗi phút khi broker DDS của sim tắt).
+    "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
+    "${X[@]}" logs --no-color x-sim > e2e/out/explore/sim.txt 2>&1 || true
     info "log thành phần: e2e/out/explore/logs.txt, sim.txt"
     rc=$r
   fi
