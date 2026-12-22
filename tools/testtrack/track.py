@@ -185,6 +185,8 @@ CATALOG = {
   "AMP-01": ("I", "rbe: bản đồ đang dùng, map.activated"), "AMP-02": ("U", "Settings: Dùng bản đồ này, /map mở bản đang dùng"),
   "AMP-03": ("I", "rbe: coord/map khi đổi và khi robot nối lại"), "AMP-04": ("U", "probe ros2: đổi sang AMCL khi digest khớp"),
   "AMP-05": ("I", "E2E: bật lại bản đồ cũ, 3 robot định vị đúng"),
+  "AMP-06": ("I", "Gói đọc và tải file bản đồ đang dùng"),
+  "AMP-07": ("U", "explore-maps phát bản đồ đang dùng lên ROS"),
   # F. Alert
   "ALT-01": ("I", "Offline → notify ≤60s"), "ALT-02": ("I", "Raised/cleared không spam"),
   "ALT-03": ("I", "50 robot offline → gộp tin"), "ALT-04": ("I", "Webhook chết → retry giới hạn"),
