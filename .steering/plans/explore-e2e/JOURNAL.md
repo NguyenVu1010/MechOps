@@ -1,10 +1,11 @@
 # explore-e2e — nhật ký hành động
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Mục nhật ký nằm ở `../../entries/`.
-> 6 mục · 6 chưa đóng
+> 7 mục · 7 chưa đóng
 
 | id | Loại | Kết cục | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|
+| [S0092](../../entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) | decision | open | AMP-05, AMP-03, AMP-04 | — | Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt |
 | [S0091](../../entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) | wrong | open | AMP-05 | — | Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
 | [S0090](../../entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) | wrong | open | EXP-01 | — | Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
 | [S0089](../../entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) | wrong | open | EXP-01, AMP-05 | — | Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
