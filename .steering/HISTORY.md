@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 244 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 246 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T12:30:31Z` | decision | mở [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) — ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s · **quyết định:** Gói explore-maps: 10 s đứng yên hoặc 3 s đứng sát cụm còn → cấm cụm; không nới EXP-02 |
 | `2026-12-22T12:14:13Z` | risky | đóng [S0097](entries/2026-12-22T121401Z-S0097-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) **kept** → none |
 | `2026-12-22T12:14:01Z` | risky | mở [S0097](entries/2026-12-22T121401Z-S0097-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) — cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | `2026-12-22T12:09:28Z` | decision | mở [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) — ADR-0042: cấm cụm frontier khi robot đứng yên 20 s · **quyết định:** Gói explore-maps cấm cụm với robot giữ nó 20 s mà đi < 0,3 m; robot không biết vị trí không được giao |
@@ -36,7 +37,8 @@
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge](../docs/adr/0039-explore-maps-tu-ghep-ban-do.md) · accepted; |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0040: Đặt bản đồ của robot theo cả vị trí của robot trong bản đồ SLAM lúc mở phiên](../docs/adr/0040-dat-ban-do-robot-theo-vi-tri-trong-ban-do-slam.md) · accepted |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0041: Gói explore-maps phân công frontier cho từng robot, explore_lite chỉ thấy phần của mình](../docs/adr/0041-phan-cong-frontier-giua-cac-robot.md) · accepted; |
-| `2026-12-22T00:00:00Z` | ADR | [ADR-0042: Robot đứng yên trên cụm frontier được giao thì cấm cụm đó với robot ấy](../docs/adr/0042-cam-cum-frontier-khi-robot-dung-yen.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0042: Robot đứng yên trên cụm frontier được giao thì cấm cụm đó với robot ấy](../docs/adr/0042-cam-cum-frontier-khi-robot-dung-yen.md) · accepted; |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0043: Cấm cụm sau 10 s đứng yên, hoặc sau 3 s đứng sát cụm mà cụm vẫn còn](../docs/adr/0043-cam-cum-som-hon-khi-robot-toi-cum-ma-cum-van-con.md) · accepted |
 | `2026-12-20T06:51:40Z` | discovery | mở [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) — Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | `2026-12-20T06:35:36Z` | risky | đóng [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-20T06:20:36Z` | risky | mở [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |

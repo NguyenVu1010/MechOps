@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 96 mục nhật ký · 15 chưa đóng · attempt 1 · decision 13 · discovery 5 · risky 70 · wrong 7
+> 5 plan · 97 mục nhật ký · 16 chưa đóng · attempt 1 · decision 14 · discovery 5 · risky 70 · wrong 7
 
 ## Plan đang mở
 
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | decision | infra | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
 | [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | decision | infra | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
 | [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | decision | infra | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |
 | [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) | attempt | infra | Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
@@ -67,6 +68,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-02 | — | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
 | [S0097](entries/2026-12-22T121401Z-S0097-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | [S0096](entries/2026-12-22T120928Z-S0096-decision-adr-0042-cam-cum-frontier-khi-robot-dung-y.md) | 2026-12-22 | decision | open | infra | EXP-13 | — | ADR-0042: cấm cụm frontier khi robot đứng yên 20 s |
 | [S0095](entries/2026-12-22T114450Z-S0095-decision-phan-cong-frontier-giua-cac-robot-trong-go.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-01, EXP-02, AMP-05 | — | Phân công frontier giữa các robot trong gói explore-maps (ADR-0041) |

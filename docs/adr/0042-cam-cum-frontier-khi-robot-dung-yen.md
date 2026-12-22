@@ -1,5 +1,5 @@
 # ADR-0042: Robot đứng yên trên cụm frontier được giao thì cấm cụm đó với robot ấy
-- Status: accepted
+- Status: accepted; ngưỡng 20 s (Decision 2) superseded by ADR-0043
 - Date: 2026-12-22
 - Covers: EXP-13
 - Supersedes: một phần ADR-0041, cột "Hỏng thế nào" của phương án C ("`explore_lite` tự đưa đích không
