@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-22T11:29:50Z · commit `a25a366` · **4/322 ✅** (1%)
+> Cập nhật: 2026-12-22T11:55:37Z · commit `0303b40` · **5/323 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -349,12 +349,12 @@
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 | ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
 
-## V · Khám phá nhiều robot · M3 — 2/19 `██░░░░░░░░░░░░░░░░░`
+## V · Khám phá nhiều robot · M3 — 3/20 `███░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
-| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `a25a366` | [log](docs/evidence/ci/2026-12-22T112950Z-a25a366/raw.txt) |
-| ❌ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `a25a366` | [log](docs/evidence/ci/2026-12-22T112950Z-a25a366/raw.txt) |
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `0303b40` | [log](docs/evidence/ci/2026-12-22T115537Z-0303b40/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `0303b40` | [log](docs/evidence/ci/2026-12-22T115537Z-0303b40/raw.txt) |
 | ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
 | ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
 | ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
@@ -365,11 +365,12 @@
 | ⬜ | EXP-10 | [U] | dashboard: nút quét, ảnh xem trước | — | — |
 | ⬜ | EXP-11 | [U] | probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới | — | — |
 | ⬜ | EXP-12 | [I] | probe/ros2 với ROS 2 Jazzy thật (ros2-client) | — | — |
+| ⬜ | EXP-13 | [U] | explore-maps: phân công frontier cho từng robot | — | — |
 | ⬜ | AMP-01 | [I] | rbe: bản đồ đang dùng, map.activated | — | — |
 | ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
 | ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
 | ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
-| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `a25a366` | [log](docs/evidence/ci/2026-12-22T112950Z-a25a366/raw.txt) |
+| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `0303b40` | [log](docs/evidence/ci/2026-12-22T115537Z-0303b40/raw.txt) |
 | ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
 | ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
 
