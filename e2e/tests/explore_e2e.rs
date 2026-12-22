@@ -337,6 +337,29 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     if !s2.done {
         return Err("phiên kho-2 không done".into());
     }
+    // Lệch vị trí trong lúc quét kho-2 (EXP-02 chỉ đo phiên đầu).
+    for r in ROBOTS {
+        let track = truth(env, r.1);
+        let (mut first, mut worst, mut last) = (None, 0.0f64, 0.0f64);
+        for (t, v) in since(ev, s2.t_open + 20.0, "pose") {
+            if t > s2.t_stop || v["deviceId"] != r.0 {
+                continue;
+            }
+            let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0;
+            if let Some((tx, ty)) = truth_at(&track, ts) {
+                let d = (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
+                    .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty);
+                first.get_or_insert(d);
+                worst = worst.max(d);
+                last = d;
+            }
+        }
+        log(format!(
+            "trong phiên kho-2 {}: lệch đầu {:.3} m, lớn nhất {worst:.3} m, cuối {last:.3} m",
+            r.0,
+            first.unwrap_or(f64::NAN)
+        ));
+    }
     robots_loaded(ev, s2.t_stop, "kho-2", 240.0).await?;
     tokio::time::sleep(Duration::from_secs(10)).await;
     let on2 = last_poses(ev, s2.t_stop);
