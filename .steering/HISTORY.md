@@ -1,10 +1,16 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 218 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 224 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T07:15:10Z` | cổng | chốt `tasks.md` của [explore-e2e](plans/explore-e2e/) |
+| `2026-12-22T07:15:07Z` | cổng | chốt `testcases.md` của [explore-e2e](plans/explore-e2e/) |
+| `2026-12-22T07:15:03Z` | cổng | chốt `plan.md` của [explore-e2e](plans/explore-e2e/) |
+| `2026-12-22T07:14:59Z` | GATE NGƯỜI | founder trả lời 10 câu clarify của [explore-e2e](plans/explore-e2e/) |
+| `2026-12-22T07:14:59Z` | cổng | chốt `spec.md` của [explore-e2e](plans/explore-e2e/) |
+| `2026-12-22T07:13:25Z` | plan | mở plan **[explore-e2e](plans/explore-e2e/)** · M3 · covers [EXP-01, EXP-02, AMP-05] |
 | `2026-12-22T06:54:32Z` | risky | đóng [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) **kept** → none |
 | `2026-12-22T06:35:43Z` | risky | mở [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) — S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | `2026-12-22T02:47:42Z` | risky | đóng [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) **kept** → none |

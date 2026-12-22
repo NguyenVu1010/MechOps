@@ -1,12 +1,13 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 4 plan · 83 mục nhật ký · 5 chưa đóng · decision 10 · discovery 2 · risky 67 · wrong 4
+> 5 plan · 83 mục nhật ký · 5 chưa đóng · decision 10 · discovery 2 · risky 67 · wrong 4
 
 ## Plan đang mở
 
 | Plan | Milestone | Trạng thái | Covers | ADR | Bị thay bởi | Nhật ký |
 |---|---|---|---|---|---|---|
+| [explore-e2e](plans/explore-e2e/) | M3 | 4/4 chốt | EXP-01, EXP-02, AMP-05 | 0037, 0038 | — | [0 mục](plans/explore-e2e/JOURNAL.md) |
 | [slam-live-sim-e2e](plans/slam-live-sim-e2e/) | M3 | 1/4 chốt | SLM-01 | 0031, 0032, 0034 | — | [6 mục](plans/slam-live-sim-e2e/JOURNAL.md) |
 
 ## Plan đã đóng — giữ nguyên, không xoá
