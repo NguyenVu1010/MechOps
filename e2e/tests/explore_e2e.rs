@@ -475,6 +475,52 @@ fn exp01_three_robots_scan_new_map() {
     assert!(med <= 0.15, "lệch tường trung vị {med:.3} m > 0,15: {m}");
 }
 
+/// Độ trễ lớn nhất (s) từ lúc một robot đi xa `moved` m khỏi chỗ nó đứng lúc có ảnh xem trước gần
+/// nhất, tới ảnh kế tiếp (hoặc `t_stop` nếu không còn ảnh). 0 khi không robot nào đi xa giữa hai ảnh.
+fn preview_late(
+    previews: &[f64],
+    tracks: &[Vec<(f64, f64, f64, f64)>],
+    t_stop: f64,
+    moved: f64,
+) -> f64 {
+    let mut late = 0.0f64;
+    for (i, &base) in previews.iter().enumerate() {
+        let next = previews.get(i + 1).copied().unwrap_or(t_stop);
+        for track in tracks {
+            let Some((bx, by)) = truth_at(track, base) else {
+                continue;
+            };
+            let away = track
+                .iter()
+                .find(|p| p.0 > base && p.0 < next && (p.1 - bx).hypot(p.2 - by) >= moved);
+            if let Some(p) = away {
+                late = late.max(next - p.0);
+            }
+        }
+    }
+    late
+}
+
+#[test]
+fn exp02_preview_late_counts_from_when_a_robot_moved() {
+    // Ảnh ở 0 và 20 s; robot đứng tới 12 s rồi đi: trễ 8 s. Robot kia không đi: không tính.
+    let track: Vec<_> = (0..=40)
+        .map(|k| {
+            let t = f64::from(k) * 0.5;
+            (t, if t < 12.0 { 0.0 } else { 1.0 }, 0.0, 0.0)
+        })
+        .collect();
+    let still: Vec<_> = (0..=40)
+        .map(|k| (f64::from(k) * 0.5, 0.0, 0.0, 0.0))
+        .collect();
+    let late = preview_late(&[0.0, 20.0], &[track.clone(), still.clone()], 30.0, 0.3);
+    assert!((late - 8.0).abs() < 1e-9, "{late}");
+    // Không còn ảnh sau 0: tính tới lúc dừng phiên.
+    let late = preview_late(&[0.0], &[track], 25.0, 0.3);
+    assert!((late - 13.0).abs() < 1e-9, "{late}");
+    assert_eq!(preview_late(&[0.0, 20.0], &[still], 30.0, 0.3), 0.0);
+}
+
 #[test]
 fn exp02_preview_and_poses_while_scanning() {
     let s = scan1();
@@ -497,7 +543,17 @@ fn exp02_preview_and_poses_while_scanning() {
         "EXP-02: {} ảnh xem trước, khoảng lớn nhất {gap:.1} s",
         previews.len()
     );
-    assert!(gap <= 10.0, "hai ảnh xem trước cách {gap:.1} s > 10");
+    // Bản đồ đổi → ảnh mới ≤ 10 s (founder chọn đo độ trễ, 2026-12-22). Bên ngoài không thấy lúc bản đồ
+    // đổi; lấy dấu hiệu: một robot đi xa ≥ 0,3 m khỏi chỗ nó đứng lúc có ảnh trước. Robot cùng đứng thì
+    // bản đồ không đổi, không có ảnh là đúng (EXP-07, EXP-08).
+    let env = Env::load();
+    let tracks: Vec<_> = ROBOTS.iter().map(|r| truth(&env, r.1)).collect();
+    let late = preview_late(&previews, &tracks, s.t_stop, 0.3);
+    eprintln!("EXP-02: ảnh trễ nhất {late:.1} s sau khi robot đi xa 0,3 m");
+    assert!(
+        late <= 10.0,
+        "robot đã đi xa 0,3 m mà {late:.1} s sau mới có ảnh xem trước (> 10)"
+    );
     assert_eq!(
         s.version_before_stop, 404,
         "xem trước đã tạo phiên bản kho-1"
@@ -505,7 +561,6 @@ fn exp02_preview_and_poses_while_scanning() {
 
     // Vị trí: bỏ 20 s đầu (robot nhận lệnh, probe bắt đầu gửi theo frame phiên).
     let from = s.t_open + 20.0;
-    let env = Env::load();
     for robot in ROBOTS {
         let poses: Vec<&(f64, String, Value)> = during
             .iter()
