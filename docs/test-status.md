@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-22T15:04:05Z · commit `c3e71e0` · **3/323 ✅** (0%)
+> Cập nhật: 2026-12-22T15:16:04Z · commit `98259bc` · **3/323 ✅** (0%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -353,8 +353,8 @@
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
-| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `c3e71e0` | [log](docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt) |
-| ❌ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `c3e71e0` | [log](docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt) |
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `98259bc` | [log](docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt) |
+| ❌ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `98259bc` | [log](docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt) |
 | ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
 | ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
 | ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
@@ -370,7 +370,7 @@
 | ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
 | ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
 | ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
-| ❌ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `c3e71e0` | [log](docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt) |
+| ❌ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `98259bc` | [log](docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt) |
 | ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
 | ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
 

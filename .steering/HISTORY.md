@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 250 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 251 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T15:16:54Z` | wrong | mở [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) — Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
 | `2026-12-22T15:07:39Z` | decision | mở [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) — ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết · **quyết định:** Gói explore-maps: cụm cách cụm của robot khác ≤ 1 m không giao; độ dài cụm = ô chưa biết kề cụm |
 | `2026-12-22T14:55:54Z` | decision | mở [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) — EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh · **quyết định:** Founder chọn (AskUserQuestion): bản đồ đổi (robot đi xa ≥ 0,3 m khỏi chỗ đứng lúc có ảnh trước) → ảnh mới ≤ 10 s; mọi robot cùng đứng thì không bắt có ảnh |
 | `2026-12-22T12:30:31Z` | decision | mở [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) — ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s · **quyết định:** Gói explore-maps: 10 s đứng yên hoặc 3 s đứng sát cụm còn → cấm cụm; không nới EXP-02 |

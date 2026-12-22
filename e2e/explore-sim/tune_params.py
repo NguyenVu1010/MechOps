@@ -12,8 +12,8 @@ rp("bt_navigator")["transform_tolerance"] = 1.0
 if "velocity_smoother" in p: rp("velocity_smoother")["smoothing_frequency"] = 10.0
 if "collision_monitor" in p: rp("collision_monitor")["transform_tolerance"] = 1.0
 st = rp("slam_toolbox")
-st.update({"transform_publish_period": 0.05, "map_update_interval": 2.0, "minimum_travel_distance": 0.1,
-           "minimum_travel_heading": 0.1, "throttle_scans": 1, "transform_timeout": 0.5,
+st.update({"transform_publish_period": 0.05, "map_update_interval": 2.0, "minimum_travel_distance": 0.2,
+           "minimum_travel_heading": 0.2, "throttle_scans": 1, "transform_timeout": 0.5,
            "tf_buffer_duration": 30.0})
 yaml.safe_dump(p, open(dst, "w"), sort_keys=False)
 print("ok", st.get("solver_plugin"), p["controller_server"]["ros__parameters"]["controller_frequency"])

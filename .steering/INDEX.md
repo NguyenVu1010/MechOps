@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 99 mục nhật ký · 18 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 70 · wrong 7
+> 5 plan · 100 mục nhật ký · 19 chưa đóng · attempt 1 · decision 16 · discovery 5 · risky 70 · wrong 8
 
 ## Plan đang mở
 
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | wrong | infra | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
 | [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | decision | infra | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
 | [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | decision | infra | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |
 | [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | decision | infra | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |
@@ -70,6 +71,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0101](entries/2026-12-22T151654Z-S0101-wrong-tra-slamtoolbox-ve-02-m-02-rad-nguong-01-n.md) | 2026-12-22 | wrong | open | infra | EXP-02, AMP-05 | — | Trả slam_toolbox về 0,2 m / 0,2 rad: ngưỡng 0,1 nghi làm SLAM khớp vòng sai |
 | [S0100](entries/2026-12-22T150739Z-S0100-decision-adr-0045-khong-giao-hai-cum-sat-nhau-do-da.md) | 2026-12-22 | decision | open | infra | EXP-13, AMP-05 | — | ADR-0045: không giao hai cụm sát nhau; độ dài cụm theo mép chưa biết |
 | [S0099](entries/2026-12-22T145554Z-S0099-decision-exp-02-do-do-tre-anh-xem-truoc-sau-khi-ban.md) | 2026-12-22 | decision | open | infra | EXP-02 | — | EXP-02 đo độ trễ ảnh xem trước sau khi bản đồ đổi, không đo khoảng giữa hai ảnh |
 | [S0098](entries/2026-12-22T123031Z-S0098-decision-adr-0043-cam-cum-som-hon-de-ban-do-khong-d.md) | 2026-12-22 | decision | open | infra | EXP-13, EXP-02 | — | ADR-0043: cấm cụm sớm hơn để bản đồ không đứng yên quá 10 s |

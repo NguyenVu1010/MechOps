@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22T15:04:05Z",
-  "commit": "c3e71e0",
+  "updated": "2026-12-22T15:16:04Z",
+  "commit": "98259bc",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2733,19 +2733,19 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao",
-      "lastRun": "2026-12-22T15:04:05Z",
-      "commit": "c3e71e0",
-      "evidence": "docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt",
-      "runs": 26
+      "lastRun": "2026-12-22T15:16:04Z",
+      "commit": "98259bc",
+      "evidence": "docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt",
+      "runs": 27
     },
     "EXP-02": {
       "status": "fail",
       "tier": "I",
       "desc": "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame",
-      "lastRun": "2026-12-22T15:04:05Z",
-      "commit": "c3e71e0",
-      "evidence": "docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt",
-      "runs": 26
+      "lastRun": "2026-12-22T15:16:04Z",
+      "commit": "98259bc",
+      "evidence": "docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt",
+      "runs": 27
     },
     "EXP-03": {
       "status": "pending",
@@ -2877,10 +2877,10 @@
       "status": "fail",
       "tier": "I",
       "desc": "E2E: bật lại bản đồ cũ, 3 robot định vị đúng",
-      "lastRun": "2026-12-22T15:04:05Z",
-      "commit": "c3e71e0",
-      "evidence": "docs/evidence/ci/2026-12-22T150405Z-c3e71e0/raw.txt",
-      "runs": 26
+      "lastRun": "2026-12-22T15:16:04Z",
+      "commit": "98259bc",
+      "evidence": "docs/evidence/ci/2026-12-22T151604Z-98259bc/raw.txt",
+      "runs": 27
     },
     "AMP-06": {
       "status": "pending",
