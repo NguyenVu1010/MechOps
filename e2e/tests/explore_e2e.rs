@@ -137,7 +137,8 @@ async fn scenario() -> Run {
         return out;
     }
 
-    out.scan1 = scan(&env, &p, &rbe, &ev, "kho-1").await;
+    // Phiên đầu: robot đứng ở chỗ spawn, chưa có bản đồ nào nên khai vị trí spawn.
+    out.scan1 = scan(&env, &p, &rbe, &ev, "kho-1", &BTreeMap::new()).await;
     out.amp05 = match &out.scan1 {
         Ok(s) if s.done => amp05(&env, &p, &rbe, &ev).await,
         _ => Err("không chạy vì quét kho-1 chưa xong".into()),
@@ -152,10 +153,14 @@ async fn scan(
     rbe: &Rbe,
     ev: &Events,
     map_id: &str,
+    starts: &BTreeMap<String, [f64; 3]>,
 ) -> Result<Scan, String> {
     let robots: Vec<Value> = ROBOTS
         .iter()
-        .map(|r| json!({"deviceId": r.0, "start": {"x": r.2, "y": r.3, "yaw": r.4}}))
+        .map(|r| {
+            let [x, y, yaw] = starts.get(r.0).copied().unwrap_or([r.2, r.3, r.4]);
+            json!({"deviceId": r.0, "start": {"x": x, "y": y, "yaw": yaw}})
+        })
         .collect();
     let mut s = Scan {
         map_id: map_id.into(),
@@ -299,7 +304,13 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     // Phiên done tự thành bản đang dùng (AMP-01): chờ robot định vị trên kho-1 trước khi quét bản hai.
     let t1 = run_start(ev);
     robots_loaded(ev, t1, "kho-1", 240.0).await?;
-    let s2 = scan(env, p, rbe, ev, "kho-2").await?;
+    // Vị trí xuất phát theo hệ toạ độ chung của tenant (ADR-0037): như dashboard điền sẵn
+    // (`defaultStarts`), lấy pose cuối mỗi robot báo trên kho-1, không phải chỗ spawn.
+    let starts = last_poses(ev, t1);
+    if starts.len() != ROBOTS.len() {
+        return Err(format!("thiếu pose trước khi quét kho-2: {starts:?}"));
+    }
+    let s2 = scan(env, p, rbe, ev, "kho-2", &starts).await?;
     a.scan2_done = s2.done;
     if !s2.done {
         return Err("phiên kho-2 không done".into());
@@ -363,6 +374,22 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     let p2 = Platform::login(env).await;
     a.platform_active_after_restart = p2.get("/v1/active-map").await.1;
     Ok(a)
+}
+
+/// Pose cuối (x, y, yaw) mỗi robot báo sau `t`.
+fn last_poses(ev: &Events, t: f64) -> BTreeMap<String, [f64; 3]> {
+    let mut out = BTreeMap::new();
+    for (_, v) in since(ev, t, "pose") {
+        if let (Some(d), Some(x), Some(y), Some(yaw)) = (
+            v["deviceId"].as_str(),
+            v["x"].as_f64(),
+            v["y"].as_f64(),
+            v["yaw"].as_f64(),
+        ) {
+            out.insert(d.to_string(), [x, y, yaw]);
+        }
+    }
+    out
 }
 
 fn run_start(ev: &Events) -> f64 {

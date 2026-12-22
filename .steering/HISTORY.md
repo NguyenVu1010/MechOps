@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 231 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 233 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T09:13:53Z` | wrong | mở [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) — Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
+| `2026-12-22T09:01:15Z` | wrong | mở [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) — Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
 | `2026-12-22T08:56:49Z` | wrong | mở [S0089](entries/2026-12-22T085649Z-S0089-wrong-test-e2e-explore-doc-sai-platform-mapid-ri.md) — Test E2E explore đọc sai platform: mapId riêng, map.robot là applied; p90 không phải tiêu chí |
 | `2026-12-22T08:32:27Z` | discovery | mở [S0088](entries/2026-12-22T083227Z-S0088-discovery-e2e-3-robot-claude-code-dung-lenh-nen-khi.md) — E2E 3 robot: Claude Code dừng lệnh nền khi RAM Windows thấp; WSL 8 GB + dropcache |
 | `2026-12-22T08:08:22Z` | discovery | mở [S0087](entries/2026-12-22T080822Z-S0087-discovery-o-c-day-lam-wsl-loi-io-giua-luc-build-imag.md) — Ổ C đầy làm WSL lỗi I/O giữa lúc build image ROS |

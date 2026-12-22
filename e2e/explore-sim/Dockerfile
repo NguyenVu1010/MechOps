@@ -22,5 +22,5 @@ COPY sim_patch.py tune_params.py /sim/
 RUN python3 /sim/sim_patch.py /opt/ros/jazzy/share/nav2_minimal_tb3_sim \
  && python3 /sim/tune_params.py /opt/ros/jazzy/share/nav2_bringup/params/nav2_multirobot_params_all.yaml \
       /sim/nav2_light.yaml
-COPY explore_sim_launch.py truth.py robot.sh /sim/
+COPY explore_sim_launch.py truth.py robot.sh slam_watch.sh /sim/
 ENTRYPOINT ["bash", "/sim/robot.sh"]

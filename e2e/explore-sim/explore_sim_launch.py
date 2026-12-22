@@ -63,6 +63,9 @@ def generate_launch_description():
             # AMCL: lifecycle không ai quản; probe configure/activate khi robot nạp bản đồ đang dùng.
             Node(package="nav2_amcl", executable="amcl", namespace=ns, name="amcl", remappings=tf,
                  parameters=[{**amcl, "use_sim_time": True}], output="screen"),
+            # slam_toolbox phải active trước explore_lite (slam_watch.sh, S0090).
+            TimerAction(period=12.0, actions=[ExecuteProcess(
+                cmd=["bash", "/sim/slam_watch.sh", ns], name=f"slam_watch_{ns}", output="screen")]),
             TimerAction(period=20.0, actions=[
                 Node(package="explore_lite", executable="explore", namespace=ns, name="explore",
                      remappings=tf, output="screen",
