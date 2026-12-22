@@ -402,7 +402,7 @@
 | AMP-04 | U | `probe/ros2`: nhận `map` → dừng SLAM, chạy AMCL trên `/mechops/active_map` | Chỉ chuyển khi `digest` của bản đồ trên ROS khớp tin; đặt vị trí ban đầu; xong → `coordResult accepted` (agent ack `accepted`) và `amr.pose` theo frame `mapId` mới; quá hạn chờ bản đồ → ack `rejected` `map_unavailable`, robot giữ chế độ cũ |
 | AMP-05 | I | E2E: sau EXP-01, quét bản đồ thứ hai, rồi trong Settings bật lại bản đồ đầu | Dashboard đổi sang bản đầu; 3 robot định vị trên bản đầu, vị trí lệch ≤ 0,3 m so với vị trí thật; robotics-backend và platform ghi bản đang dùng là bản đầu; khởi động lại platform vẫn giữ |
 | AMP-06 | I | robotics-backend: gói `explore-session@1` đọc bản đồ đang dùng và tải file của nó | `GET …/packages/{p}/active-map` trả bản đang dùng (null khi chưa chọn); `…/active-map/file` trả nguyên zip, `digest` khớp; thiếu interface → 403 `interface_not_enabled`; tenant khác → 403; chưa có bản đang dùng → 404 `no_active_map` |
-| AMP-07 | U | gói `explore-maps`: phát bản đồ đang dùng lên `/mechops/active_map` | Bản đang dùng đổi → tải file một lần, digest đúng → phát `OccupancyGrid` (frame = `mapId`, transient local) và digest ở `/mechops/active_map_digest`; digest sai → không phát, thử lại vòng sau; không đổi → không tải lại |
+| AMP-07 | U | gói `explore-maps`: phát bản đồ đang dùng lên `/mechops/active_map` | Bản đang dùng đổi → tải file một lần, digest đúng → phát `OccupancyGrid` lên `/mechops/active_map` (frame = `frame` của bản đang dùng) và `{mapId, version, digest}` (JSON trong `std_msgs/String`) lên `/mechops/active_map_info`, cả hai reliable + transient local, như probe đọc (AMP-04); digest sai → không phát, thử lại vòng sau; không đổi → không tải lại |
 
 ## F. Alert & notification (M4)
 
