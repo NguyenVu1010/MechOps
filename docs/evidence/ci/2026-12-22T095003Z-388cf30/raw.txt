@@ -1,0 +1,43 @@
+ Container mechops-e2e-x-test-run-ae267dc621a5 Creating 
+ Container mechops-e2e-x-test-run-ae267dc621a5 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 3 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... FAILED
+test exp02_preview_and_poses_while_scanning ... FAILED
+
+failures:
+
+---- amp05_reactivate_first_map stdout ----
+[explore 1797932709] mở phiên scan-01a29d23f3c4719b8cf489c11b3b2381 (kho-1, frame kho-1)
+[explore 1797932809] kho-1: dừng khám phá sau 100 s
+[explore 1797932811] kho-1: {"coverage":0.9965801139962002,"known":7868,"occupied":805,"reachable":7895,"wall_median":0.0,"wall_p90":0.05}
+[explore 1797932820] mở phiên scan-01a29d25a72a76e5b5153fd9d4ca2903 (kho-2, frame kho-2)
+[explore 1797932910] kho-2: dừng khám phá sau 90 s
+[explore 1797932913] kho-2: {"coverage":0.11868271057631412,"known":937,"occupied":379,"reachable":7895,"wall_median":0.8062257748298549,"wall_p90":1.0}
+[explore 1797932994] AMP-05 lệch vị trí: {"tb3-1": (4.014026430102861, "kho-1"), "tb3-2": (2.8828785451389267, "kho-1"), "tb3-3": (1.840404558452537, "kho-1")}
+
+thread 'amp05_reactivate_first_map' (23) panicked at tests/explore_e2e.rs:500:9:
+tb3-1: lệch 4.014 m > 0,3 sau khi chọn lại kho-1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- exp02_preview_and_poses_while_scanning stdout ----
+EXP-02: 10 ảnh xem trước, khoảng lớn nhất 14.3 s
+
+thread 'exp02_preview_and_poses_while_scanning' (25) panicked at tests/explore_e2e.rs:444:5:
+hai ảnh xem trước cách 14.3 s > 10
+
+
+failures:
+    amp05_reactivate_first_map
+    exp02_preview_and_poses_while_scanning
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 369.15s
+
+error: test failed, to rerun pass `--test explore_e2e`
+
