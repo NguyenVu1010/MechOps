@@ -67,8 +67,19 @@ fn run() -> &'static Run {
     })
 }
 
+/// Ghi ra stderr và `scenario.txt`: cargo chỉ in stderr của test đỏ, mà kịch bản chạy trong test nào
+/// tới trước (S0093).
 fn log(msg: impl AsRef<str>) {
-    eprintln!("[explore {:.0}] {}", now(), msg.as_ref());
+    use std::io::Write;
+    let line = format!("[explore {:.0}] {}", now(), msg.as_ref());
+    eprintln!("{line}");
+    if let Ok(mut f) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(Env::load().out.join("scenario.txt"))
+    {
+        let _ = writeln!(f, "{line}");
+    }
 }
 
 async fn until<T>(
@@ -310,12 +321,34 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     if starts.len() != ROBOTS.len() {
         return Err(format!("thiếu pose trước khi quét kho-2: {starts:?}"));
     }
+    for r in ROBOTS {
+        let [x, y, yaw] = starts[r.0];
+        let off = truth(env, r.1)
+            .last()
+            .map(|t| (x - t.1).hypot(y - t.2))
+            .unwrap_or(f64::NAN);
+        log(format!(
+            "kho-2 xuất phát {}: ({x:.2}, {y:.2}, {yaw:.2}), lệch vị trí thật {off:.3} m",
+            r.0
+        ));
+    }
     let s2 = scan(env, p, rbe, ev, "kho-2", &starts).await?;
     a.scan2_done = s2.done;
     if !s2.done {
         return Err("phiên kho-2 không done".into());
     }
     robots_loaded(ev, s2.t_stop, "kho-2", 240.0).await?;
+    tokio::time::sleep(Duration::from_secs(10)).await;
+    let on2 = last_poses(ev, s2.t_stop);
+    for r in ROBOTS {
+        if let (Some([x, y, _]), Some(t)) = (on2.get(r.0), truth(env, r.1).last()) {
+            log(format!(
+                "trên kho-2 {}: lệch vị trí thật {:.3} m",
+                r.0,
+                (x - t.1).hypot(y - t.2)
+            ));
+        }
+    }
 
     // "Dùng bản đồ này" với bản đầu.
     let row = platform_map(p, "kho-1")

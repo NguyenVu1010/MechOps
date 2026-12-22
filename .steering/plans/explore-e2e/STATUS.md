@@ -24,4 +24,4 @@
 | `EXP-02` | ✅ |
 | `AMP-05` | ⬜ |
 
-- Nhật ký: [7 mục](JOURNAL.md) · ⚠️ **7 chưa đóng**
+- Nhật ký: [8 mục](JOURNAL.md) · ⚠️ **8 chưa đóng**

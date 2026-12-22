@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 234 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 236 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T10:04:28Z` | attempt | mở [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) — Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
 | `2026-12-22T09:42:14Z` | decision | mở [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) — Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt · **quyết định:** Sửa ở repo đội rồi chạy lại E2E; giữ tiêu chí ảnh xem trước 10 s, đo thêm trước khi bàn nới |
 | `2026-12-22T09:13:53Z` | wrong | mở [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) — Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |
 | `2026-12-22T09:01:15Z` | wrong | mở [S0090](entries/2026-12-22T090115Z-S0090-wrong-sim-e2e-slamtoolbox-cua-mot-robot-dung-o-i.md) — Sim E2E: slam_toolbox của một robot đứng ở inactive, explore_lite không có TF world→base_link |
@@ -26,7 +27,8 @@
 | `2026-12-22T02:38:29Z` | risky | mở [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) — sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0037: Nhiều robot tự khám phá và quét bản đồ mới; bản đồ đang dùng của tenant](../docs/adr/0037-kham-pha-tu-dong-nhieu-robot.md) · accepted; |
 | `2026-12-22T00:00:00Z` | ADR | [ADR-0038: probe ros2 viết bằng Rust với `ros2-client` (thay ADR-0013)](../docs/adr/0038-probe-ros2-bang-rust.md) · accepted |
-| `2026-12-22T00:00:00Z` | ADR | [ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge](../docs/adr/0039-explore-maps-tu-ghep-ban-do.md) · accepted |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0039: Gói explore-maps tự ghép bản đồ các robot theo vị trí xuất phát, bỏ map_merge](../docs/adr/0039-explore-maps-tu-ghep-ban-do.md) · accepted; |
+| `2026-12-22T00:00:00Z` | ADR | [ADR-0040: Đặt bản đồ của robot theo cả vị trí của robot trong bản đồ SLAM lúc mở phiên](../docs/adr/0040-dat-ban-do-robot-theo-vi-tri-trong-ban-do-slam.md) · accepted |
 | `2026-12-20T06:51:40Z` | discovery | mở [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) — Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | `2026-12-20T06:35:36Z` | risky | đóng [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) **kept** → none |
 | `2026-12-20T06:20:36Z` | risky | mở [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) — cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |
