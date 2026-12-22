@@ -504,13 +504,14 @@ fn preview_late(
 #[test]
 fn exp02_preview_late_counts_from_when_a_robot_moved() {
     // Ảnh ở 0 và 20 s; robot đứng tới 12 s rồi đi: trễ 8 s. Robot kia không đi: không tính.
-    let track: Vec<_> = (0..=40)
+    // Mẫu bắt đầu trước ảnh đầu (truth_at cần một mẫu trước thời điểm hỏi).
+    let track: Vec<_> = (-2..=40)
         .map(|k| {
             let t = f64::from(k) * 0.5;
             (t, if t < 12.0 { 0.0 } else { 1.0 }, 0.0, 0.0)
         })
         .collect();
-    let still: Vec<_> = (0..=40)
+    let still: Vec<_> = (-2..=40)
         .map(|k| (f64::from(k) * 0.5, 0.0, 0.0, 0.0))
         .collect();
     let late = preview_late(&[0.0, 20.0], &[track.clone(), still.clone()], 30.0, 0.3);

@@ -15,13 +15,13 @@
 
 ## Tiến độ
 
-- Task: **4/6** `████████░░░░` — dấu tích do máy điền từ tracker
-- Test ID: **2/3** `████████░░░░`
+- Task: **3/6** `██████░░░░░░` — dấu tích do máy điền từ tracker
+- Test ID: **1/3** `████░░░░░░░░`
 
 | Test ID | Trạng thái |
 |---|---|
 | `EXP-01` | ✅ |
 | `EXP-02` | ⬜ |
-| `AMP-05` | ✅ |
+| `AMP-05` | ⬜ |
 
 - Nhật ký: [8 mục](JOURNAL.md) · ⚠️ **8 chưa đóng**

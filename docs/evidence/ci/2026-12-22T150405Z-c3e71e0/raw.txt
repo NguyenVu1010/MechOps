@@ -1,0 +1,64 @@
+ Container mechops-e2e-x-test-run-5cd9b5ef78a9 Creating 
+ Container mechops-e2e-x-test-run-5cd9b5ef78a9 Created 
+   Compiling mechops-e2e v0.1.0 (/e2e)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.59s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 4 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... FAILED
+test exp02_preview_late_counts_from_when_a_robot_moved ... FAILED
+test exp02_preview_and_poses_while_scanning ... FAILED
+
+failures:
+
+---- amp05_reactivate_first_map stdout ----
+[explore 1797951559] mở phiên scan-01a29e4393b070f590e96722f5fa5765 (kho-1, frame kho-1)
+[explore 1797951659] kho-1: dừng khám phá sau 100 s
+[explore 1797951660] kho-1: {"coverage":0.9986067131095632,"known":7884,"occupied":958,"reachable":7895,"wall_median":0.0,"wall_p90":0.05}
+[explore 1797951664] kho-2 xuất phát tb3-1: (1.69, 0.83, 1.73), lệch vị trí thật 0.033 m
+[explore 1797951664] kho-2 xuất phát tb3-2: (-0.45, 0.16, -0.24), lệch vị trí thật 0.018 m
+[explore 1797951664] kho-2 xuất phát tb3-3: (1.74, -0.16, 2.92), lệch vị trí thật 1.078 m
+[explore 1797951664] mở phiên scan-01a29e452ffa74c2bdf31518bcdb80ad (kho-2, frame kho-2)
+[explore 1797951799] kho-2: dừng khám phá sau 135 s
+[explore 1797951801] kho-2: {"coverage":0.9982267257758076,"known":7881,"occupied":1344,"reachable":7895,"wall_median":0.05,"wall_p90":0.6946221994724903}
+[explore 1797951801] trong phiên kho-2 tb3-1: lệch đầu 0.057 m, lớn nhất 0.160 m, cuối 0.026 m
+[explore 1797951801] trong phiên kho-2 tb3-2: lệch đầu 0.025 m, lớn nhất 0.169 m, cuối 0.027 m
+[explore 1797951801] trong phiên kho-2 tb3-3: lệch đầu 1.088 m, lớn nhất 1.201 m, cuối 1.091 m
+[explore 1797951816] trên kho-2 tb3-1: lệch vị trí thật 0.093 m
+[explore 1797951816] trên kho-2 tb3-2: lệch vị trí thật 0.020 m
+[explore 1797951816] trên kho-2 tb3-3: lệch vị trí thật 1.036 m
+[explore 1797951837] AMP-05 lệch vị trí: {"tb3-1": (0.1542739498681572, "kho-1"), "tb3-2": (0.013548754932608804, "kho-1"), "tb3-3": (0.9997156401049524, "kho-1")}
+
+thread 'amp05_reactivate_first_map' (229) panicked at tests/explore_e2e.rs:630:9:
+tb3-3: lệch 1.000 m > 0,3 sau khi chọn lại kho-1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- exp02_preview_late_counts_from_when_a_robot_moved stdout ----
+
+thread 'exp02_preview_late_counts_from_when_a_robot_moved' (252) panicked at tests/explore_e2e.rs:517:5:
+0
+
+---- exp02_preview_and_poses_while_scanning stdout ----
+EXP-02: 10 ảnh xem trước, khoảng lớn nhất 11.1 s
+EXP-02: ảnh trễ nhất 8.5 s sau khi robot đi xa 0,3 m
+[explore 1797951840] EXP-02 tb3-1: 80 pose, khoảng lớn nhất 1.04 s, lệch lớn nhất 0.152 m; nếu trễ 0.5 s thì lệch lớn nhất 0.053 m
+[explore 1797951840] EXP-02 tb3-2: 80 pose, khoảng lớn nhất 1.04 s, lệch lớn nhất 0.006 m; nếu trễ 0.0 s thì lệch lớn nhất 0.006 m
+[explore 1797951840] EXP-02 tb3-3: 80 pose, khoảng lớn nhất 1.05 s, lệch lớn nhất 1.087 m; nếu trễ 0.0 s thì lệch lớn nhất 1.087 m
+
+thread 'exp02_preview_and_poses_while_scanning' (231) panicked at tests/explore_e2e.rs:610:9:
+tb3-3: lệch 1.087 m > 0,3
+
+
+failures:
+    amp05_reactivate_first_map
+    exp02_preview_and_poses_while_scanning
+    exp02_preview_late_counts_from_when_a_robot_moved
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 361.27s
+
+error: test failed, to rerun pass `--test explore_e2e`
+
