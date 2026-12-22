@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 236 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 238 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-22T11:02:06Z` | risky | đóng [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) **kept** → none |
+| `2026-12-22T11:00:17Z` | risky | mở [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) — cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |
 | `2026-12-22T10:04:28Z` | attempt | mở [S0093](entries/2026-12-22T100428Z-S0093-attempt-luot-11-amp-05-con-lech-103-m-sau-adr-0040.md) — Lượt 11: AMP-05 còn lệch 1,03 m sau ADR-0040; test ghi log kịch bản ra file và đo lệch theo từng chặng |
 | `2026-12-22T09:42:14Z` | decision | mở [S0092](entries/2026-12-22T094214Z-S0092-decision-luot-89-hai-loi-san-pham-tu-e2e-rbe-gui-ma.md) — Lượt 8–9: hai lỗi sản phẩm từ E2E (rbe gửi map giữa phiên quét; probe coi lifecycle quá hạn là lỗi); e2e.sh giữ log cả lượt · **quyết định:** Sửa ở repo đội rồi chạy lại E2E; giữ tiêu chí ảnh xem trước 10 s, đo thêm trước khi bàn nới |
 | `2026-12-22T09:13:53Z` | wrong | mở [S0091](entries/2026-12-22T091353Z-S0091-wrong-test-amp-05-khai-vi-tri-spawn-cho-phien-kh.md) — Test AMP-05 khai vị trí spawn cho phiên kho-2: khung kho-2 lệch quãng robot đã đi |

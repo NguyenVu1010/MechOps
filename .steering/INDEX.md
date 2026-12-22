@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 92 mục nhật ký · 13 chưa đóng · attempt 1 · decision 11 · discovery 5 · risky 68 · wrong 7
+> 5 plan · 93 mục nhật ký · 13 chưa đóng · attempt 1 · decision 11 · discovery 5 · risky 69 · wrong 7
 
 ## Plan đang mở
 
@@ -65,6 +65,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0094](entries/2026-12-22T110017Z-S0094-risky-cd-cusersnguyenvdworkspacemechops-git-reve.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; git revert --no-edit ca55d4e > |
 | [S0085](entries/2026-12-22T075311Z-S0085-risky-cd-cusersnguyenvdworkspacemechopse2e-expor.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps/e2e; export MSYS_NO_PATHCONV=1; |
 | [S0078](entries/2026-12-18T193414Z-S0078-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages && cat tools/testtrack |
 | [S0077](entries/2026-12-18T031553Z-S0077-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-18 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping/ |
