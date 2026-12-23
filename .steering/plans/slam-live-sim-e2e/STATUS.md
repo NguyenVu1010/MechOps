@@ -22,4 +22,4 @@
 |---|---|
 | `SLM-01` | ⬜ |
 
-- Nhật ký: [6 mục](JOURNAL.md) · ⚠️ **1 chưa đóng**
+- Nhật ký: [6 mục](JOURNAL.md)

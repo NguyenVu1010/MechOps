@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 273 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 275 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-23T06:37:04Z` | discovery | đóng [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) **kept** → ADR-0046, SLM-34 |
+| `2026-12-23T00:00:00Z` | ADR | [ADR-0046: Gói slam-mapping lấy vị trí lidar so với IMU từ `/tf_static` của từng robot](../docs/adr/0046-vi-tri-lidar-tu-tf-static.md) · accepted |
 | `2026-12-22T19:44:01Z` | discovery | đóng [S0103](entries/2026-12-22T194351Z-S0103-discovery-e2e-luot-35-do-vi-slam-troi-trong-mo-phong.md) **kept** → none |
 | `2026-12-22T19:43:51Z` | discovery | mở [S0103](entries/2026-12-22T194351Z-S0103-discovery-e2e-luot-35-do-vi-slam-troi-trong-mo-phong.md) — E2E lượt 35 đỏ vì SLAM trôi trong mô phỏng, không phải probe S0038 · **quyết định:** Chạy lại cùng mã: lượt 36 xanh cả ba. Lượt 35 tường dày p90 0,16 m (kho-1) và 0,29 m (kho-2), lượt 36 chỉ 0,05 m; lệch xuất phát kho-2 bằng vị trí SLAM cuối kho-1 vì AMCL mồi tại đó và robot đứng yên. Ghi nhận E2E nhạy với SLAM trôi (như lượt 30); chưa đổi ngưỡng |
 | `2026-12-22T18:50:55Z` | risky | đóng [S0102](entries/2026-12-22T182807Z-S0102-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) **kept** → none |

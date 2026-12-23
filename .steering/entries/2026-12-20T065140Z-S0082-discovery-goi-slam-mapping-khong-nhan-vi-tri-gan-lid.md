@@ -2,7 +2,7 @@
 id: S0082
 date: 2026-12-20T06:51:40Z
 kind: discovery
-outcome: open
+outcome: kept
 title: "Goi slam-mapping khong nhan vi tri gan lidar cua tung robot"
 decision: ""
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: fb5456e
 evidence: "docs/evidence/ci/2026-12-18T192936Z-8ab4547"
-promoted_to: ""
+promoted_to: "ADR-0046, SLM-34"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ Chuẩn bị robot mô phỏng cho SLM-01
 grep tf_static trong graph_slam/ros2_node/src: không có; config/default.yaml dòng 17, 253
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Founder chọn đọc /tf_static (2026-12-23). ADR-0046; gói slam-mapping tính T_b_l từ /<ns>/tf_static cho từng robot, overlay admin có T_b_l thì giữ nguyên, thiếu TF thì start_failed. SLM-34 xanh (verify 4d2b94f, test-integration 09dcdf6); spec-guardian và test-auditor PASS sau hai vòng sửa.
+
+_Đóng 2026-12-23T06:37:04Z · commit `356270a`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+ADR-0046, SLM-34

@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 102 mục nhật ký · 1 chưa đóng · attempt 1 · decision 16 · discovery 6 · risky 71 · wrong 8
+> 5 plan · 102 mục nhật ký · 0 chưa đóng · attempt 1 · decision 16 · discovery 6 · risky 71 · wrong 8
 
 ## Plan đang mở
 
@@ -20,12 +20,6 @@
 | [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | **frozen** · 2026-12-17 | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
 | [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
 
-## ⚠️ Chưa đóng — nợ chưa trả
-
-| id | Loại | Tầng | Tiêu đề |
-|---|---|---|---|
-| [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | discovery | infra | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
-
 ## M3
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
@@ -40,7 +34,7 @@
 | [S0086](entries/2026-12-22T080811Z-S0086-discovery-vi-tri-that-cua-sim-world-headless-khong-p.md) | 2026-12-22 | discovery | kept | infra | EXP-01, EXP-02, AMP-05 | none | Vị trí thật của sim: world headless không phát vị trí, cầu ros_gz mất tên model |
 | [S0084](entries/2026-12-22T063543Z-S0084-risky-scusersnguyenvdappdatalocaltempclaudebb657.md) | 2026-12-22 | risky | kept | infra | — | none | S=C:/Users/NguyenVD/AppData/Local/Temp/claude/bb657f28194a187e/651f691 |
 | [S0083](entries/2026-12-22T023829Z-S0083-risky-sleep-45-wsl--d-ubuntu-2404--u-root--e-bas.md) | 2026-12-22 | risky | kept | infra | — | none | sleep 45; wsl -d Ubuntu-24.04 -u root -e bash -c sync; echo 3 > /proc |
-| [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | 2026-12-20 | discovery | open | infra | SLM-01 | — | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
+| [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) | 2026-12-20 | discovery | kept | infra | SLM-01 | ADR-0046, SLM-34 | Goi slam-mapping khong nhan vi tri gan lidar cua tung robot |
 | [S0081](entries/2026-12-20T062036Z-S0081-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages/packages/slam-mapping; |
 | [S0080](entries/2026-12-20T055311Z-S0080-risky-cd-cusersnguyenvdworkspacemechops-packages.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-packages; F=packages/slam-mappi |
 | [S0079](entries/2026-12-20T055140Z-S0079-risky-cd-cusersnguyenvdworkspacemechops-platform.md) | 2026-12-20 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-platform; W=/tmp/form; rm -rf $ |
