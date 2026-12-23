@@ -125,7 +125,8 @@ def adr_status():
         text = open(os.path.join(ROOT, ADR_DIR, name), encoding="utf-8").read()
         sm = re.search(r"^- Status:\s*(.+)$", text, re.M)
         status = (sm.group(1).strip().lower() if sm else "")
-        st[m.group(1)] = "superseded" if "superseded" in status else "accepted"
+        # "accepted; mục 8 superseded by ADR-0039" là thay một phần: ADR vẫn hiệu lực
+        st[m.group(1)] = "superseded" if status.startswith("superseded") else "accepted"
     return st
 
 
@@ -464,7 +465,7 @@ def check_plans(adr_st):
         for num in re.findall(r"\d{4}", fm.get("adr", "")):
             if num not in adr_st:
                 errs.append(f"{rel}/spec.md: adr trỏ tới ADR-{num} không tồn tại")
-            elif adr_st[num] == "superseded":
+            elif adr_st[num] == "superseded" and not closed_as:  # plan đã đóng là lịch sử
                 errs.append(f"{rel}/spec.md: dựa trên ADR-{num} đã superseded — "
                             "cập nhật plan hoặc viết plan mới")
 
