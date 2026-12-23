@@ -177,7 +177,7 @@ CATALOG = {
   "SLM-24": ("U", "Đóng phiên: lưu, xuất, nạp; lỗi thì failed"), "SLM-25": ("U", "Khởi động lại khi còn phiên: failed component_restarted"),
   "SLM-26": ("U", "Huỷ phiên hoặc SIGTERM: cancelled, không xuất"), "SLM-27": ("U", "Kho merged.pcd theo version, làm previous lần sau"),
   "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"), "SLM-30": ("I", "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1"), "SLM-31": ("I", "slam và mapper ghi chung volume data (bug quyền ghi)"), "SLM-32": ("U", "mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON"),
-  "SLM-33": ("I", "Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS"),
+  "SLM-33": ("I", "Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS"), "SLM-34": ("U", "slam: vị trí lidar từ /tf_static từng robot"),
   # V. Khám phá nhiều robot, bản đồ đang dùng (ADR-0037)
   "EXP-01": ("I", "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao"), "EXP-02": ("I", "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame"),
   "EXP-03": ("I", "rbe: API phiên quét, một phiên mở mỗi tenant"), "EXP-04": ("I", "rbe: coord/scan start/stop có ack, gửi lại"),
