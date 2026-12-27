@@ -50,16 +50,17 @@ fn write_packages(path: &Path, tenant: &str, traffic: &str, sample: bool) {
     std::fs::rename(tmp, path).unwrap();
 }
 
-async fn has_type(c: &Api, tenant: &str) -> Option<Value> {
+/// Loại task của gói trong `/task-types`: `Ok(None)` chỉ khi API trả 200 mà không có loại đó.
+/// Lỗi API (non-200, timeout, thân sai) là `Err`, không bao giờ bị hiểu là "không có".
+async fn has_type(c: &Api, tenant: &str) -> Result<Option<Value>, String> {
     let (s, v) = c.get(&format!("/v1/tenants/{tenant}/task-types")).await;
     if s != 200 {
-        return None;
+        return Err(format!("GET task-types: {s} {v}"));
     }
-    v["items"]
-        .as_array()?
-        .iter()
-        .find(|t| t["type"] == TASK_TYPE)
-        .cloned()
+    let items = v["items"]
+        .as_array()
+        .ok_or_else(|| format!("GET task-types: thiếu items: {v}"))?;
+    Ok(items.iter().find(|t| t["type"] == TASK_TYPE).cloned())
 }
 
 async fn traffic_owner(c: &Api, tenant: &str) -> Option<(String, i64)> {
@@ -311,12 +312,14 @@ async fn ext46_enable_swap_disable_package_via_api() {
             "kernel chưa từng từ chối đăng ký của sample-task-handler (gói chưa bật)",
         );
     }
-    if has_type(&plat, &tenant).await.is_some() {
-        fail(
+    match has_type(&plat, &tenant).await {
+        Ok(None) => {}
+        Ok(Some(_)) => fail(
             &procs,
             &world,
             "loại task của gói có trước khi gói được bật",
-        );
+        ),
+        Err(e) => fail(&procs, &world, &e),
     }
 
     // Bật gói bằng file → loại task và form hiện.
@@ -324,7 +327,7 @@ async fn ext46_enable_swap_disable_package_via_api() {
     let shown = eventually(Duration::from_secs(20), || {
         let plat = plat.clone();
         let tenant = tenant.clone();
-        async move { has_type(&plat, &tenant).await.is_some() }
+        async move { matches!(has_type(&plat, &tenant).await, Ok(Some(_))) }
     })
     .await;
     if !shown {
@@ -334,7 +337,10 @@ async fn ext46_enable_swap_disable_package_via_api() {
             "bật gói mà loại sample-task-handler.go-to không hiện trong /task-types",
         );
     }
-    let ty = has_type(&plat, &tenant).await.unwrap();
+    let ty = match has_type(&plat, &tenant).await {
+        Ok(Some(t)) => t,
+        other => fail(&procs, &world, &format!("đọc lại loại task: {other:?}")),
+    };
     assert_eq!(
         ty["paramsSchema"]["required"],
         json!(["robot", "to"]),
@@ -462,7 +468,7 @@ async fn ext46_enable_swap_disable_package_via_api() {
     let gone = eventually(Duration::from_secs(30), || {
         let plat = plat.clone();
         let tenant = tenant.clone();
-        async move { has_type(&plat, &tenant).await.is_none() }
+        async move { matches!(has_type(&plat, &tenant).await, Ok(None)) }
     })
     .await;
     if !gone {

@@ -52,7 +52,7 @@ struct Amp05 {
     robots_done: BTreeMap<String, String>,
     frame: String,
     /// deviceId → (lệch m so với vị trí thật, frame của pose).
-    pose_err: BTreeMap<String, (f64, String)>,
+    pose_err: BTreeMap<String, Compared>,
     rbe_active: Value,
     platform_active_after_restart: Value,
 }
@@ -61,10 +61,36 @@ static RUN: OnceLock<Run> = OnceLock::new();
 
 fn run() -> &'static Run {
     RUN.get_or_init(|| {
-        std::thread::spawn(|| tokio::runtime::Runtime::new().unwrap().block_on(scenario()))
-            .join()
-            .unwrap()
+        let joined =
+            std::thread::spawn(|| tokio::runtime::Runtime::new().unwrap().block_on(scenario()))
+                .join();
+        // Kịch bản panic thì ghi lỗi cho mọi test: không chạy lại trên tenant đã bị lượt đầu đổi.
+        joined.unwrap_or_else(|p| {
+            let msg = panic_text(p.as_ref());
+            log(format!("kịch bản dừng giữa chừng: {msg}"));
+            Run {
+                events: Vec::new(),
+                scan1: Err(format!("kịch bản panic: {msg}")),
+                amp05: Err(format!("kịch bản panic: {msg}")),
+            }
+        })
     })
+}
+
+fn panic_text(p: &(dyn std::any::Any + Send)) -> String {
+    p.downcast_ref::<String>()
+        .cloned()
+        .or_else(|| p.downcast_ref::<&str>().map(|s| (*s).to_string()))
+        .unwrap_or_else(|| "panic không có thông điệp".into())
+}
+
+#[test]
+fn scenario_panic_text_is_kept() {
+    let p = std::panic::catch_unwind(|| panic!("đăng nhập quá 120 s")).unwrap_err();
+    assert_eq!(panic_text(p.as_ref()), "đăng nhập quá 120 s");
+    let n = 3;
+    let p = std::panic::catch_unwind(|| panic!("lượt {n}")).unwrap_err();
+    assert_eq!(panic_text(p.as_ref()), "lượt 3");
 }
 
 /// Ghi ra stderr và `scenario.txt`: cargo chỉ in stderr của test đỏ, mà kịch bản chạy trong test nào
@@ -397,25 +423,13 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     tokio::time::sleep(Duration::from_secs(10)).await;
     for r in ROBOTS {
         let track = truth(env, r.1);
-        let mut worst: Option<(f64, String)> = None;
-        for (_, v) in since(ev, t_meas, "pose") {
-            if v["deviceId"] != r.0 {
-                continue;
-            }
-            let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0;
-            if let Some((tx, ty)) = truth_at(&track, ts) {
-                let d = (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
-                    .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty);
-                let frame = v["frame"].as_str().unwrap_or_default().to_string();
-                if worst.as_ref().is_none_or(|w| d > w.0 || frame != a.frame) {
-                    worst = Some((d, frame));
-                }
-            }
-        }
-        a.pose_err.insert(
-            r.0.into(),
-            worst.unwrap_or((f64::INFINITY, "không có pose".into())),
-        );
+        let poses: Vec<Value> = since(ev, t_meas, "pose")
+            .into_iter()
+            .filter(|(_, v)| v["deviceId"] == r.0)
+            .map(|(_, v)| v)
+            .collect();
+        a.pose_err
+            .insert(r.0.into(), compare_poses(&poses, &track, &a.frame, 0.0));
     }
     log(format!("AMP-05 lệch vị trí: {:?}", a.pose_err));
     a.rbe_active = rbe.get("/active-map").await.1;
@@ -477,12 +491,90 @@ fn exp01_three_robots_scan_new_map() {
 
 /// Độ trễ lớn nhất (s) từ lúc một robot đi xa `moved` m khỏi chỗ nó đứng lúc có ảnh xem trước gần
 /// nhất, tới ảnh kế tiếp (hoặc `t_stop` nếu không còn ảnh). 0 khi không robot nào đi xa giữa hai ảnh.
+/// Kết quả so pose robot báo với vị trí thật (Gazebo).
+#[derive(Debug, Clone, PartialEq)]
+struct Compared {
+    /// Lệch lớn nhất (m) trong các pose so được; vô cực nếu không so được pose nào.
+    worst: f64,
+    /// Số pose có mẫu vị trí thật để so.
+    compared: usize,
+    /// Frame sai đầu tiên gặp (kể cả ở pose không so được), không bao giờ bị pose sau xoá.
+    bad_frame: Option<String>,
+}
+
+fn compare_poses(
+    poses: &[Value],
+    track: &[(f64, f64, f64, f64)],
+    frame: &str,
+    lag: f64,
+) -> Compared {
+    let mut c = Compared {
+        worst: f64::NEG_INFINITY,
+        compared: 0,
+        bad_frame: None,
+    };
+    for v in poses {
+        let f = v["frame"].as_str().unwrap_or_default();
+        if f != frame && c.bad_frame.is_none() {
+            c.bad_frame = Some(f.to_string());
+        }
+        let ts = v["ts"].as_f64().unwrap_or(f64::NAN) / 1000.0 - lag;
+        if let Some((tx, ty)) = truth_at(track, ts) {
+            let d = (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
+                .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty);
+            // NaN (pose thiếu x/y) phải làm hỏng phép đo chứ không bị max() bỏ qua.
+            c.worst = if d.is_nan() {
+                f64::INFINITY
+            } else {
+                c.worst.max(d)
+            };
+            c.compared += 1;
+        }
+    }
+    if c.compared == 0 {
+        c.worst = f64::INFINITY;
+    }
+    c
+}
+
+#[test]
+fn compare_poses_keeps_the_first_wrong_frame_and_counts_matches() {
+    let track: Vec<_> = (0..=20)
+        .map(|k| (f64::from(k) * 0.5, 0.0, 0.0, 0.0))
+        .collect();
+    let pose =
+        |ts: f64, x: f64, frame: &str| json!({"ts": ts * 1000.0, "x": x, "y": 0.0, "frame": frame});
+    // Pose sai frame lệch ít, rồi pose đúng frame lệch nhiều: frame sai vẫn được giữ.
+    let c = compare_poses(
+        &[pose(1.0, 0.05, "kho-2"), pose(2.0, 0.10, "kho-1")],
+        &track,
+        "kho-1",
+        0.0,
+    );
+    assert_eq!(c.bad_frame.as_deref(), Some("kho-2"));
+    assert_eq!(c.compared, 2);
+    assert!((c.worst - 0.10).abs() < 1e-9, "{c:?}");
+    // Không mẫu vị trí thật nào ở thời điểm pose: không so được, lệch là vô cực.
+    let c = compare_poses(&[pose(100.0, 0.0, "kho-1")], &track, "kho-1", 0.0);
+    assert_eq!((c.compared, c.worst, c.bad_frame), (0, f64::INFINITY, None));
+    // Pose thiếu x không được coi là lệch 0.
+    let c = compare_poses(
+        &[json!({"ts": 1000.0, "y": 0.0, "frame": "kho-1"})],
+        &track,
+        "kho-1",
+        0.0,
+    );
+    assert_eq!(c.worst, f64::INFINITY);
+}
+
 fn preview_late(
     previews: &[f64],
     tracks: &[Vec<(f64, f64, f64, f64)>],
     t_stop: f64,
     moved: f64,
-) -> f64 {
+) -> (f64, usize) {
+    // Số cặp (ảnh, robot) có vị trí thật lúc ra ảnh: không có thì không đo được gì.
+    let mut checked = 0;
     let mut late = 0.0f64;
     for (i, &base) in previews.iter().enumerate() {
         let next = previews.get(i + 1).copied().unwrap_or(t_stop);
@@ -490,6 +582,7 @@ fn preview_late(
             let Some((bx, by)) = truth_at(track, base) else {
                 continue;
             };
+            checked += 1;
             let away = track
                 .iter()
                 .find(|p| p.0 > base && p.0 < next && (p.1 - bx).hypot(p.2 - by) >= moved);
@@ -498,7 +591,7 @@ fn preview_late(
             }
         }
     }
-    late
+    (late, checked)
 }
 
 #[test]
@@ -514,12 +607,15 @@ fn exp02_preview_late_counts_from_when_a_robot_moved() {
     let still: Vec<_> = (-2..=40)
         .map(|k| (f64::from(k) * 0.5, 0.0, 0.0, 0.0))
         .collect();
-    let late = preview_late(&[0.0, 20.0], &[track.clone(), still.clone()], 30.0, 0.3);
+    let (late, checked) = preview_late(&[0.0, 20.0], &[track.clone(), still.clone()], 30.0, 0.3);
     assert!((late - 8.0).abs() < 1e-9, "{late}");
+    assert_eq!(checked, 4);
     // Không còn ảnh sau 0: tính tới lúc dừng phiên.
-    let late = preview_late(&[0.0], &[track], 25.0, 0.3);
+    let (late, _) = preview_late(&[0.0], std::slice::from_ref(&track), 25.0, 0.3);
     assert!((late - 13.0).abs() < 1e-9, "{late}");
-    assert_eq!(preview_late(&[0.0, 20.0], &[still], 30.0, 0.3), 0.0);
+    assert_eq!(preview_late(&[0.0, 20.0], &[still], 30.0, 0.3), (0.0, 2));
+    // Không có vị trí thật lúc ra ảnh: không cặp nào được đo.
+    assert_eq!(preview_late(&[100.0], &[track], 130.0, 0.3), (0.0, 0));
 }
 
 #[test]
@@ -549,8 +645,15 @@ fn exp02_preview_and_poses_while_scanning() {
     // bản đồ không đổi, không có ảnh là đúng (EXP-07, EXP-08).
     let env = Env::load();
     let tracks: Vec<_> = ROBOTS.iter().map(|r| truth(&env, r.1)).collect();
-    let late = preview_late(&previews, &tracks, s.t_stop, 0.3);
-    eprintln!("EXP-02: ảnh trễ nhất {late:.1} s sau khi robot đi xa 0,3 m");
+    let (late, checked) = preview_late(&previews, &tracks, s.t_stop, 0.3);
+    eprintln!(
+        "EXP-02: ảnh trễ nhất {late:.1} s sau khi robot đi xa 0,3 m ({checked} cặp ảnh-robot)"
+    );
+    assert!(
+        checked * 2 >= previews.len() * tracks.len(),
+        "chỉ {checked}/{} cặp ảnh-robot có vị trí thật để đo",
+        previews.len() * tracks.len()
+    );
     assert!(
         late <= 10.0,
         "robot đã đi xa 0,3 m mà {late:.1} s sau mới có ảnh xem trước (> 10)"
@@ -574,29 +677,19 @@ fn exp02_preview_and_poses_while_scanning() {
             .map(|w| w[1].0 - w[0].0)
             .fold(0.0, f64::max);
         let track = truth(&env, robot.1);
-        let mut worst = 0.0f64;
-        for (_, _, v) in &poses {
-            assert_eq!(v["frame"], s.frame.as_str(), "{}: frame {v}", robot.0);
-            let ts = v["ts"].as_f64().unwrap() / 1000.0;
-            if let Some((tx, ty)) = truth_at(&track, ts) {
-                worst =
-                    worst.max((v["x"].as_f64().unwrap() - tx).hypot(v["y"].as_f64().unwrap() - ty));
-            }
-        }
+        let values: Vec<Value> = poses.iter().map(|e| e.2.clone()).collect();
+        let c = compare_poses(&values, &track, &s.frame, 0.0);
+        assert_eq!(
+            c.bad_frame, None,
+            "{}: pose không theo frame phiên",
+            robot.0
+        );
+        let worst = c.worst;
         // Chẩn đoán: lệch lớn nhất nếu vị trí báo trễ một khoảng cố định so với vị trí thật.
         let (mut best_lag, mut best) = (0.0f64, f64::INFINITY);
         for k in 0..=20 {
             let lag = f64::from(k) * 0.1;
-            let mut w = 0.0f64;
-            for (_, _, v) in &poses {
-                let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0 - lag;
-                if let Some((tx, ty)) = truth_at(&track, ts) {
-                    w = w.max(
-                        (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
-                            .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty),
-                    );
-                }
-            }
+            let w = compare_poses(&values, &track, &s.frame, lag).worst;
             if w < best {
                 (best_lag, best) = (lag, w);
             }
@@ -608,6 +701,13 @@ fn exp02_preview_and_poses_while_scanning() {
             poses.len()
         ));
         assert!(gap <= 2.0, "{}: hai pose cách {gap:.2} s > 2", robot.0);
+        // Không mẫu vị trí thật nào khớp (truth.py ngừng ghi, lệch đồng hồ) thì không có gì để đo.
+        assert!(
+            c.compared >= 10,
+            "{}: chỉ {} pose so được với vị trí thật",
+            robot.0,
+            c.compared
+        );
         assert!(worst <= 0.3, "{}: lệch {worst:.3} m > 0,3", robot.0);
     }
 }
@@ -626,12 +726,23 @@ fn amp05_reactivate_first_map() {
             "{}",
             r.0
         );
-        let (d, frame) = &a.pose_err[r.0];
-        assert_eq!(frame, &a.frame, "{}: pose không theo frame của kho-1", r.0);
-        assert!(
-            *d <= 0.3,
-            "{}: lệch {d:.3} m > 0,3 sau khi chọn lại kho-1",
+        let c = &a.pose_err[r.0];
+        assert_eq!(
+            c.bad_frame, None,
+            "{}: pose không theo frame của kho-1",
             r.0
+        );
+        assert!(
+            c.compared >= 5,
+            "{}: chỉ {} pose so được với vị trí thật",
+            r.0,
+            c.compared
+        );
+        assert!(
+            c.worst <= 0.3,
+            "{}: lệch {:.3} m > 0,3 sau khi chọn lại kho-1",
+            r.0,
+            c.worst
         );
     }
     assert_eq!(a.rbe_active["active"]["mapId"], "kho-1", "{}", a.rbe_active);

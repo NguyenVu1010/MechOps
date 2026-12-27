@@ -95,7 +95,9 @@ if [[ " $SUITES " == *" explore "* ]]; then
   info "build image robot mô phỏng và gói explore-maps..."
   "${X[@]}" build x-sim x-maps
   x_clean
-  rm -rf e2e/out/explore
+  # x-test chạy bằng root nên trên host Linux file của lượt trước thuộc root: xoá bằng chính container.
+  rm -rf e2e/out/explore 2>/dev/null \
+    || "${X[@]}" run --rm -T --no-deps --entrypoint rm x-test -rf /e2e/out/explore
   mkdir -p e2e/out/explore
   "${X[@]}" up -d --wait x-pg
   "${X[@]}" run --rm -T x-init
