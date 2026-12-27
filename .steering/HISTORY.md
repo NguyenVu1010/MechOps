@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 276 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 278 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-27T04:57:17Z` | risky | đóng [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) **kept** → none |
+| `2026-12-27T04:56:49Z` | risky | mở [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) — cd /c/Users/NguyenVD/workspace/MechOps; grep -n rm -rf tools/e2e.sh; |
 | `2026-12-23T06:38:24Z` | triage | xem lại và **giữ** plan [explore-e2e](plans/explore-e2e/) — Không bị vượt: 6/6 task, 3/3 test ID (EXP-01, EXP-02, AMP-05) xanh ngay trong plan này, E2E lượt 36. Plan đóng khi founder mở PR feat/slam-e2e và merge; nhánh đã push, chưa PR theo quyết định 'Push ngay' (không PR, không merge). |
 | `2026-12-23T06:37:04Z` | discovery | đóng [S0082](entries/2026-12-20T065140Z-S0082-discovery-goi-slam-mapping-khong-nhan-vi-tri-gan-lid.md) **kept** → ADR-0046, SLM-34 |
 | `2026-12-23T00:00:00Z` | ADR | [ADR-0046: Gói slam-mapping lấy vị trí lidar so với IMU từ `/tf_static` của từng robot](../docs/adr/0046-vi-tri-lidar-tu-tf-static.md) · accepted |
