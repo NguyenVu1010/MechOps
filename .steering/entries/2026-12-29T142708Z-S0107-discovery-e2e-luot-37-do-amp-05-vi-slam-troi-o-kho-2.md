@@ -2,7 +2,7 @@
 id: S0107
 date: 2026-12-29T14:27:08Z
 kind: discovery
-outcome: open
+outcome: kept
 title: "E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba"
 decision: "Giống S0103: AMCL mồi tại vị trí SLAM cuối đã trôi, robot đứng yên nên AMCL không sửa. Không phải hồi quy. Chạy lại cùng mã một lần. Lần thứ ba (lượt 30, 35, 37) nên đề xuất founder sửa tận gốc: sau khi đổi bản đồ, probe gọi AMCL request_nomotion_update để định vị lại khi robot đứng yên, kèm test ID mới."
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: []
 branch: "feat/slam-e2e"
 commit: a9fc5d8
 evidence: "docs/evidence/ci/2026-12-29T142604Z-a9fc5d8"
-promoted_to: ""
+promoted_to: "AMP-08"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ Lượt 37 (sau vòng sửa review, trước PR đổi tag): EXP-01, EXP-02 xanh
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — Sửa tận gốc ở agent AMP-08 (probe gọi AMCL request_nomotion_update sau initialpose, S0039 agent); E2E lượt 39 xanh cả năm bài, AMP-05 lệch ≤ 0,09 m
+
+_Đóng 2026-12-29T17:55:29Z · commit `d1f3492`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+AMP-08

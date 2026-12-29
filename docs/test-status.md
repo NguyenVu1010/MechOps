@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-22T19:43:18Z · commit `fde2dbf` · **5/326 ✅** (1%)
+> Cập nhật: 2026-12-29T17:55:13Z · commit `d1f3492` · **5/329 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -81,7 +81,7 @@
 | ⬜ | RBT-05 | [I] | Gỡ đồng thời → agent vẫn bị thu hồi | — | — |
 | ⬜ | RBT-06 | [I] | Robot đã gỡ enroll lại → device hiện lại | — | — |
 
-## L · Bản đồ 3D · M2 — 0/11 `░░░░░░░░░░░`
+## L · Bản đồ 3D · M2 — 0/12 `░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -96,6 +96,7 @@
 | ⬜ | MAP-14 | [I] | Đã khai maps → khoá tải bản đồ tay | — | — |
 | ⬜ | MAP-15 | [I] | Bản đồ cách ly tenant | — | — |
 | ⬜ | MAP-16 | [U] | dashboard: số đo bản đồ hiển thị gọn | — | — |
+| ⬜ | MAP-17 | [U] | dashboard: tường 3D gộp khối liền nhau | — | — |
 
 ## E · OTA ⭐ · M3 — 0/21 `░░░░░░░░░░░░░░░░░░░░░`
 
@@ -309,10 +310,10 @@
 | ⬜ | EXT-43 | [I] | Nhóm P xanh trên kernel + gói mặc định | — | — |
 | ⬜ | EXT-44 | [I] | E2E bật/đổi/gỡ gói từ giao diện | — | — |
 | ⬜ | EXT-45 | [I] | Cách ly tenant giữa các gói | — | — |
-| ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-17 `548671a` | [log](docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt) |
+| ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-29 `d1f3492` | [log](docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt) |
 | ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
 
-## U · Bản đồ SLAM · M3 — 1/33 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## U · Bản đồ SLAM · M3 — 1/34 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -345,17 +346,18 @@
 | ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
 | ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
 | ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
-| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-20 `fb5456e` | [log](docs/evidence/ci/2026-12-20T070018Z-fb5456e/raw.txt) |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-29 `d1f3492` | [log](docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt) |
 | ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 | ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
+| ⬜ | SLM-34 | [U] | slam: vị trí lidar từ /tf_static từng robot | — | — |
 
-## V · Khám phá nhiều robot · M3 — 3/22 `███░░░░░░░░░░░░░░░░░░░`
+## V · Khám phá nhiều robot · M3 — 3/23 `███░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
-| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-22 `fde2dbf` | [log](docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt) |
-| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-22 `fde2dbf` | [log](docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt) |
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-29 `d1f3492` | [log](docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-29 `d1f3492` | [log](docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt) |
 | ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
 | ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
 | ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
@@ -373,9 +375,10 @@
 | ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
 | ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
 | ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
-| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-22 `fde2dbf` | [log](docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt) |
+| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-29 `d1f3492` | [log](docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt) |
 | ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
 | ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
+| ⬜ | AMP-08 | [U] | probe yêu cầu AMCL cập nhật không chuyển động sau khi nạp bản đồ | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 

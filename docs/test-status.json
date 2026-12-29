@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22T19:43:18Z",
-  "commit": "fde2dbf",
+  "updated": "2026-12-29T17:55:13Z",
+  "commit": "d1f3492",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2058,10 +2058,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E bật/đổi/gỡ gói qua API",
-      "lastRun": "2026-12-17T15:21:00Z",
-      "commit": "548671a",
-      "evidence": "docs/evidence/ci/2026-12-17T152100Z-548671a/raw.txt",
-      "runs": 3
+      "lastRun": "2026-12-29T17:55:13Z",
+      "commit": "d1f3492",
+      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
+      "runs": 5
     },
     "MAP-11": {
       "status": "pending",
@@ -2499,10 +2499,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1",
-      "lastRun": "2026-12-20T07:00:18Z",
-      "commit": "fb5456e",
-      "evidence": "docs/evidence/ci/2026-12-20T070018Z-fb5456e/raw.txt",
-      "runs": 3
+      "lastRun": "2026-12-29T17:55:13Z",
+      "commit": "d1f3492",
+      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
+      "runs": 5
     },
     "SLM-31": {
       "status": "pending",
@@ -2733,19 +2733,19 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao",
-      "lastRun": "2026-12-22T19:43:18Z",
-      "commit": "fde2dbf",
-      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
-      "runs": 33
+      "lastRun": "2026-12-29T17:55:13Z",
+      "commit": "d1f3492",
+      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
+      "runs": 35
     },
     "EXP-02": {
       "status": "pass",
       "tier": "I",
       "desc": "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame",
-      "lastRun": "2026-12-22T19:43:18Z",
-      "commit": "fde2dbf",
-      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
-      "runs": 33
+      "lastRun": "2026-12-29T17:55:13Z",
+      "commit": "d1f3492",
+      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
+      "runs": 35
     },
     "EXP-03": {
       "status": "pending",
@@ -2877,10 +2877,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: bật lại bản đồ cũ, 3 robot định vị đúng",
-      "lastRun": "2026-12-22T19:43:18Z",
-      "commit": "fde2dbf",
-      "evidence": "docs/evidence/ci/2026-12-22T194318Z-fde2dbf/raw.txt",
-      "runs": 33
+      "lastRun": "2026-12-29T17:55:13Z",
+      "commit": "d1f3492",
+      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
+      "runs": 35
     },
     "AMP-06": {
       "status": "pending",
@@ -2931,6 +2931,33 @@
       "status": "pending",
       "tier": "U",
       "desc": "dashboard: /map lúc quét không hiện 'chưa có bản đồ'",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "MAP-17": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "dashboard: tường 3D gộp khối liền nhau",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "SLM-34": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "slam: vị trí lidar từ /tf_static từng robot",
+      "lastRun": null,
+      "commit": null,
+      "evidence": null,
+      "runs": 0
+    },
+    "AMP-08": {
+      "status": "pending",
+      "tier": "U",
+      "desc": "probe yêu cầu AMCL cập nhật không chuyển động sau khi nạp bản đồ",
       "lastRun": null,
       "commit": null,
       "evidence": null,

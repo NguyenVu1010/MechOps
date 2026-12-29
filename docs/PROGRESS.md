@@ -1,7 +1,7 @@
 # MechOps — Tiến độ
 
 > ⚙️ Sinh bởi `tools/report/progress.py` từ `docs/test-status.json` — **không sửa tay**.
-> Cập nhật: 2026-12-22T19:43:18Z · **5/326** (1%)
+> Cập nhật: 2026-12-29T14:26:04Z · **4/328** (1%)
 
 ## Việc tiếp theo
 
@@ -22,8 +22,8 @@ Milestone đang mở: **M1**
 | Milestone | Xong | Tổng | | Nhóm |
 |---|---|---|---|---|
 | **M1** ← | 0 | 17 | `░░░░░░░░░░░░░░░░░░░░` | ACL, PRV, TEL |
-| **M2** | 0 | 123 | `░░░░░░░░░░░░░░░░░░░░` | ALC, CMP, DSH, EVB, FLT, LDR, LSE, MAP, PEV, PLN, PRB, PRF, RBT, SVC, TAK, TRF |
-| **M3** | 5 | 170 | `█░░░░░░░░░░░░░░░░░░░` | AMP, APP, CFG, COE, CRD, EXP, EXT, OTA, PKG, SLM |
+| **M2** | 0 | 124 | `░░░░░░░░░░░░░░░░░░░░` | ALC, CMP, DSH, EVB, FLT, LDR, LSE, MAP, PEV, PLN, PRB, PRF, RBT, SVC, TAK, TRF |
+| **M3** | 4 | 171 | `░░░░░░░░░░░░░░░░░░░░` | AMP, APP, CFG, COE, CRD, EXP, EXT, OTA, PKG, SLM |
 | **M4** | 0 | 8 | `░░░░░░░░░░░░░░░░░░░░` | ALT, TRM |
 | **M5** | 0 | 5 | `░░░░░░░░░░░░░░░░░░░░` | INS, WLB |
 | **M6** | 0 | 3 | `░░░░░░░░░░░░░░░░░░░░` | LOD |
@@ -32,14 +32,15 @@ Milestone đang mở: **M1**
 
 | Tuần | Số test ✅ | |
 |---|---|---|
-| 2026-W51 | 2 | ▇▇ |
-| 2026-W52 | 3 | ▇▇▇ |
+| 2026-W53 | 4 | ▇▇▇▇ |
 
-Trung bình 2.5 test/tuần · còn 321 test · **~128 tuần nữa** theo nhịp hiện tại.
+Trung bình 4.0 test/tuần · còn 324 test · **~81 tuần nữa** theo nhịp hiện tại.
 
 > Ước lượng thô: [H] cần phần cứng thật nên không đi theo nhịp [U]/[I].
 
 ## Đang đỏ / cũ
 
-Không có test ❌ hay ⚠️.
+| ID | Trạng thái | Lần cuối | Evidence |
+|---|---|---|---|
+| `AMP-05` | fail | 2026-12-29 | [log](docs/evidence/ci/2026-12-29T142604Z-a9fc5d8/raw.txt) |
 
