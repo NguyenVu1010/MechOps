@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 278 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 280 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-29T12:24:48Z` | decision | đóng [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) **kept** → APP-13, EXP-04, EXP-11, APP-16 |
+| `2026-12-27T05:31:04Z` | decision | mở [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) — Vòng sửa code review trước PR vào develop: các điểm tự quyết · **quyết định:** Giữ S0024: bản đồ không có initialPose vẫn dùng vị trí cuối dù khác frame (các bản đồ cùng một khu), chỉ quên khi mất ROS hay đổi chế độ. Map tới lúc đang khám phá: tắt explore rồi chuyển, không trả busy (robot đang khám phá vẫn phải nhận được bản đồ khi kích hoạt hay nối lại). APP-16 ghi đè env chỉ thêm ghi chú phiên bản asyncapi, founder xác nhận trong PR. Cảnh báo khi gia hạn cert gói bị từ chối lặp lại: chưa thêm mã alarm (đụng specs), để founder. Platform từ chối gia hạn cho robot đã cài xong khi deployment failed/cancelled: bug thật, sửa thành vế APP-13 |
 | `2026-12-27T04:57:17Z` | risky | đóng [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) **kept** → none |
 | `2026-12-27T04:56:49Z` | risky | mở [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) — cd /c/Users/NguyenVD/workspace/MechOps; grep -n rm -rf tools/e2e.sh; |
 | `2026-12-23T06:38:24Z` | triage | xem lại và **giữ** plan [explore-e2e](plans/explore-e2e/) — Không bị vượt: 6/6 task, 3/3 test ID (EXP-01, EXP-02, AMP-05) xanh ngay trong plan này, E2E lượt 36. Plan đóng khi founder mở PR feat/slam-e2e và merge; nhánh đã push, chưa PR theo quyết định 'Push ngay' (không PR, không merge). |

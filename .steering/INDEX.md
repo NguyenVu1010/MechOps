@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 103 mục nhật ký · 0 chưa đóng · attempt 1 · decision 16 · discovery 6 · risky 72 · wrong 8
+> 5 plan · 104 mục nhật ký · 0 chưa đóng · attempt 1 · decision 17 · discovery 6 · risky 72 · wrong 8
 
 ## Plan đang mở
 
@@ -47,6 +47,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) | 2026-12-27 | decision | kept | protocol | AMP-04, EXP-06, APP-12, APP-13, APP-16 | APP-13, EXP-04, EXP-11, APP-16 | Vòng sửa code review trước PR vào develop: các điểm tự quyết |
 | [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) | 2026-12-27 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; grep -n rm -rf tools/e2e.sh; |
 | [S0103](entries/2026-12-22T194351Z-S0103-discovery-e2e-luot-35-do-vi-slam-troi-trong-mo-phong.md) | 2026-12-22 | discovery | kept | infra | EXP-02, AMP-05 | none | E2E lượt 35 đỏ vì SLAM trôi trong mô phỏng, không phải probe S0038 |
 | [S0102](entries/2026-12-22T182807Z-S0102-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-22 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; X= |
