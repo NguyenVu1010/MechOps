@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 282 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 283 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-29T14:27:08Z` | discovery | mở [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) — E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba · **quyết định:** Giống S0103: AMCL mồi tại vị trí SLAM cuối đã trôi, robot đứng yên nên AMCL không sửa. Không phải hồi quy. Chạy lại cùng mã một lần. Lần thứ ba (lượt 30, 35, 37) nên đề xuất founder sửa tận gốc: sau khi đổi bản đồ, probe gọi AMCL request_nomotion_update để định vị lại khi robot đứng yên, kèm test ID mới. |
 | `2026-12-29T12:59:18Z` | risky | đóng [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) **kept** → none |
 | `2026-12-29T12:59:05Z` | risky | mở [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) — cd /c/Users/NguyenVD/workspace/mechops-agent && export MSYS_NO_PATHCON |
 | `2026-12-29T12:24:48Z` | decision | đóng [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) **kept** → APP-13, EXP-04, EXP-11, APP-16 |
