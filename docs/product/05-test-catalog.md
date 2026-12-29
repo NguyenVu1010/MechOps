@@ -384,7 +384,7 @@
 | SLM-34 | U | `slam`: vị trí lidar so với IMU lấy từ `/tf_static` của từng robot (ADR-0046) | Tính lidar trong khung IMU qua cây TF tĩnh, đi được cả cạnh ngược; overlay riêng mỗi robot = overlay chung + `frames.T_b_l` (Hamilton w, x, y, z); overlay chung có `frames.T_b_l` thì giữ nguyên, không đọc TF; thiếu đường nối hai frame thì không mở phiên (`start_failed`, nêu robot và hai frame); overlay chung hỏng, quaternion bằng 0 hay không ghi được overlay cũng thành `start_failed`, robot đã khởi động được dừng; quaternion được chuẩn hoá; probe `/tf_static` hỏng (quá giờ, thoát lỗi, không in JSON) ghi WARNING một dòng nêu robot và đuôi stderr |
 
 
-## V. Nhiều robot tự khám phá, bản đồ đang dùng (M3) — *thêm 2026-12-22: ADR-0037; EXP-01, EXP-02, AMP-05 là E2E mô phỏng ở repo chính (3 robot TurtleBot3, Gazebo Harmonic); EXP-03, EXP-04, EXP-08, AMP-01, AMP-03 ở robotics-backend; EXP-05, EXP-06, AMP-04 ở mechops-agent; EXP-07 ở mechops-packages; EXP-09, EXP-10, AMP-02 ở platform*
+## V. Nhiều robot tự khám phá, bản đồ đang dùng (M3) — *thêm 2026-12-22: ADR-0037; EXP-01, EXP-02, AMP-05 là E2E mô phỏng ở repo chính (3 robot TurtleBot3, Gazebo Harmonic); EXP-03, EXP-04, EXP-08, AMP-01, AMP-03 ở robotics-backend; EXP-05, EXP-06, AMP-04, AMP-08 ở mechops-agent; EXP-07 ở mechops-packages; EXP-09, EXP-10, AMP-02 ở platform*
 
 | ID | Tầng | Kịch bản | Pass khi |
 |---|---|---|---|
@@ -410,6 +410,7 @@
 | AMP-05 | I | E2E: sau EXP-01, quét bản đồ thứ hai, rồi trong Settings bật lại bản đồ đầu | Dashboard đổi sang bản đầu; 3 robot định vị trên bản đầu, vị trí lệch ≤ 0,3 m so với vị trí thật; robotics-backend và platform ghi bản đang dùng là bản đầu; khởi động lại platform vẫn giữ |
 | AMP-06 | I | robotics-backend: gói `explore-session@1` đọc bản đồ đang dùng và tải file của nó | `GET …/packages/{p}/active-map` trả bản đang dùng (null khi chưa chọn); `…/active-map/file` trả nguyên zip, `digest` khớp; thiếu interface → 403 `interface_not_enabled`; tenant khác → 403; chưa có bản đang dùng → 404 `no_active_map` |
 | AMP-07 | U | gói `explore-maps`: phát bản đồ đang dùng lên `/mechops/active_map` | Bản đang dùng đổi → tải file một lần, digest đúng → phát `OccupancyGrid` lên `/mechops/active_map` (frame = `frame` của bản đang dùng) và `{mapId, version, digest}` (JSON trong `std_msgs/String`) lên `/mechops/active_map_info`, cả hai reliable + transient local, như probe đọc (AMP-04); digest sai → không phát, thử lại vòng sau; không đổi → không tải lại |
+| AMP-08 | U | `probe/ros2`: sau khi nạp bản đồ, yêu cầu AMCL cập nhật không chuyển động | Có vị trí ban đầu: sau `initialpose` gọi `/<ns>/request_nomotion_update` (`std_srvs/Empty` của Nav2 AMCL) 10 lần, cách nhau 200 ms, để robot đứng yên mà vị trí ban đầu lệch vẫn được AMCL chỉnh theo laser; một lời gọi lỗi hay quá hạn (`ros_call`) → log warn, thôi gọi tiếp, bản đồ vẫn coi là đã nạp (`accepted`, không hoàn tác bước nào); không có vị trí ban đầu (AMCL tự khởi tạo) → không gọi; không vượt hạn của cả việc (110 s); từ khi có lưới và bắt đầu đổi node định vị tới khi có `coordResult`, không báo `amr.pose` (không trộn frame của chế độ cũ với `map → odom` của AMCL); còn chờ bản đồ thì robot chưa đổi gì, vẫn báo vị trí theo chế độ cũ. Chứng minh trên hệ thật: E2E AMP-05 (S0032, S0033, S0039, S0107) |
 
 ## F. Alert & notification (M4)
 
