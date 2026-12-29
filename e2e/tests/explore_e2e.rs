@@ -34,7 +34,10 @@ struct Scan {
     done: bool,
     measure: Value,
     meta: Value,
-    on_platform: bool,
+    /// Dòng `/v1/maps` bản sao của platform (`Null` khi không có).
+    platform_row: Value,
+    /// Frame mà các tin SSE `scan` kind `state` của phiên mang (ảnh xem trước theo frame phiên).
+    state_frames: Vec<String>,
 }
 
 #[derive(Debug)]
@@ -54,6 +57,9 @@ struct Amp05 {
     /// deviceId → (lệch m so với vị trí thật, frame của pose).
     pose_err: BTreeMap<String, Compared>,
     rbe_active: Value,
+    /// SSE `active-map` đầu tiên sau `PUT` mang `coordMapId = kho-1` (dashboard đổi bản).
+    sse_active: Option<Value>,
+    platform_active_before_restart: Value,
     platform_active_after_restart: Value,
 }
 
@@ -215,7 +221,10 @@ async fn scan(
         return Err(format!("POST /v1/scans {map_id}: {st} {v}"));
     }
     s.scan_id = v["scanId"].as_str().unwrap_or_default().to_string();
-    s.frame = v["frame"].as_str().unwrap_or(map_id).to_string();
+    s.frame = v["frame"]
+        .as_str()
+        .ok_or_else(|| format!("POST /v1/scans {map_id} không trả frame: {v}"))?
+        .to_string();
     log(format!(
         "mở phiên {} ({}, frame {})",
         s.scan_id, s.map_id, s.frame
@@ -235,6 +244,10 @@ async fn scan(
                 }
             }
             if v["kind"] == "state" && v["scan"]["scanId"] == s.scan_id.as_str() {
+                let f = v["scan"]["frame"].as_str().unwrap_or("<thiếu>").to_string();
+                if !s.state_frames.contains(&f) {
+                    s.state_frames.push(f);
+                }
                 let state = v["scan"]["state"].as_str().unwrap_or_default();
                 if matches!(state, "failed" | "cancelled") {
                     return Err(format!("phiên {map_id} thành {state}: {v}"));
@@ -293,13 +306,13 @@ async fn scan(
             .unwrap_or_else(|_| json!({"error": String::from_utf8_lossy(&o.stderr)}));
         log(format!("{map_id}: {}", s.measure));
     }
-    s.on_platform = until(
+    s.platform_row = until(
         &format!("platform có bản sao {map_id}"),
         60.0,
-        async || platform_map(p, map_id).await.map(|_| ()),
+        async || platform_map(p, map_id).await,
     )
     .await
-    .is_ok();
+    .unwrap_or(Value::Null);
     Ok(s)
 }
 
@@ -416,6 +429,15 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     if !(200..300).contains(&st) {
         return Err(format!("PUT /v1/active-map kho-1: {st} {v}"));
     }
+    let t_put = a.t_put;
+    a.sse_active = until("SSE active-map kho-1", 60.0, async || {
+        since(ev, t_put, "active-map")
+            .into_iter()
+            .map(|(_, v)| v)
+            .find(|v| v["coordMapId"] == "kho-1")
+    })
+    .await
+    .ok();
     a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
     // Cho AMCL hội tụ rồi đo trong 10 s.
     tokio::time::sleep(Duration::from_secs(10)).await;
@@ -433,6 +455,7 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     }
     log(format!("AMP-05 lệch vị trí: {:?}", a.pose_err));
     a.rbe_active = rbe.get("/active-map").await.1;
+    a.platform_active_before_restart = p.get("/v1/active-map").await.1;
 
     // Khởi động lại platform: tools/e2e.sh thấy tín hiệu thì `docker compose restart x-platform`.
     let sig = env.out.join("restart-platform");
@@ -478,7 +501,19 @@ fn exp01_three_robots_scan_new_map() {
     let s = scan1();
     assert!(s.done, "phiên {} không thành done", s.scan_id);
     assert_eq!(s.meta["format"], "ros-occupancy", "{}", s.meta);
-    assert!(s.on_platform, "platform không có bản sao kho-1");
+    let row = &s.platform_row;
+    assert_eq!(
+        row["coordMapId"], "kho-1",
+        "platform không có bản sao kho-1: {row}"
+    );
+    assert_eq!(
+        row["source"], "coord",
+        "bản sao kho-1 không phải từ robotics-backend: {row}"
+    );
+    assert_eq!(
+        row["coordVersion"], 1,
+        "bản sao kho-1 không phải version 1: {row}"
+    );
     let m = &s.measure;
     let cov = m["coverage"].as_f64().unwrap_or(0.0);
     let med = m["wall_median"].as_f64().unwrap_or(f64::INFINITY);
@@ -663,9 +698,28 @@ fn exp02_preview_and_poses_while_scanning() {
         "xem trước đã tạo phiên bản kho-1"
     );
 
-    // Vị trí: bỏ 20 s đầu (robot nhận lệnh, probe bắt đầu gửi theo frame phiên).
-    let from = s.t_open + 20.0;
+    // Ảnh xem trước theo frame phiên: mọi tin `scan` state của phiên mang đúng frame `POST /v1/scans` trả.
+    assert_eq!(
+        s.state_frames,
+        vec![s.frame.clone()],
+        "frame của phiên trên SSE scan khác frame của POST /v1/scans"
+    );
+    // Vị trí: từ pose đầu tiên theo frame phiên, tới ≤ 20 s sau khi mở phiên (robot nhận lệnh, probe
+    // đổi sang frame phiên). Từ đó mọi pose phải cùng frame, cách nhau ≤ 2 s và lệch ≤ 0,3 m.
     for robot in ROBOTS {
+        let from = during
+            .iter()
+            .find(|e| {
+                e.1 == "pose" && e.2["deviceId"] == robot.0 && e.2["frame"] == s.frame.as_str()
+            })
+            .map(|e| e.0)
+            .unwrap_or_else(|| panic!("{}: không có pose nào theo frame phiên", robot.0));
+        assert!(
+            from - s.t_open <= 20.0,
+            "{}: pose theo frame phiên tới sau {:.1} s (> 20)",
+            robot.0,
+            from - s.t_open
+        );
         let poses: Vec<&(f64, String, Value)> = during
             .iter()
             .filter(|e| e.0 >= from && e.1 == "pose" && e.2["deviceId"] == robot.0)
@@ -745,10 +799,20 @@ fn amp05_reactivate_first_map() {
             c.worst
         );
     }
+    let sse = a
+        .sse_active
+        .as_ref()
+        .unwrap_or_else(|| panic!("dashboard không nhận SSE active-map kho-1"));
+    assert_eq!(sse["coordVersion"], 1, "SSE active-map: {sse}");
     assert_eq!(a.rbe_active["active"]["mapId"], "kho-1", "{}", a.rbe_active);
-    let after = a.platform_active_after_restart.to_string();
-    assert!(
-        after.contains("kho-1"),
-        "sau khi khởi động lại platform: {after}"
-    );
+    for (when, v) in [
+        ("trước", &a.platform_active_before_restart),
+        ("sau", &a.platform_active_after_restart),
+    ] {
+        assert_eq!(
+            (&v["coordMapId"], &v["coordVersion"]),
+            (&json!("kho-1"), &json!(1)),
+            "platform {when} khi khởi động lại: {v}"
+        );
+    }
 }

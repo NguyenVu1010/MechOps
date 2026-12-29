@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 106 mục nhật ký · 0 chưa đóng · attempt 1 · decision 17 · discovery 7 · risky 73 · wrong 8
+> 5 plan · 107 mục nhật ký · 1 chưa đóng · attempt 1 · decision 18 · discovery 7 · risky 73 · wrong 8
 
 ## Plan đang mở
 
@@ -19,6 +19,12 @@
 | [m1-contract-v01](plans/m1-contract-v01/) | M1 | **abandoned** · 2026-11-09 | TEL-01, TEL-07 | 0001 | — | [5 mục](plans/m1-contract-v01/JOURNAL.md) |
 | [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | **frozen** · 2026-12-17 | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
 | [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
+
+## ⚠️ Chưa đóng — nợ chưa trả
+
+| id | Loại | Tầng | Tiêu đề |
+|---|---|---|---|
+| [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | decision | infra | E2E siết theo spec-guardian trước PR repo chính |
 
 ## M3
 
@@ -47,6 +53,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | 2026-12-29 | decision | open | infra | EXP-01, EXP-02, AMP-05 | — | E2E siết theo spec-guardian trước PR repo chính |
 | [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) | 2026-12-29 | discovery | kept | infra | AMP-05 | AMP-08 | E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba |
 | [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) | 2026-12-29 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-agent && export MSYS_NO_PATHCON |
 | [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) | 2026-12-27 | decision | kept | protocol | AMP-04, EXP-06, APP-12, APP-13, APP-16 | APP-13, EXP-04, EXP-11, APP-16 | Vòng sửa code review trước PR vào develop: các điểm tự quyết |

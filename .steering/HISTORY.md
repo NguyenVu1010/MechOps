@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 284 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 285 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-29T18:01:10Z` | decision | mở [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) — E2E siết theo spec-guardian trước PR repo chính · **quyết định:** AMP-05: chờ SSE active-map coordMapId kho-1 version 1; GET /v1/active-map trước và sau khởi động lại so đúng trường. EXP-01: bản sao source coord, coordVersion 1; catalog ghi rõ trung vị (đúng clarify 8 của plan explore-e2e, không siết p90 vì p90 0,16 m với bản gộp đúng theo ADR-0037). EXP-02: POST /v1/scans phải trả frame, tin scan state mang đúng frame đó; vị trí đo từ pose đầu theo frame phiên, pose đó ≤ 20 s sau khi mở phiên (thêm vào catalog), thay cho bỏ mù 20 s. |
 | `2026-12-29T17:55:29Z` | discovery | đóng [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) **kept** → AMP-08 |
 | `2026-12-29T14:27:08Z` | discovery | mở [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) — E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba · **quyết định:** Giống S0103: AMCL mồi tại vị trí SLAM cuối đã trôi, robot đứng yên nên AMCL không sửa. Không phải hồi quy. Chạy lại cùng mã một lần. Lần thứ ba (lượt 30, 35, 37) nên đề xuất founder sửa tận gốc: sau khi đổi bản đồ, probe gọi AMCL request_nomotion_update để định vị lại khi robot đứng yên, kèm test ID mới. |
 | `2026-12-29T12:59:18Z` | risky | đóng [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) **kept** → none |
