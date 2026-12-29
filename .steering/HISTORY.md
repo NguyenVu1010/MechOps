@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 280 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 282 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-29T12:59:18Z` | risky | đóng [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) **kept** → none |
+| `2026-12-29T12:59:05Z` | risky | mở [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) — cd /c/Users/NguyenVD/workspace/mechops-agent && export MSYS_NO_PATHCON |
 | `2026-12-29T12:24:48Z` | decision | đóng [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) **kept** → APP-13, EXP-04, EXP-11, APP-16 |
 | `2026-12-27T05:31:04Z` | decision | mở [S0105](entries/2026-12-27T053104Z-S0105-decision-vong-sua-code-review-truoc-pr-vao-develop.md) — Vòng sửa code review trước PR vào develop: các điểm tự quyết · **quyết định:** Giữ S0024: bản đồ không có initialPose vẫn dùng vị trí cuối dù khác frame (các bản đồ cùng một khu), chỉ quên khi mất ROS hay đổi chế độ. Map tới lúc đang khám phá: tắt explore rồi chuyển, không trả busy (robot đang khám phá vẫn phải nhận được bản đồ khi kích hoạt hay nối lại). APP-16 ghi đè env chỉ thêm ghi chú phiên bản asyncapi, founder xác nhận trong PR. Cảnh báo khi gia hạn cert gói bị từ chối lặp lại: chưa thêm mã alarm (đụng specs), để founder. Platform từ chối gia hạn cho robot đã cài xong khi deployment failed/cancelled: bug thật, sửa thành vế APP-13 |
 | `2026-12-27T04:57:17Z` | risky | đóng [S0104](entries/2026-12-27T045649Z-S0104-risky-cd-cusersnguyenvdworkspacemechops-grep--n.md) **kept** → none |
