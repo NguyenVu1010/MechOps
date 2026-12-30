@@ -439,8 +439,15 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     .await
     .ok();
     a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
+    // Robot thật chạy sau khi nạp bản đồ; AMCL chỉ khớp laser khi robot đi hay quay. Mỗi robot quay tại
+    // chỗ một vòng (tools/e2e.sh chạy action spin của Nav2 khi thấy tín hiệu), rồi đo.
+    std::fs::write(env.out.join("spin-robots"), b"").unwrap();
+    until("3 robot quay xong một vòng", 150.0, async || {
+        env.out.join("spin-robots.done").exists().then_some(())
+    })
+    .await?;
     // Cho AMCL hội tụ rồi đo trong 10 s.
-    tokio::time::sleep(Duration::from_secs(10)).await;
+    tokio::time::sleep(Duration::from_secs(5)).await;
     let t_meas = now();
     tokio::time::sleep(Duration::from_secs(10)).await;
     for r in ROBOTS {

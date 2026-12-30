@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 107 mục nhật ký · 1 chưa đóng · attempt 1 · decision 18 · discovery 7 · risky 73 · wrong 8
+> 5 plan · 108 mục nhật ký · 2 chưa đóng · attempt 1 · decision 19 · discovery 7 · risky 73 · wrong 8
 
 ## Plan đang mở
 
@@ -24,6 +24,7 @@
 
 | id | Loại | Tầng | Tiêu đề |
 |---|---|---|---|
+| [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) | decision | infra | Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng |
 | [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | decision | infra | E2E siết theo spec-guardian trước PR repo chính |
 
 ## M3
@@ -53,6 +54,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) | 2026-12-30 | decision | open | infra | AMP-05, AMP-08 | — | Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng |
 | [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | 2026-12-29 | decision | open | infra | EXP-01, EXP-02, AMP-05 | — | E2E siết theo spec-guardian trước PR repo chính |
 | [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) | 2026-12-29 | discovery | kept | infra | AMP-05 | AMP-08 | E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba |
 | [S0106](entries/2026-12-29T125905Z-S0106-risky-cd-cusersnguyenvdworkspacemechops-agent-ex.md) | 2026-12-29 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/mechops-agent && export MSYS_NO_PATHCON |
