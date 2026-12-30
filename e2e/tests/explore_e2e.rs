@@ -428,21 +428,25 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
         xcommon::ADMIN.0,
         xcommon::ADMIN.1,
         "kho-1",
-        &["kho-2"],
+        "kho-2",
     )
     .await?;
+    log(format!("AMP-05 giao diện: {ui:?}"));
     a.t_put = ui.t_click;
     a.ui = Some(ui);
     let t_put = a.t_put;
+    // Hạn tính từ lúc bấm, không từ lúc luồng giao diện xong.
     a.sse_active = until("SSE active-map kho-1", 60.0, async || {
         since(ev, t_put, "active-map")
             .into_iter()
+            .filter(|(t, _)| *t <= t_put + 60.0)
             .map(|(_, v)| v)
             .find(|v| v["coordMapId"] == "kho-1")
     })
     .await
     .ok();
-    a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
+    let left = (t_put + 240.0 - now()).max(1.0);
+    a.robots_done = robots_loaded(ev, a.t_put, "kho-1", left).await?;
     // Robot thật chạy sau khi nạp bản đồ; AMCL chỉ khớp laser khi robot đi hay quay. Mỗi robot quay tại
     // chỗ một vòng (tools/e2e.sh gửi cmd_vel khi thấy tín hiệu), rồi đo.
     let t_spin = now();
@@ -850,21 +854,28 @@ fn amp05_reactivate_first_map() {
         Err(e) => panic!("{e}"),
     };
     assert!(a.scan2_done);
-    // Settings: bấm "Dùng bản đồ này" ở kho-1 → dòng kho-1 mang dấu "Đang dùng", kho-2 thì không;
-    // `/map` mở sẵn kho-1 (dashboard đổi sang bản đầu).
+    // Settings: trước khi bấm kho-2 "Đang dùng", kho-1 chưa; bấm "Dùng bản đồ này" ở kho-1 → kho-1 mang
+    // dấu, kho-2 mất. Tab `/map` mở từ trước hiện kho-2 rồi tự đổi sang kho-1 (dashboard đổi sang bản
+    // đầu). `/map` mặc định chọn kho-1 khi chưa biết bản đang dùng, nên phải thấy kho-2 trước.
     let ui =
         a.ui.as_ref()
             .unwrap_or_else(|| panic!("chưa bấm được trong Settings"));
-    assert!(ui.badge, "kho-1 không mang dấu 'Đang dùng'");
-    assert!(
-        ui.other_badges.is_empty(),
-        "bản khác vẫn 'Đang dùng': {:?}",
-        ui.other_badges
+    assert_eq!(
+        ui.badges_before,
+        (true, false),
+        "dấu 'Đang dùng' trước khi bấm"
     );
     assert!(
-        ui.map_selected.starts_with("kho-1 v1"),
-        "/map chọn sẵn {:?}, không phải kho-1 v1",
-        ui.map_selected
+        ui.map_before.starts_with("kho-2 v1 ("),
+        "/map trước khi bấm hiện {:?}, không phải bản đang dùng kho-2 v1",
+        ui.map_before
+    );
+    assert!(ui.badge, "kho-1 không mang dấu 'Đang dùng'");
+    assert!(!ui.old_badge_after, "kho-2 vẫn 'Đang dùng' sau khi bấm");
+    assert_eq!(
+        ui.map_after,
+        format!("kho-1 v1 ({})", a.frame),
+        "/map không tự đổi sang kho-1 v1"
     );
     for r in ROBOTS {
         assert_eq!(

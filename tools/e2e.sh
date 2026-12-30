@@ -94,6 +94,11 @@ if [[ " $SUITES " == *" explore "* ]]; then
   "${C[@]}" stop emqx postgres >/dev/null 2>&1 || true
   info "build image robot mô phỏng, gói explore-maps, dashboard và trình duyệt (AMP-05 qua Settings, S0110)..."
   "${X[@]}" build x-sim x-maps x-dash x-browser
+  # Evidence ghi bản mã của từng repo đội mà lượt này build (dashboard, binary, gói), kể cả có sửa chưa commit.
+  PK_DIR="$(cd e2e && cd "${E2E_PK_DIR:-../../mechops-packages}" && pwd)"
+  for d in "$PL_DIR" "$AG_DIR" "$RB_DIR" "$PK_DIR"; do
+    echo "bản mã $(basename "$d"): $(git -C "$d" rev-parse HEAD) ($(git -C "$d" branch --show-current))$( [ -n "$(git -C "$d" status --porcelain -uno)" ] && echo ', có sửa chưa commit')"
+  done | tee -a e2e/out/last.txt
   x_clean
   # x-test chạy bằng root nên trên host Linux file của lượt trước thuộc root: xoá bằng chính container.
   rm -rf e2e/out/explore 2>/dev/null \
@@ -139,7 +144,7 @@ SPIN
   if [ "$r" -ne 0 ]; then
     # Cả lượt, không cắt đuôi: lỗi của lượt explore thường nằm giữa lượt (S0092). Bỏ cảnh báo
     # mạng của rustdds (hàng nghìn dòng mỗi phút khi broker DDS của sim tắt).
-    "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-dash x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
+    "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-dash x-browser x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
     "${X[@]}" logs --no-color x-sim > e2e/out/explore/sim.txt 2>&1 || true
     info "log thành phần: e2e/out/explore/logs.txt, sim.txt"
     rc=$r
