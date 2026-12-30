@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 110 mục nhật ký · 0 chưa đóng · attempt 1 · decision 20 · discovery 7 · risky 74 · wrong 8
+> 5 plan · 111 mục nhật ký · 1 chưa đóng · attempt 1 · decision 20 · discovery 8 · risky 74 · wrong 8
 
 ## Plan đang mở
 
@@ -19,6 +19,12 @@
 | [m1-contract-v01](plans/m1-contract-v01/) | M1 | **abandoned** · 2026-11-09 | TEL-01, TEL-07 | 0001 | — | [5 mục](plans/m1-contract-v01/JOURNAL.md) |
 | [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | **frozen** · 2026-12-17 | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
 | [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
+
+## ⚠️ Chưa đóng — nợ chưa trả
+
+| id | Loại | Tầng | Tiêu đề |
+|---|---|---|---|
+| [S0112](entries/2026-12-30T094616Z-S0112-discovery-e2e-luot-49-slam-cua-tb3-1-tb3-3-troi-2-m.md) | discovery | flow | E2E lượt 49: SLAM của tb3-1, tb3-3 trôi 2 m trong phiên quét thứ hai, AMP-05 đỏ |
 
 ## M3
 
@@ -47,6 +53,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0112](entries/2026-12-30T094616Z-S0112-discovery-e2e-luot-49-slam-cua-tb3-1-tb3-3-troi-2-m.md) | 2026-12-30 | discovery | open | flow | AMP-05, EXP-01 | — | E2E lượt 49: SLAM của tb3-1, tb3-3 trôi 2 m trong phiên quét thứ hai, AMP-05 đỏ |
 | [S0111](entries/2026-12-30T090801Z-S0111-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-30 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) | 2026-12-30 | decision | kept | flow | AMP-05 | AMP-05 | AMP-05 bật lại bản đồ bằng giao diện Settings, trình duyệt fantoccini theo ADR-0031 |
 | [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) | 2026-12-30 | decision | kept | infra | AMP-05, AMP-08 | AMP-05, AMP-08 | Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng |

@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 292 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 293 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-30T09:46:16Z` | discovery | mở [S0112](entries/2026-12-30T094616Z-S0112-discovery-e2e-luot-49-slam-cua-tb3-1-tb3-3-troi-2-m.md) — E2E lượt 49: SLAM của tb3-1, tb3-3 trôi 2 m trong phiên quét thứ hai, AMP-05 đỏ · **quyết định:** Chưa sửa vì chưa tái hiện được (troubleshoot). Chạy lại một lượt để xem có lặp; nếu lặp thì giữ lại vị trí thật khi đỏ và mở ID bug theo bug-to-test. EXP-01 chỉ kiểm chất lượng bản đầu nên không bắt được SLAM hỏng ở phiên thứ hai: ghi nhận, đề xuất founder thêm ID kiểm phiên thứ hai. |
 | `2026-12-30T09:08:23Z` | risky | đóng [S0111](entries/2026-12-30T090801Z-S0111-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) **kept** → none |
 | `2026-12-30T09:08:01Z` | risky | mở [S0111](entries/2026-12-30T090801Z-S0111-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) — cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | `2026-12-30T08:43:32Z` | decision | đóng [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) **kept** → AMP-05 |
