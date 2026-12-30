@@ -50,6 +50,11 @@ struct Run {
 #[derive(Debug, Default)]
 struct Amp05 {
     scan2_done: bool,
+    /// EXP-16: đo bản kho-2 (như EXP-01).
+    scan2_measure: Value,
+    /// EXP-16: deviceId → pose theo frame phiên kho-2 so với vị trí thật, từ 20 s sau khi mở tới khi
+    /// kết thúc.
+    scan2_poses: BTreeMap<String, Compared>,
     t_put: f64,
     /// Kết quả bấm "Dùng bản đồ này" trong Settings (None: chưa tới bước đó).
     ui: Option<xcommon::ui::Activated>,
@@ -383,28 +388,18 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     if !s2.done {
         return Err("phiên kho-2 không done".into());
     }
-    // Lệch vị trí trong lúc quét kho-2 (EXP-02 chỉ đo phiên đầu).
+    // EXP-16: bản kho-2 và vị trí trong lúc quét kho-2 (EXP-02 chỉ đo phiên đầu).
+    a.scan2_measure = s2.measure.clone();
     for r in ROBOTS {
         let track = truth(env, r.1);
-        let (mut first, mut worst, mut last) = (None, 0.0f64, 0.0f64);
-        for (t, v) in since(ev, s2.t_open + 20.0, "pose") {
-            if t > s2.t_stop || v["deviceId"] != r.0 {
-                continue;
-            }
-            let ts = v["ts"].as_f64().unwrap_or(0.0) / 1000.0;
-            if let Some((tx, ty)) = truth_at(&track, ts) {
-                let d = (v["x"].as_f64().unwrap_or(f64::NAN) - tx)
-                    .hypot(v["y"].as_f64().unwrap_or(f64::NAN) - ty);
-                first.get_or_insert(d);
-                worst = worst.max(d);
-                last = d;
-            }
-        }
-        log(format!(
-            "trong phiên kho-2 {}: lệch đầu {:.3} m, lớn nhất {worst:.3} m, cuối {last:.3} m",
-            r.0,
-            first.unwrap_or(f64::NAN)
-        ));
+        let poses: Vec<Value> = since(ev, s2.t_open + 20.0, "pose")
+            .into_iter()
+            .filter(|(t, v)| *t <= s2.t_stop && v["deviceId"] == r.0)
+            .map(|(_, v)| v)
+            .collect();
+        let c = compare_poses(&poses, &track, &s2.frame, 0.0);
+        log(format!("trong phiên kho-2 {}: {c:?}", r.0));
+        a.scan2_poses.insert(r.0.into(), c);
     }
     robots_loaded(ev, s2.t_stop, "kho-2", 240.0).await?;
     tokio::time::sleep(Duration::from_secs(10)).await;
@@ -604,6 +599,41 @@ fn exp01_three_robots_scan_new_map() {
     // Clarify 8: trung vị ≤ 0,15 m; p90 chỉ ghi lại (lượt đo ADR-0037 cho p90 0,16 m với bản gộp đúng).
     eprintln!("EXP-01 lệch tường: trung vị {med:.3} m, p90 {p90:.3} m, phủ {cov:.3}");
     assert!(med <= 0.15, "lệch tường trung vị {med:.3} m > 0,15: {m}");
+}
+
+#[test]
+fn exp16_second_scan_from_last_positions() {
+    let a = match &run().amp05 {
+        Ok(a) => a,
+        Err(e) => panic!("{e}"),
+    };
+    assert!(a.scan2_done, "phiên kho-2 không thành done");
+    let m = &a.scan2_measure;
+    let cov = m["coverage"].as_f64().unwrap_or(0.0);
+    let med = m["wall_median"].as_f64().unwrap_or(f64::INFINITY);
+    assert!(cov >= 0.85, "kho-2 phủ {cov:.3} < 0,85: {m}");
+    assert!(
+        med <= 0.15,
+        "kho-2 lệch tường trung vị {med:.3} m > 0,15: {m}"
+    );
+    for r in ROBOTS {
+        let c = a
+            .scan2_poses
+            .get(r.0)
+            .unwrap_or_else(|| panic!("{}: không đo được pose trong phiên kho-2", r.0));
+        assert_eq!(
+            c.bad_frame, None,
+            "{}: pose không theo frame phiên kho-2",
+            r.0
+        );
+        assert!(c.compared >= 10, "{}: chỉ {} pose so được", r.0, c.compared);
+        assert!(
+            c.worst <= 0.3,
+            "{}: trong phiên kho-2 lệch vị trí thật {:.3} m (> 0,3)",
+            r.0,
+            c.worst
+        );
+    }
 }
 
 /// Kết quả so pose robot báo với vị trí thật (Gazebo).

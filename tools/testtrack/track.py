@@ -179,7 +179,7 @@ CATALOG = {
   "SLM-28": ("U", "Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn"), "SLM-29": ("I", "Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace"), "SLM-30": ("I", "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1"), "SLM-31": ("I", "slam và mapper ghi chung volume data (bug quyền ghi)"), "SLM-32": ("U", "mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON"),
   "SLM-33": ("I", "Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS"), "SLM-34": ("U", "slam: vị trí lidar từ /tf_static từng robot"),
   # V. Khám phá nhiều robot, bản đồ đang dùng (ADR-0037)
-  "EXP-01": ("I", "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao"), "EXP-02": ("I", "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame"),
+  "EXP-01": ("I", "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao"), "EXP-02": ("I", "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame"), "EXP-16": ("I", "E2E: phiên quét thứ hai, vị trí ≤0,3 m suốt phiên"),
   "EXP-03": ("I", "rbe: API phiên quét, một phiên mở mỗi tenant"), "EXP-04": ("I", "rbe: coord/scan start/stop có ack, gửi lại"),
   "EXP-05": ("U", "agent: chuyển coord/scan, coord/map cho probe"), "EXP-06": ("U", "probe ros2: pose frame mapId, bật/tắt khám phá"),
   "EXP-07": ("U", "explore-maps: xem trước 5 s, nạp bản cuối"), "EXP-08": ("I", "rbe: ảnh xem trước chỉ giữ bản mới nhất"),
