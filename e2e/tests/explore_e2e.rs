@@ -61,6 +61,8 @@ struct Amp05 {
     sse_active: Option<Value>,
     /// deviceId → góc đã quay thật (rad, Gazebo) trong bước quay tại chỗ.
     turned: BTreeMap<String, f64>,
+    /// deviceId → quãng dịch xa nhất (m) khỏi chỗ đứng lúc bắt đầu quay.
+    drift: BTreeMap<String, f64>,
     platform_active_before_restart: Value,
     platform_active_after_restart: Value,
 }
@@ -442,7 +444,7 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     .ok();
     a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
     // Robot thật chạy sau khi nạp bản đồ; AMCL chỉ khớp laser khi robot đi hay quay. Mỗi robot quay tại
-    // chỗ một vòng (tools/e2e.sh chạy action spin của Nav2 khi thấy tín hiệu), rồi đo.
+    // chỗ một vòng (tools/e2e.sh gửi cmd_vel khi thấy tín hiệu), rồi đo.
     let t_spin = now();
     std::fs::write(env.out.join("spin-robots"), b"").unwrap();
     until("3 robot quay xong một vòng", 150.0, async || {
@@ -451,8 +453,20 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     .await?;
     let t_spun = now();
     for r in ROBOTS {
+        let track = truth(env, r.1);
         a.turned
-            .insert(r.0.into(), yaw_turned(&truth(env, r.1), t_spin, t_spun));
+            .insert(r.0.into(), yaw_turned(&track, t_spin, t_spun));
+        let during: Vec<_> = track
+            .iter()
+            .filter(|p| p.0 >= t_spin && p.0 <= t_spun)
+            .collect();
+        let drift = during.first().map_or(f64::INFINITY, |p0| {
+            during
+                .iter()
+                .map(|p| (p.1 - p0.1).hypot(p.2 - p0.2))
+                .fold(0.0, f64::max)
+        });
+        a.drift.insert(r.0.into(), drift);
     }
     // Cho AMCL hội tụ rồi đo trong 10 s.
     tokio::time::sleep(Duration::from_secs(5)).await;
@@ -776,9 +790,11 @@ fn exp02_preview_and_poses_while_scanning() {
             .copied()
             .collect();
         assert!(poses.len() >= 10, "{}: chỉ {} pose", robot.0, poses.len());
+        // Gồm cả quãng từ pose cuối tới lúc dừng phiên: robot im giữa chừng cũng là không cập nhật.
         let gap = poses
             .windows(2)
             .map(|w| w[1].0 - w[0].0)
+            .chain(poses.last().map(|e| s.t_stop - e.0))
             .fold(0.0, f64::max);
         let track = truth(&env, robot.1);
         let values: Vec<Value> = poses.iter().map(|e| e.2.clone()).collect();
@@ -832,8 +848,14 @@ fn amp05_reactivate_first_map() {
         );
         let turned = a.turned.get(r.0).copied().unwrap_or(0.0);
         assert!(
-            turned >= 5.5,
-            "{}: chỉ quay {turned:.2} rad (< 5,5), AMCL chưa được khớp laser",
+            turned >= std::f64::consts::TAU,
+            "{}: chỉ quay {turned:.2} rad, chưa đủ một vòng",
+            r.0
+        );
+        let drift = a.drift.get(r.0).copied().unwrap_or(f64::INFINITY);
+        assert!(
+            drift <= 0.1,
+            "{}: dịch {drift:.3} m khi quay (> 0,1), không phải quay tại chỗ",
             r.0
         );
         let c = &a.pose_err[r.0];

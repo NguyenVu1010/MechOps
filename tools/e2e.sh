@@ -120,9 +120,10 @@ if [[ " $SUITES " == *" explore "* ]]; then
       "${X[@]}" exec -T x-sim bash -s > e2e/out/explore/spin.txt 2>&1 <<'SPIN'
 . /opt/ros/jazzy/setup.bash
 # cmd_vel thẳng, không qua action spin của Nav2: spin hủy (703 COLLISION_AHEAD) khi robot đứng sát
-# tường (lượt 42), còn TurtleBot tròn quay tại chỗ không chạm gì. 0,8 rad/s × 8,5 s ≈ 6,8 rad.
+# tường (lượt 42), còn TurtleBot tròn quay tại chỗ không chạm gì. 0,8 rad/s × 10 s ≈ 8 rad (> 2π, có dư
+# cho lúc tăng tốc; test đòi ≥ 2π theo vị trí thật).
 for ns in tb3_1 tb3_2 tb3_3; do
-  ( timeout 20 ros2 topic pub -r 10 -t 85 "/$ns/cmd_vel" geometry_msgs/msg/Twist "{angular: {z: 0.8}}"
+  ( timeout 25 ros2 topic pub -r 10 -t 100 "/$ns/cmd_vel" geometry_msgs/msg/Twist "{angular: {z: 0.8}}"
     timeout 10 ros2 topic pub -r 10 -t 5 "/$ns/cmd_vel" geometry_msgs/msg/Twist "{}" ) &
 done
 wait
