@@ -1,10 +1,11 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 289 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 290 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-30T08:43:32Z` | decision | đóng [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) **kept** → AMP-05 |
 | `2026-12-30T08:28:42Z` | decision | mở [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) — AMP-05 bật lại bản đồ bằng giao diện Settings, trình duyệt fantoccini theo ADR-0031 · **quyết định:** Không viết ADR mới: ADR-0031 (accepted) đã chọn fantoccini + Chromium headless + chromedriver cho E2E, chỉ trong e2e/. Bài AMP-05 đăng nhập dashboard thật (build từ bản clone platform, docker/dashboard.Dockerfile), vào Settings, bấm 'Dùng bản đồ này' ở dòng kho-1, chờ dấu 'Đang dùng', rồi /map phải chọn sẵn kho-1. Chromium + chromedriver chạy trong service riêng x-browser (Debian bookworm ghim digest) thay vì nhét vào image runner (image runner là dev.Dockerfile của robotics-backend); vẫn đúng công cụ ADR-0031 chọn. |
 | `2026-12-30T06:56:33Z` | decision | đóng [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) **kept** → AMP-05, AMP-08 |
 | `2026-12-30T06:56:29Z` | decision | đóng [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) **kept** → EXP-01, EXP-02, AMP-05 |
