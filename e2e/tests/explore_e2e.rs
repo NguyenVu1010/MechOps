@@ -498,7 +498,8 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     Ok(a)
 }
 
-/// Tổng góc quay (rad, trị tuyệt đối từng bước, đã gói về (-π, π]) của vị trí thật trong `[t0, t1]`.
+/// Góc quay ròng (rad, trị tuyệt đối của tổng có dấu) của vị trí thật trong `[t0, t1]`. Mỗi bước gói
+/// về (-π, π] nên đi qua chỗ ±π vẫn đúng; lắc qua lại tự triệt nhau, không cộng thành một vòng.
 fn yaw_turned(track: &[(f64, f64, f64, f64)], t0: f64, t1: f64) -> f64 {
     let yaws: Vec<f64> = track
         .iter()
@@ -509,28 +510,38 @@ fn yaw_turned(track: &[(f64, f64, f64, f64)], t0: f64, t1: f64) -> f64 {
         .map(|w| {
             let d = (w[1] - w[0]).rem_euclid(std::f64::consts::TAU);
             if d > std::f64::consts::PI {
-                std::f64::consts::TAU - d
+                d - std::f64::consts::TAU
             } else {
                 d
             }
         })
-        .sum()
+        .sum::<f64>()
+        .abs()
 }
 
 #[test]
 fn yaw_turned_counts_a_full_turn_across_the_wrap() {
+    let wrap = |y: f64| {
+        (y + std::f64::consts::PI).rem_euclid(std::f64::consts::TAU) - std::f64::consts::PI
+    };
     // Một vòng theo bước 0,5 rad, đi qua chỗ ±π; mẫu ngoài khoảng không tính.
     let track: Vec<_> = (0..=13)
-        .map(|k| {
-            let yaw = (f64::from(k) * 0.5 + std::f64::consts::PI).rem_euclid(std::f64::consts::TAU)
-                - std::f64::consts::PI;
-            (f64::from(k), 0.0, 0.0, yaw)
-        })
+        .map(|k| (f64::from(k), 0.0, 0.0, wrap(f64::from(k) * 0.5)))
         .collect();
     let full = yaw_turned(&track, 0.0, 13.0);
     assert!((full - 6.5).abs() < 1e-9, "{full}");
     assert!((yaw_turned(&track, 0.0, 2.0) - 1.0).abs() < 1e-9);
     assert_eq!(yaw_turned(&track, 20.0, 30.0), 0.0);
+    // Quay theo chiều kim đồng hồ cũng tính đủ.
+    let cw: Vec<_> = (0..=13)
+        .map(|k| (f64::from(k), 0.0, 0.0, wrap(-f64::from(k) * 0.5)))
+        .collect();
+    assert!((yaw_turned(&cw, 0.0, 13.0) - 6.5).abs() < 1e-9);
+    // Lắc ±0,5 rad qua lại 14 lần: tổng trị tuyệt đối là 7 rad nhưng robot không quay vòng nào.
+    let wobble: Vec<_> = (0..=14)
+        .map(|k| (f64::from(k), 0.0, 0.0, if k % 2 == 0 { 0.0 } else { 0.5 }))
+        .collect();
+    assert!(yaw_turned(&wobble, 0.0, 14.0) < 1e-9);
 }
 
 /// Pose cuối (x, y, yaw) mỗi robot báo sau `t`.
