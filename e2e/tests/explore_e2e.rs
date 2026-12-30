@@ -588,8 +588,6 @@ fn exp01_three_robots_scan_new_map() {
     assert!(med <= 0.15, "lệch tường trung vị {med:.3} m > 0,15: {m}");
 }
 
-/// Độ trễ lớn nhất (s) từ lúc một robot đi xa `moved` m khỏi chỗ nó đứng lúc có ảnh xem trước gần
-/// nhất, tới ảnh kế tiếp (hoặc `t_stop` nếu không còn ảnh). 0 khi không robot nào đi xa giữa hai ảnh.
 /// Kết quả so pose robot báo với vị trí thật (Gazebo).
 #[derive(Debug, Clone, PartialEq)]
 struct Compared {
@@ -666,6 +664,8 @@ fn compare_poses_keeps_the_first_wrong_frame_and_counts_matches() {
     assert_eq!(c.worst, f64::INFINITY);
 }
 
+/// Độ trễ lớn nhất (s) từ lúc một robot đi xa `moved` m khỏi chỗ nó đứng lúc có ảnh xem trước gần
+/// nhất, tới ảnh kế tiếp (hoặc `t_stop` nếu không còn ảnh). 0 khi không robot nào đi xa giữa hai ảnh.
 fn preview_late(
     previews: &[f64],
     tracks: &[Vec<(f64, f64, f64, f64)>],
