@@ -115,9 +115,16 @@ if [[ " $SUITES " == *" explore "* ]]; then
     # khớp laser như robot thật khi chạy (S0108, founder giữ AMCL 2026-12-30).
     if [ -f e2e/out/explore/spin-robots ] && [ ! -f e2e/out/explore/spin-robots.done ]; then
       info "robot quay tại chỗ một vòng (AMP-05)..."
-      "${X[@]}" exec -T x-sim bash -c '. /opt/ros/jazzy/setup.bash; for ns in tb3_1 tb3_2 tb3_3; do
-          timeout 90 ros2 action send_goal "/$ns/spin" nav2_msgs/action/Spin "{target_yaw: 6.28, time_allowance: {sec: 60}}" &
-        done; wait' > e2e/out/explore/spin.txt 2>&1
+      # Script đi qua stdin: shim docker chạy `wsl.exe -- docker …` qua một lớp shell nên `$` và dấu
+      # nháy trong tham số bị đọc lại (lượt 41: `$ns` thành rỗng, `//spin`). stdin đi nguyên vẹn.
+      "${X[@]}" exec -T x-sim bash -s > e2e/out/explore/spin.txt 2>&1 <<'SPIN'
+. /opt/ros/jazzy/setup.bash
+for ns in tb3_1 tb3_2 tb3_3; do
+  timeout 90 ros2 action send_goal "/$ns/spin" nav2_msgs/action/Spin \
+    "{target_yaw: 6.28, time_allowance: {sec: 60}}" &
+done
+wait
+SPIN
       touch e2e/out/explore/spin-robots.done
     fi
     sleep 2

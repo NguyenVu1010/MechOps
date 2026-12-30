@@ -817,7 +817,7 @@ fn amp05_reactivate_first_map() {
         ("sau", &a.platform_active_after_restart),
     ] {
         assert_eq!(
-            (&v["coordMapId"], &v["coordVersion"]),
+            (&v["active"]["coordMapId"], &v["active"]["coordVersion"]),
             (&json!("kho-1"), &json!(1)),
             "platform {when} khi khởi động lại: {v}"
         );
