@@ -64,6 +64,8 @@ struct Amp05 {
     turned: BTreeMap<String, f64>,
     /// deviceId → quãng dịch xa nhất (m) khỏi chỗ đứng lúc bắt đầu quay.
     drift: BTreeMap<String, f64>,
+    /// `mapId` của dòng kho-1 trong danh sách bản đồ của platform: `/map` mở bản theo `active.mapId`.
+    kho1_platform_id: Value,
     platform_active_before_restart: Value,
     platform_active_after_restart: Value,
 }
@@ -422,6 +424,7 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
         .await
         .ok_or("platform không có kho-1")?;
     a.frame = row["frame"].as_str().unwrap_or("kho-1").to_string();
+    a.kho1_platform_id = row["mapId"].clone();
     let ui = xcommon::ui::activate_in_settings(
         &env.webdriver,
         &env.dash,
@@ -929,6 +932,15 @@ fn amp05_reactivate_first_map() {
             (&v["active"]["coordMapId"], &v["active"]["coordVersion"]),
             (&json!("kho-1"), &json!(1)),
             "platform {when} khi khởi động lại: {v}"
+        );
+        // Bản sao kho-1 đã nối: `/map` mở theo `mapId`, null thì trang rơi về bản mặc định.
+        assert!(
+            a.kho1_platform_id.is_string(),
+            "không có mapId kho-1 của platform"
+        );
+        assert_eq!(
+            v["active"]["mapId"], a.kho1_platform_id,
+            "platform {when} khi khởi động lại: mapId không phải bản sao kho-1: {v}"
         );
     }
 }
