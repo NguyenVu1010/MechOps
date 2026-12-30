@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 108 mục nhật ký · 0 chưa đóng · attempt 1 · decision 19 · discovery 7 · risky 73 · wrong 8
+> 5 plan · 109 mục nhật ký · 1 chưa đóng · attempt 1 · decision 20 · discovery 7 · risky 73 · wrong 8
 
 ## Plan đang mở
 
@@ -19,6 +19,12 @@
 | [m1-contract-v01](plans/m1-contract-v01/) | M1 | **abandoned** · 2026-11-09 | TEL-01, TEL-07 | 0001 | — | [5 mục](plans/m1-contract-v01/JOURNAL.md) |
 | [slam-e2e-headless](plans/slam-e2e-headless/) | M3 | **frozen** · 2026-12-17 | SLM-30 | 0032, 0030 | — | [3 mục](plans/slam-e2e-headless/JOURNAL.md) |
 | [v2-e2e](plans/v2-e2e/) | M3 | **frozen** · 2026-12-15 | EXT-46 | 0030 | — | [1 mục](plans/v2-e2e/JOURNAL.md) |
+
+## ⚠️ Chưa đóng — nợ chưa trả
+
+| id | Loại | Tầng | Tiêu đề |
+|---|---|---|---|
+| [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) | decision | flow | AMP-05 bật lại bản đồ bằng giao diện Settings, trình duyệt fantoccini theo ADR-0031 |
 
 ## M3
 
@@ -47,6 +53,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) | 2026-12-30 | decision | open | flow | AMP-05 | — | AMP-05 bật lại bản đồ bằng giao diện Settings, trình duyệt fantoccini theo ADR-0031 |
 | [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) | 2026-12-30 | decision | kept | infra | AMP-05, AMP-08 | AMP-05, AMP-08 | Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng |
 | [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | 2026-12-29 | decision | kept | infra | EXP-01, EXP-02, AMP-05 | EXP-01, EXP-02, AMP-05 | E2E siết theo spec-guardian trước PR repo chính |
 | [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) | 2026-12-29 | discovery | kept | infra | AMP-05 | AMP-08 | E2E lượt 37 đỏ AMP-05 vì SLAM trôi ở kho-2, lần thứ ba |
