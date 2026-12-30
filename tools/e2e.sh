@@ -97,7 +97,8 @@ if [[ " $SUITES " == *" explore "* ]]; then
   # Evidence ghi bản mã của từng repo đội mà lượt này build (dashboard, binary, gói), kể cả có sửa chưa commit.
   PK_DIR="$(cd e2e && cd "${E2E_PK_DIR:-../../mechops-packages}" && pwd)"
   for d in "$PL_DIR" "$AG_DIR" "$RB_DIR" "$PK_DIR"; do
-    echo "bản mã $(basename "$d"): $(git -C "$d" rev-parse HEAD) ($(git -C "$d" branch --show-current))$( [ -n "$(git -C "$d" status --porcelain -uno)" ] && echo ', có sửa chưa commit')"
+    # cd rồi gọi git: với MSYS_NO_PATHCONV=1, git.exe trên Windows không hiểu `git -C /c/...`.
+    (cd "$d" && echo "bản mã $(basename "$d"): $(git rev-parse HEAD) ($(git branch --show-current))$( [ -n "$(git status --porcelain -uno)" ] && echo ', có sửa chưa commit')")
   done | tee -a e2e/out/last.txt
   x_clean
   # x-test chạy bằng root nên trên host Linux file của lượt trước thuộc root: xoá bằng chính container.
