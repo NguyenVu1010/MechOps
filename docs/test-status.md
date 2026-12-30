@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-30T07:31:40Z · commit `64291d3` · **5/329 ✅** (1%)
+> Cập nhật: 2026-12-30T08:43:19Z · commit `e8e0895` · **5/329 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -310,7 +310,7 @@
 | ⬜ | EXT-43 | [I] | Nhóm P xanh trên kernel + gói mặc định | — | — |
 | ⬜ | EXT-44 | [I] | E2E bật/đổi/gỡ gói từ giao diện | — | — |
 | ⬜ | EXT-45 | [I] | Cách ly tenant giữa các gói | — | — |
-| ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-30 `64291d3` | [log](docs/evidence/ci/2026-12-30T073140Z-64291d3/raw.txt) |
+| ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-30 `e8e0895` | [log](docs/evidence/ci/2026-12-30T084318Z-e8e0895/raw.txt) |
 | ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
 
 ## U · Bản đồ SLAM · M3 — 1/34 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
@@ -346,7 +346,7 @@
 | ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
 | ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
 | ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
-| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-30 `64291d3` | [log](docs/evidence/ci/2026-12-30T073140Z-64291d3/raw.txt) |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-30 `e8e0895` | [log](docs/evidence/ci/2026-12-30T084318Z-e8e0895/raw.txt) |
 | ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
 | ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
 | ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
@@ -356,8 +356,8 @@
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
-| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-30 `64291d3` | [log](docs/evidence/ci/2026-12-30T073140Z-64291d3/raw.txt) |
-| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-30 `64291d3` | [log](docs/evidence/ci/2026-12-30T073140Z-64291d3/raw.txt) |
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-30 `e8e0895` | [log](docs/evidence/ci/2026-12-30T084318Z-e8e0895/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-30 `e8e0895` | [log](docs/evidence/ci/2026-12-30T084318Z-e8e0895/raw.txt) |
 | ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
 | ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
 | ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
@@ -375,7 +375,7 @@
 | ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
 | ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
 | ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
-| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-30 `64291d3` | [log](docs/evidence/ci/2026-12-30T073140Z-64291d3/raw.txt) |
+| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-30 `e8e0895` | [log](docs/evidence/ci/2026-12-30T084318Z-e8e0895/raw.txt) |
 | ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
 | ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
 | ⬜ | AMP-08 | [U] | probe yêu cầu AMCL cập nhật không chuyển động sau khi nạp bản đồ | — | — |
