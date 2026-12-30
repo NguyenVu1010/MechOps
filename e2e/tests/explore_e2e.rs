@@ -59,6 +59,8 @@ struct Amp05 {
     rbe_active: Value,
     /// SSE `active-map` đầu tiên sau `PUT` mang `coordMapId = kho-1` (dashboard đổi bản).
     sse_active: Option<Value>,
+    /// deviceId → góc đã quay thật (rad, Gazebo) trong bước quay tại chỗ.
+    turned: BTreeMap<String, f64>,
     platform_active_before_restart: Value,
     platform_active_after_restart: Value,
 }
@@ -441,11 +443,17 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     a.robots_done = robots_loaded(ev, a.t_put, "kho-1", 240.0).await?;
     // Robot thật chạy sau khi nạp bản đồ; AMCL chỉ khớp laser khi robot đi hay quay. Mỗi robot quay tại
     // chỗ một vòng (tools/e2e.sh chạy action spin của Nav2 khi thấy tín hiệu), rồi đo.
+    let t_spin = now();
     std::fs::write(env.out.join("spin-robots"), b"").unwrap();
     until("3 robot quay xong một vòng", 150.0, async || {
         env.out.join("spin-robots.done").exists().then_some(())
     })
     .await?;
+    let t_spun = now();
+    for r in ROBOTS {
+        a.turned
+            .insert(r.0.into(), yaw_turned(&truth(env, r.1), t_spin, t_spun));
+    }
     // Cho AMCL hội tụ rồi đo trong 10 s.
     tokio::time::sleep(Duration::from_secs(5)).await;
     let t_meas = now();
@@ -474,6 +482,41 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
     let p2 = Platform::login(env).await;
     a.platform_active_after_restart = p2.get("/v1/active-map").await.1;
     Ok(a)
+}
+
+/// Tổng góc quay (rad, trị tuyệt đối từng bước, đã gói về (-π, π]) của vị trí thật trong `[t0, t1]`.
+fn yaw_turned(track: &[(f64, f64, f64, f64)], t0: f64, t1: f64) -> f64 {
+    let yaws: Vec<f64> = track
+        .iter()
+        .filter(|p| p.0 >= t0 && p.0 <= t1)
+        .map(|p| p.3)
+        .collect();
+    yaws.windows(2)
+        .map(|w| {
+            let d = (w[1] - w[0]).rem_euclid(std::f64::consts::TAU);
+            if d > std::f64::consts::PI {
+                std::f64::consts::TAU - d
+            } else {
+                d
+            }
+        })
+        .sum()
+}
+
+#[test]
+fn yaw_turned_counts_a_full_turn_across_the_wrap() {
+    // Một vòng theo bước 0,5 rad, đi qua chỗ ±π; mẫu ngoài khoảng không tính.
+    let track: Vec<_> = (0..=13)
+        .map(|k| {
+            let yaw = (f64::from(k) * 0.5 + std::f64::consts::PI).rem_euclid(std::f64::consts::TAU)
+                - std::f64::consts::PI;
+            (f64::from(k), 0.0, 0.0, yaw)
+        })
+        .collect();
+    let full = yaw_turned(&track, 0.0, 13.0);
+    assert!((full - 6.5).abs() < 1e-9, "{full}");
+    assert!((yaw_turned(&track, 0.0, 2.0) - 1.0).abs() < 1e-9);
+    assert_eq!(yaw_turned(&track, 20.0, 30.0), 0.0);
 }
 
 /// Pose cuối (x, y, yaw) mỗi robot báo sau `t`.
@@ -785,6 +828,12 @@ fn amp05_reactivate_first_map() {
             a.robots_done.get(r.0).map(String::as_str),
             Some("applied"),
             "{}",
+            r.0
+        );
+        let turned = a.turned.get(r.0).copied().unwrap_or(0.0);
+        assert!(
+            turned >= 5.5,
+            "{}: chỉ quay {turned:.2} rad (< 5,5), AMCL chưa được khớp laser",
             r.0
         );
         let c = &a.pose_err[r.0];

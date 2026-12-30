@@ -111,7 +111,7 @@ if [[ " $SUITES " == *" explore "* ]]; then
       info "khởi động lại platform (AMP-05)..."
       "${X[@]}" restart x-platform >/dev/null 2>&1 && touch e2e/out/explore/restart-platform.done
     fi
-    # AMP-05: sau khi bật lại bản đồ, mỗi robot quay tại chỗ một vòng (action spin của Nav2) để AMCL
+    # AMP-05: sau khi bật lại bản đồ, mỗi robot quay tại chỗ một vòng (cmd_vel) để AMCL
     # khớp laser như robot thật khi chạy (S0108, founder giữ AMCL 2026-12-30).
     if [ -f e2e/out/explore/spin-robots ] && [ ! -f e2e/out/explore/spin-robots.done ]; then
       info "robot quay tại chỗ một vòng (AMP-05)..."
@@ -119,9 +119,11 @@ if [[ " $SUITES " == *" explore "* ]]; then
       # nháy trong tham số bị đọc lại (lượt 41: `$ns` thành rỗng, `//spin`). stdin đi nguyên vẹn.
       "${X[@]}" exec -T x-sim bash -s > e2e/out/explore/spin.txt 2>&1 <<'SPIN'
 . /opt/ros/jazzy/setup.bash
+# cmd_vel thẳng, không qua action spin của Nav2: spin hủy (703 COLLISION_AHEAD) khi robot đứng sát
+# tường (lượt 42), còn TurtleBot tròn quay tại chỗ không chạm gì. 0,8 rad/s × 8,5 s ≈ 6,8 rad.
 for ns in tb3_1 tb3_2 tb3_3; do
-  timeout 90 ros2 action send_goal "/$ns/spin" nav2_msgs/action/Spin \
-    "{target_yaw: 6.28, time_allowance: {sec: 60}}" &
+  ( timeout 20 ros2 topic pub -r 10 -t 85 "/$ns/cmd_vel" geometry_msgs/msg/Twist "{angular: {z: 0.8}}"
+    timeout 10 ros2 topic pub -r 10 -t 5 "/$ns/cmd_vel" geometry_msgs/msg/Twist "{}" ) &
 done
 wait
 SPIN
