@@ -1,7 +1,7 @@
 # .steering — mục lục
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Luật và format: `.steering/README.md`.
-> 5 plan · 109 mục nhật ký · 0 chưa đóng · attempt 1 · decision 20 · discovery 7 · risky 73 · wrong 8
+> 5 plan · 110 mục nhật ký · 0 chưa đóng · attempt 1 · decision 20 · discovery 7 · risky 74 · wrong 8
 
 ## Plan đang mở
 
@@ -47,6 +47,7 @@
 
 | id | Ngày | Loại | Kết cục | Tầng | Test ID | Đã nâng thành | Tiêu đề |
 |---|---|---|---|---|---|---|---|
+| [S0111](entries/2026-12-30T090801Z-S0111-risky-cd-cusersnguyenvdworkspacemechops-export-m.md) | 2026-12-30 | risky | kept | infra | — | none | cd /c/Users/NguyenVD/workspace/MechOps; export MSYS_NO_PATHCONV=1; doc |
 | [S0110](entries/2026-12-30T082842Z-S0110-decision-amp-05-bat-lai-ban-do-bang-giao-dien-setti.md) | 2026-12-30 | decision | kept | flow | AMP-05 | AMP-05 | AMP-05 bật lại bản đồ bằng giao diện Settings, trình duyệt fantoccini theo ADR-0031 |
 | [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) | 2026-12-30 | decision | kept | infra | AMP-05, AMP-08 | AMP-05, AMP-08 | Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng |
 | [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) | 2026-12-29 | decision | kept | infra | EXP-01, EXP-02, AMP-05 | EXP-01, EXP-02, AMP-05 | E2E siết theo spec-guardian trước PR repo chính |
