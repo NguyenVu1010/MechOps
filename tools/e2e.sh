@@ -147,7 +147,11 @@ SPIN
     # mạng của rustdds (hàng nghìn dòng mỗi phút khi broker DDS của sim tắt).
     "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-dash x-browser x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
     "${X[@]}" logs --no-color x-sim > e2e/out/explore/sim.txt 2>&1 || true
-    info "log thành phần: e2e/out/explore/logs.txt, sim.txt"
+    # Vị trí thật (Gazebo) của lượt đỏ: volume x-truth bị xoá khi dọn, mà thiếu nó thì không dựng lại
+    # được robot đã đi đâu (S0112).
+    "${X[@]}" run --rm -T --no-deps --entrypoint bash x-test -c 'cp -r /truth /e2e/out/explore/truth' \
+      >/dev/null 2>&1 || true
+    info "log thành phần: e2e/out/explore/logs.txt, sim.txt, truth/"
     rc=$r
   fi
   [ -n "${E2E_KEEP:-}" ] || x_clean
