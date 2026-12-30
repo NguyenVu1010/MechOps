@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-29T17:55:13Z",
-  "commit": "d1f3492",
+  "updated": "2026-12-30T06:56:16Z",
+  "commit": "f00d215",
   "tests": {
     "PRV-01": {
       "status": "pending",
@@ -2058,10 +2058,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E bật/đổi/gỡ gói qua API",
-      "lastRun": "2026-12-29T17:55:13Z",
-      "commit": "d1f3492",
-      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
-      "runs": 5
+      "lastRun": "2026-12-30T06:56:16Z",
+      "commit": "f00d215",
+      "evidence": "docs/evidence/ci/2026-12-30T065616Z-f00d215/raw.txt",
+      "runs": 9
     },
     "MAP-11": {
       "status": "pending",
@@ -2499,10 +2499,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1",
-      "lastRun": "2026-12-29T17:55:13Z",
-      "commit": "d1f3492",
-      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
-      "runs": 5
+      "lastRun": "2026-12-30T06:56:16Z",
+      "commit": "f00d215",
+      "evidence": "docs/evidence/ci/2026-12-30T065616Z-f00d215/raw.txt",
+      "runs": 9
     },
     "SLM-31": {
       "status": "pending",
@@ -2733,19 +2733,19 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao",
-      "lastRun": "2026-12-29T17:55:13Z",
-      "commit": "d1f3492",
-      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
-      "runs": 35
+      "lastRun": "2026-12-30T06:56:16Z",
+      "commit": "f00d215",
+      "evidence": "docs/evidence/ci/2026-12-30T065616Z-f00d215/raw.txt",
+      "runs": 39
     },
     "EXP-02": {
       "status": "pass",
       "tier": "I",
       "desc": "E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame",
-      "lastRun": "2026-12-29T17:55:13Z",
-      "commit": "d1f3492",
-      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
-      "runs": 35
+      "lastRun": "2026-12-30T06:56:16Z",
+      "commit": "f00d215",
+      "evidence": "docs/evidence/ci/2026-12-30T065616Z-f00d215/raw.txt",
+      "runs": 39
     },
     "EXP-03": {
       "status": "pending",
@@ -2877,10 +2877,10 @@
       "status": "pass",
       "tier": "I",
       "desc": "E2E: bật lại bản đồ cũ, 3 robot định vị đúng",
-      "lastRun": "2026-12-29T17:55:13Z",
-      "commit": "d1f3492",
-      "evidence": "docs/evidence/ci/2026-12-29T175513Z-d1f3492/raw.txt",
-      "runs": 35
+      "lastRun": "2026-12-30T06:56:16Z",
+      "commit": "f00d215",
+      "evidence": "docs/evidence/ci/2026-12-30T065616Z-f00d215/raw.txt",
+      "runs": 39
     },
     "AMP-06": {
       "status": "pending",

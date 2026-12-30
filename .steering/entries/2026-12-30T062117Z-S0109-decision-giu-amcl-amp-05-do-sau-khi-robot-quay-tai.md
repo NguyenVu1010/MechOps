@@ -2,7 +2,7 @@
 id: S0109
 date: 2026-12-30T06:21:17Z
 kind: decision
-outcome: open
+outcome: kept
 title: "Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng"
 decision: "Founder (2026-12-30): giữ AMCL, bỏ nomotion ở agent (AMP-08 còn phần chặn pose khi nạp); E2E AMP-05 cho mỗi robot quay tại chỗ một vòng (action spin của Nav2) trước khi đo, catalog ghi rõ. Thay AMCL bằng slam_toolbox localization (lưu pose graph từng robot) là ADR sau."
 reversible: yes
@@ -16,7 +16,7 @@ supersedes: [S0107]
 branch: "feat/slam-e2e"
 commit: c228176
 evidence: "docs/evidence/ci/2026-12-29T180949Z-c228176"
-promoted_to: ""
+promoted_to: "AMP-05, AMP-08"
 source: agent
 ---
 
@@ -38,7 +38,9 @@ E2E lượt 40: AMP-08 (nomotion) kéo AMCL tb3-2 từ 0,125 m lệch sang 0,748
 <quan sát đã kết luận: file:dòng, output lệnh, dòng log — không phải cảm nhận>
 
 ## Kết luận
-<điền khi đóng>
+**kept** — E2E lượt 43 xanh: mỗi robot quay thật ≥ 5,5 rad bằng cmd_vel (spin của Nav2 hủy 703 ở lượt 42), AMP-05 lệch ≤ 0,15 m; agent bỏ nomotion (S0040 agent)
+
+_Đóng 2026-12-30T06:56:33Z · commit `f00d215`_
 
 ## Đã nâng thành
-<điền khi đóng: test ID / ADR-00NN / dòng trong skill nào / none>
+AMP-05, AMP-08

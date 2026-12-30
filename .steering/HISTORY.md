@@ -1,10 +1,12 @@
 # .steering — dòng thời gian
 
 > ⚙️ Sinh bởi `tools/steering/steer.py` — **không sửa tay**. Trạng thái hiện tại: `INDEX.md`.
-> 286 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
+> 288 sự việc · plan · cổng chốt · mục nhật ký · ADR, mới nhất trên đầu
 
 | Mốc (UTC) | Loại | Việc |
 |---|---|---|
+| `2026-12-30T06:56:33Z` | decision | đóng [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) **kept** → AMP-05, AMP-08 |
+| `2026-12-30T06:56:29Z` | decision | đóng [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) **kept** → EXP-01, EXP-02, AMP-05 |
 | `2026-12-30T06:21:17Z` | decision | mở [S0109](entries/2026-12-30T062117Z-S0109-decision-giu-amcl-amp-05-do-sau-khi-robot-quay-tai.md) — Giữ AMCL; AMP-05 đo sau khi robot quay tại chỗ một vòng · **quyết định:** Founder (2026-12-30): giữ AMCL, bỏ nomotion ở agent (AMP-08 còn phần chặn pose khi nạp); E2E AMP-05 cho mỗi robot quay tại chỗ một vòng (action spin của Nav2) trước khi đo, catalog ghi rõ. Thay AMCL bằng slam_toolbox localization (lưu pose graph từng robot) là ADR sau. |
 | `2026-12-29T18:01:10Z` | decision | mở [S0108](entries/2026-12-29T180110Z-S0108-decision-e2e-siet-theo-spec-guardian-truoc-pr-repo.md) — E2E siết theo spec-guardian trước PR repo chính · **quyết định:** AMP-05: chờ SSE active-map coordMapId kho-1 version 1; GET /v1/active-map trước và sau khởi động lại so đúng trường. EXP-01: bản sao source coord, coordVersion 1; catalog ghi rõ trung vị (đúng clarify 8 của plan explore-e2e, không siết p90 vì p90 0,16 m với bản gộp đúng theo ADR-0037). EXP-02: POST /v1/scans phải trả frame, tin scan state mang đúng frame đó; vị trí đo từ pose đầu theo frame phiên, pose đó ≤ 20 s sau khi mở phiên (thêm vào catalog), thay cho bỏ mù 20 s. |
 | `2026-12-29T17:55:29Z` | discovery | đóng [S0107](entries/2026-12-29T142708Z-S0107-discovery-e2e-luot-37-do-amp-05-vi-slam-troi-o-kho-2.md) **kept** → AMP-08 |
