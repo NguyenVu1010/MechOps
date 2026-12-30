@@ -7,8 +7,12 @@ rust-version = "1.91"
 license = "LicenseRef-MechOps-Proprietary"
 publish = false
 
-# Chỉ crate đã có trong stack robotics-backend (ADR-0030 Q4).
+# Chỉ crate đã có trong stack robotics-backend (ADR-0030 Q4), cộng fantoccini cho trình duyệt (ADR-0031).
 [dev-dependencies]
+# WebDriver đi http trơn trong mạng compose: không bật TLS của fantoccini (tránh aws-lc-sys), connector
+# lấy từ hyper-util, crate đã có trong lock qua reqwest (S0110).
+fantoccini = { version = "0.22", default-features = false }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-manual-roots"] }
 rumqttc = { version = "0.25", default-features = false, features = ["use-rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }

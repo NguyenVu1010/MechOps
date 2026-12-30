@@ -282,6 +282,27 @@ services:
       MECHOPS_PACKAGE_CA: /x/ca/ca.pem
     volumes: [x-state:/x:ro]
 
+  # AMP-05 (S0110): dashboard thật build từ bản clone platform, gọi API platform như bản deploy.
+  x-dash:
+    profiles: [explore]
+    build:
+      context: ${E2E_PLATFORM_DIR:-../../mechops-platform}
+      dockerfile: docker/dashboard.Dockerfile
+    image: mechops-e2e/dashboard:dev
+    environment:
+      MECHOPS_API_URL: https://x-platform:8443
+      NODE_EXTRA_CA_CERTS: /x/ca/ca.pem
+    volumes: [x-state:/x:ro]
+
+  # Chromium headless + chromedriver (ADR-0031). Chung mạng với x-dash: trình duyệt mở
+  # http://localhost:3000, nơi Chrome nhận cookie phiên `Secure`; test gọi WebDriver ở x-dash:4444.
+  x-browser:
+    profiles: [explore]
+    build: ./browser
+    image: mechops-e2e/browser:dev
+    network_mode: service:x-dash
+    shm_size: 512m
+
   x-test:
     profiles: [explore]
     image: mechops-e2e-runner
@@ -289,6 +310,8 @@ services:
       E2E_EXPLORE: "1"
       E2E_X_PLATFORM: https://x-platform:8443
       E2E_X_RBE: https://x-rbe:8443
+      E2E_X_WEBDRIVER: http://x-dash:4444
+      E2E_X_DASH: http://localhost:3000
       E2E_X_STATE: /x
       E2E_X_TRUTH: /truth
       E2E_X_OUT: /e2e/out/explore

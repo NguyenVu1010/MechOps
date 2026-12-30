@@ -2,6 +2,8 @@
 //! cert của platform, bộ ghi SSE có mốc giờ, vị trí thật của sim.
 #![allow(dead_code)]
 
+pub mod ui;
+
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -23,6 +25,9 @@ pub fn now() -> f64 {
         .as_secs_f64()
 }
 
+/// Admin do `explore/init.sh` tạo (mật khẩu trong compose `MECHOPS_USER_PASSWORD`).
+pub const ADMIN: (&str, &str) = ("admin@e2e.local", "e2e-admin-mat-khau");
+
 pub struct Env {
     pub platform: String,
     pub rbe: String,
@@ -30,6 +35,10 @@ pub struct Env {
     pub truth: PathBuf,
     pub out: PathBuf,
     pub map: PathBuf,
+    /// chromedriver (AMP-05 qua giao diện, S0110).
+    pub webdriver: String,
+    /// Dashboard, nhìn từ trình duyệt.
+    pub dash: String,
 }
 
 impl Env {
@@ -43,6 +52,8 @@ impl Env {
             truth: v("E2E_X_TRUTH").into(),
             out: v("E2E_X_OUT").into(),
             map: v("E2E_X_MAP").into(),
+            webdriver: v("E2E_X_WEBDRIVER"),
+            dash: v("E2E_X_DASH"),
         }
     }
 
@@ -80,7 +91,7 @@ impl Platform {
         loop {
             let r = http
                 .post(format!("{base}/v1/auth/login"))
-                .json(&json!({"email": "admin@e2e.local", "password": "e2e-admin-mat-khau"}))
+                .json(&json!({"email": ADMIN.0, "password": ADMIN.1}))
                 .send()
                 .await;
             if let Ok(r) = r

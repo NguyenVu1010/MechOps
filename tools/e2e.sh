@@ -67,7 +67,7 @@ if [[ " $SUITES " == *" explore "* ]]; then
   # EXP-01, EXP-02, AMP-05 (plan explore-e2e): binary debug của bản clone từng repo đội, image robot mô
   # phỏng và image gói explore-maps; test trong runner. Service và volume của bài dọn sau khi chạy.
   X=("${C[@]}" --profile explore)
-  X_SVC=(x-test x-agent x-sim x-maps x-net x-rbe x-platform x-emqx x-init x-pg)
+  X_SVC=(x-test x-browser x-dash x-agent x-sim x-maps x-net x-rbe x-platform x-emqx x-init x-pg)
   x_clean() {
     "${X[@]}" rm -sfv "${X_SVC[@]}" >/dev/null 2>&1 || true
     docker volume rm mechops-e2e_x-state mechops-e2e_x-truth >/dev/null 2>&1 || true
@@ -92,8 +92,8 @@ if [[ " $SUITES " == *" explore "* ]]; then
     (cd "$d" && docker compose -f docker-compose.dev.yml --profile ros stop >/dev/null 2>&1) || true
   done
   "${C[@]}" stop emqx postgres >/dev/null 2>&1 || true
-  info "build image robot mô phỏng và gói explore-maps..."
-  "${X[@]}" build x-sim x-maps
+  info "build image robot mô phỏng, gói explore-maps, dashboard và trình duyệt (AMP-05 qua Settings, S0110)..."
+  "${X[@]}" build x-sim x-maps x-dash x-browser
   x_clean
   # x-test chạy bằng root nên trên host Linux file của lượt trước thuộc root: xoá bằng chính container.
   rm -rf e2e/out/explore 2>/dev/null \
@@ -101,7 +101,7 @@ if [[ " $SUITES " == *" explore "* ]]; then
   mkdir -p e2e/out/explore
   "${X[@]}" up -d --wait x-pg
   "${X[@]}" run --rm -T x-init
-  "${X[@]}" up -d x-emqx x-platform x-rbe x-net x-maps x-sim x-agent
+  "${X[@]}" up -d x-emqx x-platform x-rbe x-net x-maps x-sim x-agent x-dash x-browser
   set +e
   "${X[@]}" run --rm -T x-test > e2e/out/explore/test.txt 2>&1 &
   tpid=$!
@@ -139,7 +139,7 @@ SPIN
   if [ "$r" -ne 0 ]; then
     # Cả lượt, không cắt đuôi: lỗi của lượt explore thường nằm giữa lượt (S0092). Bỏ cảnh báo
     # mạng của rustdds (hàng nghìn dòng mỗi phút khi broker DDS của sim tắt).
-    "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
+    "${X[@]}" logs --no-color x-agent x-maps x-rbe x-platform x-dash x-init 2>&1 | grep -v rustdds > e2e/out/explore/logs.txt || true
     "${X[@]}" logs --no-color x-sim > e2e/out/explore/sim.txt 2>&1 || true
     info "log thành phần: e2e/out/explore/logs.txt, sim.txt"
     rc=$r

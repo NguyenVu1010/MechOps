@@ -51,13 +51,14 @@ struct Run {
 struct Amp05 {
     scan2_done: bool,
     t_put: f64,
-    put_status: u16,
+    /// Kết quả bấm "Dùng bản đồ này" trong Settings (None: chưa tới bước đó).
+    ui: Option<xcommon::ui::Activated>,
     robots_done: BTreeMap<String, String>,
     frame: String,
     /// deviceId → (lệch m so với vị trí thật, frame của pose).
     pose_err: BTreeMap<String, Compared>,
     rbe_active: Value,
-    /// SSE `active-map` đầu tiên sau `PUT` mang `coordMapId = kho-1` (dashboard đổi bản).
+    /// SSE `active-map` đầu tiên sau khi bấm mang `coordMapId = kho-1` (dashboard đổi bản).
     sse_active: Option<Value>,
     /// deviceId → góc đã quay thật (rad, Gazebo) trong bước quay tại chỗ.
     turned: BTreeMap<String, f64>,
@@ -416,23 +417,22 @@ async fn amp05(env: &Env, p: &Platform, rbe: &Rbe, ev: &Events) -> Result<Amp05,
         }
     }
 
-    // "Dùng bản đồ này" với bản đầu.
+    // "Dùng bản đồ này" với bản đầu: admin bấm trong Settings của dashboard thật (S0110).
     let row = platform_map(p, "kho-1")
         .await
         .ok_or("platform không có kho-1")?;
     a.frame = row["frame"].as_str().unwrap_or("kho-1").to_string();
-    a.t_put = now();
-    let (st, v) = p
-        .call(
-            Method::PUT,
-            "/v1/active-map",
-            Some(json!({"mapId": row["mapId"]})),
-        )
-        .await;
-    a.put_status = st;
-    if !(200..300).contains(&st) {
-        return Err(format!("PUT /v1/active-map kho-1: {st} {v}"));
-    }
+    let ui = xcommon::ui::activate_in_settings(
+        &env.webdriver,
+        &env.dash,
+        xcommon::ADMIN.0,
+        xcommon::ADMIN.1,
+        "kho-1",
+        &["kho-2"],
+    )
+    .await?;
+    a.t_put = ui.t_click;
+    a.ui = Some(ui);
     let t_put = a.t_put;
     a.sse_active = until("SSE active-map kho-1", 60.0, async || {
         since(ev, t_put, "active-map")
@@ -850,6 +850,22 @@ fn amp05_reactivate_first_map() {
         Err(e) => panic!("{e}"),
     };
     assert!(a.scan2_done);
+    // Settings: bấm "Dùng bản đồ này" ở kho-1 → dòng kho-1 mang dấu "Đang dùng", kho-2 thì không;
+    // `/map` mở sẵn kho-1 (dashboard đổi sang bản đầu).
+    let ui =
+        a.ui.as_ref()
+            .unwrap_or_else(|| panic!("chưa bấm được trong Settings"));
+    assert!(ui.badge, "kho-1 không mang dấu 'Đang dùng'");
+    assert!(
+        ui.other_badges.is_empty(),
+        "bản khác vẫn 'Đang dùng': {:?}",
+        ui.other_badges
+    );
+    assert!(
+        ui.map_selected.starts_with("kho-1 v1"),
+        "/map chọn sẵn {:?}, không phải kho-1 v1",
+        ui.map_selected
+    );
     for r in ROBOTS {
         assert_eq!(
             a.robots_done.get(r.0).map(String::as_str),
