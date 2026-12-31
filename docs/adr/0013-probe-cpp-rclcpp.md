@@ -1,5 +1,5 @@
 # ADR-0013: ros2-probe viết bằng C++ (rclcpp), không phải Python (rclpy)
-- Status: accepted
+- Status: superseded by ADR-0038
 - Date: 2026-10-18
 - Covers: [PRB-02, PRB-06]
 

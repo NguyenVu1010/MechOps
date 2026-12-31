@@ -54,8 +54,10 @@ ngoài Docker (ADR 0010). Gõ `make` trực tiếp sẽ báo "command not found"
 ## Vòng lặp chuẩn
 
 1. Chọn test ID ⬜ của milestone đang mở → **nói rõ đang làm ID nào**
-2. Viết test trước, chạy để thấy nó **đỏ thật** — naming `Test<ID bỏ gạch>_<MôTả>`
+2. Viết test trước, chạy để thấy nó **đỏ thật** — naming `Test<ID bỏ gạch>_<MôTả>` — mô tả bằng **tiếng Anh**
    (ví dụ `TestOTA07_DigestMismatch`)
+   Định danh trong mã (file, module, hàm, kiểu, biến, test, gói, nhánh) bằng tiếng Anh;
+   tài liệu, `.steering/`, commit, chữ hiển thị vẫn tiếng Việt (ADR-0033).
 3. Implement tối thiểu để xanh
 4. `./mo verify`
 5. `/audit` — spec-guardian rồi test-auditor, cả hai phải PASS

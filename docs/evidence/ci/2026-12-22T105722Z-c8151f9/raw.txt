@@ -1,0 +1,29 @@
+ Container mechops-e2e-x-test-run-00d2b081e517 Creating 
+ Container mechops-e2e-x-test-run-00d2b081e517 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 3 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... FAILED
+test exp02_preview_and_poses_while_scanning ... ok
+
+failures:
+
+---- amp05_reactivate_first_map stdout ----
+
+thread 'amp05_reactivate_first_map' (23) panicked at tests/explore_e2e.rs:556:9:
+tb3-1: lệch 2.027 m > 0,3 sau khi chọn lại kho-1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    amp05_reactivate_first_map
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 359.52s
+
+error: test failed, to rerun pass `--test explore_e2e`
+

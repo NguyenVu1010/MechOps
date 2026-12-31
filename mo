@@ -56,8 +56,13 @@ case "$cmd" in
     "${COMPOSE[@]}" exec "$SVC" bash
     ;;
 
+  e2e)
+    # E2E repo chính (ADR-0030): chạy trên host vì cần docker compose riêng (e2e/compose.yml).
+    bash tools/e2e.sh "$@"
+    ;;
+
   # --- việc thật, uỷ quyền cho Makefile ---
-  gen|lint|verify|test-integration|trace|fmt-dirty|check-merge)
+  gen|lint|verify|test-integration|trace|fmt-dirty|check-merge|e2e-track)
     mk "$cmd"
     ;;
   status)

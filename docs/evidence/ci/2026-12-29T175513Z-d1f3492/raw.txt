@@ -1,0 +1,108 @@
+ Container mechops-e2e-runner-run-b305e5dde908 Creating 
+ Container mechops-e2e-runner-run-b305e5dde908 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running unittests src/lib.rs (/cache/target/e2e-umb/debug/deps/mechops_e2e-c4e7debf93ef7717)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f45e9e32f791b207)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ext46_package_via_api.rs (/cache/target/e2e-umb/debug/deps/ext46_package_via_api-715b3d1594e3e50b)
+
+running 1 test
+test ext46_enable_swap_disable_package_via_api ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.20s
+
+   Doc-tests mechops_e2e
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+ Container mechops-e2e-emqx-1 Running 
+ Container mechops-e2e-postgres-1 Running 
+ Volume mechops-e2e_map-certs Creating 
+ Volume mechops-e2e_map-certs Creating 
+ Volume mechops-e2e_map-signal Creating 
+ Volume mechops-e2e_map-signal Creating 
+ Volume mechops-e2e_map-work Creating 
+ Volume mechops-e2e_map-work Creating 
+ Volume mechops-e2e_map-data Creating 
+ Volume mechops-e2e_map-data Creating 
+ Volume mechops-e2e_map-certs Created 
+ Volume mechops-e2e_map-certs Created 
+ Container mechops-e2e-map-certs-1 Creating 
+ Volume mechops-e2e_map-data Created 
+ Volume mechops-e2e_map-data Created 
+ Volume mechops-e2e_map-signal Created 
+ Volume mechops-e2e_map-signal Created 
+ Volume mechops-e2e_map-work Created 
+ Volume mechops-e2e_map-work Created 
+ Container mechops-e2e-map-certs-1 Created 
+ Container mechops-e2e-map-edge-1 Creating 
+ Container mechops-e2e-map-edge-1 Created 
+ Container mechops-e2e-map-robot-1 Creating 
+ Container mechops-e2e-map-kernel-1 Creating 
+ Container mechops-e2e-map-slam-1 Creating 
+ Container mechops-e2e-map-robot-1 Created 
+ Container mechops-e2e-map-robot-ros-1 Creating 
+ Container mechops-e2e-map-kernel-1 Created 
+ Container mechops-e2e-map-mapper-1 Creating 
+ Container mechops-e2e-map-slam-1 Created 
+ Container mechops-e2e-map-robot-ros-1 Created 
+ Container mechops-e2e-map-mapper-1 Created 
+ Container mechops-e2e-map-certs-1 Starting 
+ Container mechops-e2e-map-certs-1 Started 
+ Container mechops-e2e-map-certs-1 Waiting 
+ Container mechops-e2e-map-certs-1 Exited 
+ Container mechops-e2e-map-edge-1 Starting 
+ Container mechops-e2e-map-edge-1 Started 
+ Container mechops-e2e-map-slam-1 Starting 
+ Container mechops-e2e-postgres-1 Waiting 
+ Container mechops-e2e-map-robot-1 Starting 
+ Container mechops-e2e-map-slam-1 Started 
+ Container mechops-e2e-map-robot-1 Started 
+ Container mechops-e2e-map-robot-ros-1 Starting 
+ Container mechops-e2e-map-robot-ros-1 Started 
+ Container mechops-e2e-postgres-1 Healthy 
+ Container mechops-e2e-map-kernel-1 Starting 
+ Container mechops-e2e-map-kernel-1 Started 
+ Container mechops-e2e-map-mapper-1 Starting 
+ Container mechops-e2e-map-mapper-1 Started 
+ Container mechops-e2e-map-test-run-c879ac260219 Creating 
+ Container mechops-e2e-map-test-run-c879ac260219 Created 
+slm30_bag_to_backend_map_versions (test_map_pipeline.MapPipeline.slm30_bag_to_backend_map_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 81.331s
+
+OK
+
+test slm30_bag_to_backend_map_versions ... ok
+
+pyunit: 1 test, 0 không xanh
+ Container mechops-e2e-x-test-run-98cf89978b40 Creating 
+ Container mechops-e2e-x-test-run-98cf89978b40 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 6 tests
+test compare_poses_keeps_the_first_wrong_frame_and_counts_matches ... ok
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... ok
+test exp02_preview_late_counts_from_when_a_robot_moved ... ok
+test scenario_panic_text_is_kept ... ok
+test exp02_preview_and_poses_while_scanning ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 381.64s
+

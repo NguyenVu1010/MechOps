@@ -1,7 +1,7 @@
 # MechOps — Test Status
 
 > ⚙️ File này do `tools/testtrack/track.py` sinh — **không sửa tay**.
-> Cập nhật: 2026-12-13T06:41:35Z · commit `4870668` · **0/227 ✅** (0%)
+> Cập nhật: 2026-12-30T10:24:07Z · commit `c04087a` · **6/330 ✅** (1%)
 
 > **Milestone đang mở: M1** — 0/17 ✅ · Việc tiếp theo: `PRV-01` [I] Enroll token hợp lệ
 
@@ -37,7 +37,7 @@
 | ⬜ | TEL-06 | [I] | Clock skew >30s có event | — | — |
 | ⬜ | TEL-07 | [H] | Field lạ không gây lỗi | — | — |
 
-## D · Probe API · M2 — 0/6 `░░░░░░`
+## D · Probe API · M2 — 0/19 `░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -47,6 +47,19 @@
 | ⬜ | PRB-04 | [I] | Probe restart không nhân đôi | — | — |
 | ⬜ | PRB-05 | [I] | 2 probe Mode B hợp nhất inventory | — | — |
 | ⬜ | PRB-06 | [H] | Kill node ROS thật → alarm ≤10s | — | — |
+| ⬜ | PRB-07 | [I] | mir-probe: pin, vị trí, frame đúng | — | — |
+| ⬜ | PRB-08 | [I] | MiR mất kết nối → không phát số cũ | — | — |
+| ⬜ | PRB-09 | [I] | MiR đổi trạng thái → một event | — | — |
+| ⬜ | PRB-10 | [I] | mir-probe chỉ GET, không lộ mật khẩu | — | — |
+| ⬜ | PRB-11 | [I] | Một mir-probe, hai MiR không lẫn | — | — |
+| ⬜ | PRB-12 | [H] | MiR100 thật khớp dashboard | — | — |
+| ⬜ | PRB-13 | [U] | mir-maps: bản đồ MiR → ros-occupancy | — | — |
+| ⬜ | PRB-14 | [U] | mir-maps: bản đồ hỏng → lỗi, không nạp | — | — |
+| ⬜ | PRB-15 | [U] | mir-maps: đồng bộ, chỉ GET, không nạp lặp | — | — |
+| ⬜ | PRB-16 | [H] | Bản đồ MiR100 thật khớp vị trí robot | — | — |
+| ⬜ | PRB-17 | [I] | mir-probe: map_id lạ → pose không frame, một cảnh báo | — | — |
+| ⬜ | PRB-18 | [U] | mir-maps: cấu hình màu điểm ảnh, góc gốc, đơn vị góc | — | — |
+| ⬜ | PRB-19 | [U] | mir-maps: lệnh kiểm tra vẽ chấm robot lên bản đồ | — | — |
 
 ## J · Dashboard · M2 — 0/4 `░░░░`
 
@@ -68,7 +81,7 @@
 | ⬜ | RBT-05 | [I] | Gỡ đồng thời → agent vẫn bị thu hồi | — | — |
 | ⬜ | RBT-06 | [I] | Robot đã gỡ enroll lại → device hiện lại | — | — |
 
-## L · Bản đồ 3D · M2 — 0/5 `░░░░░`
+## L · Bản đồ 3D · M2 — 0/12 `░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -77,8 +90,15 @@
 | ⬜ | MAP-03 | [I] | Tải model URDF zip an toàn | — | — |
 | ⬜ | MAP-04 | [I] | Sai frame → không vẽ, cảnh báo | — | — |
 | ⬜ | MAP-05 | [H] | 200 robot 3D ≥30 fps | — | — |
+| ⬜ | MAP-11 | [I] | map.published → platform kéo theo digest | — | — |
+| ⬜ | MAP-12 | [I] | Hụt seq luồng coord → tải lại ảnh bản đồ | — | — |
+| ⬜ | MAP-13 | [I] | Mesh glb căn frame với lưới 2D | — | — |
+| ⬜ | MAP-14 | [I] | Đã khai maps → khoá tải bản đồ tay | — | — |
+| ⬜ | MAP-15 | [I] | Bản đồ cách ly tenant | — | — |
+| ⬜ | MAP-16 | [U] | dashboard: số đo bản đồ hiển thị gọn | — | — |
+| ⬜ | MAP-17 | [U] | dashboard: tường 3D gộp khối liền nhau | — | — |
 
-## E · OTA ⭐ · M3 — 0/19 `░░░░░░░░░░░░░░░░░░░`
+## E · OTA ⭐ · M3 — 0/21 `░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -101,6 +121,8 @@
 | ⬜ | OTA-17 | [I] | Rollback thủ công một lệnh | — | — |
 | ⬜ | OTA-18 | [I] | Rollback thủ công sau replaces → gói bị thay chạy lại | — | — |
 | ⬜ | OTA-19 | [U] | Bản build mặc định không có công tắc hw-fault | — | — |
+| ⬜ | OTA-20 | [I] | Deployment kẹt không chặn deployment mới | — | — |
+| ⬜ | OTA-21 | [I] | Dashboard hiện trạng thái wave của deployment | — | — |
 
 ## M · Cấu hình robot · M3 — 0/4 `░░░░`
 
@@ -131,7 +153,7 @@
 | ⬜ | CRD-05 | [I] | Có mạng lại không tự chạy tiếp | — | — |
 | ⬜ | CRD-06 | [I] | Tiến độ coord từ probe lên MQTT | — | — |
 
-## P · Điều phối (robotics-backend) · M2–M3 — 0/66 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## P · Điều phối (robotics-backend) · M2–M3 — 0/74 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -139,6 +161,7 @@
 | ⬜ | SVC-02 | [I] | Thiếu cert/sai CN → từ chối | — | — |
 | ⬜ | SVC-03 | [I] | status retained online + LWT offline | — | — |
 | ⬜ | SVC-04 | [U] | ttl ngoài 500–5000 → không khởi động | — | — |
+| ⬜ | SVC-07 | [I] | --client-ca gộp CA gói gốc → nhận cert gói 3 tầng | — | — |
 | ⬜ | LDR-01 | [I] | Hai instance → một chỉ huy, epoch +1 | — | — |
 | ⬜ | LDR-02 | [I] | Mất PG → ngừng lease ≤ ttl/2 | — | — |
 | ⬜ | LDR-03 | [I] | Instance dự phòng không phát lease | — | — |
@@ -160,6 +183,8 @@
 | ⬜ | CMP-04 | [I] | Bản đồ tenant khác / không có → cùng 404 | — | — |
 | ⬜ | CMP-05 | [I] | Nạp bản đồ sai → từ chối, không ghi gì | — | — |
 | ⬜ | CMP-06 | [I] | Bản đồ kèm graph.json, tải theo graph.uri | — | — |
+| ⬜ | CMP-07 | [I] | Gói mapping nạp bản đồ qua Package API | — | — |
+| ⬜ | CMP-08 | [I] | Nạp đồng thời cùng mapId → version liên tiếp | — | — |
 | ⬜ | FLT-01 | [I] | Không coord → vật cản, không lease | — | — |
 | ⬜ | FLT-02 | [I] | Device gỡ/thu hồi → nhả lease, giữ đoạn | — | — |
 | ⬜ | FLT-03 | [I] | File sổ robot hỏng → giữ sổ cũ | — | — |
@@ -189,6 +214,9 @@
 | ⬜ | LSE-13 | [I] | Đoạn đang đứng giữ tới khi sang cửa sổ mới | — | — |
 | ⬜ | LSE-14 | [I] | Robot holding giữ đoạn đang đứng | — | — |
 | ⬜ | LSE-15 | [I] | Gỡ kẹt hai robot chờ nhau bằng đường vòng | — | — |
+| ⬜ | LSE-16 | [I] | Robot rảnh chưa từng có tuyến giữ đoạn đang đứng | — | — |
+| ⬜ | LSE-17 | [I] | Huỷ task → đoạn đang đứng không lúc nào trống | — | — |
+| ⬜ | LSE-18 | [I] | Kho lỗi lúc hết tuyến → không nhả đoạn có xe | — | — |
 | ⬜ | ALC-01 | [I] | Task mới → robot rảnh gần nhất | — | — |
 | ⬜ | ALC-02 | [I] | Không robot rảnh → task pending | — | — |
 | ⬜ | ALC-03 | [I] | Robot được giao rớt mạng → failed/giao lại | — | — |
@@ -197,6 +225,8 @@
 | ⬜ | ALC-06 | [I] | Kill -9 sau assigned → không phân công lần hai | — | — |
 | ⬜ | ALC-07 | [I] | Điểm lạ / không đường → từ chối lúc tạo | — | — |
 | ⬜ | ALC-08 | [I] | Bản đồ chưa nạp → tạo task, thử nạp lại có nhịp | — | — |
+| ⬜ | ALC-09 | [I] | Kho lỗi lúc ghi done → không kẹt running | — | — |
+| ⬜ | ALC-10 | [I] | Kho lỗi lúc ghi failed → không thành done | — | — |
 | ⬜ | PLN-01 | [I] | Gia hạn không phát sự kiện plan | — | — |
 | ⬜ | PLN-02 | [I] | Kế hoạch robot hiện đoạn bị chặn | — | — |
 | ⬜ | PLN-03 | [I] | Kế hoạch hiện đoạn giữ thêm khi leased | — | — |
@@ -231,7 +261,7 @@
 | ⬜ | PEV-08 | [I] | Sự kiện >65KB → từ chối, không tốn seq | — | — |
 | ⬜ | PEV-09 | [I] | capabilities từ inventory → lưu, ảnh, sự kiện khi đổi | — | — |
 
-## T · Kernel + gói (bản 2) · M3 — 0/45 `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+## T · Kernel + gói (bản 2) · M3 — 1/47 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -280,6 +310,76 @@
 | ⬜ | EXT-43 | [I] | Nhóm P xanh trên kernel + gói mặc định | — | — |
 | ⬜ | EXT-44 | [I] | E2E bật/đổi/gỡ gói từ giao diện | — | — |
 | ⬜ | EXT-45 | [I] | Cách ly tenant giữa các gói | — | — |
+| ✅ | EXT-46 | [I] | E2E bật/đổi/gỡ gói qua API | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ⬜ | EXT-47 | [I] | Kernel nhận danh sách gói từ kênh B platform | — | — |
+
+## U · Bản đồ SLAM · M3 — 1/34 `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ⬜ | SLM-01 | [I] | Một robot quét → 2D + glb lên giao diện | — | — |
+| ⬜ | SLM-02 | [I] | Ba robot một môi trường → một bản đồ ghép | — | — |
+| ⬜ | SLM-03 | [I] | Quét thêm vào bản đồ cũ → version mới | — | — |
+| ⬜ | SLM-04 | [I] | Không vùng chồng → no_overlap, giữ bản cũ | — | — |
+| ⬜ | SLM-05 | [I] | Đứt mạng robot-edge giữa phiên | — | — |
+| ⬜ | SLM-06 | [I] | Zenoh từ chối tenant khác, cert sai | — | — |
+| ⬜ | SLM-07 | [I] | Tắt gói giữa phiên → huỷ, bridge dừng | — | — |
+| ⬜ | SLM-08 | [I] | Phiên thứ hai cùng mapId → session_busy | — | — |
+| ⬜ | SLM-09 | [I] | Dữ liệu suy biến → insufficient_data | — | — |
+| ⬜ | SLM-10 | [I] | Pose realtime ≤3s, lệch ≤0,5 m | — | — |
+| ⬜ | SLM-11 | [I] | Băng thông, ba robot theo kịp thời gian thực | — | — |
+| ⬜ | SLM-12 | [I] | Mesh quá cỡ → giảm hoặc chỉ nạp 2D | — | — |
+| ⬜ | SLM-13 | [I] | Edge chết giữa phiên → lỗi sạch, mở lại được | — | — |
+| ⬜ | SLM-14 | [U] | Bộ xuất: lưới 2D ros-occupancy, cùng digest | — | — |
+| ⬜ | SLM-15 | [U] | Bộ xuất: mesh glb Poisson ≤ trần tam giác | — | — |
+| ⬜ | SLM-16 | [U] | Mesh quá trần cỡ → chỉ 2D, mesh_too_large | — | — |
+| ⬜ | SLM-17 | [U] | Ghép FGR+ICP hai đám mây chồng nhau | — | — |
+| ⬜ | SLM-18 | [U] | Không chồng lấn → no_overlap, không ghi file | — | — |
+| ⬜ | SLM-19 | [U] | Quá ít dữ liệu → insufficient_data | — | — |
+| ⬜ | SLM-20 | [U] | Bộ nạp maps-source@1 qua mTLS cert gói | — | — |
+| ⬜ | SLM-21 | [U] | Bộ nạp: 4xx không thử lại, 5xx thử có hạn, log sạch | — | — |
+| ⬜ | SLM-22 | [U] | Manifest slam-mapping + kiểm giấy phép chặn phát hành | — | — |
+| ⬜ | SLM-23 | [I] | Contract test image graph_slam trên bag | — | — |
+| ⬜ | SLM-24 | [U] | Đóng phiên: lưu, xuất, nạp; lỗi thì failed | — | — |
+| ⬜ | SLM-25 | [U] | Khởi động lại khi còn phiên: failed component_restarted | — | — |
+| ⬜ | SLM-26 | [U] | Huỷ phiên hoặc SIGTERM: cancelled, không xuất | — | — |
+| ⬜ | SLM-27 | [U] | Kho merged.pcd theo version, làm previous lần sau | — | — |
+| ⬜ | SLM-28 | [U] | Khởi động bridge zenoh theo vai, namespace deviceId, cert agent gắn | — | — |
+| ⬜ | SLM-29 | [I] | Cặp bridge zenoh mTLS chỉ chở topic allowlist dưới namespace | — | — |
+| ✅ | SLM-30 | [I] | Bag → bridge → phiên quét → mapper → robotics-backend thật: 2D + glb version 1 | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ⬜ | SLM-31 | [I] | slam và mapper ghi chung volume data (bug quyền ghi) | — | — |
+| ⬜ | SLM-32 | [U] | mapper nhận cấu hình gói theo tenant qua env SLAM_MAPPING_CONFIG_JSON | — | — |
+| ⬜ | SLM-33 | [I] | Cùng LAN cùng domain: dữ liệu robot không đi vòng qua mTLS | — | — |
+| ⬜ | SLM-34 | [U] | slam: vị trí lidar từ /tf_static từng robot | — | — |
+
+## V · Khám phá nhiều robot · M3 — 4/24 `████░░░░░░░░░░░░░░░░░░░░`
+
+| | ID | Tầng | Mô tả | Lần cuối | Evidence |
+|---|---|---|---|---|---|
+| ✅ | EXP-01 | [I] | E2E: 3 robot tự khám phá, bản đồ lưu và có bản sao | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ✅ | EXP-02 | [I] | E2E: xem trước ≤10 s, vị trí ≤2 s cùng frame | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ✅ | EXP-16 | [I] | E2E: phiên quét thứ hai, vị trí ≤0,3 m suốt phiên | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ⬜ | EXP-03 | [I] | rbe: API phiên quét, một phiên mở mỗi tenant | — | — |
+| ⬜ | EXP-04 | [I] | rbe: coord/scan start/stop có ack, gửi lại | — | — |
+| ⬜ | EXP-05 | [U] | agent: chuyển coord/scan, coord/map cho probe | — | — |
+| ⬜ | EXP-06 | [U] | probe ros2: pose frame mapId, bật/tắt khám phá | — | — |
+| ⬜ | EXP-07 | [U] | explore-maps: xem trước 5 s, nạp bản cuối | — | — |
+| ⬜ | EXP-08 | [I] | rbe: ảnh xem trước chỉ giữ bản mới nhất | — | — |
+| ⬜ | EXP-09 | [U] | platform: API phiên quét admin, event lên SSE | — | — |
+| ⬜ | EXP-10 | [U] | dashboard: nút quét, ảnh xem trước | — | — |
+| ⬜ | EXP-11 | [U] | probe ros2: scan start khi đang định vị → tắt AMCL, SLAM mới | — | — |
+| ⬜ | EXP-12 | [I] | probe/ros2 với ROS 2 Jazzy thật (ros2-client) | — | — |
+| ⬜ | EXP-14 | [U] | dashboard: khung nhìn ảnh xem trước khi quét | — | — |
+| ⬜ | EXP-15 | [U] | dashboard: /map lúc quét không hiện 'chưa có bản đồ' | — | — |
+| ⬜ | EXP-13 | [U] | explore-maps: phân công frontier cho từng robot | — | — |
+| ⬜ | AMP-01 | [I] | rbe: bản đồ đang dùng, map.activated | — | — |
+| ⬜ | AMP-02 | [U] | Settings: Dùng bản đồ này, /map mở bản đang dùng | — | — |
+| ⬜ | AMP-03 | [I] | rbe: coord/map khi đổi và khi robot nối lại | — | — |
+| ⬜ | AMP-04 | [U] | probe ros2: đổi sang AMCL khi digest khớp | — | — |
+| ✅ | AMP-05 | [I] | E2E: bật lại bản đồ cũ, 3 robot định vị đúng | 2026-12-30 `c04087a` | [log](docs/evidence/ci/2026-12-30T102406Z-c04087a/raw.txt) |
+| ⬜ | AMP-06 | [I] | Gói đọc và tải file bản đồ đang dùng | — | — |
+| ⬜ | AMP-07 | [U] | explore-maps phát bản đồ đang dùng lên ROS | — | — |
+| ⬜ | AMP-08 | [U] | probe yêu cầu AMCL cập nhật không chuyển động sau khi nạp bản đồ | — | — |
 
 ## F · Alert · M4 — 0/4 `░░░░`
 
@@ -299,7 +399,7 @@
 | ⬜ | TRM-03 | [I] | Rớt mạng → phiên đóng sạch | — | — |
 | ⬜ | TRM-04 | [I] | Log tail tự tắt theo TTL | — | — |
 
-## H · White-label/Installer · M5 — 0/4 `░░░░`
+## H · White-label/Installer · M5 — 0/5 `░░░░░`
 
 | | ID | Tầng | Mô tả | Lần cuối | Evidence |
 |---|---|---|---|---|---|
@@ -307,6 +407,7 @@
 | ⬜ | INS-01 | [H] | Người ngoài cài <30 phút | — | — |
 | ⬜ | INS-02 | [I] | install.sh idempotent | — | — |
 | ⬜ | INS-03 | [I] | Backup/restore Postgres | — | — |
+| ⬜ | INS-04 | [I] | Sao lưu/khôi phục giữ CA gói gốc | — | — |
 
 ## I · Tải & bền bỉ · M6 — 0/3 `░░░`
 

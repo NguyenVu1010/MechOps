@@ -264,6 +264,17 @@ ADR-0025 (gói tính năng, gói `fleet` dưới agent trên máy edge). Định
 | 3 | SRV + DSH | Kho gói, manifest gói đã ký, bật/tắt/cấu hình, chế độ Lập bản đồ ↔ Vận hành, xung đột topic | APP-01..05, APP-07 (đề xuất) |
 | 4 | Gói mặc định (repo `mechops-packages`, đội robotics, ADR-0028) | `ros-bridge` (Zenoh), `slam-2d` nối `map import`, `localization`, `navigation`, `event-recorder`, `diagnostics` (ROS Jazzy) | APP-08 (đề xuất) |
 
+**Thứ tự việc bản đồ (chốt 2026-12-20, gói `slam-mapping` thay `slam-2d`, ADR-0032):**
+
+1. robotics-backend tin CA gói gốc của platform (ADR-0034) — SVC-07.
+2. Quét trực tiếp trong mô phỏng, trọn chuỗi tới dashboard — SLM-01.
+3. Thử robot **tự khám phá** trong Gazebo, chưa đóng gói: một robot, thế giới kho có sẵn, không có
+   robot khác trong khu. Ứng viên đầu: `frontier_exploration_ros2` (Apache-2.0, Jazzy, Nav2), chạy trên
+   robot vì ADR-0032 không cho topic điều khiển đi từ edge xuống. Đo tỷ lệ diện tích quét được và thời
+   gian. Đạt thì viết ADR (thư viện mới, giới hạn vùng, vùng cấm, nút dừng) và đặt test ID; không đạt
+   thì ghi `.steering`.
+4. ADR duyệt bản đồ trước khi phát hành, rồi bản xem trước khi đang quét (founder xem ADR trước khi code).
+
 **Nghiệm thu M3b:** bật `slam-2d` trên sim từ dashboard → bản đồ vào robotics-backend và 3D twin;
 đổi chế độ sang vận hành, gói lỗi tự rollback.
 

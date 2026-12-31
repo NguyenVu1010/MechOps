@@ -1,0 +1,42 @@
+ Container mechops-e2e-x-test-run-cb33d46c93fc Creating 
+ Container mechops-e2e-x-test-run-cb33d46c93fc Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.19s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 3 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... FAILED
+test exp02_preview_and_poses_while_scanning ... ok
+
+failures:
+
+---- amp05_reactivate_first_map stdout ----
+[explore 1797934811] mở phiên scan-01a29d4408b1765eae594efc7b4988d3 (kho-1, frame kho-1)
+[explore 1797934901] kho-1: dừng khám phá sau 90 s
+[explore 1797934903] kho-1: {"coverage":0.9973400886637112,"known":7874,"occupied":757,"reachable":7895,"wall_median":0.0,"wall_p90":0.05}
+[explore 1797934913] kho-2 xuất phát tb3-1: (-0.02, -1.82, 0.09), lệch vị trí thật 0.043 m
+[explore 1797934913] kho-2 xuất phát tb3-2: (0.06, -0.75, -1.72), lệch vị trí thật 0.043 m
+[explore 1797934913] kho-2 xuất phát tb3-3: (1.78, -0.59, 1.42), lệch vị trí thật 0.017 m
+[explore 1797934913] mở phiên scan-01a29d4595307795afdb77843fe803ce (kho-2, frame kho-2)
+[explore 1797935028] kho-2: dừng khám phá sau 115 s
+[explore 1797935029] kho-2: {"coverage":1.0,"known":7895,"occupied":1796,"reachable":7895,"wall_median":0.05,"wall_p90":0.6000000000000001}
+[explore 1797935044] trên kho-2 tb3-1: lệch vị trí thật 1.540 m
+[explore 1797935044] trên kho-2 tb3-2: lệch vị trí thật 0.126 m
+[explore 1797935044] trên kho-2 tb3-3: lệch vị trí thật 1.820 m
+[explore 1797935065] AMP-05 lệch vị trí: {"tb3-1": (1.555140009642278, "kho-1"), "tb3-2": (0.07004025987727186, "kho-1"), "tb3-3": (1.8122281266275793, "kho-1")}
+
+thread 'amp05_reactivate_first_map' (23) panicked at tests/explore_e2e.rs:533:9:
+tb3-1: lệch 1.555 m > 0,3 sau khi chọn lại kho-1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    amp05_reactivate_first_map
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 338.36s
+
+error: test failed, to rerun pass `--test explore_e2e`
+

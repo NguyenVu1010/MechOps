@@ -215,20 +215,70 @@ footer p+p{margin-top:6px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-13 · đang ở M3 (OTA v1)</div>
-  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này:</b> thêm <a href="#ban2">mục 11</a>: robotics-backend bản 2 so với bản 1 khách đang chạy (tag <code>v1.0.0</code>), bảng đổi theo từng module và phương pháp ở mỗi module. Đợt 1 của bản 2 (sổ gói, EXT-01..11, 19, 22, 23) đã có code trên nhánh <code>feat/v2-so-goi</code>: gói có cert <code>pkg-&lt;id&gt;</code> đăng ký với kernel, loại task của gói hiện ngay, mất heartbeat thì tắt; giao thông, phân công, lease chưa đổi một dòng. Bản đồ module code (mục 03) thêm <code>rbe-packages</code>.</p>
+  <div class="eyebrow">MechOps · Kiến trúc · cập nhật 2026-12-20 · đang ở M3 (OTA v1)</div>
+  <p class="lede" style="font-size:.9em"><b>Lần cập nhật này (2026-12-30, chiều):</b> <b>AMP-05 bấm thật trên dashboard</b>: E2E thêm dashboard thật và Chromium headless (fantoccini, ADR-0031). <code>/map</code> mở trước hiện kho-2 → Settings bấm "Dùng bản đồ này" ở kho-1 → tab <code>/map</code> cũ tự đổi sang kho-1 qua SSE. E2E lượt 50 xanh cả năm bài. <b>Còn mở (S0112):</b> SLAM có lúc trôi trong phiên quét thứ hai (lượt 49: 2,5 m, AMP-05 đỏ; lượt 50: 0,81 m, AMCL kéo về được); chưa có ID kiểm phiên thứ hai. Trước đó (2026-12-30, sáng): <b>Đủ sáu PR vào <code>develop</code></b>: thêm PR repo chính <b>#66</b> (E2E, catalog, steering) cạnh năm PR đội. E2E lượt 45 xanh cả năm bài trên mã cuối: 3 robot tự quét kho-1 rồi kho-2 bằng SLAM (EXP-01), dashboard nhận ảnh xem trước và vị trí liên tục (EXP-02), bật lại kho-1 trong Settings thì dashboard, robotics-backend và platform cùng đổi, robot định vị lại lệch ≤ 0,15 m (AMP-05). <b>Định vị khi bật lại bản đồ:</b> AMP-05 từng đỏ vì SLAM trôi, AMCL được mồi ở đúng vị trí đã trôi và robot đứng yên nên không tự sửa. Thử cho AMCL cập nhật khi đứng yên (AMP-08 bản đầu) thì AMCL nhảy sang vị trí sai (1,08 m), nên bỏ. Founder giữ AMCL; E2E cho mỗi robot quay tại chỗ một vòng rồi mới đo (góc quay thật ≥ 2π theo Gazebo). AMP-08 nay là: không báo vị trí trong lúc nạp bản đồ để không lẫn frame. Thay AMCL bằng slam_toolbox localization là ADR sau. E2E được spec-guardian siết ba vòng (SSE active-map, đúng trường sau khởi động lại, bản sao v1, pose theo frame phiên ≤ 20 s). Đổi tag submodule chờ founder merge năm PR đội. Trước đó (2026-12-29): <b>Đã mở PR vào <code>develop</code></b> cho năm repo đội: packages #1, agent #25, robotics-backend #45, platform #46, mobile #11. Chưa merge; founder duyệt. Trước khi mở PR có một vòng sửa theo code review (23 phát hiện quan trọng) và hai vòng test-auditor. Vòng đầu, 4 repo còn mutant sống: đảo logic vừa sửa mà không test nào đỏ. Đã thêm test, vòng hai PASS cả bốn. Sửa đáng kể: platform <b>APP-13</b> (robot đã cài gói vẫn gia hạn được cert gói khi rollout hỏng hay bị huỷ, tới khi cài xong bản mới hơn), <b>OTA-09</b> (cả 5 câu SQL điều phối lọc theo tenant); robotics-backend <b>EXP-04</b> (topic kênh C chỉ dựng và tách ở <code>rbe-fleet</code>, có test chặn toàn workspace), <b>EXT-47</b> (provides hỏng trong DB: không khởi động, vòng quét giữ danh sách cũ, lỗi trả 503); agent <b>AMP-04</b> (lời gọi ROS quá hạn không bị coi là không có node). EXP-12 chạy lại với ROS 2 thật, 8/8 xanh. Còn chờ: E2E lượt mới, rồi PR đổi tag submodule ở repo chính; MAP-05 [H] do founder đo; tracker chưa phân biệt tier (verify tick lại ID [I] bằng test unit), founder quyết có sửa <code>track.py</code> hay không. Trước đó (2026-12-23, tối): <b>slam-mapping biết lidar gắn ở đâu</b> (S0082 đóng, ADR-0046, <b>SLM-34</b>): trước khi chạy graph_slam cho một robot, gói đọc <code>/tf_static</code> mà bridge đã chở về edge, tính vị trí lidar so với IMU qua cây TF tĩnh và ghi cấu hình riêng cho robot đó. Admin đã khai <code>frames.T_b_l</code> thì dùng số của admin; robot không có TF nối lidar với IMU thì phiên không mở (<code>start_failed</code> nêu robot và frame) thay vì cho bản đồ méo. spec-guardian và test-auditor PASS sau hai vòng sửa (9 đột biến sót đã bị giết). Code đã push nhánh, chưa PR. Trước đó (chiều): Demo trên <b>dashboard thật bằng trình duyệt</b> (Playwright bấm như người dùng, 3 robot mô phỏng): đăng nhập → mở phiên quét <code>kho-demo</code> → ảnh xem trước lớn dần, 3 robot di chuyển trên bản đồ → kết thúc quét, lưu v1 → quét thêm <code>kho-demo-2</code> → Settings › Bản đồ có cả hai, bấm "Dùng bản đồ này" để bật lại kho-demo → <code>/map</code> mở kho-demo với 3 robot định vị. Demo lộ ba lỗi hiển thị, đã sửa ở dashboard kèm test ID mới: <b>EXP-14</b> camera căn theo ảnh xem trước lúc quét (trước đó ảnh bị vẽ nhỏ giữa lưới 20 m), <b>MAP-16</b> độ phân giải hiện <code>0.05 m/ô</code> thay cho float32 dài, <b>EXP-15</b> ẩn dòng "Chưa có bản đồ" trong lúc quét. spec-guardian và test-auditor PASS (26/28 đột biến bị giết, 2 sống ngoài mệnh đề catalog). Trước đó: E2E xanh ở lượt 31, 32 và 34; mọi ID tính năng bản đồ xanh ở repo của nó, chỉ còn MAP-05 [H] cho người chạy. Sau đó: <b>probe</b> đóng nốt S0037: đổi chế độ xong thì gửi <code>profiles {}</code> để agent không phát lại vị trí mang frame cũ, và bỏ qua <code>map → odom</code> tới trong 300 ms sau khi đổi (S0038); cấu hình robot thật ghi ở <code>probe/ros2/README.md</code>. E2E lượt 35 đỏ vì SLAM trôi trong mô phỏng (tường dày p90 0,29 m), lượt 36 cùng mã <b>xanh cả ba</b>: AMP-05 lệch ≤ 0,11 m (S0103). MAP-05 đo được: trang <code>/map/bench</code> sinh kho 4000×4000 ô với 200 robot ngay trong trình duyệt và hiện fps. Đo bằng nó thấy kích thước bản đồ (không phải số robot) kéo fps xuống, nên tường 3D nay gộp khối liền nhau theo hàng (<b>MAP-17</b>): cảnh MAP-05 từ 3 lên 21 fps khi vẽ bằng CPU (SwiftShader, không GPU); trên đồ hoạ tích hợp thật còn chờ người đo. </p>
   <h1>Kiến trúc MechOps, từ instance vendor tới sản phẩm cuối cùng</h1>
   <p class="lede">Mỗi vendor có một instance riêng chạy trên server của họ (Phase 0, single-tenant), lên SaaS multi-tenant từ Phase 1.
   Robot chạy <b>mechops-agent</b> mã nguồn mở, tách khỏi ROS 2 qua Probe API. Việc điều phối nằm ở <b>robotics-backend</b>, gói tính năng
   và license do <b>MechOps Hub</b> quản lý. Trang này vẽ toàn bộ thành phần đã chốt bằng ADR, kèm mốc xuất hiện của từng thành phần.</p>
   <div class="legend">
-    <span><span class="st done">đã có</span> chạy trên develop</span>
+    <span><span class="st done">đã có</span> có code (từ 2026-12-13: trên nhánh local)</span>
     <span><span class="st now">đang làm</span> milestone đang mở</span>
     <span><span class="st next">đã chốt</span> có ADR/plan, làm ở M3b–M6</span>
     <span><span class="st later">phase sau</span> Phase 1–4, có gate</span>
     <span><span class="st open">chưa chốt</span> còn ADR treo</span>
   </div>
 </header>
+
+<!-- ============ ĐƯỜNG ỐNG DỮ LIỆU ============ -->
+<h2 id="pipeline"><span class="no">★</span>Đường ống dữ liệu giữa các module</h2>
+<p class="sec-lede">Vẽ theo code ngày 2026-12-19 trên các nhánh local của từng repo, không theo kế hoạch. Mỗi dải là một đường ống; mỗi cột là một nơi chạy. Nét liền: hai đầu đều có code. Nét đứt: còn thiếu ít nhất một đầu. Mọi mũi tên MQTT đều đi qua EMQX.</p>
+<div class="seq-legend">
+  <span><i style="background:var(--ts)"></i>MQTT (qua EMQX)</span>
+  <span><i style="background:var(--ok)"></i>HTTPS / REST / SSE</span>
+  <span><i style="background:var(--rust)"></i>zenoh mTLS</span>
+  <span><i style="background:var(--gate);height:0;border-top:2px dashed var(--gate)"></i>chưa nối được</span>
+</div>
+<div class="seq-scroll" id="pipes"></div>
+
+<h3 class="sub-h">Bên trong máy edge: gói <code>slam-mapping</code></h3>
+<div class="steps">
+  <div class="step"><b>robot-bridge (trên robot)</b>Chỉ cho ra 5 topic: <code>/lidar/points</code>, <code>/imu/data</code>, <code>/wheel/odom</code>, <code>/gnss/fix</code>, <code>/tf_static</code>. Không nhận topic nào về robot.<span class="src">config/robot-bridge.json5</span></div>
+  <div class="step"><b>edge-bridge</b>Nghe <code>tls/0.0.0.0:7447</code>, chỉ tin CA của tenant. Topic của mỗi robot nằm dưới <code>/&lt;deviceId&gt;</code>.<span class="src">SLM-06 · SLM-28 · SLM-29</span></div>
+  <div class="step"><b>slam</b>API phiên quét ở <code>127.0.0.1</code>. Mỗi robot một tiến trình graph_slam; đóng phiên thì lưu đám mây điểm vào volume <code>data</code>.<span class="src">SLM-08 · SLM-23..26</span></div>
+  <div class="step"><b>mapper</b>Đọc volume <code>data</code>, ghép các robot và bản đồ cũ, xuất lưới 2D <code>{mapId}</code> và mesh <code>{mapId}-3d</code>.<span class="src">SLM-14..19 · SLM-27</span></div>
+  <div class="step"><b>Nạp lên robotics-backend</b><code>POST …/packages/slam-mapping/maps/{mapId}/versions</code> bằng cert gói. Trùng nội dung thì không tạo version mới.<span class="src">SLM-20..21 · CMP-01 · CMP-07</span></div>
+</div>
+
+<h3 class="sub-h">Bảng đường ống</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Đường ống</th><th>Dữ liệu đi</th><th>Nằm lại ở đâu</th><th>Khi đứt</th><th>Kiểm tới đâu</th></tr></thead>
+<tbody>
+<tr><td><b>1 · Số đo và trạng thái</b></td><td>telemetry mỗi 2 s, state, events</td><td>agent: <code>buffer.db</code>; platform: Postgres + Timescale</td><td>agent đệm rồi phát lại ≤ 50 gói/s</td><td><span class="st done">test từng repo</span> TEL-01..06 · DSH-02..03 · MAP-02</td></tr>
+<tr><td><b>2 · Bật gói</b></td><td>manifest đã ký, cấu hình của tenant, lệnh <code>ota.deploy</code> đã điền <code>env</code></td><td>platform: <code>tenant_package_configs</code>, deployment; agent: <code>ota.db</code></td><td>agent tự rollback; thiếu cấu hình thì lệnh không được gửi (<code>config_missing</code>)</td><td><span class="st done">test từng repo</span> APP-09..11 · APP-15 · APP-19..21 · OTA-09</td></tr>
+<tr><td><b>3 · Cert gói</b></td><td>CSR lên; cert 24 giờ và <code>tenantCaPem</code> về. Khoá riêng không rời máy</td><td>agent: thư mục gắn chỉ đọc vào container; platform: CA theo tenant</td><td>cert cũ dùng tới hết hạn</td><td><span class="st done">test từng repo</span> APP-12..13 · APP-17..18</td></tr>
+<tr><td><b>4 · Danh sách gói và thiết bị</b></td><td><code>package.enabled/disabled</code>, <code>device.*</code>, một luồng <code>seq</code> mỗi tenant</td><td>platform: outbox; robotics-backend: sổ gói</td><td>hụt <code>seq</code> thì tải lại ảnh REST</td><td><span class="st done">gói</span> APP-14 · EXT-47 <span class="st open">thiết bị: chưa ai đọc</span></td></tr>
+<tr><td><b>5 · Bản đồ</b></td><td>cảm biến → đám mây điểm → lưới 2D + mesh <code>glb</code> → bản sao hiển thị</td><td>edge: volume <code>data</code>; robotics-backend: Postgres (bản gốc, bất biến); platform: bản sao</td><td>mạng robot: bridge nối lại; hụt <code>seq</code>: tải lại danh sách bản đồ</td><td><span class="st done">E2E</span> SLM-30: robot → robotics-backend. <span class="st done">test từng repo</span> MAP-11..15: robotics-backend → dashboard</td></tr>
+<tr><td><b>6 · Phiên quét</b></td><td>mở, dừng, huỷ phiên từ dashboard; <code>coord/scan</code>, <code>coord/map</code> xuống robot; ảnh xem trước ~5 s lên</td><td>robotics-backend: Postgres (phiên, ảnh, bản đang dùng); edge: volume <code>data</code></td><td>robot không ack trong cửa sổ → <code>unreachable</code>; gói không báo kết quả → <code>failed package_timeout</code></td><td><span class="st done">test từng repo</span> EXP-03, 04, 08, 09 · AMP-01..03 <span class="st open">probe, gói explore-maps, E2E còn thiếu</span></td></tr>
+<tr><td><b>7 · Quyền đi (lease)</b></td><td>lease 2 s xuống; ack, progress lên</td><td>robotics-backend: Postgres; agent: <code>coord.db</code></td><td>hết hạn thì agent giữ robot ≤ ttl + 100 ms</td><td><span class="st done">test từng repo</span> LSE-01..18 · <span class="st done">E2E robot giả</span> EXT-46</td></tr>
+<tr><td><b>8 · Task</b></td><td>tạo task xuống; đổi trạng thái lên</td><td>robotics-backend: Postgres</td><td>hụt <code>seq</code>: tải lại ảnh</td><td><span class="st open">platform chưa có API tạo task</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub-h">Chỗ đường ống còn đứt, cần bạn review</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Chỗ đứt</th><th>Hệ quả</th><th>Đề xuất</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td><span class="st done">đã nối</span> robotics-backend tin <code>package-root.pem</code></td><td>cert gói do platform cấp dùng được đúng tenant của nó; cert cũ vẫn qua (SVC-07)</td><td>Khi cài: gộp <code>ca.pem</code> và <code>package-root.pem</code> thành file <code>--client-ca</code>, rồi khởi động lại dịch vụ. Trọn chuỗi với platform thật kiểm ở SLM-01</td></tr>
+<tr><td><b>2</b></td><td><span class="st done">đã nối</span> Trang gói có form cấu hình dựng từ manifest</td><td>bật được <code>slam-mapping</code> từ giao diện (APP-23)</td><td>Gói chỉ có phần fleet vẫn chưa bật được từ giao diện</td></tr>
+<tr><td><b>3</b></td><td><span class="st now">đang nối</span> Phiên quét từ dashboard (ADR-0037: qua robotics-backend)</td><td>Từng đoạn đã có mã và test: API, sự kiện, lệnh xuống robot, <code>ros2-probe</code> (EXP-12), gói <code>explore-maps</code> (EXP-07). Chưa chạy trọn một lượt với 3 robot</td><td>Probe ROS 2 bằng Rust (ADR-0038) nhận <code>coord/scan</code>; gói <code>explore-maps</code> ghép bản đồ và nạp <code>ros-occupancy</code> trước khi báo <code>done</code></td></tr>
+<tr><td><b>4</b></td><td>Probe cho MiR chưa thử trên robot thật; <code>probe/ros2</code> mới thử với node rclpy trong compose, chưa với robot ROS 2 thật</td><td>robot ROS 2 chưa vào hệ thống. MiR chỉ đọc: điều phối coi nó là vật cản</td><td>Chạy PRB-12 với MiR100 thật. Ra lệnh cho MiR cần ADR riêng: mất Wi-Fi thì lệnh dừng không tới robot</td></tr>
+<tr><td><b>5</b></td><td>Platform chưa gọi API tạo task và bỏ qua nội dung sự kiện <code>task</code>, <code>plan</code>, <code>package</code></td><td>chưa giao việc cho robot từ dashboard được</td><td>Theo ADR-0031 (E2E bước 2, EXT-44)</td></tr>
+<tr><td><b>6</b></td><td>robotics-backend lấy danh sách robot từ file, chưa đọc <code>device.*</code> của platform</td><td>thêm robot phải sửa hai nơi</td><td>Đọc ảnh <code>/v1/services/me/devices</code> và sự kiện, như đã làm với gói (ADR-0024)</td></tr>
+<tr><td><b>7</b></td><td><span class="st now">đang nối</span> Bản đồ xuống robot: <code>coord/map</code> của bản đang dùng đã gửi (AMP-03)</td><td>robot chưa định vị hay dẫn đường trên bản đồ vừa quét</td><td>Đi cùng gói <code>localization</code> / <code>navigation</code></td></tr>
+<tr><td><b>8</b></td><td>Telemetry chưa có nén và xoá theo hạn (mục 05 ghi 7 và 90 ngày là kế hoạch)</td><td>database tăng mãi</td><td>Thêm chính sách Timescale trước khi giao khách</td></tr>
+<tr><td><b>9</b></td><td>Bản đồ có sẵn trong MiR chưa lấy về</td><td>có vị trí robot nhưng chưa có bản đồ để vẽ lên</td><td>Gói <code>mir-maps</code> đã viết (PRB-13..15 trên MiR giả); còn đoán nghĩa màu điểm ảnh và gốc toạ độ, chờ MiR100 thật (PRB-16)</td></tr>
+<tr><td><b>10</b></td><td><code>slam-mapping</code> coi robot chỉ có một máy chạy ROS (phần lidar lệch IMU đã giải: ADR-0046, SLM-34)</td><td>không thấy cảm biến ở máy thứ hai</td><td>Thêm khai báo theo robot trước khi dùng với robot thật</td></tr>
+</tbody></table></div>
 
 <!-- ============ 1. SƠ ĐỒ TẦNG ============ -->
 <h2><span class="no">01</span>Sơ đồ tầng</h2>
@@ -329,7 +379,10 @@ footer p+p{margin-top:6px}
             <b>OTA tự rollback</b> · lease <code>coord</code> · log · PTY.</p>
           <div class="meta"><span class="st now">M1 → M5</span><span class="src">ADR-0012 · ADR-0005 · ROB-0001..0003</span></div></div>
         <div class="socket">↕ Probe API · Unix socket NDJSON · /run/mechops/agent.sock</div>
-        <div class="box"><b>ros2-probe</b><span class="stack">C++17 rclcpp · humble/jazzy × amd64/arm64</span>
+        <div class="box"><b>mir-probe</b><span class="stack">Rust · REST của MiR, chỉ GET</span>
+          <p>Pin, vị trí, trạng thái, lỗi của robot MiR. Chạy trên hộp gắn thêm hoặc máy tại xưởng, không trên máy của MiR.</p>
+          <div class="meta"><span class="st now">MiR giả</span><span class="src">ADR-0036 · PRB-07..12</span></div></div>
+        <div class="box"><b>ros2-probe</b><span class="stack">Rust · ros2-client (RustDDS), không link rcl · jazzy</span>
           <p>ROS graph, pin, pose, node chết. Chạy trong container ROS của robot.</p>
           <div class="meta"><span class="st next">M2</span><span class="src">ADR-0013 · ADR-0004</span></div></div>
         <div class="box"><b>Gói tính năng (container)</b><span class="stack">ROS Jazzy · 1–16 container/gói</span>
@@ -378,7 +431,7 @@ footer p+p{margin-top:6px}
 <tr><td><b>Theo device</b></td><td><code>devices/{id}/telemetry</code> QoS 0 mỗi 2 s · <code>state</code> retained · <code>events</code> · <code>logs/{stream}</code> (M4)<span class="src">protocol-notes §1.1</span></td><td>agent → server</td><td>payload tối đa 64 KB; buffer offline, replay có giới hạn tốc độ</td></tr>
 <tr><td><b>Twin cấu hình</b></td><td><code>devices/{id}/config</code> retained · <code>config/reported</code><span class="src">11-chuc-nang-platform §3.4 · chưa vào asyncapi</span></td><td>hai chiều</td><td>ACL theo deviceId</td></tr>
 <tr><td><b>Enroll, renew</b></td><td><code>POST /v1/enroll</code> (token một lần, TTL 24 h) · <code>POST /v1/agents/me/renew</code><span class="src">ADR-0016 · ROB-0001 · specs/agent-http.yaml</span></td><td>agent → server</td><td>HTTPS, <code>--ca-file</code>; renew qua mTLS</td></tr>
-<tr><td><b>Người dùng ↔ server</b></td><td>REST + SSE (<code>telemetry:{id}</code>, <code>pose</code>)<span class="src">ADR-0007 · api/openapi.yaml</span></td><td>hai chiều</td><td>JWT, RBAC; broker không ra Internet</td></tr>
+<tr><td><b>Người dùng ↔ server</b></td><td>REST + SSE (<code>device.status</code>, <code>pose</code>, <code>map</code>, <code>resync</code>)<span class="src">ADR-0007 · api/openapi.yaml</span></td><td>hai chiều</td><td>JWT, RBAC; broker không ra Internet</td></tr>
 <tr><td><b>Probe API</b></td><td>Unix socket NDJSON: <code>hello</code>/<code>helloAck</code>, <code>data</code>, <code>event</code>, <code>ping</code> 10 s, <code>cmd</code><span class="src">ADR-0004 · protocol-notes §7</span></td><td>probe ↔ agent</td><td>quyền file, không mở port</td></tr>
 <tr><td><b>A · Coord API</b></td><td>HTTP/JSON <code>coord.yaml</code>: task-types, tasks, <code>If-Match</code>, <code>Idempotency-Key</code><span class="src">ADR-0020</span></td><td>platform → robotics-backend</td><td>mTLS giữa hai service</td></tr>
 <tr><td><b>B · Sự kiện service</b></td><td>MQTT <code>services/{coord|platform}/events/…</code> QoS 1 có <code>seq</code>; danh sách robot = ảnh REST + sự kiện device<span class="src">ADR-0020 · ADR-0024</span></td><td>hai chiều</td><td>robotics-backend chỉ subscribe <code>services/platform/events/#</code></td></tr>
@@ -407,6 +460,7 @@ footer p+p{margin-top:6px}
 <thead><tr><th>Bạn làm</th><th>Module của bạn</th><th>Luồng phải hiểu (mục 04)</th><th>Hợp đồng bạn không được tự đổi</th></tr></thead>
 <tbody>
 <tr><td><b>Agent (Rust trên robot)</b></td><td><code>agent/src/*</code>, <code>ota/*</code>, <code>protocol/</code></td><td>01–07 · 08 phía robot · 11–12</td><td><code>specs/</code> (bạn giữ, nhưng chỉ thêm, không đổi nghĩa) · Probe API</td></tr>
+<tr><td><b>Probe MiR</b></td><td><code>probe/mir</code></td><td>03 · 05</td><td>Probe API; chỉ <code>GET</code> tới robot</td></tr>
 <tr><td><b>Probe ROS 2</b></td><td><code>probe/ros2</code></td><td>03 · 05 · 08 (lease → hold) · 09</td><td>Probe API trong <code>specs/</code>: probe không biết MQTT</td></tr>
 <tr><td><b>Server</b></td><td><code>server/src/*</code>, <code>queries/</code>, <code>migrations/</code></td><td>01–07 phía server · 13–16</td><td><code>specs/</code> (đọc bản ghim) · <code>api/openapi.yaml</code> · <code>coord.yaml</code></td></tr>
 <tr><td><b>Dashboard</b></td><td><code>dashboard/app/*</code></td><td>01 (token) · 03 (SSE) · 07 · 08 · 13</td><td><code>api/openapi.yaml</code>; không gọi MQTT</td></tr>
@@ -423,6 +477,7 @@ footer p+p{margin-top:6px}
   <span><i style="background:var(--steel)"></i>HTTPS / REST / SSE</span>
   <span><i style="background:var(--warn)"></i>Probe API (Unix socket)</span>
   <span><i style="background:var(--human)"></i>Hub · license · webhook</span>
+  <span><i style="background:var(--rust)"></i>zenoh / ROS 2</span>
   <span><i style="background:var(--ok)"></i>ghi đĩa (SQLite / Postgres)</span>
   <span><i style="background:var(--ink-3)"></i>việc nội bộ</span>
   <button type="button" id="seq-toggle">Mở tất cả</button>
@@ -440,7 +495,7 @@ footer p+p{margin-top:6px}
 <div class="table-wrap"><table class="life-table">
 <thead><tr><th>Dữ liệu</th><th>Sinh ra · nhịp</th><th>Kênh</th><th>Khi mất mạng (agent)</th><th>Lưu ở server</th><th>Hết hạn · xoá</th></tr></thead>
 <tbody>
-<tr><td><b>Telemetry</b><span class="src">protocol-notes §3.1, §6 · ADR-0006</span></td><td>probe <code>data</code> + <code>sysinfo</code> gộp thành envelope mỗi <b>2 s</b> (cấu hình được); <code>seq</code> đơn điệu, bền</td><td>MQTT QoS 0, không retained, ≤ 64 KB</td><td>downsample <b>1 mẫu / 30 s</b>, giữ <b>24 h</b>; đĩa gần đầy thì bỏ mẫu cũ nhất trước</td><td>ingest batch <b>1 s</b> → hypertable <code>telemetry</code>; SSE <code>telemetry:{id}</code></td><td>thô <b>7 ngày</b> (nén); tổng hợp 1 phút <b>90 ngày</b>; Phase 3: Parquet trên MinIO theo năm</td></tr>
+<tr><td><b>Telemetry</b><span class="src">protocol-notes §3.1, §6 · ADR-0006</span></td><td>probe <code>data</code> + <code>sysinfo</code> gộp thành envelope mỗi <b>2 s</b> (cấu hình được); <code>seq</code> đơn điệu, bền</td><td>MQTT QoS 0, không retained, ≤ 64 KB</td><td>downsample <b>1 mẫu / 30 s</b>, giữ <b>24 h</b>; đĩa gần đầy thì bỏ mẫu cũ nhất trước</td><td>ingest batch <b>1 s</b> → hypertable <code>telemetry</code>; dashboard đọc REST mỗi 10 s; SSE chỉ cho <code>pose</code></td><td>kế hoạch, <b>chưa có code</b>: thô <b>7 ngày</b> (nén); tổng hợp 1 phút <b>90 ngày</b>; Phase 3: Parquet trên MinIO theo năm</td></tr>
 <tr><td><b>State thiết bị</b><span class="src">§3.2</span></td><td>khi đổi (pin, pose, node, alarm đang bật)</td><td>MQTT QoS 1, <b>retained</b></td><td>đệm <b>tất cả</b>, replay theo <code>seq</code>, giữ <code>ts</code> gốc</td><td>upsert <code>device_state</code>; broker giữ bản retained cuối</td><td>chỉ bản mới nhất; lịch sử nằm ở events</td></tr>
 <tr><td><b>Events</b><span class="src">§3.3</span></td><td>khi xảy ra (<code>ROS_NODE_DOWN</code> ≤ 10 s, mission, <code>agent.clock_skew</code>...)</td><td>MQTT QoS 1</td><td>đệm <b>tất cả</b>, không bao giờ bỏ để lấy chỗ</td><td>bảng <code>events</code>; nguồn cho alert</td><td><span class="st open">chưa chốt</span></td></tr>
 <tr><td><b>Status agent</b><span class="src">§3.4</span></td><td>lúc connect; LWT do broker phát khi rớt</td><td>MQTT, retained + LWT</td><td>— (offline chính là trạng thái)</td><td><code>agents.online</code>; mọi device trong inventory → offline</td><td>bản retained bị ghi đè lần kế</td></tr>
@@ -585,11 +640,11 @@ footer p+p{margin-top:6px}
   <section class="zone mechops">
     <span class="tag">Bản 2 · develop</span><span class="owner">kernel + gói, mỗi gói một tiến trình</span>
     <div class="grid c2">
-      <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-service + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1: sổ gói</span></p></div>
+      <div class="box"><b>Kernel: chỉ cơ chế</b><span class="stack">rbe-kernel + rbe-packages</span><p>Tenant, <b>sổ gói</b>, kho task + máy trạng thái chung, sổ tài nguyên, sổ robot, bản đồ, outbox, Coord API. <span class="st now">đợt 1–2a</span></p></div>
       <div class="box"><b>Cổng cho gói</b><span class="stack">HTTPS mTLS, CN pkg-&lt;id&gt; · MQTT kênh B</span><p>Đăng ký, heartbeat, (sau) gọi ngược vào endpoint gói. Không thêm giao thức. <span class="st now">đợt 1</span></p></div>
-      <div class="box future"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st next">đợt 2</span></p></div>
-      <div class="box future"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st next">đợt 2</span></p></div>
-      <div class="box future"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st next">đợt 2</span></p></div>
+      <div class="box"><b>coord-traffic</b><span class="stack">traffic@1 · exclusive</span><p>Lease, sổ đặt chỗ. <b>Giữ kênh C trực tiếp</b>, kernel không nằm trên đường 10 Hz. <span class="st now">đợt 2a: cùng tiến trình · đợt 2b: bàn giao có epoch</span></p></div>
+      <div class="box"><b>coord-alloc · coord-routing</b><span class="stack">allocation@1 exclusive · routing@1 shared</span><p>Phân công, tính tuyến tách khỏi kernel. <span class="st now">đợt 2a</span></p></div>
+      <div class="box"><b>coord-transport</b><span class="stack">task-handler:transport@1</span><p>Loại task <code>transport</code> thành gói như mọi loại khác. <span class="st now">đợt 2a</span></p></div>
       <div class="box future"><b>Gói ngoài</b><span class="stack">task-handler · resource:&lt;kind&gt; · maps-source</span><p>Cửa, thang máy, SLAM… cắm vào khe, không sửa kernel. <span class="st next">đợt 3</span></p></div>
     </div>
     <p class="vs-foot">Robot và agent <b>không biết</b> bản 1 hay bản 2: kênh C trong <code>specs/</code> giữ nguyên. Platform chỉ thấy thêm path, không đổi nghĩa path cũ.</p>
@@ -618,7 +673,7 @@ footer p+p{margin-top:6px}
     <p><b>Cách làm.</b> <code>tls.rs</code> đọc CN của cert client ngay sau bắt tay, rồi chọn router cho <b>cả kết nối</b>: không có header hay token nào để giả. Id gói đi theo request bằng extension <code>PackageCaller</code>, handler so với <code>{packageId}</code> trên path.</p>
     <p><b>Vì sao.</b> Tái dùng mTLS của RBE-0002 nên không thêm cơ chế xác thực, không thêm thư viện. Gói không gọi được API của platform vì router gói có fallback 403.</p>
     <p><b>Đã loại.</b> Tin mọi cert <code>pkg-*</code> (gói đã gỡ vẫn dùng được); token riêng cho gói (thêm thứ phải xoay vòng).</p>
-    <p class="gap"><b>Còn hở:</b> cert <code>pkg-&lt;id&gt;</code> chưa gắn với tenant. Đóng ở EXT-45 (đợt 4).</p></div>
+    <p class="gap"><b>Đã đóng (EXT-45):</b> cert <code>pkg-&lt;id&gt;</code> mang tenant ở <code>O</code>. <b>Còn phụ thuộc:</b> platform phải cấp cert gói có <code>O</code> khi bật gói (APP-06).</p></div>
   <div class="card"><h3>2 · Cấp quyền bằng danh sách cho phép, ba lớp</h3>
     <p><b>Cách làm.</b> <code>admit</code> kiểm theo thứ tự: cert đúng gói trên path (403 <code>forbidden</code>) → tenant có thật (404) → gói đang bật ở tenant (403 <code>package_not_enabled</code>). Trong <code>validate</code>: interface khai phải nằm trong <code>provides</code> được bật (403), đúng major (409).</p>
     <p><b>Nguồn danh sách.</b> Đợt 1 là file <code>--packages-file</code>, đọc chặt lúc khởi động (file hỏng thì không khởi động) và đọc lại mỗi vòng quét. Đích là sự kiện <code>package.enabled/disabled</code> của platform (ADR-0024). Đọc qua một <code>RwLock</code> nên đổi nguồn không đổi chỗ dùng.</p></div>
@@ -646,19 +701,129 @@ footer p+p{margin-top:6px}
     <p><b>Kiểm hợp đồng.</b> spec-guardian lượt 1 bắt 4 lỗi (thiếu 503, <code>details</code> sai chỗ, schema rò giữa tenant, thiếu <code>seq</code>), lượt 2 bắt 1 lỗi (<code>route</code>). Đã sửa hết.</p></div>
 </div>
 
+<h3 class="sub-h">Đợt 2a: tách kernel và 4 gói mặc định (plan <code>v2-tach-goi</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-goi-mac-dinh</code> chồng lên <code>feat/v2-so-goi</code>, commit <code>d93afe0</code>, còn ở máy dev vì CI GitHub đang bị chặn billing. Vẫn <b>một binary</b> <code>rbe-service</code> (bản đóng gói), nhưng bên trong là kernel + bốn gói, mỗi gói đăng ký và heartbeat với kernel bằng đúng hàm mà path HTTP của gói ngoài gọi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>Trước (đợt 1)</th><th>Đợt 2a</th><th>Tương thích với khách</th></tr></thead>
+<tbody>
+<tr><td><code>crates/rbe-kernel</code> <span class="st now">mới</span></td><td>Nằm trong <code>rbe-service</code>.</td><td>Coord API, router gói, TLS, bản đồ, sổ robot, giới hạn tốc độ. <b>Không phụ thuộc</b> <code>rbe-lease</code>, <code>rbe-traffic</code> hay <code>coord-*</code>: test đi cây <code>Cargo.toml</code> + bước <code>cargo tree</code> trong <code>make lint</code>.<span class="src">EXT-42</span></td><td>—</td></tr>
+<tr><td><code>packages/coord-traffic</code> <span class="st now">mới</span></td><td><code>rbe-service</code> gọi thẳng <code>rbe-lease</code>.</td><td>Chủ <code>traffic@1</code>; chỉ nhận kênh C qua cổng <code>gate</code> khi đang giữ slot. Lease, sổ đặt chỗ vẫn là <code>rbe-lease</code>/<code>rbe-traffic</code>.</td><td>Kênh C không đổi một byte.</td></tr>
+<tr><td><code>packages/coord-routing</code>, <code>coord-alloc</code>, <code>coord-transport</code> <span class="st now">mới</span></td><td><code>rbe-alloc</code> một khối.</td><td>Tính tuyến (<code>routing@1</code>), chọn robot gần nhất (<code>allocation@1</code>), loại task <code>transport</code> (<code>task-handler@1</code>). Gọi nhau qua trait <code>rbe-iface</code>, dispatch tĩnh.</td><td>ALC xanh nguyên vẹn.</td></tr>
+<tr><td><code>crates/rbe-coordrt</code>, <code>rbe-graph</code>, <code>rbe-iface</code> <span class="st now">mới</span></td><td>Trong <code>rbe-service</code>/<code>rbe-traffic</code>.</td><td>Phiên MQTT + leader + outbox (một phiên mỗi tiến trình); cấu trúc đồ thị; hằng số và trait interface.</td><td>—</td></tr>
+<tr><td>Slot exclusive (bảng <code>coord_slot</code>)</td><td>Không có.</td><td>Mỗi tenant đúng một chủ <code>traffic@1</code>, <code>allocation@1</code>; đổi chủ thì <code>epoch</code> + 1; chủ còn sống → gói khác nhận 409 <code>slot_taken</code>; chủ bỏ interface thì nhả, slot trống không tính ai.<span class="src">EXT-12</span></td><td>Field <code>slots</code> tuỳ chọn.</td></tr>
+<tr><td>Thiếu năng lực</td><td>Không có.</td><td>Không có chủ <code>traffic@1</code> sống → tạo task đi đường 503 <code>capability_missing</code> (gửi lại cùng Idempotency-Key vẫn 200). Thiếu <code>allocation@1</code>/<code>routing@1</code> → task <code>pending</code>, <code>capabilityMissing</code> tính lúc đọc.<span class="src">EXT-17, 18</span></td><td>Bản 1 luôn có đủ 4 gói mặc định.</td></tr>
+<tr><td>Giới hạn tốc độ</td><td>Không có.</td><td>Thùng token theo (tenant, gói), mặc định 50/s dồn 100; vượt → 429 <code>rate_limited</code> + <code>Retry-After: 1</code>; gói khác không bị kéo theo. Viết tay, không thêm thư viện.<span class="src">EXT-43</span></td><td>Chỉ path gói.</td></tr>
+<tr><td><code>api/</code> coord 0.3.0, events 0.3.0</td><td>0.2.0</td><td>Thêm 3 mã lỗi, field <code>slots</code>, <code>capabilityMissing</code>, 7 vector.</td><td><code>api-breaking</code>: chỉ thêm so với coord-v0.1.0.</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> toàn bộ nhóm P (LSE, TRF, ALC, PLN, FLT, LDR) xanh mà không sửa file test; PRF-01 p99 32 ms (ngưỡng 200). Ba lượt spec-guardian bắt 7 lỗi (503 trước tra trùng key, slot không nhả, slot trống bị tính là có chủ, thiếu sự kiện khi đổi chủ…) — sửa hết, mỗi lỗi có test thấy đỏ trước. PLN-01 bắt thêm một race lúc khởi động (quét sổ gói trước khi gói mặc định đăng ký → <code>package.changed</code> giả).</p>
+
+<h3 class="sub-h">Đợt 2b: bàn giao chủ <code>traffic</code> có fencing epoch (plan <code>v2-ban-giao</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-ban-giao</code> chồng lên <code>feat/v2-goi-mac-dinh</code>, commit <code>fbe0031</code>. Không đổi <code>specs/</code>: field <code>epoch</code> kênh C vẫn là epoch chỉ huy từ advisory lock, chỉ tăng thêm lúc bàn giao.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>Đợt 2a</th><th>Đợt 2b</th><th>Tương thích với khách</th></tr></thead>
+<tbody>
+<tr><td><code>crates/rbe-leader</code></td><td>Epoch tăng khi giành khoá.</td><td>Thêm <b>re-epoch</b>: chỉ huy tăng epoch trên chính kết nối giữ khoá khi chủ <code>traffic@1</code> đổi. Lỗi khi tăng → hạ quyền như mất kết nối.</td><td>Agent: lease cũ thành <code>epoch_changed</code>, như đổi chỉ huy.</td></tr>
+<tr><td><code>packages/coord-traffic</code> (cổng)</td><td>Mở khi gói giữ slot.</td><td>Máy trạng thái theo epoch slot: đã cấp ở epoch <i>u</i> mà chủ đổi (kể cả đúng lúc mất phiên broker) → xin re-epoch, chỉ mở lại ở phiên epoch &gt; <i>u</i>.<span class="src">EXT-13, 14</span></td><td>Câu ghi epoch cũ bị <code>stale_epoch</code>/<code>Fenced</code>.</td></tr>
+<tr><td><code>crates/rbe-coordrt</code></td><td>Đổi vai trò → <code>offline</code> rồi nối lại.</td><td>Re-epoch không phát <code>offline</code>; phiên mới phát <code>online</code> kèm epoch mới.</td><td><code>api/events.yaml</code> thêm một câu mô tả (đội web cần duyệt).</td></tr>
+<tr><td><code>rbe-service</code></td><td>Một gói <code>coord-traffic</code>.</td><td>Cờ <code>--traffic-package-ids</code>: bản đóng gói chạy được nhiều id gói <code>traffic</code>, mỗi id đăng ký riêng; đổi id = bàn giao thật qua kernel. Danh sách rỗng = instance chỉ là kernel.<span class="src">EXT-15, 16</span></td><td>Mặc định <code>coord-traffic</code>, như bản 1.</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> 10 robot giả trên một đường chung (tuyến chồng nhau), người quan sát kiểm suốt lần chạy: không hai robot cùng giữ lease còn hạn trên một đoạn, không cấp đoạn có robot đứng, epoch không giảm. Đổi gói: 20 grant ở E1 rồi ~130 ở E2, khoảng trống ~350 ms, 0 vi phạm. Chủ chết (kill tiến trình, kernel instance khác còn sống): không tin lease nào, robot đứng yên, gói <code>available: false</code>, tạo task 503. Chủ mới/chủ cũ sống lại với một robot mất liên lạc: đoạn nó đứng vẫn <code>blocked</code>, robot sau dừng trước đó. Đỏ chứng minh bằng đột biến (bỏ re-epoch, cổng bỏ qua chủ, tiếp quản nhả hết hold). spec-guardian bắt 2 lỗi (offline giả ở kênh B; đổi chủ lúc mất phiên không tăng epoch), test-auditor bắt EXT-14 thiếu đối chứng — đã sửa, mỗi lỗi có test đỏ trước.</p>
+
+<h3 class="sub-h">Đợt 3a: gói <code>task-handler</code> nhận và chuyển trạng thái task (plan <code>v2-task-handler</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-task-handler</code> chồng lên <code>feat/v2-ban-giao</code>, commit <code>5376dc3</code>. Kernel vẫn giữ máy trạng thái task; gói chỉ báo sự kiện.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Path gói (cert <code>pkg-&lt;id&gt;</code>)</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><code>GET …/packages/{id}/tasks</code></td><td>Task của loại gói đăng ký, kèm <code>epoch</code> và <code>seq</code> (cùng snapshot).</td><td>Chỉ loại của gói; chưa từng có chỉ huy → 503.</td><td>EXT-25</td></tr>
+<tr><td><code>POST …/tasks/{taskId}/claim</code></td><td><code>pending → assigned</code>, task có <code>claimedBy</code>.</td><td>Khoá hàng + điều kiện <code>state = pending</code>: một bản sao 200, còn lại 409 <code>already_claimed</code>. Loại của gói khác/builtin → 403 <code>not_handler</code>.</td><td>EXT-24, 25</td></tr>
+<tr><td><code>POST …/tasks/{taskId}/transition</code></td><td><code>start</code>/<code>finish</code>/<code>fail</code> theo máy chung.</td><td>Sai thứ tự hoặc chưa claim → 409 <code>invalid_transition</code>; platform đã huỷ → 409 <code>task_cancelled</code>; cùng <code>idempotencyKey</code> → một lần chuyển.</td><td>EXT-26, 27, 28</td></tr>
+<tr><td>Fencing</td><td>Mọi lệnh ghi mang <code>epoch</code> đã đọc.</td><td>Đọc epoch <code>FOR SHARE</code> trên hàng chỉ huy trong cùng transaction; khác → 409 <code>stale_epoch</code> kèm epoch mới. Claim nằm trong Postgres nên còn qua đổi chỉ huy.</td><td>EXT-29</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> 8 bản sao claim song song trên 5 task: mỗi task 1×200, 7×409. Đổi chỉ huy (kill instance A): claim/start bằng epoch cũ qua B → 409, bằng epoch mới → 200. Đột biến bỏ fence, bỏ idempotency, bỏ điều kiện <code>pending</code> làm EXT-29, 28, 24 đỏ. spec-guardian chặn một lỗi hợp đồng (schema body cấm field lạ, trái luật chung) — đã sửa. Toàn bộ nhóm tích hợp xanh; PRF-01 qua (p99 80 ms, lần trước 48 ms — đợt này không chạm đường lease, theo dõi tiếp).</p>
+
+<h3 class="sub-h">Đợt 3b: gói giữ robot và xin chặng (plan <code>v2-chang</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-chang</code> chồng lên <code>feat/v2-task-handler</code>, commit <code>9fcfff1</code>. Gói không thấy đồ thị hay lease: nó giữ robot cho task đã claim, xin chặng tới một node, rồi kéo trạng thái chặng. Kernel tính tuyến bằng <code>routing@1</code> và giao cho <code>traffic@1</code> như tuyến của task <code>transport</code>; crate mới <code>rbe-legs</code> làm việc đó.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Path gói (cert <code>pkg-&lt;id&gt;</code>)</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><code>POST …/tasks/{taskId}/robots/{deviceId}/hold</code> · <code>/release</code></td><td>Thêm/bớt robot trong <code>robots</code> của task. Nhả thì chặng đang chạy → <code>failed: released</code>.</td><td>Khoá theo (tenant, robot): robot đã thuộc task khác hoặc đang chạy tuyến → 409 <code>robot_busy</code>; allocation không giao robot đang bị giữ. Robot không có trong sổ → 404 <code>unknown_robot</code>.</td><td>EXT-30</td></tr>
+<tr><td><code>POST …/tasks/{taskId}/legs</code></td><td>Tuyến từ đoạn robot đứng tới node <code>to</code>; chặng mới thay chặng cũ (<code>replaced</code>).</td><td>Robot không do task giữ → 403 <code>robot_not_held</code>; node lạ/không đường → 422 <code>no_route</code>, không cấp gì; cùng <code>idempotencyKey</code> → 200, không giao tuyến lần hai.</td><td>EXT-31, 32</td></tr>
+<tr><td><code>GET …/tasks/{taskId}/legs</code></td><td>256 chặng gần nhất, mới nhất trước: <code>running</code> → <code>done</code> (tới đích) hoặc <code>failed</code>.</td><td>Mô hình kéo (gói hỏi theo chu kì), chưa có callback.</td><td>EXT-32, 33</td></tr>
+<tr><td>Ân hạn <code>--package-grace-ms</code> (mặc định 30 s)</td><td>Chỉ huy quét mỗi vòng.</td><td>Gói im quá TTL + ân hạn → task <code>failed: handler_gone</code>, robot dừng tại chỗ và giữ đoạn đứng (<code>Traffic::stop</code>). Chặng <code>failed: unreachable</code> mà gói không quyết trong ân hạn → task <code>failed: unreachable</code>. Gói sống lại trong ân hạn → giữ nguyên claim, robot, chặng.</td><td>EXT-20, 21, 33</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Bug tìm được (LSE-16):</b> robot rảnh chưa từng có tuyến báo đứng trên một đoạn thì máy lease không giữ đoạn đó, robot khác được cấp đè lên. Sửa: giữ đoạn đứng làm vật cản đỗ như khi tới đích; giữ hỏng thì thử lại sau 500 ms, không mỗi progress. Kéo theo ALC-05 (huỷ task: chỉ còn đoạn robot đứng) và ALC-06 (hai robot giả không còn đứng chung một đoạn). <code>coord-transport</code> giờ bỏ qua sự kiện của task không thuộc loại có <code>route</code>, nếu không nó đóng nhầm task của gói khác.</p>
+<p class="sec-lede"><b>Kiểm:</b> trọn bộ tích hợp trên <code>9fcfff1</code> xanh (ext 37, lse 17, nhóm khác 34 + 62 + 9), PRF-01 p99 63 ms. Đột biến bỏ kiểm bận, bỏ quét gói chết, ân hạn 0, bỏ lọc loại task, bỏ quét chặng mất liên lạc, bỏ giữ đoạn robot rảnh làm EXT-30, 20, 21, 21+33, 33, LSE-16 đỏ. Bài học công cụ: script đột biến hoàn tác bằng <code>mv</code> giữ mtime cũ nên cargo giữ binary còn đột biến, gây một loạt đỏ chập chờn giả (S0041). spec-guardian vòng 1 chặn 4 lệch hợp đồng (503 chưa khai, thứ tự danh sách chặng, mô tả lý do, chặng <code>done</code> ngay khi đã ở đích), vòng 2 PASS.</p>
+
+<h3 class="sub-h">Đợt 3c: gói tính tuyến và phân công ngoài tiến trình (plan <code>v2-goi-ngoai</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-goi-ngoai</code> chồng lên <code>feat/v2-chang</code>, commit <code>67237fd</code>. Gói <code>routing@1</code> hoặc <code>allocation@1</code> chạy ở tiến trình khác, khai <code>endpoint</code> lúc đăng ký; kernel gọi nó qua HTTPS mTLS. Đổi gói là đổi file gói đang bật, cùng một binary kernel (test so sha256 binary).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Hợp đồng <code>api/interfaces/routing.yaml</code>, <code>allocation.yaml</code></td><td>Chiều ngược của <code>coord.yaml</code>: gói phục vụ, kernel gọi. <code>POST /v1/routing/path</code> → tuyến + <code>lengthM</code>; <code>POST /v1/allocation/choose</code> nhận ứng viên (robot rảnh tới được điểm đầu, kèm <code>distanceM</code>) → <code>deviceId</code>. Bốn schema mới, mỗi schema có vector.</td><td>Chỉ thêm (api-check: 19 schema, 88 vector). 404 chỉ là "không có đường/robot" khi body mã <code>no_route</code>/<code>no_choice</code>.</td><td>EXT-34, 35</td></tr>
+<tr><td>Crate <code>rbe-remote</code></td><td>Client mTLS: kernel xưng cert client CN <code>rbe-kernel</code> (cờ <code>--package-client-cert/-key</code>), kiểm cert gói bằng CA instance. Hạn mỗi lần gọi <code>--package-call-timeout-ms</code> (2 s).</td><td>Câu trả lời kiểm theo kiểu sinh từ schema; lỗi không chứa body. Thiếu cert client → không gọi gói ngoài, log một lần.</td><td>EXT-34, 35</td></tr>
+<tr><td><code>rbe-service::remote</code></td><td>Gói ngoài còn sống được ưu tiên (nhiều gói <code>routing@1</code> → id nhỏ nhất), không có thì gói mặc định trong tiến trình. Danh bạ đọc sổ gói mỗi vòng quét.</td><td>Kernel không tin mù: tuyến phải liền trên đồ thị kernel (<code>Graph::route_len</code>), robot phải là ứng viên. Sai hoặc không trả lời → <code>Unavailable</code>: task <code>transport</code> chờ, chặng 503 <code>capability_missing</code>; log <code>package.call_invalid</code>/<code>call_failed</code> khi lý do đổi.</td><td>EXT-34, 35</td></tr>
+<tr><td>Trait <code>rbe-iface</code></td><td><code>Routing::path</code>, <code>Allocation::choose</code> thành async. Ứng viên do <code>coord-transport</code> tính rồi gửi cho gói; <code>coord-alloc</code> chỉ chọn gần nhất.</td><td>Gói phân công không phải gọi ngược gói tính tuyến.</td><td>nhóm ALC xanh</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> EXT-34 có bốn lượt: gói mặc định đi đường ngắn; gói ngoài trả đường vòng thì robot được cấp đúng đường vòng; tuyến đứt hoặc 404 sai mã thì không cấp gì, task chờ. EXT-35: gói chọn robot xa nhất thì task giao robot đó (gói mặc định sẽ chọn robot gần); gói bịa robot thì task chờ. Đột biến bỏ kiểm tuyến, bỏ gói tính tuyến ngoài, bỏ gói phân công ngoài, bỏ kiểm ứng viên, tin mọi 404 đều làm test đỏ. spec-guardian vòng 1 chặn 404 tin mù, mẩu body có thể lọt vào log, mô tả 503 thiếu; vòng 2 PASS. Trọn bộ tích hợp xanh (ext 39, lse 17, nhóm khác 34 + 66 + 9), PRF-01 qua.</p>
+
+<h3 class="sub-h">Đợt 3d: gói giữ tài nguyên qua sổ hold của kernel (plan <code>v2-tai-nguyen</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-tai-nguyen</code> chồng lên <code>feat/v2-goi-ngoai</code>, commit <code>b9d8d92</code> + <code>64c6cbc</code>. Gói giữ đoạn đường (cửa, thang, trạm sạc…) theo tên <code>segment:&lt;bản đồ&gt;/&lt;đoạn&gt;</code>, không cần biết crate traffic: kernel giữ hàng, hạn và thứ tự đến; chủ <code>traffic@1</code> giữ đoạn thật trong cùng sổ đặt chỗ với robot, nên robot không bao giờ được lease đoạn gói đang giữ.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Hợp đồng <code>coord.yaml</code></td><td>Bốn path: <code>POST …/packages/{id}/holds</code> (bộ 1..64 tên, <code>ttlMs</code> 1000..600000, <code>idempotencyKey</code>), <code>GET …/holds/{holdId}</code>, <code>…/renew</code>, <code>…/release</code>. Schema <code>package-hold</code>, <code>resource-hold</code> (trạng thái <code>pending</code>, <code>granted</code>, <code>released</code>, <code>expired</code>).</td><td>Chỉ thêm (api-check: 21 schema, 94 vector). Tên sai loại, sai bản đồ, đoạn không có → 403 <code>resource_undeclared</code>; không có chủ <code>traffic@1</code> còn sống → 503 <code>capability_missing</code>; gia hạn hold đã hết → 409 <code>hold_ended</code>. Không ghi gì khi lỗi.</td><td>EXT-38, 41</td></tr>
+<tr><td>Crate <code>rbe-holds</code></td><td>Bảng <code>coord_resource_hold</code> (giờ PostgreSQL, <code>seq</code> là thứ tự đến). Vòng của chỉ huy mỗi chu kỳ quét: hết hạn → <code>expired</code>; gói chết quá ttl + ân hạn → <code>released</code> (<code>handler_gone</code>); đồng bộ mọi hold còn sống với chủ <code>traffic</code>; ghi <code>granted</code>.</td><td>Chỉ phụ thuộc <code>rbe-iface</code> (EXT-42 giữ). Quá <code>expiresAt</code> là hết ngay, không chờ vòng quét. Log <code>hold.granted</code>/<code>expired</code>/<code>released</code>.</td><td>EXT-36, 39</td></tr>
+<tr><td><code>rbe-traffic</code>: <code>Book::plan_sync</code></td><td>Holder loại <code>package</code>. Bộ <b>nguyên khối</b>: giữ đủ cả bộ hoặc không giữ gì; cấp theo thứ tự đến, bộ sau chồng bộ trước còn chờ thì chờ theo. Bộ chờ thành <b>rào</b>: robot ngoài bộ không được cấp đoạn của bộ, robot đang ở trên bộ đi tiếp (không vòng chờ robot–hàng đợi).</td><td>Rào chỉ ở bộ nhớ, đổi chỉ huy thì lượt sync đầu dựng lại. Robot miễn rào nếu ở trên bất kỳ bộ chờ nào chứa đoạn đó.</td><td>EXT-37, 40</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> sáu test đỏ trước (path chưa có), xanh sau. Tám đột biến đều làm đúng test đỏ: bỏ rào, giữ nửa bộ, bỏ thứ tự đến, rào không miễn robot trên bộ, bỏ kiểm <code>traffic@1</code>, bỏ kiểm tên đoạn, không bao giờ hết hạn, robot đi xuyên hold gói. spec-guardian vòng 1 chặn 404 <code>unknown_tenant</code> chưa khai, lỗi kho trả nhầm <code>capability_missing</code>, gia hạn được hold đã quá hạn; test-auditor vòng 1 chặn vì EXT-36 chưa có đột biến; vòng 2 cả hai PASS. Phát hiện kèm (S0048): vòng hold gửi lệnh rỗng vào writer mỗi chu kỳ làm lộ race đọc sổ của LSE-16, đã sửa cả hai phía. Trọn bộ tích hợp xanh (ext 45, lse 17, nhóm khác 34 + 69 + 9), PRF-01 p99 51 ms. Testcase EXT-36/37 ghi "dừng ở s35/s4" lệch với cửa sổ lease 2 đoạn; test kiểm hành vi đúng, lệch ghi ở S0046.</p>
+
+
+<h3 class="sub-h">Đợt 4a: cách ly tenant giữa các gói (plan <code>v2-cach-ly</code>, đã có code)</h3>
+<p class="sec-lede">Nhánh <code>feat/v2-cach-ly</code> chồng lên <code>feat/v2-tai-nguyen</code>, commit <code>d489885</code>. Trước đợt này, một id gói bật ở hai tenant thì cùng một cert gọi được cả hai (test đỏ: cert của A đăng ký lại được ở B).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Làm gì</th><th>Chốt chặn</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Hợp đồng <code>coord.yaml</code></td><td>Chỉ thêm câu mô tả: subject cert gói có đúng một <code>O</code> là tenant được cấp. CN giữ <code>pkg-&lt;id&gt;</code> như ADR-0025.</td><td>Không đổi path, schema, mã lỗi (api-breaking OK).</td><td>EXT-45</td></tr>
+<tr><td><code>rbe-kernel::tls</code>: <code>tenant_guard</code></td><td>Lớp bọc router gói đọc <code>{tenant}</code> trên path, so với <code>O</code> của cert. Lệch, thiếu <code>O</code>, tenant không phục vụ → 403 <code>forbidden</code>, cùng thân, kiểm trước <code>unknown_tenant</code>.</td><td>Một chỗ cho mọi path gói hiện có và sau này. Log <code>package.tenant_mismatch</code> chỉ có packageId và hai tenant.</td><td>EXT-45</td></tr>
+<tr><td>Kênh C</td><td>Lease đã chỉ nghe topic của tenant mình và sổ robot theo tenant: robot tenant khác (kể cả trùng <code>deviceId</code>) không đổi được sổ đặt chỗ.</td><td>Thêm test canh; không sửa code.</td><td>EXT-45</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kiểm:</b> đỏ trước khi cài, xanh sau. Đột biến guard chỉ cần có <code>O</code>, guard nhận cert không <code>O</code>, bỏ lọc tenant ở kênh C đều làm test đỏ. Cert nhiều <code>O</code> chưa có test (công cụ cấp cert của test không dựng được), code vẫn từ chối. 34 chỗ test cũ đổi sang cert có <code>O</code>, không assert nào đổi. spec-guardian và test-auditor PASS vòng 1. Trọn bộ tích hợp xanh (ext 47, lse 17, nhóm khác 34 + 69 + 9), PRF-01 p99 46 ms.</p>
+<h3 class="sub-h">Đợt 4b bước 1: E2E qua API ở repo chính (ADR-0030, đã có code)</h3>
+<p class="sec-lede">Bốn câu founder chốt: chia hai bước (API trước, giao diện sau), robot giả độc lập, gói mẫu ở mechops-packages, harness Rust. Nhánh repo chính <code>feat/v2-e2e</code> (<code>c35bad3</code>), robotics-backend <code>feat/v2-e2e-ho-tro</code> (<code>d3ca51f</code>), mechops-packages <code>feat/goi-mau</code> (<code>459175c</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Ở đâu</th><th>Làm gì</th></tr></thead>
+<tbody>
+<tr><td>Harness <code>e2e/</code></td><td>repo chính</td><td>Crate Rust chỉ điều phối tiến trình thật: dựng Postgres + EMQX, build binary của hai repo đội, chạy bài, đưa kết quả vào tracker. Người quan sát nghe lease kênh C và vị trí robot, bắt hai robot cùng một đoạn.</td></tr>
+<tr><td><code>sim-robot</code>, <code>e2e-certs</code></td><td>robotics-backend (<code>rbe-testkit</code>)</td><td>Robot giả nói kênh C như agent thật: mỗi lease một ack, epoch cũ thì từ chối, đi theo cửa sổ được cấp. Công cụ cấp cert Coord API cho mỗi lượt (cert gói có <code>O</code> = tenant).</td></tr>
+<tr><td><code>sample-task-handler</code></td><td>mechops-packages</td><td>Gói ngoài tiến trình đầu tiên viết Rust (tên cũ <code>goi-mau</code>, đổi theo ADR-0033): đăng ký loại <code>sample-task-handler.go-to</code> (form robot, điểm đến), nhận task, giữ robot, xin chặng, kết thúc. Không giữ trạng thái; epoch cũ thì đọc lại. Repo chuyển toolchain từ Go sang Rust.</td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>Kịch bản EXT-46:</b> kernel chạy với gói chưa bật → gói bị từ chối đăng ký → bật bằng file gói → loại và form hiện → tạo hai task, robot nhanh đuổi robot chậm để có tranh chấp thật → đổi chủ <code>traffic@1</code> giữa chừng (epoch tăng) → hai task xong, robot ở đích → gỡ gói → loại mất. Kernel chỉ khởi động một lần. Xanh trong khoảng 18 giây.</p>
+<p class="sec-lede"><b>Kiểm:</b> ba đột biến đều đỏ đúng chỗ: gói không kết thúc task; kernel không đọc lại file gói; giao thông bỏ loại trừ (bài bắt được "robot-000 được cấp s6 khi robot-001 đang đứng trên đó"). Bản đầu cho hai robot cùng tốc độ nên đột biến thứ ba sống; đã sửa. spec-guardian và test-auditor PASS. Lúc commit phát hiện một lỗi cũ: <code>.gitignore</code> thời Go chặn <code>crates/*/src/bin</code>, nên công cụ cert của test tích hợp chưa từng vào git; đã sửa.</p>
+<h3 class="sub-h">Đợt 4b bước 2: trọn chuỗi từ Kho gói (ADR-0031, đang làm)</h3>
+<p class="sec-lede">Founder chốt: trình duyệt test bằng <code>fantoccini</code>; làm trọn chuỗi Kho gói → deployment → máy edge; cert gói do agent xin hộ. Chia bảy phần 5a–5g.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Phần</th><th>Repo</th><th>Test</th><th>Trạng thái</th></tr></thead>
+<tbody>
+<tr><td>Kernel nhận danh sách gói từ kênh B</td><td>robotics-backend <code>feat/v2-goi-tu-platform</code></td><td>EXT-47</td><td><span class="st now">xanh, chưa push</span></td></tr>
+<tr><td>Agent xin hộ cert gói, gắn chỉ đọc vào container</td><td>agent <code>feat/app12-cert-goi</code>, tag <code>spec-v0.6.0</code></td><td>APP-12</td><td><span class="st now">xanh, chưa push</span></td></tr>
+<tr><td>Deployment bật gói xuống máy edge</td><td>platform <code>feat/m3-trien-khai</code></td><td>OTA-09</td><td><span class="st next">đang làm</span></td></tr>
+<tr><td>Sự kiện <code>package.enabled</code>/<code>disabled</code>, ảnh trạng thái, interface độc quyền</td><td>platform</td><td>APP-13, APP-14</td><td><span class="st next">sau OTA-09</span></td></tr>
+<tr><td>Trang Kho gói, form từ <code>paramsSchema</code></td><td>platform (dashboard)</td><td>—</td><td><span class="st next">chưa</span></td></tr>
+<tr><td>E2E có giao diện, agent + probe thật</td><td>repo chính</td><td>APP-06, EXT-44</td><td><span class="st next">chưa</span></td></tr>
+</tbody></table></div>
+<p class="sec-lede"><b>EXT-47 kiểm gì:</b> ảnh trạng thái seq 10 → gói trong ảnh đăng ký được, gói khác 403 <code>package_not_enabled</code>, gói giao thông mặc định không được bật ngầm; tin bật/gỡ áp đúng thứ tự, sự kiện <code>device</code> cùng luồng seq không bị coi là hụt; tin trùng bị bỏ; hụt seq → tải lại ảnh; platform trả 503 khi hụt → giữ danh sách cũ, không áp tin hụt, platform sống lại thì hồi phục. Bốn đột biến đều đỏ. spec-guardian FAIL lần đầu (không kiểm major <code>v</code>; field sai kiểu làm mất seq) — đã sửa: major lạ bỏ tin, tin gói hỏng vẫn tính seq và cảnh báo, ảnh cũ hơn watermark bị bỏ, <code>--check-config</code> kiểm cả cert platform.</p>
 <div class="side two-even" style="margin-top:14px">
   <div class="card"><h3>Chưa làm ở bản 2</h3>
     <ul>
-      <li><b>Đợt 2:</b> tách <code>coord-traffic</code>, <code>coord-alloc</code>, <code>coord-routing</code>, <code>coord-transport</code>; epoch và bàn giao chủ <code>exclusive</code>; CI kiểm kernel không phụ thuộc crate điều phối.</li>
-      <li><b>Đợt 3:</b> sổ tài nguyên giữ nguyên khối, kernel gọi ngược endpoint gói, <code>capability_missing</code>, giới hạn tốc độ 429.</li>
-      <li><b>Đợt 4:</b> E2E EXT-44 ở repo chính, cách ly tenant EXT-45 (gắn cert gói với tenant).</li>
-      <li>Nguồn danh sách gói từ platform thay cho file.</li>
+      <li><b>Đợt image:</b> gói <code>traffic</code> ngoài tiến trình (phiên MQTT riêng) cần epoch kênh C toàn cục cấp qua API; hiện chỉ gói trong bản đóng gói cấp được lease.</li>
+      <li><b>Đợt 3:</b> <code>coord-transport</code> bỏ đường gọi thẳng kho task. Loại tài nguyên khác <code>segment</code> (cửa, thang) qua interface <code>resource:&lt;kind&gt;@1</code> kernel gọi ngược gói: chưa có gói nào cần. Chưa có test cho hold của gói chết bị nhả (<code>handler_gone</code>).</li>
+      <li><b>Đợt 4b bước 2:</b> EXT-44, cùng kịch bản nhưng bật gói từ Kho gói trên dashboard, agent và probe thật thay robot giả; cần platform (Kho gói, deployment, cert gói có <code>O</code>, APP-06) và ADR thư viện trình duyệt.</li>
     </ul></div>
   <div class="card"><h3>Trạng thái kiểm của đợt 1</h3>
     <ul>
       <li><b>Xanh:</b> <code>./mo verify</code> (lint, api-check, chỉ thêm, unit), 14 test EXT, TAK-04, TAK-06, SVC-02, LDR-01..03.</li>
-      <li><b>Chưa xong:</b> một lượt <code>./mo test-integration</code> trọn bộ (hai lần bị dừng vì máy dev thiếu RAM), test-auditor, merge.</li>
-      <li><b>Theo dõi:</b> LDR-02 đỏ một lần trong lượt chạy trọn bộ, chạy riêng xanh 3/3.</li>
+      <li><b>Chưa xong:</b> merge (PR #44 chờ CI GitHub). Đợt 2a, 2b, 3a, 3b, 3c, 3d, 4a đã chạy trọn bộ tích hợp theo nhóm trên máy dev, xanh (tracker robotics-backend 111/216). Đợt 4b bước 1: E2E EXT-46 xanh ở repo chính. Đợt 4b bước 2: EXT-47 xanh trong lượt tích hợp trọn bộ (tracker robotics-backend 112/217). Chưa push: Actions bị chặn, nhánh chồng chờ đẩy một lượt.</li>
+      <li><b>Theo dõi:</b> LDR-02 và EXT-20 mỗi test đỏ một lần khi máy tải nặng, chạy riêng xanh 3/3; lượt trọn bộ gần nhất xanh hết.</li>
     </ul></div>
 </div>
 
@@ -676,7 +841,8 @@ const LANE = {
   ING:['Ingest','server'], PG:['Postgres','+ Timescale'], BRK:['EMQX','broker'],
   AGT:['Agent','robot / edge'], ADB:['SQLite agent','buffer·ota·coord'], PRB:['Probe','ros2-probe'],
   REG:['Registry','image + .sig'], DCK:['Docker','trên robot'], RB:['Robotics-backend','điều phối'],
-  HUB:['MechOps Hub','phía MechOps'], EXT:['Provider ngoài','webhook'], NTF:['Kênh báo','email·Telegram·Zalo']
+  HUB:['MechOps Hub','phía MechOps'], EXT:['Provider ngoài','webhook'],
+  RBR:['robot-bridge','trên robot'], EBR:['edge-bridge','máy edge'], SLAM:['slam','máy edge'], MAPR:['mapper','máy edge'], NTF:['Kênh báo','email·Telegram·Zalo']
 };
 const FLOWS = [
  {name:'Enroll và kết nối lần đầu', ids:'PRV-01..02 · ACL-01', when:'M1',
@@ -702,8 +868,8 @@ const FLOWS = [
   note:'Probe không biết MQTT tồn tại. Agent gộp dữ liệu probe với số đo hệ thống thành một envelope. Mất một mẫu QoS 0 không sao: mẫu sau thay thế.',
   lanes:['PRB','AGT','BRK','ING','PG','DSH'], steps:[
   ['PRB','AGT','data NDJSON mỗi 2 s (pin, pose, ROS graph)','p'],['AGT','AGT','gộp sysinfo → envelope v/ts/seq/metrics/profiles','l'],
-  ['AGT','AGT','từ chối nếu > 64 KB','l'],['AGT','BRK','devices/{id}/telemetry QoS 0','m'],['BRK','ING','shared subscription','m'],
-  ['ING','PG','batch insert mỗi 1 s → hypertable telemetry','d'],['ING','DSH','SSE telemetry:{deviceId}','h'],['DSH','DSH','vẽ ECharts','l'],
+  ['AGT','AGT','từ chối nếu > 64 KB','l'],['AGT','BRK','devices/{id}/telemetry QoS 0','m'],['BRK','ING','subscribe devices/+/telemetry','m'],
+  ['ING','PG','batch insert mỗi 1 s → hypertable telemetry','d'],['DSH','PG','REST qua server, tải lại mỗi 10 s','h'],['DSH','DSH','vẽ ECharts','l'],
   ['--','state đổi (pin thấp, node chết)'],['AGT','BRK','devices/{id}/state QoS 1 retained','m'],['ING','PG','upsert device_state','d'],
   ['--','payload lệch schema'],['ING','ING','bỏ + đếm metric, không chết','l']]},
  {name:'Mất mạng, đệm và phát lại', ids:'TEL-04..05', when:'M1',
@@ -791,13 +957,33 @@ const FLOWS = [
   ['DSH','SRV','deployment, provider = ngoài','h'],['SRV','EXT','webhook job, ký HMAC + X-MechOps-Timestamp','u'],
   ['EXT','SRV','POST /v1/provider-jobs/{id}/events','u'],['SRV','SRV','lệch giờ > 5 phút hoặc sai chữ ký → từ chối','l'],['SRV','DSH','trạng thái job','h']]},
  {name:'Robotics-backend biết danh sách robot', ids:'ADR-0024', when:'M2b–M3',
-  note:'Ảnh trạng thái qua REST lúc khởi động, rồi sự kiện thay đổi qua MQTT có <code>seq</code>; hụt <code>seq</code> thì lấy lại ảnh.',
+  note:'<b>Platform đã phát, robotics-backend chưa đọc</b> (đang dùng <code>--fleet-file</code>). Ảnh trạng thái qua REST lúc khởi động, rồi sự kiện thay đổi qua MQTT có <code>seq</code>; hụt <code>seq</code> thì lấy lại ảnh.',
   lanes:['RB','SRV','BRK'], steps:[
   ['RB','SRV','GET ảnh danh sách device (mTLS)','h'],['SRV','BRK','B · services/platform/events/device (seq)','m'],['BRK','RB','sự kiện (chỉ đọc nhánh này)','m'],
-  ['--','hụt seq'],['RB','SRV','lấy lại ảnh','h']]}
+  ['--','hụt seq'],['RB','SRV','lấy lại ảnh','h']]},
+ {name:'Quét bản đồ: từ cảm biến tới dashboard', ids:'SLM-06 · SLM-20..32 · CMP-07 · MAP-11..15', when:'đang làm',
+  note:'Bản gốc nằm ở robotics-backend, platform chỉ giữ bản sao để hiển thị. Đầu tới robotics-backend đã chạy E2E (SLM-30); cả chuỗi là SLM-01, chưa chạy. Mở và đóng phiên hiện chỉ gọi được trên máy edge.',
+  lanes:['RBR','EBR','SLAM','MAPR','RB','SRV','DSH'], steps:[
+  ['SLAM','SLAM','mở phiên {mapId, robot}','l'],['RBR','EBR','lidar, IMU, odom','z'],['EBR','SLAM','topic /<deviceId>/…','z'],
+  ['SLAM','SLAM','mỗi robot một graph_slam','l'],['SLAM','SLAM','đóng phiên: lưu đám mây điểm vào volume data','d'],
+  ['SLAM','MAPR','POST /v1/jobs (127.0.0.1)','h'],['MAPR','MAPR','ghép → lưới 2D + mesh glb','l'],
+  ['MAPR','RB','POST …/versions, cert gói','h'],['RB','RB','tx: version + map.published vào outbox','d'],
+  ['RB','SRV','map.published (seq)','m'],['SRV','RB','tải file theo uri','h'],['SRV','SRV','kiểm digest, lưu bản sao','d'],['SRV','DSH','SSE map → tải bản mới','h'],
+  ['--','robot của tenant khác'],['EBR','RBR','từ chối: cert không về CA của tenant','z'],
+  ['--','không đủ vùng chồng để ghép'],['MAPR','SLAM','no_overlap; không nạp gì','h'],
+  ['--','platform hụt seq'],['SRV','RB','GET /maps, tải lại danh sách','h']]},
+ {name:'Bật gói: cấu hình, cert và sự kiện', ids:'APP-12..14 · APP-17..21 · EXT-47', when:'M3b',
+  note:'Một lần bấm "bật" sinh hai đường: lệnh cài tới agent và sự kiện tới robotics-backend. Robotics-backend chỉ nhận dữ liệu từ gói đang bật.',
+  lanes:['DSH','SRV','PG','AGT','DCK','RB'], steps:[
+  ['DSH','SRV','bật gói + config','h'],['SRV','SRV','kiểm config theo manifest','l'],['SRV','PG','tx: cấu hình, bản cài, sự kiện','d'],
+  ['SRV','RB','package.enabled (seq)','m'],['SRV','SRV','điền ${config…}, ${tenant}, ${backend.url}','l'],
+  ['SRV','AGT','ota.deploy','m'],['AGT','AGT','sinh khoá gói + CSR','l'],['AGT','SRV','POST /v1/package-certs','h'],
+  ['SRV','AGT','cert 24 giờ + tenantCaPem','h'],['AGT','DCK','tạo container, gắn cert chỉ đọc','l'],['AGT','SRV','ota/state SUCCESS','m'],
+  ['--','cấu hình sai hoặc thiếu'],['SRV','DSH','400 config_invalid, hoặc lỗi config_missing','h'],
+  ['--','robotics-backend hụt seq'],['RB','SRV','GET /v1/services/me/packages','h']]}
 ];
 
-const KIND = {m:'--ts', h:'--steel', p:'--warn', u:'--human', d:'--ok', l:'--ink-3'};
+const KIND = {m:'--ts', h:'--steel', p:'--warn', u:'--human', d:'--ok', l:'--ink-3', z:'--rust'};
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; return e; }
 function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
@@ -872,8 +1058,8 @@ function renderFlows(){
 const LIFE = [
   ['agent','Sinh ra','probe data + sysinfo, envelope có seq','2 s'],
   ['agent','Mất mạng: đệm','buffer.db, 1 mẫu / 30 s; đĩa gần đầy bỏ cũ nhất','≤ 24 h'],
-  ['srv','Ingest','shared subscription, batch insert, ghi theo ts gốc','batch 1 s'],
-  ['srv','Thô (nén)','hypertable telemetry, SSE cho dashboard','7 ngày'],
+  ['srv','Ingest','batch insert, ghi theo ts gốc','batch 1 s'],
+  ['srv','Thô (nén)','hypertable telemetry; nén và xoá chưa có code','7 ngày'],
   ['srv','Tổng hợp 1 phút','continuous aggregate, biểu đồ 7 ngày / tuỳ chọn','90 ngày'],
   ['later','Kho năm (Phase 3)','Parquet trên MinIO, replay, dataset','theo năm']
 ];
@@ -959,7 +1145,8 @@ const REPOS = [
    {p:'specs/ (asyncapi + schemas)', n:'specs', s:'done', r:'Hợp đồng MQTT + Probe API; chỉ thêm, không đổi nghĩa.', i:'—', o:'bản ghim ở platform, robotics-backend', h:'—', t:'TEL-01 (vector)', f:[1,3,6,7,8]},
    {p:'protocol/src/lib.rs', n:'protocol', s:'done', r:'Kiểu sinh bằng typify từ specs/schemas; không viết tay.', i:'specs/schemas', o:'kiểu Rust cho agent', h:'—', t:'TEL-01', f:[3]},
    {p:'protocol/src/topic.rs', n:'protocol::topic', s:'done', r:'Nơi duy nhất dựng chuỗi topic phía agent.', i:'—', o:'topic', h:'—', t:'TEL-01', f:[3,6,8]},
-   {p:'probe/ros2', n:'probe ROS 2', s:'later', r:'Đọc ROS graph, pin, pose; giữ robot khi lease hết hạn. Làm ở M2.', i:'ROS 2 topic', o:'Probe API', h:'—', t:'PRB-*', f:[3,5,8,9]},
+   {p:'probe/mir', n:'mir-probe', s:'now', r:'Đọc <code>GET status</code> của robot MiR, chỉ đọc. Mỗi robot một kết nối: mất robot thì device <code>degraded</code>.', i:'REST của MiR', o:'Probe API', h:'—', t:'PRB-07..12', f:[3,5]},
+   {p:'probe/ros2', n:'probe ROS 2', s:'done', r:'Rust, ros2-client (ADR-0038): vị trí theo frame của phiên quét, bật/tắt explore_lite, nạp bản đồ đang dùng, đổi SLAM ↔ AMCL. Thử với node rclpy thật (EXP-12).', i:'ROS 2 topic, dịch vụ lifecycle', o:'Probe API', h:'—', t:'EXP-06, EXP-11, AMP-04, EXP-12', f:[3,5,8,9]},
    {p:'sim/ros2', n:'sim', s:'done', r:'Robot giả lập ROS 2 (compose, GPU tuỳ chọn) cho test và demo.', i:'—', o:'ROS 2 topic', h:'—', t:'—', f:[3]},
    {p:'tools/ota-it', n:'ota-it', s:'done', r:'Seed 13 image test vào registry dind, ký bằng cosign v2.4.3 thật; <code>seed-hw.sh</code> dựng ảnh arm64 đã ký cho test phần cứng; biến thể hỏng: blob hỏng, không ký, khoá lạ, chữ ký hỏng.', i:'—', o:'registry dind', h:'registry-data, ota-keys', t:'OTA-06..07 · OTA-13', f:[7]}]]
  ]},
@@ -976,13 +1163,16 @@ const REPOS = [
    {p:'server/migrations/0001..0004', n:'schema', s:'done', r:'enroll_tokens, agents, devices, mqtt_acl, events, hypertable telemetry, users, groups, models, audit_log.', i:'sqlx migrate', o:'—', h:'các bảng', t:'—', f:[1,3]},
    {p:'protocol/ · specs/ (bản ghim)', n:'protocol', s:'done', r:'Topic + kiểu sinh từ bản ghim specs của agent.', i:'specs/', o:'kiểu Rust cho server', h:'—', t:'TEL-01', f:[3]}]],
   ['Server sắp làm',[
-   {p:'server: fleet', n:'fleet (deploy, wave)', s:'next', r:'Chia deployment thành wave, gửi ota.deploy, dừng wave khi có rollback.', i:'dashboard, ota/state', o:'cmd', h:'deployments, waves', t:'OTA-08..10', f:[7,14]},
-   {p:'server: coord client', n:'coord client', s:'next', r:'Gọi Coord API (kênh A), nghe events (kênh B) lên SSE.', i:'dashboard, services/coord/events', o:'POST /tasks', h:'—', t:'—', f:[8]},
-   {p:'server: alert', n:'alert', s:'next', r:'Rule, gộp cửa sổ 60 s, cooldown, thông báo.', i:'state, events, online', o:'email / Telegram / Zalo, SSE', h:'alert_rules, alarms', t:'ALT-01..04', f:[13]},
+   {p:'server/src/deploy.rs', n:'deploy (wave)', s:'done', r:'Chia deployment thành wave, gửi ota.deploy, dừng wave khi có rollback.', i:'dashboard, ota/state', o:'cmd', h:'deployments, waves', t:'OTA-08..10', f:[7,14]},
+   {p:'server/src/coord.rs', n:'coord client', s:'now', r:'Đã có: đọc danh sách bản đồ, tải file, hỏi robot có đang giữ task không. Chưa có: tạo task, đưa sự kiện task lên SSE.', i:'dashboard, services/coord/events', o:'GET maps, tasks', h:'—', t:'—', f:[8]},
+   {p:'server/src/coordmaps.rs · dashboard/app/map', n:'bản đồ từ coord', s:'done', r:'Nghe cả luồng <code>services/coord/events/#</code> theo <code>seq</code> (hụt hoặc nối lại thì tải lại ảnh); <code>map.published</code> → kéo file theo digest về bản sao chỉ đọc, SSE <code>map</code>; dashboard tự đổi version, ghép mesh <code>glb</code> (GLTFLoader); robotics-backend khai <code>maps</code> thì khoá tải tay (409). ADR-0032.', i:'services/coord/events, Coord API', o:'/v1/maps, /v1/map-meshes, SSE map', h:'volume assets', t:'MAP-11..15', f:[]},
+   {p:'server/src/alerts.rs · notify.rs', n:'alert', s:'done', r:'Rule, gộp cửa sổ 60 s, cooldown, thông báo.', i:'state, events, online', o:'email / Telegram / webhook', h:'alarms, alert_notifications', t:'ALT-01..04', f:[13]},
    {p:'server: relay', n:'relay', s:'next', r:'WebSocket terminal giữa dashboard và agent, ghi audit.', i:'agent WS, dashboard', o:'byte hai chiều', h:'audit_log', t:'TRM-01..03', f:[12]},
    {p:'server: twin · logs', n:'twin · logs', s:'next', r:'desired/reported; mở/tắt log theo phiên.', i:'dashboard, config/reported', o:'devices/{id}/config, cmd', h:'—', t:'CFG-01 · TRM-04', f:[10,11]},
    {p:'server: license · hub sync · provider', n:'license · hub · provider', s:'next', r:'Kiểm license offline, đồng bộ Hub, webhook provider HMAC.', i:'Hub, provider', o:'402/409, webhook', h:'license, provider_jobs', t:'APP-*', f:[14,15]},
-   {p:'server: platform events', n:'platform events', s:'next', r:'Phát services/platform/events/device có seq; ảnh REST cho robotics-backend.', i:'ingest', o:'MQTT kênh B', h:'seq', t:'—', f:[16]},
+   {p:'server/src/outbox.rs · services.rs', n:'platform events', s:'done', r:'Phát services/platform/events/{device,package} chung một luồng seq; ảnh REST cho robotics-backend. Robotics-backend mới đọc phần package.', i:'ingest', o:'MQTT kênh B', h:'outbox, seq', t:'APP-14', f:[16,18]},
+   {p:'server/src/packages.rs', n:'kho gói', s:'done', r:'Nạp manifest đã ký; bật, gỡ, đổi chế độ; kiểm và giữ cấu hình gói theo tenant.', i:'dashboard', o:'deploy, platform events', h:'packages, package_installations, tenant_package_configs', t:'APP-01..03 · APP-20..21', f:[14,18]},
+   {p:'server/src/pkgcert.rs', n:'cert gói', s:'done', r:'Ký cert gói 24 giờ bằng CA riêng của tenant, dưới CA gói gốc (ADR-0034).', i:'CSR từ agent (mTLS)', o:'certPem, tenantCaPem', h:'tenant_package_cas', t:'APP-13 · APP-17', f:[18]},
    {p:'DB: retention · aggregate', n:'retention', s:'next', r:'Nén telemetry, continuous aggregate 1 phút, retention 7 / 90 ngày, backup.', i:'—', o:'—', h:'telemetry', t:'INS-03 · LOD-01', f:[3]}]],
   ['Dashboard',[
    {p:'dashboard/app/api/auth · api/v1/[...path]', n:'BFF · proxy', s:'done', r:'Đổi JWT lấy cookie httpOnly; chuyển /api/v1/* (cả SSE) sang server.', i:'trình duyệt', o:'server :8443', h:'cookie phiên', t:'DSH-04', f:[1,3]},
@@ -1020,6 +1210,7 @@ const REPOS = [
    {p:'packages/robotics-backend', n:'robotics-backend (manifest)', s:'next', r:'Manifest gói <code>fleet</code> đầu tiên, trỏ image do CI robotics-backend build theo digest.', i:'digest image từ repo robotics-backend', o:'ứng viên lên Hub', h:'—', t:'APP-06', f:[14]},
    {p:'packages/ros-bridge', n:'ros-bridge', s:'next', r:'Cầu ROS robot ↔ edge bằng Zenoh (rmw_zenoh), không để DDS ra mạng nhà máy.', i:'ROS 2 trên robot', o:'ROS 2 trên edge', h:'—', t:'—', f:[14]},
    {p:'packages/slam-2d', n:'slam-2d', s:'next', r:'SLAM 2D lidar; bản đồ tự vào <code>map import</code> của robotics-backend.', i:'lidar, odom', o:'bản đồ → map import', h:'volume của gói', t:'APP-08', f:[14]},
+   {p:'packages/slam-mapping', n:'slam-mapping', s:'now', r:'Gói <code>robot+fleet</code> (ADR-0032): robot stream lidar/IMU/odom qua zenoh; edge chạy image graph_slam ghim digest (dự án riêng của founder) mỗi robot một tiến trình, bộ xuất Open3D ra lưới 2D + mesh <code>glb</code>, ghép nhiều robot và quét thêm bản đồ cũ, nhập vào robotics-backend qua Package API (năng lực <code>mapping</code>).', i:'lidar, IMU, odom (zenoh)', o:'bản đồ → Package API', h:'volume của gói', t:'SLM-01..13', f:[17,14]},
    {p:'packages/localization · navigation', n:'localization · navigation', s:'next', r:'Định vị trên bản đồ có sẵn; Nav2 cấu hình sẵn, đi theo lease của robotics-backend.', i:'bản đồ, lease (qua probe)', o:'lệnh vận tốc nội bộ robot', h:'—', t:'APP-*', f:[8,14]},
    {p:'packages/event-recorder · diagnostics', n:'event-recorder · diagnostics', s:'next', r:'rosbag quanh sự kiện; sức khoẻ pin, động cơ, cảm biến → telemetry.', i:'ROS 2 topic', o:'file bag, telemetry qua probe', h:'volume của gói', t:'—', f:[3,14]}]],
   ['Gói thêm (M5)',[
@@ -1085,6 +1276,72 @@ function tagFlows(){
   });
 }
 renderMods(); tagFlows();
+
+/* Đường ống dữ liệu: mỗi dải có ô [cột đầu, cột cuối, tên, phụ] và mũi tên [ô từ, ô tới, nhãn, loại, 'x' = chưa nối]. */
+const PCOL = ['Robot','Máy edge','Robotics-backend','Platform','Dashboard'];
+const PIPES = [
+ ['1 · Số đo và trạng thái', [[0,0,'agent','mir-probe: MiR giả'],[3,3,'ingest','Postgres + Timescale'],[4,4,'robot, cảnh báo','biểu đồ 10 s']],
+  [[0,1,'telemetry 2 s · state · events','m'],[1,2,'SSE status, pose','h']]],
+ ['2 · Bật gói và cấu hình', [[0,1,'agent trên robot và agent trên máy edge','OTA: tải, kiểm chữ ký, chạy, tự rollback'],[3,3,'kho gói · deploy','cấu hình theo tenant'],[4,4,'trang gói','chưa có ô cấu hình']],
+  [[2,1,'bật gói','h'],[2,1,'nhập cấu hình','h','x'],[1,0,'ota.deploy','m'],[0,1,'ota/state','m']]],
+ ['3 · Cert gói theo tenant', [[0,1,'agent','giữ khoá, gắn cert chỉ đọc vào container'],[3,3,'pkgcert','CA của tenant']],
+  [[0,1,'CSR (mTLS)','h'],[1,0,'cert 24 giờ + CA tenant','h']]],
+ ['4 · Danh sách gói và thiết bị', [[2,2,'sổ gói · sổ robot','sổ robot đọc từ file'],[3,3,'outbox','một luồng seq']],
+  [[1,0,'package.* ','m'],[1,0,'device.*','m','x']]],
+ ['5 · Bản đồ', [[0,0,'robot-bridge','lidar, IMU, odom'],[1,1,'slam → mapper','lưới 2D + mesh glb'],[2,2,'maps','bản gốc, bất biến'],[3,3,'coordmaps','bản sao hiển thị'],[4,4,'bản đồ 2D / 3D','tự đổi version']],
+  [[0,1,'5 topic cảm biến','z'],[1,2,'POST version','h'],[2,3,'map.published','m'],[3,2,'tải file + digest','h'],[3,4,'SSE map + file','h']]],
+ ['6 · Điều khiển phiên quét', [[0,0,'agent · probe','chưa nhận lệnh'],[2,2,'explore · engine','phiên, bản đang dùng'],[3,3,'scans','chuyển tiếp'],[4,4,'nút quét','form + xem trước']],
+  [[4,3,'POST /v1/scans','h'],[3,2,'kênh A','h'],[2,0,'coord/scan · coord/map','m'],[0,2,'ack','m'],[2,3,'scan.state · preview','m']]],
+ ['7 · Quyền đi (lease)', [[0,0,'agent · coord','hết hạn thì giữ'],[2,2,'lease · traffic','chỉ huy, epoch']],
+  [[1,0,'lease 2 s','m'],[0,1,'ack · progress','m']]],
+ ['8 · Task', [[2,2,'tasks','máy trạng thái'],[3,3,'coord client','chỉ đọc'],[4,4,'trang task','chưa có']],
+  [[2,1,'tạo task','h','x'],[1,0,'POST /tasks','h','x'],[0,1,'task.changed','m','x']]]
+];
+function drawPipes(){
+  const box=document.getElementById('pipes'); box.textContent='';
+  const BW=126, GAP=124, L=14, rowA=27, W=L*2+BW*5+GAP*4, cx=c=>L+c*(BW+GAP);
+  const used=r=>{ const per={}; r[2].forEach(a=>{const k=Math.min(a[0],a[1]); per[k]=(per[k]||0)+1;}); return Math.max(...Object.values(per)); };
+  const hs=PIPES.map(r=>Math.max(46,used(r)*rowA+8));
+  const H=44+hs.reduce((a,h)=>a+h+36,0);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Tám đường ống dữ liệu giữa robot, máy edge, robotics-backend, platform và dashboard'});
+  const ink=css('--ink'), ink2=css('--ink-2'), rule=css('--rule'), surf=css('--surface'), sunk=css('--sunk'), paper=css('--paper'), gate=css('--gate');
+  const defs=el('defs',{}), cols={m:css(KIND.m),h:css('--ok'),z:css(KIND.z),x:gate};
+  for(const k in cols){ const m=el('marker',{id:'p-'+k,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'}); m.appendChild(el('path',{d:'M0,0 L10,5 L0,10 z',fill:cols[k]})); defs.appendChild(m); }
+  svg.appendChild(defs);
+  PCOL.forEach((n,c)=>{
+    svg.appendChild(el('rect',{x:cx(c),y:6,width:BW,height:24,rx:6,fill:sunk}));
+    svg.appendChild(el('text',{x:cx(c)+BW/2,y:22,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:ink},n));
+  });
+  let y=44;
+  PIPES.forEach(([name,boxes,arrows],ri)=>{
+    const h=hs[ri];
+    svg.appendChild(el('line',{x1:L,y1:y,x2:W-L,y2:y,stroke:rule}));
+    svg.appendChild(el('text',{x:L,y:y+17,'font-size':12,'font-weight':700,fill:ink},name));
+    const top=y+25;
+    boxes.forEach(([a,b,t,sub])=>{
+      const x=cx(a), w=cx(b)+BW-x;
+      svg.appendChild(el('rect',{x,y:top,width:w,height:h,rx:7,fill:surf,stroke:rule}));
+      svg.appendChild(el('text',{x:x+w/2,y:top+h/2-3,'text-anchor':'middle','font-size':11,'font-weight':700,fill:ink},t));
+      svg.appendChild(el('text',{x:x+w/2,y:top+h/2+11,'text-anchor':'middle','font-size':9.5,fill:ink2},sub));
+    });
+    const tot={}, seen={};
+    arrows.forEach(a=>{const k=Math.min(a[0],a[1]); tot[k]=(tot[k]||0)+1;});
+    arrows.forEach(([a,b,label,k,miss])=>{
+      const g=Math.min(a,b), i=seen[g]||0; seen[g]=i+1;
+      const xl=cx(boxes[g][1])+BW, xr=cx(boxes[g+1][0]);
+      const yy=top+h/2-(tot[g]*rowA)/2+i*rowA+19, c=miss?gate:cols[k];
+      const x1=a<b?xl+3:xr-3, x2=a<b?xr-3:xl+3;
+      const ln=el('line',{x1,y1:yy,x2,y2:yy,stroke:c,'stroke-width':1.8,'marker-end':`url(#p-${miss?'x':k})`});
+      if(miss) ln.setAttribute('stroke-dasharray','5 4');
+      svg.appendChild(ln);
+      svg.appendChild(halo(el('text',{x:(xl+xr)/2,y:yy-7,'text-anchor':'middle','font-size':10.5,fill:miss?gate:ink},label),paper));
+    });
+    y+=h+36;
+  });
+  box.appendChild(svg);
+}
+drawPipes();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawPipes);
 </script>
 
 </body>

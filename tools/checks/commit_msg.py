@@ -23,7 +23,10 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "testtrack"))
 from track import CATALOG  # noqa: E402  (nguồn sự thật duy nhất của danh sách ID)
 
 IMPLEMENTS_RE = re.compile(r"^Implements:\s*(.+?)\s*$", re.MULTILINE)
-ID_RE = re.compile(r"^(PRV|ACL|TEL|PRB|DSH|RBT|MAP|CFG|PKG|CRD|SVC|LDR|EVB|TAK|CMP|FLT|TRF|LSE|ALC|PLN|PRF|COE|APP|PEV|OTA|ALT|TRM|WLB|INS|LOD)-\d{2}$")
+# Tiền tố lấy từ CATALOG: thêm nhóm ID mới (EXT, ...) không phải sửa tay ở đây (S0035 của
+# robotics-backend: danh sách gõ tay thiếu EXT nên commit `Implements: EXT-..` bị chặn).
+_PREFIXES = sorted({tid.split("-", 1)[0] for tid in CATALOG})
+ID_RE = re.compile(rf"^({'|'.join(_PREFIXES)})-\d{{2}}$")
 # Founder là tác giả duy nhất của repo: không ghi công công cụ AI trong commit
 # (2026-11-08). Dòng đồng tác giả làm GitHub hiện công cụ như một contributor.
 AI_CREDIT_RE = re.compile(

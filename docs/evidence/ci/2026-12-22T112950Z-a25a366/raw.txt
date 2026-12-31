@@ -1,0 +1,32 @@
+ Container mechops-e2e-x-test-run-2254db94b771 Creating 
+ Container mechops-e2e-x-test-run-2254db94b771 Created 
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests/explore_e2e.rs (/cache/target/e2e-umb/debug/deps/explore_e2e-f1625b9468206761)
+
+running 3 tests
+test amp05_reactivate_first_map has been running for over 60 seconds
+test exp01_three_robots_scan_new_map has been running for over 60 seconds
+test exp02_preview_and_poses_while_scanning has been running for over 60 seconds
+test exp01_three_robots_scan_new_map ... ok
+test amp05_reactivate_first_map ... ok
+test exp02_preview_and_poses_while_scanning ... FAILED
+
+failures:
+
+---- exp02_preview_and_poses_while_scanning stdout ----
+EXP-02: 8 ảnh xem trước, khoảng lớn nhất 7.7 s
+[explore 1797938984] EXP-02 tb3-1: 70 pose, khoảng lớn nhất 1.04 s, lệch lớn nhất 0.062 m; nếu trễ 0.1 s thì lệch lớn nhất 0.052 m
+[explore 1797938984] EXP-02 tb3-2: 70 pose, khoảng lớn nhất 1.04 s, lệch lớn nhất 0.340 m; nếu trễ 0.0 s thì lệch lớn nhất 0.340 m
+
+thread 'exp02_preview_and_poses_while_scanning' (25) panicked at tests/explore_e2e.rs:555:9:
+tb3-2: lệch 0.340 m > 0,3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    exp02_preview_and_poses_while_scanning
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 373.58s
+
+error: test failed, to rerun pass `--test explore_e2e`
+
